@@ -104,7 +104,7 @@ export const articulo: Articulo = {
     },
     {
       t: "p",
-      html: `All of this comes from competency-based design: skill, learning outcomes, evidence, rubric, and award criterion. Without that design, the fields get filled with the course title and the hours. It is the core of our <a href="/certification">certification with verifiable credentials</a> service and our <a href="/methodology">competency-based design methodology</a>.`,
+      html: `All of this comes from competency-based design: skill, learning outcomes, evidence, rubric, and award criterion. Without that design, the fields get filled with the course title and the hours. It is the core of our <a href="/certification">certification with verifiable credentials</a> service and our <a href="/merahki-model">competency-based design methodology</a>.`,
     },
     {
       t: "callout",

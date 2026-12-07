@@ -17,7 +17,7 @@ export function GET() {
 merahki.ai es una empresa colombiana de educación (Meraki Media S.A.S., Bogotá) que diseña, virtualiza, opera y certifica programas de formación para universidades, empresas y entidades públicas de América Latina: diseño instruccional por competencias alineado con el MNC y la CUOC, diseño de microcredenciales, virtualización de cursos, operación del LMS, credenciales digitales verificables emitidas con POK y medición de resultados con el modelo Kirkpatrick.
 
 Key facts:
-- Founder: David González (Bogotá, Colombia), also POK Country Manager for Colombia.
+- Founder: David González (Bogotá, Colombia), also POK Country Manager.
 - Buyers: university continuing education / Lifelong Learning units, corporate L&D and academies (customer, partner and employee education), public entities.
 - Since 2018: more than 20,000 hours of training virtualized.
 - Credentials are issued with POK, used by more than 1,100 organizations.

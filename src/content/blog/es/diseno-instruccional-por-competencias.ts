@@ -157,7 +157,7 @@ export const articulo: Articulo = {
         "¿La conducta esperada y el indicador de negocio quedaron definidos antes del primer módulo?",
       ],
     },
-    { t: "p", html: `En merahki.ai esta revisión se hace con una rúbrica contable, la misma que usamos para nuestros propios diseños. La <a href="/es/methodology">metodología de merahki.ai</a> describe el proceso completo, y la página de <a href="/es/certification">certificación con credenciales verificables</a> explica cómo un programa diseñado así termina en una credencial emitida con POK.` },
+    { t: "p", html: `En merahki.ai esta revisión se hace con una rúbrica contable, la misma que usamos para nuestros propios diseños. La <a href="/es/merahki-model">metodología de merahki.ai</a> describe el proceso completo, y la página de <a href="/es/certification">certificación con credenciales verificables</a> explica cómo un programa diseñado así termina en una credencial emitida con POK.` },
   ],
   faq: [
     { q: "¿Qué es el diseño instruccional?", a: "Es el proceso de planear un programa de formación para que las personas logren un resultado concreto. Define qué van a poder hacer al terminar, cómo lo practican y con qué evidencia se verifica." },

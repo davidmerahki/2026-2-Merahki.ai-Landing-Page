@@ -4,9 +4,7 @@
 // Pautas: grupos con título y paneles anchos de varias columnas (Nielsen Norman Group, mega menús),
 // todo visible sin desplazamiento interno, descripciones de una línea y menos opciones arriba.
 import {
-  Award, BadgeCheck, BarChart3, BookOpen, Briefcase, Building2, CalendarDays, ClipboardList, Compass,
-  FileText, Globe, GraduationCap, Handshake, Layers, LayoutGrid, Mail, MonitorPlay, MousePointerClick,
-  PlayCircle, Plug, Presentation, Smartphone, Sparkles, Stethoscope, Trophy, UserRound, Users, Video,
+  Award, BadgeCheck, BookOpen, Briefcase, Building2, CalendarDays, Compass, FileText, GraduationCap, Handshake, Layers, LayoutGrid, Mail, MonitorPlay, Presentation, Sparkles, Stethoscope, Trophy, UserRound, Users,
   type LucideIcon,
 } from "lucide-react";
 
@@ -30,33 +28,25 @@ export const NAV: Record<Lang, NavMenu[]> = {
           { label: "Educación médica", desc: "Formación clínica con evaluación y trazabilidad", href: "/es/medical-education", icon: Stethoscope },
         ] },
         { title: "Para empresas", links: [
-          { label: "Formación y certificación", desc: "Programas por rol para tus equipos", href: "/es/training-certification", icon: Briefcase },
+          { label: "Formación del equipo", desc: "Upskilling, reskilling y onboarding por cargo", href: "/es/training-certification", icon: Briefcase },
           { label: "Customer Education", desc: "Academias que forman a tus clientes", href: "/es/customer-education", icon: Users },
-          { label: "Formación de aliados", desc: "Certificación de distribuidores y canales", href: "/es/partner-academies", icon: Handshake },
-          { label: "Adopción de producto", desc: "Onboarding que sube el uso del producto", href: "/es/product-adoption", icon: MousePointerClick },
-          { label: "Certificación a escala", desc: "Credenciales verificables para miles", href: "/es/certification", icon: BadgeCheck },
+          { label: "Partner Education", desc: "Formación y certificación de tu canal", href: "/es/partner-academies", icon: Handshake },
+          { label: "Credenciales con POK", desc: "Credenciales verificables y datos de habilidades", href: "/es/certification", icon: BadgeCheck },
         ] },
       ],
-      featured: { kicker: "Cómo trabajamos", title: "El merahki model en 7 fases", text: "De la planeación al informe de resultados, con el entregable de cada fase.", href: "/es#recorrido", cta: "Ver las 7 fases" },
+      featured: { kicker: "Cómo trabajamos", title: "El merahki model en 7 fases", text: "De la planeación al informe de resultados, con el entregable de cada fase.", href: "/es/merahki-model", cta: "Ver las 7 fases" },
     },
     {
       id: "que-hacemos", label: "Qué hacemos", width: 1020,
       columns: [
-        { title: "Diseño y producción", links: [
-          { label: "Virtualización de cursos", desc: "Del curso presencial a un programa que se mide", href: "/es/virtualizacion-de-cursos", icon: MonitorPlay },
-          { label: "Metodología", desc: "Diseño instruccional por competencias", href: "/es/methodology", icon: Compass },
-          { label: "Catálogo de experiencias", desc: "Copiloto de IA, simuladores, 360° y más", href: "/es/tipos-de-contenido-interactivo", icon: LayoutGrid },
+        { title: "Cómo trabajamos", links: [
+          { label: "merahki model", desc: "Siete fases y los cuatro niveles de Kirkpatrick", href: "/es/merahki-model", icon: Compass },
+          { label: "merahki learn", desc: "Diseño y producción con IA y revisión humana", href: "/es/merahki-learn", icon: Sparkles },
         ] },
-        { title: "Plataforma LMS merahki.ai", compact: true, links: [
-          { label: "Cursos flexibles", href: "/es/flexible-courses", icon: Layers },
-          { label: "Video interactivo", href: "/es/interactive-video", icon: PlayCircle },
-          { label: "Sesiones en vivo", href: "/es/live-sessions", icon: Video },
-          { label: "Asistente de IA", href: "/es/ai-assistant", icon: Sparkles },
-          { label: "App móvil", href: "/es/mobile-app-builder", icon: Smartphone },
-          { label: "Sitio web", href: "/es/website-builder", icon: Globe },
-          { label: "Analítica", href: "/es/analytics-reports", icon: BarChart3 },
-          { label: "Encuestas", href: "/es/survey-builder", icon: ClipboardList },
-          { label: "Integraciones", href: "/es/integrations", icon: Plug },
+        { title: "Servicios y plataforma", links: [
+          { label: "Virtualización de cursos", desc: "Del curso presencial a un programa que se mide", href: "/es/virtualizacion-de-cursos", icon: MonitorPlay },
+          { label: "Catálogo de experiencias", desc: "Copiloto de IA, simuladores, 360° y más", href: "/es/tipos-de-contenido-interactivo", icon: LayoutGrid },
+          { label: "LMS merahki.ai", desc: "La plataforma donde aprenden tus participantes", href: "/es/lms", icon: Layers },
         ] },
       ],
       featured: { kicker: "Pruébalo", title: "Experiencias de aprendizaje con demo", text: "Copiloto estudiantil, simuladores, realidad aumentada y diagnóstico de entrada.", href: "/es/tipos-de-contenido-interactivo", cta: "Abrir el catálogo" },
@@ -81,8 +71,8 @@ export const NAV: Record<Lang, NavMenu[]> = {
       id: "empresa", label: "Empresa", width: 640,
       columns: [
         { title: "merahki.ai", links: [
-          { label: "Quiénes somos", desc: "David González, fundador", href: "/es/david-gonzalez", icon: UserRound },
-          { label: "Clientes", desc: "36 organizaciones en 7 países", href: "/es#experiencia", icon: Building2 },
+          { label: "Quiénes somos", desc: "El ecosistema POK + merahki.ai", href: "/es/quienes-somos", icon: UserRound },
+          { label: "Clientes", desc: "37 organizaciones en 7 países", href: "/es/case-studies", icon: Building2 },
           { label: "Trabaja con nosotros", desc: "Vacantes del equipo", href: "/careers", icon: Briefcase },
           { label: "Contacto", desc: "Solicita una cotización a la medida", href: "/es#cotizacion", icon: Mail },
         ] },
@@ -100,33 +90,25 @@ export const NAV: Record<Lang, NavMenu[]> = {
           { label: "Medical education", desc: "Clinical training with assessment and traceability", href: "/medical-education", icon: Stethoscope },
         ] },
         { title: "For companies", links: [
-          { label: "Training & certification", desc: "Role-based programs for your teams", href: "/training-certification", icon: Briefcase },
+          { label: "Team training", desc: "Upskilling, reskilling and onboarding by role", href: "/training-certification", icon: Briefcase },
           { label: "Customer Education", desc: "Academies that train your customers", href: "/customer-education", icon: Users },
-          { label: "Partner education", desc: "Certify distributors and channels", href: "/partner-academies", icon: Handshake },
-          { label: "Product adoption", desc: "Onboarding that drives product usage", href: "/product-adoption", icon: MousePointerClick },
-          { label: "Certification at scale", desc: "Verifiable credentials for thousands", href: "/certification", icon: BadgeCheck },
+          { label: "Partner Education", desc: "Training and certification for your channel", href: "/partner-academies", icon: Handshake },
+          { label: "Credentials with POK", desc: "Verifiable credentials and skills data", href: "/certification", icon: BadgeCheck },
         ] },
       ],
-      featured: { kicker: "How we work", title: "The merahki model in 7 phases", text: "From planning to the results report, with the deliverable of each phase.", href: "/#recorrido", cta: "See the 7 phases" },
+      featured: { kicker: "How we work", title: "The merahki model in 7 phases", text: "From planning to the results report, with the deliverable of each phase.", href: "/merahki-model", cta: "See the 7 phases" },
     },
     {
       id: "que-hacemos", label: "What we do", width: 1020,
       columns: [
-        { title: "Design and production", links: [
-          { label: "Course virtualization", desc: "From face-to-face course to measurable program", href: "/course-virtualization", icon: MonitorPlay },
-          { label: "Methodology", desc: "Competency-based instructional design", href: "/methodology", icon: Compass },
-          { label: "Experiences catalog", desc: "AI copilot, simulations, 360° and more", href: "/interactive-content-types", icon: LayoutGrid },
+        { title: "How we work", links: [
+          { label: "merahki model", desc: "Seven phases and the four Kirkpatrick levels", href: "/merahki-model", icon: Compass },
+          { label: "merahki learn", desc: "Design and production with AI and human review", href: "/merahki-learn", icon: Sparkles },
         ] },
-        { title: "merahki.ai LMS platform", compact: true, links: [
-          { label: "Flexible courses", href: "/flexible-courses", icon: Layers },
-          { label: "Interactive video", href: "/interactive-video", icon: PlayCircle },
-          { label: "Live sessions", href: "/live-sessions", icon: Video },
-          { label: "AI assistant", href: "/ai-assistant", icon: Sparkles },
-          { label: "Mobile app", href: "/mobile-app-builder", icon: Smartphone },
-          { label: "Website", href: "/website-builder", icon: Globe },
-          { label: "Analytics", href: "/analytics-reports", icon: BarChart3 },
-          { label: "Surveys", href: "/survey-builder", icon: ClipboardList },
-          { label: "Integrations", href: "/integrations", icon: Plug },
+        { title: "Services and platform", links: [
+          { label: "Course virtualization", desc: "From face-to-face course to measurable program", href: "/course-virtualization", icon: MonitorPlay },
+          { label: "Experiences catalog", desc: "AI copilot, simulations, 360° and more", href: "/interactive-content-types", icon: LayoutGrid },
+          { label: "merahki.ai LMS", desc: "The platform where your participants learn", href: "/lms", icon: Layers },
         ] },
       ],
       featured: { kicker: "Try it", title: "Learning experiences with live demos", text: "Student copilot, simulations, augmented reality and entry diagnostics.", href: "/interactive-content-types", cta: "Open the catalog" },
@@ -151,8 +133,8 @@ export const NAV: Record<Lang, NavMenu[]> = {
       id: "empresa", label: "Company", width: 640,
       columns: [
         { title: "merahki.ai", links: [
-          { label: "About us", desc: "David González, founder", href: "/david-gonzalez", icon: UserRound },
-          { label: "Clients", desc: "36 organizations in 7 countries", href: "/#experiencia", icon: Building2 },
+          { label: "About us", desc: "The POK + merahki.ai ecosystem", href: "/about", icon: UserRound },
+          { label: "Clients", desc: "37 organizations in 7 countries", href: "/case-studies", icon: Building2 },
           { label: "Careers", desc: "Open roles on the team", href: "/careers", icon: Briefcase },
           { label: "Contact", desc: "Request a custom quote", href: "/#cotizacion", icon: Mail },
         ] },

@@ -127,7 +127,7 @@ export const articulo: Articulo = {
     { t: "h2", text: "Del mapa de habilidades a las rutas de formación y las credenciales" },
     {
       t: "p",
-      html: `Cada brecha priorizada se vuelve una competencia, la competencia se vuelve resultados de aprendizaje con su evidencia y la evidencia se certifica con una microcredencial. Es la secuencia de nuestra <a href="/es/methodology">metodología de diseño por competencias</a>, y el mapa le da el punto de partida: el diseño arranca del nivel requerido y del nivel actual, no de un temario.`,
+      html: `Cada brecha priorizada se vuelve una competencia, la competencia se vuelve resultados de aprendizaje con su evidencia y la evidencia se certifica con una microcredencial. Es la secuencia de nuestra <a href="/es/merahki-model">metodología de diseño por competencias</a>, y el mapa le da el punto de partida: el diseño arranca del nivel requerido y del nivel actual, no de un temario.`,
     },
     {
       t: "p",

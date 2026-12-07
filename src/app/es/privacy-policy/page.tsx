@@ -464,7 +464,7 @@ export default function PoliticaDatosPersonalesPage() {
                     </li>
                     <li>
                       Emisión de certificados y credenciales digitales
-                      (Accredible, Credly).
+                      verificables con POK.
                     </li>
                     <li>
                       Facilitación de sesiones en vivo a través de Zoom,
@@ -845,8 +845,8 @@ export default function PoliticaDatosPersonalesPage() {
                     13.5 Credenciales digitales
                   </h3>
                   <p>
-                    Accredible y Credly, para la emisión y gestión de
-                    certificados.
+                    POK (pok.tech), para la emisión, verificación y gestión
+                    de credenciales digitales verificables.
                   </p>
                 </div>
 

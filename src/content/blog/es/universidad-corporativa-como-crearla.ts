@@ -158,7 +158,7 @@ export const articulo: Articulo = {
     { t: "h2", text: "Cómo apoya merahki la creación de una universidad corporativa" },
     {
       t: "p",
-      html: "merahki diseña, virtualiza, opera y mide programas de formación para empresas. En una universidad corporativa trabajamos con tus expertos internos en las cinco fases: el mapa de competencias por rol con la CUOC y el MNC como referencia, el diseño de cada ruta con la <a href=\"/es/methodology\">metodología de diseño por competencias</a>, la producción de los cursos virtuales, la operación en el LMS merahki.ai y la medición con Kirkpatrick.",
+      html: "merahki diseña, virtualiza, opera y mide programas de formación para empresas. En una universidad corporativa trabajamos con tus expertos internos en las cinco fases: el mapa de competencias por rol con la CUOC y el MNC como referencia, el diseño de cada ruta con la <a href=\"/es/merahki-model\">metodología de diseño por competencias</a>, la producción de los cursos virtuales, la operación en el LMS merahki.ai y la medición con Kirkpatrick.",
     },
     {
       t: "p",

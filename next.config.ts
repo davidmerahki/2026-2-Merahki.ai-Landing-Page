@@ -32,7 +32,22 @@ const nextConfig: NextConfig = {
       { source: "/continuing-education", destination: "/lifelong-learning", permanent: true },
       { source: "/es/continuing-education", destination: "/es/lifelong-learning", permanent: true },
     ];
-    return [...soloEs, ...retiradas];
+    // Arquitectura del 6-dic-2026 (David): las nueve páginas de funciones se fusionan en «LMS merahki.ai»,
+    // la metodología pasa a ser la página del merahki model, y Adopción de producto y Education-Led Growth
+    // se fusionan con Customer Education. Ver «Sitio merahki.ai - Mapa de secciones y mensaje (2026-12-06)».
+    const funciones = ["flexible-courses", "interactive-video", "live-sessions", "ai-assistant", "mobile-app-builder", "website-builder", "analytics-reports", "survey-builder", "integrations"];
+    const fusionadas = [
+      ...funciones.flatMap((slug) => [
+        { source: `/${slug}`, destination: "/lms", permanent: true },
+        { source: `/es/${slug}`, destination: "/es/lms", permanent: true },
+      ]),
+      { source: "/methodology", destination: "/merahki-model", permanent: true },
+      { source: "/es/methodology", destination: "/es/merahki-model", permanent: true },
+      { source: "/product-adoption", destination: "/customer-education", permanent: true },
+      { source: "/es/product-adoption", destination: "/es/customer-education", permanent: true },
+      { source: "/education-led-growth", destination: "/customer-education", permanent: true },
+    ];
+    return [...soloEs, ...retiradas, ...fusionadas];
   },
   async headers() {
     return [

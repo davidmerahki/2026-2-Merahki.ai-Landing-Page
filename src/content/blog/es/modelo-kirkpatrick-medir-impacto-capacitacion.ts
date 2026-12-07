@@ -136,7 +136,7 @@ export const articulo: Articulo = {
     { t: "h2", text: "Cómo diseñar la medición desde el nivel 4 hacia atrás" },
     {
       t: "p",
-      html: `La versión modernizada del modelo, que explica Vanessa Alzate en el blog de Intellum, propone invertir el orden: diseñar empezando por el resultado. En merahki.ai seguimos la misma lógica en el <a href="/es/methodology">diseño instruccional por competencias</a>: competencia, resultados de aprendizaje, evidencias y actividades. Así queda la secuencia:`,
+      html: `La versión modernizada del modelo, que explica Vanessa Alzate en el blog de Intellum, propone invertir el orden: diseñar empezando por el resultado. En merahki.ai seguimos la misma lógica en el <a href="/es/merahki-model">diseño instruccional por competencias</a>: competencia, resultados de aprendizaje, evidencias y actividades. Así queda la secuencia:`,
     },
     {
       t: "ol",

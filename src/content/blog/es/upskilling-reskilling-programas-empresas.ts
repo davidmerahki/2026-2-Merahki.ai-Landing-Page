@@ -170,7 +170,7 @@ export const articulo: Articulo = {
     },
     {
       t: "p",
-      html: "merahki diseña, virtualiza, opera y mide programas de upskilling y reskilling para empresas, con rutas propias o articuladas con universidades. El detalle está en la página de <a href=\"/es/training-certification\">capacitación y certificación para empresas</a> y en nuestra <a href=\"/es/methodology\">metodología de diseño por competencias</a>.",
+      html: "merahki diseña, virtualiza, opera y mide programas de upskilling y reskilling para empresas, con rutas propias o articuladas con universidades. El detalle está en la página de <a href=\"/es/training-certification\">capacitación y certificación para empresas</a> y en nuestra <a href=\"/es/merahki-model\">metodología de diseño por competencias</a>.",
     },
     { t: "cta" },
   ],

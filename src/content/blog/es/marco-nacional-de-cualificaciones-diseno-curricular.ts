@@ -221,7 +221,7 @@ export const articulo: Articulo = {
     { t: "h2", text: "Cómo trabaja merahki la alineación con el MNC y la CUOC" },
     {
       t: "p",
-      html: `merahki mantiene una base de consulta con los perfiles de la CUOC y las cualificaciones publicadas en el catálogo. Con ella ubica cada programa frente a una ocupación, una cualificación y un nivel, y revisa qué cubre cada resultado de aprendizaje. Ese análisis entra a nuestra <a href="/es/methodology">metodología de diseño por competencias</a>, a las <a href="/es/lifelong-learning">rutas de educación continua para universidades</a> y a la ficha de cada <a href="/es/certification">credencial verificable</a> que emite POK con Open Badges 3.0. La base propone y el diseñador decide.`,
+      html: `merahki mantiene una base de consulta con los perfiles de la CUOC y las cualificaciones publicadas en el catálogo. Con ella ubica cada programa frente a una ocupación, una cualificación y un nivel, y revisa qué cubre cada resultado de aprendizaje. Ese análisis entra a nuestra <a href="/es/merahki-model">metodología de diseño por competencias</a>, a las <a href="/es/lifelong-learning">rutas de educación continua para universidades</a> y a la ficha de cada <a href="/es/certification">credencial verificable</a> que emite POK con Open Badges 3.0. La base propone y el diseñador decide.`,
     },
     { t: "cta" },
   ],

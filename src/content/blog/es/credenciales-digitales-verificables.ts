@@ -146,7 +146,7 @@ export const articulo: Articulo = {
     },
     {
       t: "p",
-      html: `El orden del diseño es siempre el mismo: competencia, resultados de aprendizaje, evidencia, rúbrica y criterio de emisión. Si se empieza por la plantilla gráfica de la insignia, sale una imagen bonita que no dice nada. El método completo está en nuestra <a href="/es/methodology">metodología de diseño instruccional por competencias</a>.`,
+      html: `El orden del diseño es siempre el mismo: competencia, resultados de aprendizaje, evidencia, rúbrica y criterio de emisión. Si se empieza por la plantilla gráfica de la insignia, sale una imagen bonita que no dice nada. El método completo está en nuestra <a href="/es/merahki-model">metodología de diseño instruccional por competencias</a>.`,
     },
     {
       t: "cta",

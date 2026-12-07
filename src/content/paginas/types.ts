@@ -1,0 +1,72 @@
+// Páginas de producto y de solución de merahki.ai (6-dic-2026). Cada página es un archivo de contenido
+// por idioma que lee ProductPage. Los textos admiten HTML simple (<strong>, <a>, <em>).
+// Reglas de copy: ~/.claude/work/mapa-sitio/spec.md (regla 19, sin precios, sin competidores, cifras con fuente).
+
+export type Lang = "es" | "en";
+export type Html = string;
+
+export interface Medio {
+  tipo: "imagen" | "video";
+  /** Ruta pública del archivo (imagen o MP4). */
+  src: string;
+  /** Póster del video (obligatorio en video). */
+  poster?: string;
+  alt: string;
+  /** Pie bajo el medio, por ejemplo «Datos de ejemplo». */
+  pie?: string;
+}
+
+/** Imagen con su texto alternativo. */
+export interface Imagen { src: string; alt: string }
+
+/** Fondo fotográfico del hero, a sangre, con un degradado que deja el texto en AA. srcMovil = recorte vertical. */
+export interface Fondo { src: string; srcMovil?: string; alt: string; posicion?: string }
+
+/** Tarjeta animada sobre el hero: un informe de ejemplo con barras que se llenan y números que cuentan. */
+export interface Informe { kicker: string; titulo: string; filas: { etiqueta: string; valor: number; texto: string }[]; pie: string }
+
+export type Bloque =
+  /** StoryBrand · el problema: lo que el comprador ya vive en su operación (externo, interno y de fondo). Va justo después del hero. */
+  | { t: "problema"; id?: string; kicker?: string; titulo: string; texto?: Html; items: { titulo: string; texto: Html; dato?: string; fuente?: string; href?: string }[] }
+  /** Para quién es: tarjetas con una línea que define cada audiencia. */
+  | { t: "audiencias"; id?: string; kicker?: string; titulo: string; texto?: Html; items: { titulo: string; texto: Html }[] }
+  /** Funciones o capacidades en tarjetas. */
+  | { t: "funciones"; id?: string; kicker?: string; titulo: string; texto?: Html; columnas?: 2 | 3 | 4; items: { titulo: string; texto: Html; etiqueta?: string; puntos?: Html[] }[] }
+  /** Fila de texto con un medio al lado (imagen o loop del merahki model). */
+  | { t: "fila"; id?: string; kicker?: string; titulo: string; texto: Html; puntos?: Html[]; medio?: Medio; invertir?: boolean }
+  /** Pasos o fases numeradas. */
+  | { t: "pasos"; id?: string; kicker?: string; titulo: string; texto?: Html; items: { numero?: string; titulo: string; texto: Html; nivel?: string }[] }
+  /** Cifras destacadas. Cada una con su fuente. */
+  | { t: "cifras"; id?: string; kicker?: string; titulo?: string; items: { valor: string; etiqueta: string; fuente: string; href?: string }[] }
+  /** Tabla comparativa o de detalle. */
+  | { t: "tabla"; id?: string; kicker?: string; titulo: string; texto?: Html; cabecera: string[]; filas: Html[][]; nota?: Html }
+  /** Casos públicos (solo los que ya están en el home). */
+  | { t: "casos"; id?: string; kicker?: string; titulo: string; texto?: Html; items: { cliente: string; contexto: string; texto: Html; href?: string; enlace?: string }[] }
+  /** Recuadro de texto destacado. */
+  | { t: "nota"; id?: string; titulo?: string; html: Html }
+  /** Capacidades con foto: tarjetas con imagen arriba, número, título y una línea. */
+  | { t: "capacidades"; id?: string; kicker?: string; titulo: string; texto?: Html; items: { titulo: string; texto: Html; imagen: Imagen }[] }
+  /** Recorrido con video: en escritorio un marco fijo cambia de video mientras bajan las fases; en celular cada fase lleva el suyo. */
+  | { t: "recorrido"; id?: string; kicker?: string; titulo: string; texto?: Html; pie?: string; items: { fase: string; titulo: string; texto: Html; video: { src: string; poster: string; alt: string } }[] }
+  /** Ecosistema: los servicios de merahki.ai antes de la credencial fluyen hacia la suite de POK. */
+  | { t: "ecosistema"; id?: string; kicker?: string; titulo: string; texto?: Html; servicios: { etiqueta: string; items: { titulo: string; texto: string }[] }; suite: { etiqueta: string; items: { nombre: string; texto: string; imagen?: Imagen }[] } }
+  /** Muro de logos en movimiento (solo organizaciones con logo verificado en logos.ts). */
+  | { t: "muro"; id?: string; kicker?: string; titulo: string; texto?: Html; claves: string[] }
+  /** Banda de enlace: título grande, texto corto y un botón (puede ir a otro sitio). */
+  | { t: "enlace"; id?: string; kicker?: string; titulo: string; texto?: Html; boton: { texto: string; href: string }; logos?: string[] }
+  /** Preguntas frecuentes (también van al JSON-LD). Las respuestas en texto plano. */
+  | { t: "preguntas"; id?: string; kicker?: string; titulo: string; items: { q: string; a: string }[] };
+
+export interface Pagina {
+  clave: string;
+  lang: Lang;
+  /** Ruta de esta página, por ejemplo /es/lms. */
+  path: string;
+  /** Ruta de la versión en el otro idioma. */
+  altPath: string;
+  seo: { title: string; description: string };
+  /** transicion = llamado de transición de StoryBrand (menos compromiso que agendar: ver demos, ver un caso). */
+  hero: { kicker: string; titulo: string; subtitulo: Html; puntos?: Html[]; medio?: Medio; transicion?: { texto: string; href: string }; fondo?: Fondo; informe?: Informe };
+  bloques: Bloque[];
+  cierre: { kicker: string; titulo: string; texto: string; confianza?: { title: string; desc: string }[] };
+}

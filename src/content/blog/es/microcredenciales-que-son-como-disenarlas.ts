@@ -121,7 +121,7 @@ export const articulo: Articulo = {
     { t: "h2", text: "Cómo se diseña una microcredencial por competencias", id: "como-se-disena" },
     {
       t: "p",
-      html: `El diseño empieza por el final: qué debe poder hacer la persona, en qué trabajo y cómo lo va a demostrar. El contenido llega después. Es el diseño inverso de Wiggins y McTighe, que sigue la <a href="/es/methodology">metodología de merahki.ai</a> y que explicamos en <a href="/es/blog/diseno-instruccional-por-competencias">diseño instruccional por competencias</a>. En la práctica son cinco decisiones.`,
+      html: `El diseño empieza por el final: qué debe poder hacer la persona, en qué trabajo y cómo lo va a demostrar. El contenido llega después. Es el diseño inverso de Wiggins y McTighe, que sigue la <a href="/es/merahki-model">metodología de merahki.ai</a> y que explicamos en <a href="/es/blog/diseno-instruccional-por-competencias">diseño instruccional por competencias</a>. En la práctica son cinco decisiones.`,
     },
     { t: "h3", text: "1. De la necesidad del sector a la ocupación (CUOC)" },
     {

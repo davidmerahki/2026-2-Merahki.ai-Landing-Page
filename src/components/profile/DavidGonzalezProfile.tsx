@@ -9,7 +9,7 @@ import { buildFaqJsonLd } from "@/lib/seo/metadata";
  * Página de perfil de David González — /david-gonzalez y /es/david-gonzalez.
  *
  * Objetivo: posicionar la entidad "David González" (fundador de merahki.ai,
- * Country Manager de POK Colombia) en buscadores y LLMs. No está en el menú
+ * Country Manager de POK) en buscadores y LLMs. No está en el menú
  * (se llega por búsqueda, sitemap o link directo), pero SÍ es indexable: vive
  * en seoEntries → sitemap con hreflang, y expone Person + ProfilePage + FAQ
  * en JSON-LD para el knowledge graph.
@@ -63,10 +63,10 @@ const copy = {
     eyebrow: "Perfil oficial",
     name: "David González",
     fullName: "David Mauricio González Roa",
-    roles: "Fundador de merahki.ai · Country Manager Colombia de POK",
+    roles: "Fundador de merahki.ai · Country Manager de POK",
     location: "Bogotá, Colombia",
     photoAlt:
-      "David González, fundador de merahki.ai y Country Manager de POK para Colombia — foto de prensa oficial",
+      "David González, fundador de merahki.ai y Country Manager de POK — foto de prensa oficial",
     contact: "Escribir a David",
     pressKitTitle: "Kit de prensa",
     pressKitHint: "Descarga la bio y la foto listas para publicar.",
@@ -83,13 +83,13 @@ const copy = {
     bio: [
       "David González defiende una idea simple: la formación que no se puede medir no se puede defender. Sobre esa convicción construyó su carrera.",
       "Es fundador de merahki.ai, compañía B2B de tecnología educativa que, con un criterio basado en datos, diseña, virtualiza, produce y mide programas de aprendizaje para universidades, gobiernos y empresas. Desde 2018 ha producido más de 20.000 horas de formación en línea que han capacitado a miles de profesionales en siete países de Latinoamérica. Su portafolio cruza tres mundos que rara vez se tocan: la educación médica continua de farmacéuticas como Novartis, AstraZeneca, Sanofi, Novo Nordisk y Abbott; los programas públicos de la Escuela de Gobierno de la Universidad de los Andes, el Banco Interamericano de Desarrollo y la Agencia Atenea; y la formación para el empleo con Colombia Productiva, el Consejo Danés para Refugiados y la Cámara Colombo-Japonesa de Comercio e Industria.",
-      "Es además Country Manager para Colombia de POK (Proof of Knowledge), la infraestructura de Skills Intelligence que conecta educación, habilidades y empleo: más de 1.100 instituciones en 20 países la usan. Las credenciales de primera generación documentaban un logro; las de segunda generación generan datos e inteligencia, y POK construye esa segunda generación. Cada credencial deja de ser un punto final: se convierte en un nodo que conecta lo que la institución enseña, las habilidades que desarrolla y los resultados profesionales que genera.",
+      "Es además Country Manager de POK (Proof of Knowledge), la infraestructura de Skills Intelligence que conecta educación, habilidades y empleo: más de 1.100 instituciones en 20 países la usan. Las credenciales de primera generación documentaban un logro; las de segunda generación generan datos e inteligencia, y POK construye esa segunda generación. Cada credencial deja de ser un punto final: se convierte en un nodo que conecta lo que la institución enseña, las habilidades que desarrolla y los resultados profesionales que genera.",
       "Desde Bogotá, David lidera la expansión de POK en el ecosistema educativo colombiano en tres frentes: las principales universidades del país, públicas y privadas; las cajas de compensación, que forman a decenas de miles de trabajadores cada año; y las entidades de gobierno que necesitan dejar evidencia auditable de su formación. Ese trabajo pasa por las redes donde el sector se encuentra — ACIET, ASCUN, ASCOFADE, RECLA y REALCUP — con una misma conversación: qué habilidades enseña realmente cada programa, qué demanda el mercado y qué debería aprender cada persona después.",
       "Las dos cosas son un solo trabajo: diseñar experiencias de aprendizaje que funcionan, medirlas con learning analytics e iterarlas con evidencia, y darle a quien aprende un reconocimiento que puede probar.",
     ],
     factsTitle: "Datos rápidos",
     facts: [
-      ["Rol actual", "Fundador de merahki.ai y Country Manager para Colombia de POK (Proof of Knowledge)"],
+      ["Rol actual", "Fundador de merahki.ai y Country Manager de POK (Proof of Knowledge)"],
       ["Trayectoria", "Diseño, virtualización, producción y medición de programas de aprendizaje desde 2018"],
       ["Enfoque", "Decisiones basadas en datos: learning analytics e iteración continua de cada programa"],
       ["Alcance", "Más de 20.000 horas de formación en línea producidas en 7 países de Latinoamérica"],
@@ -110,13 +110,13 @@ const copy = {
     links: [
       { href: "/es", label: "merahki.ai — qué hacemos" },
       { href: "/es/case-studies", label: "Casos de estudio" },
-      { href: "/es/methodology", label: "Metodología" },
+      { href: "/es/merahki-model", label: "Metodología" },
     ],
     faq: [
       {
         question: "¿Quién es David González?",
         answer:
-          "David Mauricio González Roa es un emprendedor colombiano de tecnología educativa, fundador de merahki.ai y Country Manager para Colombia de POK (Proof of Knowledge). Desde 2018 ha diseñado y producido más de 20.000 horas de formación en línea para organizaciones como Novartis, AstraZeneca, Sanofi, el Banco Interamericano de Desarrollo y la Universidad de los Andes, en siete países de Latinoamérica.",
+          "David Mauricio González Roa es un emprendedor colombiano de tecnología educativa, fundador de merahki.ai y Country Manager de POK (Proof of Knowledge). Desde 2018 ha diseñado y producido más de 20.000 horas de formación en línea para organizaciones como Novartis, AstraZeneca, Sanofi, el Banco Interamericano de Desarrollo y la Universidad de los Andes, en siete países de Latinoamérica.",
       },
       {
         question: "¿Qué es merahki.ai?",
@@ -126,7 +126,7 @@ const copy = {
       {
         question: "¿Qué hace David González en POK?",
         answer:
-          "Como Country Manager para Colombia de POK (Proof of Knowledge), David González lidera la expansión de la infraestructura de Skills Intelligence en el país. POK usa cada credencial como un nodo que conecta lo que una institución enseña con las habilidades que desarrolla y los resultados profesionales que genera; la emisión de credenciales verificables es la puerta de entrada gratuita, no el producto. Acompaña a las principales universidades, cajas de compensación y entidades del sector público, y participa en las redes del ecosistema: ACIET, ASCUN, ASCOFADE, RECLA y REALCUP.",
+          "Como Country Manager de POK (Proof of Knowledge), David González lidera la expansión de la infraestructura de Skills Intelligence de POK. POK usa cada credencial como un nodo que conecta lo que una institución enseña con las habilidades que desarrolla y los resultados profesionales que genera; la emisión de credenciales verificables es la puerta de entrada gratuita, no el producto. Acompaña a las principales universidades, cajas de compensación y entidades del sector público, y participa en las redes del ecosistema: ACIET, ASCUN, ASCOFADE, RECLA y REALCUP.",
       },
       {
         question: "¿Sobre qué temas habla David González como speaker?",
@@ -139,10 +139,10 @@ const copy = {
     eyebrow: "Official profile",
     name: "David González",
     fullName: "David Mauricio González Roa",
-    roles: "Founder of merahki.ai · POK Country Manager, Colombia",
+    roles: "Founder of merahki.ai · POK Country Manager",
     location: "Bogotá, Colombia",
     photoAlt:
-      "David González, founder of merahki.ai and POK Country Manager for Colombia — official press photo",
+      "David González, founder of merahki.ai and POK Country Manager — official press photo",
     contact: "Email David",
     pressKitTitle: "Press kit",
     pressKitHint: "Download a ready-to-publish bio and photo.",
@@ -159,13 +159,13 @@ const copy = {
     bio: [
       "David González stands behind one simple idea: learning you can't measure is learning you can't defend. He built his career on that conviction.",
       "He is the founder of merahki.ai, a B2B education technology company that, guided by data at every step, designs, virtualizes, produces, and measures learning programs for universities, governments, and enterprises. Since 2018 he has produced more than 20,000 hours of online learning that have trained thousands of professionals across seven Latin American countries. His portfolio spans three worlds that rarely meet: continuing medical education for pharmaceutical companies such as Novartis, AstraZeneca, Sanofi, Novo Nordisk, and Abbott; public programs with Universidad de los Andes' School of Government, the Inter-American Development Bank, and Agencia Atenea; and workforce training with Colombia Productiva, the Danish Refugee Council, and the Colombian-Japanese Chamber of Commerce and Industry.",
-      "He is also POK's (Proof of Knowledge) Country Manager for Colombia. POK is the Skills Intelligence infrastructure connecting education, skills, and work: more than 1,100 institutions across 20 countries use it. First-generation credentials documented an achievement; second-generation credentials generate data and intelligence, and POK is building that second generation. Each credential stops being an endpoint: it becomes a node connecting what an institution teaches, the skills it develops, and the career outcomes it produces.",
+      "He is also POK's (Proof of Knowledge) Country Manager. POK is the Skills Intelligence infrastructure connecting education, skills, and work: more than 1,100 institutions across 20 countries use it. First-generation credentials documented an achievement; second-generation credentials generate data and intelligence, and POK is building that second generation. Each credential stops being an endpoint: it becomes a node connecting what an institution teaches, the skills it develops, and the career outcomes it produces.",
       "From Bogotá, David leads POK's expansion across Colombia's education ecosystem on three fronts: the country's leading universities, public and private; the cajas de compensación — employer-funded welfare funds that train tens of thousands of workers every year; and the government institutions that need auditable evidence of their training. That work runs through the networks where the sector meets — ACIET, ASCUN, ASCOFADE, RECLA, and REALCUP — carrying one conversation: which skills each program actually teaches, what the labor market demands, and what each person should learn next.",
       "Both jobs are really one: designing learning experiences that work, measuring them with learning analytics, iterating on the evidence, and giving learners recognition they can prove.",
     ],
     factsTitle: "Quick facts",
     facts: [
-      ["Current roles", "Founder of merahki.ai and POK (Proof of Knowledge) Country Manager for Colombia"],
+      ["Current roles", "Founder of merahki.ai and POK (Proof of Knowledge) Country Manager"],
       ["Track record", "Designing, virtualizing, producing, and measuring learning programs since 2018"],
       ["Approach", "Data-driven decisions: learning analytics and continuous iteration on every program"],
       ["Reach", "20,000+ hours of online learning produced across 7 Latin American countries"],
@@ -186,13 +186,13 @@ const copy = {
     links: [
       { href: "/", label: "merahki.ai — what we do" },
       { href: "/case-studies", label: "Case studies" },
-      { href: "/methodology", label: "Methodology" },
+      { href: "/merahki-model", label: "Methodology" },
     ],
     faq: [
       {
         question: "Who is David González?",
         answer:
-          "David Mauricio González Roa is a Colombian education technology entrepreneur, founder of merahki.ai and POK's (Proof of Knowledge) Country Manager for Colombia. Since 2018 he has designed and produced more than 20,000 hours of online learning for organizations including Novartis, AstraZeneca, Sanofi, the Inter-American Development Bank, and Universidad de los Andes, across seven Latin American countries.",
+          "David Mauricio González Roa is a Colombian education technology entrepreneur, founder of merahki.ai and POK's (Proof of Knowledge) Country Manager. Since 2018 he has designed and produced more than 20,000 hours of online learning for organizations including Novartis, AstraZeneca, Sanofi, the Inter-American Development Bank, and Universidad de los Andes, across seven Latin American countries.",
       },
       {
         question: "What is merahki.ai?",
@@ -202,7 +202,7 @@ const copy = {
       {
         question: "What does David González do at POK?",
         answer:
-          "As POK's (Proof of Knowledge) Country Manager for Colombia, David González leads the expansion of the Skills Intelligence infrastructure in the country. POK uses each credential as a node connecting what an institution teaches with the skills it develops and the career outcomes it produces; issuing verifiable credentials is the free entry point, not the product. He works with leading universities, cajas de compensación (employer-funded welfare and training funds), and public-sector institutions, and is active in the education ecosystem's networks: ACIET, ASCUN, ASCOFADE, RECLA, and REALCUP.",
+          "As POK's (Proof of Knowledge) Country Manager, David González leads the expansion of POK's Skills Intelligence infrastructure. POK uses each credential as a node connecting what an institution teaches with the skills it develops and the career outcomes it produces; issuing verifiable credentials is the free entry point, not the product. He works with leading universities, cajas de compensación (employer-funded welfare and training funds), and public-sector institutions, and is active in the education ecosystem's networks: ACIET, ASCUN, ASCOFADE, RECLA, and REALCUP.",
       },
       {
         question: "What topics does David González speak about?",
@@ -232,8 +232,8 @@ function buildPersonJsonLd(locale: "es" | "en") {
         jobTitle: [
           locale === "en" ? "Founder, merahki.ai" : "Fundador, merahki.ai",
           locale === "en"
-            ? "Country Manager Colombia, POK (Proof of Knowledge)"
-            : "Country Manager Colombia, POK (Proof of Knowledge)",
+            ? "Country Manager, POK (Proof of Knowledge)"
+            : "Country Manager, POK (Proof of Knowledge)",
         ],
         worksFor: [
           { "@id": "https://merahki.ai/#organization" },

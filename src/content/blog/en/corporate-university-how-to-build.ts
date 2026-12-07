@@ -158,7 +158,7 @@ export const articulo: Articulo = {
     { t: "h2", text: "How merahki helps build a corporate university" },
     {
       t: "p",
-      html: "merahki designs, produces, runs, and measures learning programs for corporate clients. For a corporate university, we work with your internal experts across all five phases: the competency map by role, the design of each path with our <a href=\"/methodology\">competency-based design methodology</a>, online course development, operations on the merahki.ai LMS, and Kirkpatrick measurement.",
+      html: "merahki designs, produces, runs, and measures learning programs for corporate clients. For a corporate university, we work with your internal experts across all five phases: the competency map by role, the design of each path with our <a href=\"/merahki-model\">competency-based design methodology</a>, online course development, operations on the merahki.ai LMS, and Kirkpatrick measurement.",
     },
     {
       t: "p",

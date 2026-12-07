@@ -478,8 +478,8 @@ export default function PrivacyPolicyPage() {
                       artificial intelligence.
                     </li>
                     <li>
-                      Issuance of certificates and digital credentials
-                      (Accredible, Credly).
+                      Issuance of certificates and verifiable digital
+                      credentials with POK.
                     </li>
                     <li>
                       Facilitation of live sessions through Zoom, Microsoft
@@ -834,8 +834,8 @@ export default function PrivacyPolicyPage() {
                     13.5 Digital credentials
                   </h3>
                   <p>
-                    Accredible and Credly, for the issuance and management of
-                    certificates.
+                    POK (pok.tech), for the issuance, verification, and
+                    management of verifiable digital credentials.
                   </p>
                 </div>
 

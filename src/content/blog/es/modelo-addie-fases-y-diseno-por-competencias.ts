@@ -111,7 +111,7 @@ export const articulo: Articulo = {
         "<strong>En la evaluación</strong>, se mide desde el nivel 4 hacia abajo, con los indicadores que se fijaron en el análisis.",
       ],
     },
-    { t: "p", html: `Así trabaja la <a href="/es/methodology">metodología de merahki.ai</a>. El paso a paso para redactar resultados de aprendizaje, evidencias y rúbricas está en la guía de <a href="/es/blog/diseno-instruccional-por-competencias">diseño instruccional por competencias</a>. Para programas de empresas por rol, mira <a href="/es/training-certification">capacitación y certificación para empresas</a>.` },
+    { t: "p", html: `Así trabaja la <a href="/es/merahki-model">metodología de merahki.ai</a>. El paso a paso para redactar resultados de aprendizaje, evidencias y rúbricas está en la guía de <a href="/es/blog/diseno-instruccional-por-competencias">diseño instruccional por competencias</a>. Para programas de empresas por rol, mira <a href="/es/training-certification">capacitación y certificación para empresas</a>.` },
     { t: "cta", html: "Cuéntanos qué programa quieres diseñar o auditar, para quién es y qué resultado debe mover." },
   ],
   faq: [

@@ -226,7 +226,7 @@ export const articulo: Articulo = {
       t: "ol",
       items: [
         "Diagnóstico del resultado que busca el cliente y del indicador del negocio que se va a mover.",
-        "Diseño instruccional por competencias de la primera ruta, con evidencias de aprendizaje, según la <a href=\"/es/methodology\">metodología de merahki</a>.",
+        "Diseño instruccional por competencias de la primera ruta, con evidencias de aprendizaje, según la <a href=\"/es/merahki-model\">metodología de merahki</a>.",
         "Producción y virtualización del contenido con un equipo nativo en IA y los expertos de tu producto.",
         "Operación en el LMS merahki.ai, con sesiones, recordatorios y acompañamiento a los usuarios.",
         "Credenciales verificables emitidas con POK y reporte con las cuatro familias de indicadores.",

@@ -121,7 +121,7 @@ export const articulo: Articulo = {
     { t: "h2", text: "From skills map to learning paths and credentials" },
     {
       t: "p",
-      html: `Each priority gap becomes a competency, the competency becomes learning outcomes with their evidence, and the evidence gets certified with a micro-credential. That is the sequence in our <a href="/methodology">competency-based design methodology</a>, and the map gives it a starting point: design begins from the target level and the current level, and the syllabus comes after.`,
+      html: `Each priority gap becomes a competency, the competency becomes learning outcomes with their evidence, and the evidence gets certified with a micro-credential. That is the sequence in our <a href="/merahki-model">competency-based design methodology</a>, and the map gives it a starting point: design begins from the target level and the current level, and the syllabus comes after.`,
     },
     {
       t: "p",

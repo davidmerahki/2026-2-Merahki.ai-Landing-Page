@@ -100,7 +100,7 @@ const COPY: Record<Lang, Copy> = {
     ],
     links: [
       { href: "/es/virtualizacion-de-cursos", t: "Virtualización de cursos", d: "Cómo llevamos un curso presencial a un programa virtual que se mide." },
-      { href: "/es/methodology", t: "Metodología", d: "Diseño instruccional por competencias, del resultado de aprendizaje a la evidencia." },
+      { href: "/es/merahki-model", t: "Metodología", d: "Diseño instruccional por competencias, del resultado de aprendizaje a la evidencia." },
     ],
     faqH2: "Preguntas frecuentes sobre las experiencias de aprendizaje",
     faq: [
@@ -154,7 +154,7 @@ const COPY: Record<Lang, Copy> = {
     ],
     links: [
       { href: "/course-virtualization", t: "Course virtualization", d: "How we turn a face-to-face course into an online program you can measure." },
-      { href: "/methodology", t: "Methodology", d: "Competency-based instructional design, from learning outcome to evidence." },
+      { href: "/merahki-model", t: "Methodology", d: "Competency-based instructional design, from learning outcome to evidence." },
     ],
     faqH2: "Frequently asked questions about the learning experiences",
     faq: [

@@ -176,7 +176,7 @@ export const articulo: Articulo = {
     },
     {
       t: "p",
-      html: `At merahki.ai we run those five layers for continuing education units: we design by competencies, build courses online with an AI-native team, operate the LMS, issue verifiable credentials with our partner POK, and measure with Kirkpatrick. See our ${a("/lifelong-learning", "lifelong learning service for universities")} and our ${a("/methodology", "competency-based design methodology")}.`,
+      html: `At merahki.ai we run those five layers for continuing education units: we design by competencies, build courses online with an AI-native team, operate the LMS, issue verifiable credentials with our partner POK, and measure with Kirkpatrick. See our ${a("/lifelong-learning", "lifelong learning service for universities")} and our ${a("/merahki-model", "competency-based design methodology")}.`,
     },
     {
       t: "callout",

@@ -174,7 +174,7 @@ export const articulo: Articulo = {
     },
     {
       t: "p",
-      html: `En merahki.ai cubrimos esas cinco capas para unidades de educación continua: diseñamos por competencias, virtualizamos con un equipo nativo en IA, operamos el LMS, emitimos credenciales verificables con nuestro aliado POK y medimos con Kirkpatrick. El detalle está en ${a("/es/lifelong-learning", "Lifelong Learning para universidades")} y en ${a("/es/methodology", "nuestra metodología de diseño por competencias")}.`,
+      html: `En merahki.ai cubrimos esas cinco capas para unidades de educación continua: diseñamos por competencias, virtualizamos con un equipo nativo en IA, operamos el LMS, emitimos credenciales verificables con nuestro aliado POK y medimos con Kirkpatrick. El detalle está en ${a("/es/lifelong-learning", "Lifelong Learning para universidades")} y en ${a("/es/merahki-model", "nuestra metodología de diseño por competencias")}.`,
     },
     {
       t: "callout",

@@ -136,7 +136,7 @@ export const articulo: Articulo = {
     { t: "h2", text: "How to design measurement backward from level 4" },
     {
       t: "p",
-      html: `The modernized version of the model, as Alzate explains it, flips the order: start with the result. merahki.ai follows the same logic in its <a href="/methodology">competency-based instructional design</a>, which moves from competency to learning outcomes, evidence, and activities. Here is the sequence:`,
+      html: `The modernized version of the model, as Alzate explains it, flips the order: start with the result. merahki.ai follows the same logic in its <a href="/merahki-model">competency-based instructional design</a>, which moves from competency to learning outcomes, evidence, and activities. Here is the sequence:`,
     },
     {
       t: "ol",

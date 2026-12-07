@@ -165,7 +165,7 @@ export const articulo: Articulo = {
     },
     {
       t: "p",
-      html: `Read more about our <a href="/methodology">instructional design methodology</a>, about issuance on our <a href="/certification">certification with verifiable credentials</a> page, and, for companies, about <a href="/training-certification">training and certification programs</a>. For the big picture, see <a href="/blog/micro-credentials-what-they-are-how-to-design">micro-credentials: what they are and how to design them</a>.`,
+      html: `Read more about our <a href="/merahki-model">instructional design methodology</a>, about issuance on our <a href="/certification">certification with verifiable credentials</a> page, and, for companies, about <a href="/training-certification">training and certification programs</a>. For the big picture, see <a href="/blog/micro-credentials-what-they-are-how-to-design">micro-credentials: what they are and how to design them</a>.`,
     },
   ],
   faq: [

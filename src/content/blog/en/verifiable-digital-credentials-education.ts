@@ -147,7 +147,7 @@ export const articulo: Articulo = {
     },
     {
       t: "p",
-      html: `The design sequence never changes: skill, learning outcomes, evidence, rubric, and award criterion. Start from the badge artwork and you get a nice image with nothing behind it. The full process is in our <a href="/methodology">competency-based instructional design methodology</a>.`,
+      html: `The design sequence never changes: skill, learning outcomes, evidence, rubric, and award criterion. Start from the badge artwork and you get a nice image with nothing behind it. The full process is in our <a href="/merahki-model">competency-based instructional design methodology</a>.`,
     },
     {
       t: "cta",

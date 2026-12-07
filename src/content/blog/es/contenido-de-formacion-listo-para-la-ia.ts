@@ -94,7 +94,7 @@ export const articulo: Articulo = {
     { t: "h2", text: "El diseño por competencias ya trae la estructura que necesita la IA" },
     {
       t: "p",
-      html: `En un curso diseñado por competencias, cada pieza nace con un lugar en una jerarquía: la competencia, el resultado de aprendizaje que la evidencia, la lección que lo enseña y las piezas de la lección. Si esas etiquetas se escriben desde el guion, cada video, lectura o actividad hereda de qué competencia es, qué resultado apoya, para qué rol sirve y en qué nivel está. En Colombia sumamos el nivel y el área del Marco Nacional de Cualificaciones y el código de la ocupación en la CUOC, como describe nuestra <a href="/es/methodology">metodología por competencias</a>.`,
+      html: `En un curso diseñado por competencias, cada pieza nace con un lugar en una jerarquía: la competencia, el resultado de aprendizaje que la evidencia, la lección que lo enseña y las piezas de la lección. Si esas etiquetas se escriben desde el guion, cada video, lectura o actividad hereda de qué competencia es, qué resultado apoya, para qué rol sirve y en qué nivel está. En Colombia sumamos el nivel y el área del Marco Nacional de Cualificaciones y el código de la ocupación en la CUOC, como describe nuestra <a href="/es/merahki-model">metodología por competencias</a>.`,
     },
     {
       t: "table",

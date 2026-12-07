@@ -191,7 +191,7 @@ export const articulo: Articulo = {
     { t: "h2", text: "Cómo la usa merahki" },
     {
       t: "p",
-      html: `merahki tiene los perfiles de la CUOC y las cualificaciones del catálogo en una base de consulta propia. Con ella ubica un programa frente a una ocupación, revisa qué funciones cubre cada resultado de aprendizaje y deja la alineación escrita en el diseño. Ese paso abre nuestra <a href="/es/methodology">metodología de diseño por competencias</a> y se aplica tanto a la <a href="/es/training-certification">capacitación y certificación para empresas</a> como a la <a href="/es/medical-education">educación médica continua</a>. La base propone candidatas por coincidencia de palabras, y la decisión final la toma un diseñador que lee las funciones.`,
+      html: `merahki tiene los perfiles de la CUOC y las cualificaciones del catálogo en una base de consulta propia. Con ella ubica un programa frente a una ocupación, revisa qué funciones cubre cada resultado de aprendizaje y deja la alineación escrita en el diseño. Ese paso abre nuestra <a href="/es/merahki-model">metodología de diseño por competencias</a> y se aplica tanto a la <a href="/es/training-certification">capacitación y certificación para empresas</a> como a la <a href="/es/medical-education">educación médica continua</a>. La base propone candidatas por coincidencia de palabras, y la decisión final la toma un diseñador que lee las funciones.`,
     },
     { t: "cta" },
   ],

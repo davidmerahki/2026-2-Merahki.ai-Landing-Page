@@ -94,7 +94,7 @@ export const articulo: Articulo = {
     { t: "h2", text: "Competency-based design already gives AI the structure it needs" },
     {
       t: "p",
-      html: `In a competency-based course, every asset is born with a place in a hierarchy: the competency, the learning outcome that proves it, the lesson that teaches it and the assets inside the lesson. If you write those tags into the script, every video, reading and activity inherits which skill it belongs to, which outcome it supports, which role it serves and what level it sits at. That is the backbone of our <a href="/methodology">competency-based methodology</a>, which also maps programs to national qualifications frameworks where clients need it.`,
+      html: `In a competency-based course, every asset is born with a place in a hierarchy: the competency, the learning outcome that proves it, the lesson that teaches it and the assets inside the lesson. If you write those tags into the script, every video, reading and activity inherits which skill it belongs to, which outcome it supports, which role it serves and what level it sits at. That is the backbone of our <a href="/merahki-model">competency-based methodology</a>, which also maps programs to national qualifications frameworks where clients need it.`,
     },
     {
       t: "table",

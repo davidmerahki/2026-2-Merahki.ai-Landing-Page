@@ -113,7 +113,7 @@ export const articulo: Articulo = {
         "<strong>In evaluation</strong>, measure from Level 4 down, using the metrics set during analysis.",
       ],
     },
-    { t: "p", html: `That is how the <a href="/methodology">merahki.ai methodology</a> works. The step-by-step method for writing learning outcomes, evidence and rubrics is in our guide to <a href="/blog/competency-based-instructional-design">competency-based instructional design</a>. For role-based programs in companies, see <a href="/training-certification">training and certification for corporate teams</a>.` },
+    { t: "p", html: `That is how the <a href="/merahki-model">merahki.ai methodology</a> works. The step-by-step method for writing learning outcomes, evidence and rubrics is in our guide to <a href="/blog/competency-based-instructional-design">competency-based instructional design</a>. For role-based programs in companies, see <a href="/training-certification">training and certification for corporate teams</a>.` },
     { t: "cta", html: "Tell us which program you want to design or audit, who it is for and which result it has to move." },
   ],
   faq: [

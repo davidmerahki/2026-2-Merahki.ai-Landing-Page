@@ -168,7 +168,7 @@ export const articulo: Articulo = {
     },
     {
       t: "p",
-      html: `Más sobre el método en nuestra <a href="/es/methodology">metodología de diseño instruccional</a> y sobre la emisión en <a href="/es/certification">certificación con credenciales verificables</a>. Si eres una empresa, revisa <a href="/es/training-certification">capacitación y certificación para empresas</a>. Para el panorama completo, lee la <a href="/es/blog/microcredenciales-que-son-como-disenarlas">guía de microcredenciales</a>, y para la equivalencia en créditos, <a href="/es/blog/homologacion-de-microcredenciales-creditos-academicos">homologación de microcredenciales</a>.`,
+      html: `Más sobre el método en nuestra <a href="/es/merahki-model">metodología de diseño instruccional</a> y sobre la emisión en <a href="/es/certification">certificación con credenciales verificables</a>. Si eres una empresa, revisa <a href="/es/training-certification">capacitación y certificación para empresas</a>. Para el panorama completo, lee la <a href="/es/blog/microcredenciales-que-son-como-disenarlas">guía de microcredenciales</a>, y para la equivalencia en créditos, <a href="/es/blog/homologacion-de-microcredenciales-creditos-academicos">homologación de microcredenciales</a>.`,
     },
   ],
   faq: [

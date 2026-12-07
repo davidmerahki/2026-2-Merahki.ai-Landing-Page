@@ -86,7 +86,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
 
   const staticRoutes = [
-    "/education-led-growth",
     "/case-studies",
     "/careers",
     "/events",
@@ -120,7 +119,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
 
   // Páginas de servicio con ruta propia en cada idioma (24-nov-2026).
-  const servicios = [["/course-virtualization", "/es/virtualizacion-de-cursos"], ["/interactive-content-types", "/es/tipos-de-contenido-interactivo"]].flatMap(([en, es]) => {
+  // Páginas de producto con ProductPage (6-dic-2026): merahki model, merahki learn, LMS, Quiénes somos y el caso Colsubsidio.
+  const servicios = [["/course-virtualization", "/es/virtualizacion-de-cursos"], ["/interactive-content-types", "/es/tipos-de-contenido-interactivo"], ["/merahki-model", "/es/merahki-model"], ["/merahki-learn", "/es/merahki-learn"], ["/lms", "/es/lms"], ["/about", "/es/quienes-somos"], ["/case-studies/colsubsidio-uniandes-gobierno-corporativo", "/es/case-studies/colsubsidio-uniandes-gobierno-corporativo"]].flatMap(([en, es]) => {
     const languages = { "en-US": `${BASE_URL}${en}`, es: `${BASE_URL}${es}`, "x-default": `${BASE_URL}${en}` };
     return [
       { url: languages["en-US"], lastModified, changeFrequency: "monthly" as const, priority: 0.8, alternates: { languages } },

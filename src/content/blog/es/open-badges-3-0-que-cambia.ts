@@ -110,7 +110,7 @@ export const articulo: Articulo = {
     },
     {
       t: "p",
-      html: `Todo esto sale del diseño por competencias: competencia, resultados de aprendizaje, evidencia, rúbrica y criterio de emisión. Si el programa no tiene ese diseño, los campos se llenan con el nombre del curso y las horas. Así trabajamos la <a href="/es/certification">certificación con credenciales verificables</a> y la <a href="/es/methodology">metodología de diseño por competencias</a>.`,
+      html: `Todo esto sale del diseño por competencias: competencia, resultados de aprendizaje, evidencia, rúbrica y criterio de emisión. Si el programa no tiene ese diseño, los campos se llenan con el nombre del curso y las horas. Así trabajamos la <a href="/es/certification">certificación con credenciales verificables</a> y la <a href="/es/merahki-model">metodología de diseño por competencias</a>.`,
     },
     {
       t: "callout",

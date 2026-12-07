@@ -157,7 +157,7 @@ export const articulo: Articulo = {
         "Were the expected behavior and the business metric defined before the first module?",
       ],
     },
-    { t: "p", html: `At merahki.ai this review runs on a scored rubric, the same one we apply to our own designs. Our <a href="/methodology">methodology</a> describes the full process, and the <a href="/certification">certification with verifiable credentials</a> page explains how a program designed this way ends in a credential issued with POK.` },
+    { t: "p", html: `At merahki.ai this review runs on a scored rubric, the same one we apply to our own designs. Our <a href="/merahki-model">methodology</a> describes the full process, and the <a href="/certification">certification with verifiable credentials</a> page explains how a program designed this way ends in a credential issued with POK.` },
   ],
   faq: [
     { q: "What is instructional design?", a: "It is the process of planning a training program so people reach a concrete result. It defines what learners will be able to do at the end, how they practice it and what evidence proves it." },

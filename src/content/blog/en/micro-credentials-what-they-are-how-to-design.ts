@@ -114,7 +114,7 @@ export const articulo: Articulo = {
     { t: "h2", text: "How to design a micro-credential around a competency", id: "design" },
     {
       t: "p",
-      html: `Design starts at the end: what the person must be able to do, in which job, and how they will prove it. Content comes last. This is backward design in the sense of Wiggins and McTighe, and it is the backbone of the <a href="/methodology">merahki.ai methodology</a> and of <a href="/blog/competency-based-instructional-design">competency-based instructional design</a>. In practice it comes down to five decisions.`,
+      html: `Design starts at the end: what the person must be able to do, in which job, and how they will prove it. Content comes last. This is backward design in the sense of Wiggins and McTighe, and it is the backbone of the <a href="/merahki-model">merahki.ai methodology</a> and of <a href="/blog/competency-based-instructional-design">competency-based instructional design</a>. In practice it comes down to five decisions.`,
     },
     { t: "h3", text: "1. Start from a job, not from a course" },
     {

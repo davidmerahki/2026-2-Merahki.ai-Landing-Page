@@ -1,9 +1,10 @@
-import ArticleView, { articleMetadata } from "@/components/blog/ArticleView";
-import { servicio } from "@/content/servicios/virtualizacion-es";
+import ProductPage, { paginaMetadata } from "@/components/producto/ProductPage";
+import { pagina } from "@/content/paginas/virtualizacion-es";
 
-// Página de servicio indexable (24-nov-2026). Gemela en inglés: /course-virtualization.
-export const metadata = articleMetadata(servicio);
+// Virtualización de cursos (rediseño del 6-dic-2026): página B2B para universidades que venden a empresas, con foto,
+// informe animado, capacidades, el recorrido de las siete fases en video y el muro de clientes. Gemela: /course-virtualization.
+export const metadata = paginaMetadata(pagina);
 
 export default function Page() {
-  return <ArticleView a={servicio} />;
+  return <ProductPage p={pagina} />;
 }

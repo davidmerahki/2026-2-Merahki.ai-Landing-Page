@@ -122,7 +122,7 @@ export const articulo: Articulo = {
     },
     {
       t: "p",
-      html: `Los marcos de UNESCO responden a «qué competencia» y la CUOC y el <a href="${MNC}">MNC</a> responden a «para qué ocupación y en qué nivel». Un programa bien alineado declara las tres cosas en la credencial. Así lo hacemos en la <a href="/es/methodology">metodología de diseño instruccional por competencias</a>.`,
+      html: `Los marcos de UNESCO responden a «qué competencia» y la CUOC y el <a href="${MNC}">MNC</a> responden a «para qué ocupación y en qué nivel». Un programa bien alineado declara las tres cosas en la credencial. Así lo hacemos en la <a href="/es/merahki-model">metodología de diseño instruccional por competencias</a>.`,
     },
     { t: "h2", text: "Cómo se diseña la evidencia y quién la evalúa", id: "evidencia" },
     {

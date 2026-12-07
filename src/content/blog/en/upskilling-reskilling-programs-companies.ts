@@ -163,7 +163,7 @@ export const articulo: Articulo = {
     },
     {
       t: "p",
-      html: "merahki designs, builds, runs, and measures upskilling and reskilling programs for corporate clients, with custom paths or paths built with universities. See our <a href=\"/training-certification\">corporate training and certification</a> page and our <a href=\"/methodology\">competency-based design methodology</a>.",
+      html: "merahki designs, builds, runs, and measures upskilling and reskilling programs for corporate clients, with custom paths or paths built with universities. See our <a href=\"/training-certification\">corporate training and certification</a> page and our <a href=\"/merahki-model\">competency-based design methodology</a>.",
     },
     { t: "cta" },
   ],

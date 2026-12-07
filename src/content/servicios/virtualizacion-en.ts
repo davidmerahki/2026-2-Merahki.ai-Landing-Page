@@ -42,7 +42,7 @@ export const servicio: Articulo = {
       t: "ol",
       items: [
         "<strong>Planning.</strong> We start from what your client or business unit needs: the expected result and the behaviors to change.",
-        "<strong>Competency-based design.</strong> Competency, know/do/be learning outcomes, evidence and rubrics, aligned with national qualification frameworks when needed. See <a href=\"/methodology\">our methodology</a>.",
+        "<strong>Competency-based design.</strong> Competency, know/do/be learning outcomes, evidence and rubrics, aligned with national qualification frameworks when needed. See <a href=\"/merahki-model\">our methodology</a>.",
         "<strong>Production.</strong> Scripts, video with your expert, animation and experiences such as an AI student copilot, simulations and augmented reality (see the <a href=\"/interactive-content-types\">learning experiences catalog</a>), produced by an AI-native team.",
         "<strong>LMS setup.</strong> We configure the program in your LMS or in the merahki.ai LMS, with its progress and completion rules.",
         "<strong>Delivery.</strong> Enrollment, help desk, reminders and a weekly cohort report.",

@@ -222,7 +222,7 @@ export const articulo: Articulo = {
       t: "ol",
       items: [
         "Discovery of the customer's goal and the business metric the program will move.",
-        "Competency-based instructional design of the first path, with learning evidence, following the <a href=\"/methodology\">merahki methodology</a>.",
+        "Competency-based instructional design of the first path, with learning evidence, following the <a href=\"/merahki-model\">merahki methodology</a>.",
         "Content production and course development with an AI-native team and your product experts.",
         "Operations on the merahki.ai LMS, with live sessions, reminders, and learner support.",
         "Verifiable credentials issued with POK and reporting on the four metric families.",
