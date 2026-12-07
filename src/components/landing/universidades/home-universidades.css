@@ -420,7 +420,9 @@
 .mhu .orq{grid-template-columns:1fr}
 .mhu .marquee{grid-template-columns:1fr}
 .mhu .mq-label{max-width:none}
-.mhu .orq-arrow{transform:rotate(90deg);height:56px}
+.mhu .orq-arrow{flex-direction:row;padding:14px 0;gap:12px}
+.mhu .orq-arrow svg{transform:rotate(90deg);width:44px;height:22px;margin:11px -11px}
+.mhu .orq-arrow span{white-space:nowrap;font-size:15px;line-height:1.2;padding:5px 14px;border:1px solid var(--lilac);border-radius:999px;background:var(--sel)}
 .mhu .orq-mid .grp{grid-template-columns:1fr}
 .mhu .asks{grid-template-columns:1fr}
 .mhu .ask,.mhu .ask:nth-child(n+4){grid-column:auto}
