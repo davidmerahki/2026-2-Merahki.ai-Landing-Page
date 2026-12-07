@@ -94,19 +94,6 @@ export const pagina: Pagina = {
       claves: [],
     },
     {
-      t: "tabla",
-      id: "company",
-      kicker: "Company details",
-      titulo: "merahki.ai's legal name is Meraki Media S.A.S., based in Bogotá",
-      cabecera: ["Detail", "Value"],
-      filas: [
-        ["Legal name", "Meraki Media S.A.S."],
-        ["Tax ID (NIT)", "901402436-1"],
-        ["Headquarters", "Bogotá, Colombia"],
-        ["Data protection", `Colombian Law 1581 of 2012. <a class="underline underline-offset-2" href="/privacy-policy">Privacy policy</a>`],
-      ],
-    },
-    {
       t: "preguntas",
       kicker: "Questions",
       titulo: "These are the questions we hear most about merahki.ai and POK",

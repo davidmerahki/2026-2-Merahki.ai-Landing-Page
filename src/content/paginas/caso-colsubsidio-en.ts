@@ -3,7 +3,11 @@ import type { Pagina } from "./types";
 // Colsubsidio with Uniandes case (Dec 6, 2026). English twin of caso-colsubsidio-es.ts. Same sources and figures:
 // 85 companies (71 in Route 1, 14 in Route 2), 194 people, 3,889 direct employees in 69 of the 85 companies.
 // No company name appears on the page: the program's company list is confidential.
+// David's adjustment (Dec 6, evening): describe the program in general, with no breakdown by route, and add the
+// implementation results he confirms as verified (60% less recording time, 90% less search time, 85% less reporting time,
+// +25 points in Colsubsidio's satisfaction, program repurchased for three more cohorts).
 const F = "/paginas/casos/colsubsidio";
+const RES = "Program results, 2026";
 
 export const pagina: Pagina = {
   clave: "caso-colsubsidio",
@@ -12,24 +16,24 @@ export const pagina: Pagina = {
   altPath: "/es/case-studies/colsubsidio-uniandes-gobierno-corporativo",
   seo: {
     title: "Colsubsidio and Uniandes case: tools for a corporate governance program for 85 SMEs | merahki.ai",
-    description: "merahki.ai built the maturity assessment, the mentoring and board logs and the reports of the Corporate Governance Program run by Colsubsidio and Universidad de los Andes for 85 SMEs that employ more than 3,800 workers.",
+    description: "merahki.ai built the maturity assessment, the logs and the reports of the Corporate Governance Program run by Colsubsidio and Universidad de los Andes for 85 SMEs: 90% less time searching for information, 60% less recording time and a repurchase for three more cohorts.",
   },
   hero: {
     kicker: "Case · Colsubsidio with Uniandes",
     titulo: "Colsubsidio and Uniandes support corporate governance in 85 member SMEs with tools built by merahki.ai",
-    subtitulo: "merahki.ai designed and built the maturity assessment, the mentoring and board logs and the program reports. The participating companies employ more than 3,800 workers.",
-    puntos: ["85 SMEs affiliated with Colsubsidio", "3,800+ workers in those companies", "Two routes and five maturity levels"],
+    subtitulo: "merahki.ai built the program's maturity assessment, logs and reports. Consultants and advisors record their work in 60% less time, and Colsubsidio repurchased the program for three more cohorts.",
+    puntos: ["85 SMEs affiliated with Colsubsidio", "3,800+ workers in those companies", "Repurchased for three more cohorts"],
     transicion: { texto: "See the tools", href: "#tools" },
     fondo: { src: `${F}/hero.webp`, srcMovil: `${F}/hero-movil.webp`, alt: "A business owner, his general manager and an outside advisor hold an advisory board meeting in a small company" },
     informe: {
-      kicker: "The program in figures",
+      kicker: "Implementation results",
       titulo: "Corporate Governance Program · 85 SMEs",
       filas: [
-        { etiqueta: "Route 1 · Setting up the governance model", valor: 84, texto: "71 of 85" },
-        { etiqueta: "Route 2 · Structured governance", valor: 16, texto: "14 of 85" },
-        { etiqueta: "Companies with their governance model defined", valor: 81, texto: "69 of 85" },
+        { etiqueta: "Time saved searching for information", valor: 90, texto: "90%" },
+        { etiqueta: "Time saved generating reports", valor: 85, texto: "85%" },
+        { etiqueta: "Time saved recording consultants' and advisors' work", valor: 60, texto: "60%" },
       ],
-      pie: "Program data, November 2026",
+      pie: "Program results, 2026",
     },
   },
   bloques: [
@@ -38,7 +42,7 @@ export const pagina: Pagina = {
       kicker: "The challenge",
       titulo: "Colsubsidio needed evidence of the work done with each of the 85 SMEs",
       items: [
-        { titulo: "Each company starts at a different level", texto: "The program assigns the route and the work plan according to each company's corporate governance maturity." },
+        { titulo: "Each company starts at a different level", texto: "First its corporate governance maturity has to be assessed to decide how to support it." },
         { titulo: "Many people record the work", texto: "Mentors, board coaches, mentor secretaries and the Uniandes coordination team record every session and every board meeting." },
         { titulo: "Every deliverable needs its support", texto: "Colsubsidio receives the deliverables for each company, with evidence of what was done in each session." },
       ],
@@ -50,11 +54,11 @@ export const pagina: Pagina = {
       titulo: "merahki.ai built six tools on a single program database",
       columnas: 3,
       items: [
-        { etiqueta: "Every company", titulo: "Online maturity assessment", texto: "The company answers 114 questions. The platform calculates its corporate governance level and generates its assessment report." },
+        { etiqueta: "Companies", titulo: "Online maturity assessment", texto: "The company answers 114 questions. The platform calculates its corporate governance level and generates its assessment report." },
         { etiqueta: "Coordination", titulo: "Single program database", texto: "The 85 companies and their 194 executives, matched by tax ID. Every other tool takes its data from here." },
-        { etiqueta: "Route 1", titulo: "Mentoring log", texto: "Nine mentoring sessions and six milestones per company, with the 7-hour cap, commitments with an owner and a date, and photos of each session." },
-        { etiqueta: "Route 1", titulo: "Advisory Board log", texto: "The minutes of each meeting between the company and its advisory board, in one format for every company." },
-        { etiqueta: "Route 2", titulo: "Board support log", texto: "Board coaches and mentor secretaries record each board's cycle, with a progress traffic light and alerts to the coordination team." },
+        { etiqueta: "Mentoring", titulo: "Mentoring log", texto: "Every mentoring session is recorded with its commitments, owner, date and photos, along with the company's progress on its milestones." },
+        { etiqueta: "Boards", titulo: "Advisory Board log", texto: "The minutes of each meeting between the company and its advisory board, in one format for every company." },
+        { etiqueta: "Boards", titulo: "Board support log", texto: "Board coaches and mentor secretaries record each board's cycle, with a progress traffic light and alerts to the coordination team." },
         { etiqueta: "Coordination", titulo: "Coordination dashboard", texto: "Assigns companies to mentors and downloads the consolidated Excel file, each company's PDF record and a presentation with all of them." },
       ],
     },
@@ -64,14 +68,26 @@ export const pagina: Pagina = {
       titulo: "This is how each company moves through the program on the merahki.ai platform",
       items: [
         { titulo: "Assessment", texto: "The company answers the 114-question assessment and receives its corporate governance maturity level." },
-        { titulo: "Route and work plan", texto: "The Uniandes team assigns the route. The platform shows the company's work plan with its milestones." },
+        { titulo: "Work plan", texto: "With the assessment, the Uniandes team decides how to support the company. The platform shows its work plan with its milestones." },
         { titulo: "Mentoring and board meetings", texto: "Every session goes into its log, with the commitments, the photos and the status of each milestone." },
         { titulo: "Support for Colsubsidio", texto: "The coordination team downloads each company's record as support for the deliverable." },
       ],
     },
     {
       t: "cifras",
-      kicker: "Impact",
+      id: "results",
+      kicker: "Implementation results",
+      titulo: "Colsubsidio repurchased the program for three more cohorts after implementing the tools",
+      items: [
+        { valor: "90%", etiqueta: "less time searching for program information", fuente: RES },
+        { valor: "85%", etiqueta: "less time generating reports", fuente: RES },
+        { valor: "60%", etiqueta: "less recording time for consultants and advisors", fuente: RES },
+        { valor: "+25", etiqueta: "points in Colsubsidio's satisfaction as a client", fuente: RES },
+      ],
+    },
+    {
+      t: "cifras",
+      kicker: "Reach",
       titulo: "The companies in the program employ more than 3,800 workers",
       items: [
         { valor: "85", etiqueta: "SMEs affiliated with Colsubsidio in the program", fuente: "Program company database, October 2026" },
@@ -89,7 +105,7 @@ export const pagina: Pagina = {
         { q: "What is Colsubsidio?", a: "One of Colombia's family compensation funds. Companies affiliate with it and it offers them and their workers services such as training, recreation and housing." },
         { q: "Why don't the companies' names appear?", a: "Because the program's database is confidential. We publish only aggregate figures, with no names or data from any company." },
         { q: "How was the number of workers calculated?", a: "We added up the direct employees listed in the fact sheets of 69 of the 85 companies. The other 16 are not included, so the real number is higher." },
-        { q: "What does the maturity assessment measure?", a: "The company's level of corporate governance, on a five-level scale. With the assessment and an interview, the Uniandes team assigns the route." },
+        { q: "What does the maturity assessment measure?", a: "The company's level of corporate governance, on a five-level scale. With the assessment and an interview, the Uniandes team decides how to support each company." },
         { q: "Can you build tools like these for another program?", a: "Yes. We design them for each program, on a single database, so every piece of data is recorded only once." },
       ],
     },

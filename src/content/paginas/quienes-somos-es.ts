@@ -98,19 +98,6 @@ export const pagina: Pagina = {
       claves: [],
     },
     {
-      t: "tabla",
-      id: "datos",
-      kicker: "Datos de la empresa",
-      titulo: "La razón social de merahki.ai es Meraki Media S.A.S., con sede en Bogotá",
-      cabecera: ["Dato", "Detalle"],
-      filas: [
-        ["Razón social", "Meraki Media S.A.S."],
-        ["NIT", "901402436-1"],
-        ["Sede", "Bogotá, Colombia"],
-        ["Tratamiento de datos", `Ley 1581 de 2012. <a class="underline underline-offset-2" href="/es/privacy-policy">Política de privacidad</a>`],
-      ],
-    },
-    {
       t: "preguntas",
       kicker: "Preguntas",
       titulo: "Estas son las preguntas que más nos hacen sobre merahki.ai y POK",

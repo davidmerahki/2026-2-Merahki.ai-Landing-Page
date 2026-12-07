@@ -43,7 +43,7 @@ export const pagina: Pagina = {
       kicker: "Family compensation funds",
       titulo: "With Colsubsidio and Uniandes we built the tools of a corporate governance program for SMEs",
       items: [
-        { cliente: "Colsubsidio with Uniandes", contexto: "Family compensation fund · 2026", texto: "Maturity assessment, mentoring and board logs and reports for 85 member SMEs that employ more than 3,800 workers.", href: COLSUBSIDIO, enlace: "See the full case" },
+        { cliente: "Colsubsidio with Uniandes", contexto: "Family compensation fund · 2026", texto: "Maturity assessment, logs and reports for 85 member SMEs. The team finds information in 90% less time, and Colsubsidio repurchased the program for three more cohorts.", href: COLSUBSIDIO, enlace: "See the full case" },
       ],
     },
     {

@@ -44,7 +44,7 @@ export const pagina: Pagina = {
       kicker: "Cajas de compensación",
       titulo: "Con Colsubsidio y Uniandes construimos las herramientas de un programa de gobierno corporativo para MiPymes",
       items: [
-        { cliente: "Colsubsidio con Uniandes", contexto: "Caja de compensación · 2026", texto: "Diagnóstico de madurez, bitácoras de mentoría y de juntas y reportes para 85 MiPymes afiliadas que emplean a más de 3.800 trabajadores.", href: COLSUBSIDIO, enlace: "Ver el caso completo" },
+        { cliente: "Colsubsidio con Uniandes", contexto: "Caja de compensación · 2026", texto: "Diagnóstico de madurez, bitácoras y reportes para 85 MiPymes afiliadas. El equipo busca información en 90 % menos tiempo, y Colsubsidio recompró el programa para tres cohortes más.", href: COLSUBSIDIO, enlace: "Ver el caso completo" },
       ],
     },
     {
