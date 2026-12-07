@@ -92,6 +92,15 @@ const TARJETAS: Record<string, { cliente: string; contexto: string; texto: strin
       "enlace": "See the full case"
     }
   ],
+  "universidades": [
+    {
+      "cliente": "Universidad de los Andes",
+      "contexto": "Universities · 2026",
+      "texto": "Strategy and data course for administrative staff. Redesign with the professor, 12 videos and 6 modules in the virtual classroom, in 2026.",
+      "href": "/case-studies/uniandes-estrategia-y-analisis-de-datos",
+      "enlace": "See the full case"
+    }
+  ],
   "empresas": [
     {
       "cliente": "Cámara Colombo Japonesa",
@@ -154,7 +163,7 @@ const TARJETAS: Record<string, { cliente: string; contexto: string; texto: strin
     {
       "cliente": "Rama Judicial",
       "contexto": "Government · 2024",
-      "texto": "Videos and design pieces for the AI course of the Rodrigo Lara Bonilla Judicial School. 1,400 judicial employees enrolled and 1,227 certified.",
+      "texto": "Videos and design pieces for the AI course of the Judicial School. 1,400 judicial employees enrolled and 1,227 certified.",
       "href": "/case-studies/rama-judicial-inteligencia-artificial",
       "enlace": "See the full case"
     },
@@ -174,7 +183,7 @@ const TARJETAS: Record<string, { cliente: string; contexto: string; texto: strin
     }
   ]
 };
-const CASOS_CON_PAGINA = 22;
+const CASOS_CON_PAGINA = 23;
 // </casos-generados>
 
 type Tarjeta = { cliente: string; contexto: string; texto: string; href?: string; enlace?: string };
@@ -197,7 +206,7 @@ export const pagina: Pagina = {
     kicker: "Case studies",
     titulo: "merahki.ai's case studies are health, government and business programs for organizations that want examples from their sector",
     subtitulo: `These are the cases we can share publicly, grouped by sector. The ${CASOS_CON_PAGINA + 1} with their own page cover the situation, what we did, the services and the results.`,
-    puntos: ["37 organizations in 7 countries", "20,000+ hours since 2018", "Health, government, compensation funds, foundations and companies"],
+    puntos: ["38 organizations in 8 countries", "20,000+ hours since 2018", "Health, government, compensation funds, foundations, universities and companies"],
     transicion: { texto: "See the health cases", href: "#health" },
   },
   bloques: [
@@ -247,6 +256,13 @@ export const pagina: Pagina = {
     },
     {
       t: "casos",
+      id: "universities",
+      kicker: "Universities",
+      titulo: "With Universidad de los Andes we trained its administrative staff in strategy and data",
+      items: grupo("universidades"),
+    },
+    {
+      t: "casos",
       id: "companies",
       kicker: "Companies and associations",
       titulo: "With companies and associations we produced courses, onboarding and videos for their teams and clients",
@@ -257,10 +273,10 @@ export const pagina: Pagina = {
     {
       t: "cifras",
       kicker: "Figures",
-      titulo: "We have produced more than 20,000 hours of training in 7 countries since 2018",
+      titulo: "We have produced more than 20,000 hours of training in 8 countries since 2018",
       items: [
-        { valor: "37", etiqueta: "organizations in health, government, education and business", fuente: "merahki.ai projects, 2018 to 2026" },
-        { valor: "20,000+", etiqueta: "hours of training produced in 7 countries since 2018", fuente: "merahki.ai projects, 2018 to 2026" },
+        { valor: "38", etiqueta: "organizations in health, government, education and business", fuente: "merahki.ai projects, 2018 to 2026" },
+        { valor: "20,000+", etiqueta: "hours of training produced in 8 countries since 2018", fuente: "merahki.ai projects, 2018 to 2026" },
         { valor: "1,627", etiqueta: "physicians certified in Novo Nordisk's obesity course", fuente: "Closing report for the 2024 to 2026 cohorts" },
         { valor: "1,100+", etiqueta: "organizations issue credentials with POK", fuente: "POK", href: "https://pok.tech" },
       ],
@@ -281,12 +297,11 @@ export const pagina: Pagina = {
       kicker: "Questions",
       titulo: "These are the questions we hear most about merahki.ai's case studies",
       items: [
-        { q: "Are these all of merahki.ai's cases?", a: "No. 37 organizations have worked with the merahki.ai and POK ecosystem. Here we show the cases we can share publicly." },
+        { q: "Are these all of merahki.ai's cases?", a: "No. 38 organizations have worked with merahki.ai. Here are the cases we can share publicly." },
         { q: "What does each case cover?", a: "The client's situation, what we did, the merahki.ai services and the results, each with its source." },
         { q: "What does “with Uniandes” mean?", a: "That the program was built in partnership with Universidad de los Andes, as in the Colsubsidio case." },
-        { q: "Do you only work in health?", a: "No. There are cases in health, in government and international development, with family compensation funds, with foundations and with companies." },
+        { q: "Do you only work in health?", a: "No. There are cases in health, government and development, family compensation funds, foundations, universities and companies." },
         { q: "Who provides the course content?", a: "The organization and its experts. merahki.ai does the instructional design, adapts the material, produces it and sets it up on the platform." },
-        { q: "Which platform does the program run on?", a: "That depends on your organization. The program runs in your LMS or in the merahki.ai LMS, and either way POK issues the verifiable credentials." },
       ],
     },
   ],

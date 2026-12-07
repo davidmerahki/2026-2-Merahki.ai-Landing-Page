@@ -72,7 +72,7 @@ export const NAV: Record<Lang, NavMenu[]> = {
       columns: [
         { title: "merahki.ai", links: [
           { label: "Quiénes somos", desc: "El ecosistema POK + merahki.ai", href: "/es/quienes-somos", icon: UserRound },
-          { label: "Clientes", desc: "37 organizaciones en 7 países", href: "/es/case-studies", icon: Building2 },
+          { label: "Clientes", desc: "38 organizaciones en 8 países", href: "/es/case-studies", icon: Building2 },
           { label: "Trabaja con nosotros", desc: "Vacantes del equipo", href: "/careers", icon: Briefcase },
           { label: "Contacto", desc: "Solicita una cotización a la medida", href: "/es#cotizacion", icon: Mail },
         ] },
@@ -134,7 +134,7 @@ export const NAV: Record<Lang, NavMenu[]> = {
       columns: [
         { title: "merahki.ai", links: [
           { label: "About us", desc: "The POK + merahki.ai ecosystem", href: "/about", icon: UserRound },
-          { label: "Clients", desc: "37 organizations in 7 countries", href: "/case-studies", icon: Building2 },
+          { label: "Clients", desc: "38 organizations in 8 countries", href: "/case-studies", icon: Building2 },
           { label: "Careers", desc: "Open roles on the team", href: "/careers", icon: Briefcase },
           { label: "Contact", desc: "Request a custom quote", href: "/#cotizacion", icon: Mail },
         ] },

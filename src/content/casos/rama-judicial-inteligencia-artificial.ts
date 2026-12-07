@@ -1,7 +1,7 @@
 import type { CasoSpec } from "./armar";
 
 // Caso Rama Judicial (6-dic-2026). Fuentes: ver ~/.claude/work/casos-sitio/fuentes/rama-judicial-inteligencia-artificial.md
-// Filas soar[25] y soar[32]. Cliente final: Escuela Judicial Rodrigo Lara Bonilla del Consejo Superior de la Judicatura
+// Filas soar[25] y soar[32]. Cliente final: Escuela Judicial del Consejo Superior de la Judicatura
 // (Rama Judicial). Sin nombrar a la universidad ni a su escuela ni a su aula virtual. Las cifras de inscritos, certificados,
 // satisfacción y uso de IA salen del documento de trabajo público sobre el curso (junio de 2025). La hoja decía «+100
 // inscritos» y el «27 ediciones y 1.281» de soar[32] es de Colombia Productiva (texto pegado por error en esa fila).
@@ -19,12 +19,12 @@ export const caso: CasoSpec = {
   es: {
     seo: {
       title: "Caso Rama Judicial: curso de inteligencia artificial para 1.400 servidores judiciales | merahki.ai",
-      description: "merahki.ai editó los videos y diseñó las piezas gráficas del curso de inteligencia artificial de la Escuela Judicial Rodrigo Lara Bonilla. Se inscribieron 1.400 servidores judiciales y se certificaron 1.227.",
+      description: "merahki.ai editó los videos y diseñó las piezas gráficas del curso de inteligencia artificial de la Escuela Judicial. Se inscribieron 1.400 servidores judiciales y se certificaron 1.227.",
     },
     titulo: "merahki.ai produjo los videos y piezas del curso de IA de la Rama Judicial, que certificó a 1.227 servidores judiciales",
-    subtitulo: "1.400 servidores judiciales se inscribieron en el curso de la Escuela Judicial Rodrigo Lara Bonilla. merahki.ai editó los videos de las sesiones asincrónicas y diseñó las piezas del aula virtual.",
+    subtitulo: "1.400 servidores judiciales se inscribieron en el curso de la Escuela Judicial. merahki.ai editó los videos de las sesiones asincrónicas y diseñó las piezas del aula virtual.",
     puntos: [
-      "Escuela Judicial Rodrigo Lara Bonilla, Rama Judicial",
+      "Escuela Judicial de la Rama Judicial",
       "1.400 inscritos, casi el 4 % de los servidores judiciales",
       "1.227 servidores judiciales certificados (88 %)",
     ],
@@ -51,7 +51,7 @@ export const caso: CasoSpec = {
         },
         {
           titulo: "La identidad de la Escuela Judicial",
-          texto: "Cada video y cada pieza del aula virtual debía seguir el manual de marca de la Escuela Judicial Rodrigo Lara Bonilla.",
+          texto: "Cada video y cada pieza del aula virtual debía seguir el manual de marca de la Escuela Judicial.",
         },
       ],
     },
@@ -118,17 +118,17 @@ export const caso: CasoSpec = {
         a: "En la encuesta de inicio, el 26 % dijo usar IA generativa. En la de cierre, el 44 %. Las dos encuestas tienen tamaños distintos, por eso la comparación sirve solo como señal.",
       },
     ],
-    resumen: "Videos y piezas del curso de IA de la Escuela Judicial Rodrigo Lara Bonilla. 1.400 servidores judiciales inscritos y 1.227 certificados.",
+    resumen: "Videos y piezas del curso de IA de la Escuela Judicial. 1.400 servidores judiciales inscritos y 1.227 certificados.",
   },
   en: {
     seo: {
       title: "Rama Judicial case: artificial intelligence course for 1,400 judicial employees | merahki.ai",
-      description: "merahki.ai edited the videos and designed the visual pieces of the artificial intelligence course of the Rodrigo Lara Bonilla Judicial School of Colombia's Judicial Branch. 1,400 judicial employees enrolled and 1,227 earned the certificate.",
+      description: "merahki.ai edited the videos and designed the visual pieces of the artificial intelligence course of the Judicial School of Colombia's Judicial Branch. 1,400 judicial employees enrolled and 1,227 earned the certificate.",
     },
     titulo: "merahki.ai produced the videos and visual pieces of an AI course that certified 1,227 employees of Colombia's Judicial Branch",
-    subtitulo: "1,400 judicial employees enrolled in the course of the Rodrigo Lara Bonilla Judicial School. merahki.ai edited the videos for the asynchronous sessions and designed the pieces of the virtual classroom.",
+    subtitulo: "1,400 judicial employees enrolled in the course of the Judicial School. merahki.ai edited the videos for the asynchronous sessions and designed the pieces of the virtual classroom.",
     puntos: [
-      "Rodrigo Lara Bonilla Judicial School, Judicial Branch",
+      "Judicial School of the Judicial Branch",
       "1,400 enrolled, almost 4% of Colombia's judicial employees",
       "1,227 judicial employees certified (88%)",
     ],
@@ -155,7 +155,7 @@ export const caso: CasoSpec = {
         },
         {
           titulo: "The Judicial School's identity",
-          texto: "Every video and every piece of the virtual classroom had to follow the brand manual of the Rodrigo Lara Bonilla Judicial School.",
+          texto: "Every video and every piece of the virtual classroom had to follow the brand manual of the Judicial School.",
         },
       ],
     },
@@ -222,6 +222,6 @@ export const caso: CasoSpec = {
         a: "In the opening survey, 26% said they used generative AI. In the closing survey, 44% did. The two surveys have different sizes, so the comparison works only as a signal.",
       },
     ],
-    resumen: "Videos and design pieces for the AI course of the Rodrigo Lara Bonilla Judicial School. 1,400 judicial employees enrolled and 1,227 certified.",
+    resumen: "Videos and design pieces for the AI course of the Judicial School. 1,400 judicial employees enrolled and 1,227 certified.",
   },
 };

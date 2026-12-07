@@ -101,7 +101,7 @@ export const pagina: Pagina = {
         { q: "Are merahki.ai and POK the same company?", a: "No. They are two organizations that work as one ecosystem. We design, virtualize and run the programs. POK issues the credentials and turns them into skills data." },
         { q: "What does it mean that merahki.ai is POK's global services desk?", a: "We serve POK's clients with what they need before the credential. That means design, virtualization, delivery and digital credentials, with the full POK suite." },
         { q: "Who provides the program content?", a: "Your institution. It provides the material and its experts validate it. merahki.ai does the instructional design, adapts it, produces it and runs it." },
-        { q: "Which countries do you work in?", a: "merahki.ai is based in Bogotá and has worked with organizations in 7 countries. POK operates in 19 countries." },
+        { q: "Which countries do you work in?", a: "merahki.ai is based in Bogotá and its programs have reached participants in 8 Latin American countries. POK operates in 19 countries." },
         { q: "How much does it cost to work with merahki.ai?", a: "It depends on the scope. The price goes in the proposal and there is no list price." },
       ],
     },

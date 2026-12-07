@@ -92,7 +92,7 @@ const copy = {
       ["Rol actual", "Fundador de merahki.ai y Country Manager de POK (Proof of Knowledge)"],
       ["Trayectoria", "Diseño, virtualización, producción y medición de programas de aprendizaje desde 2018"],
       ["Enfoque", "Decisiones basadas en datos: learning analytics e iteración continua de cada programa"],
-      ["Alcance", "Más de 20.000 horas de formación en línea producidas en 7 países de Latinoamérica"],
+      ["Alcance", "Más de 20.000 horas de formación en línea producidas en 8 países de Latinoamérica"],
       ["POK", "Skills Intelligence & Credential Infrastructure — la infraestructura que conecta educación, habilidades y empleo. 1.100+ instituciones en 20 países"],
       ["Expansión POK", "Lidera la adopción de Skills Intelligence y credenciales verificables en universidades, cajas de compensación y sector público en Colombia"],
       ["Sectores", "Educación médica continua, gobierno y políticas públicas, formación corporativa y empleabilidad"],

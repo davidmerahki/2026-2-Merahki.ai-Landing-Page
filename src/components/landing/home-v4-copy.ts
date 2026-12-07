@@ -90,7 +90,7 @@ export const homeCopy = {
     work: {
       eyebrow: "Casos",
       title: "Trabajo real, medido.",
-      sub: "+20.000 horas de formación virtualizadas en 7 países de LATAM.",
+      sub: "+20.000 horas de formación virtualizadas en 8 países de LATAM.",
       carouselPrev: "Curso anterior",
       carouselNext: "Curso siguiente",
       proofChips: [

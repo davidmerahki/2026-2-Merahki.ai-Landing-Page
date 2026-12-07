@@ -61,16 +61,18 @@ export const pagina: Pagina = {
         { valor: "13 de 20", etiqueta: "empresas que nos pidieron propuesta quieren saber quién avanza", fuente: "Solicitudes de propuesta recibidas por merahki.ai" },
         { valor: "11 de 15", etiqueta: "entidades públicas que nos pidieron propuesta piden lo mismo", fuente: "Solicitudes de propuesta recibidas por merahki.ai" },
         { valor: "+20.000", etiqueta: "horas de formación virtualizadas desde 2018", fuente: "merahki.ai" },
-        { valor: "37", etiqueta: "organizaciones en 7 países han trabajado con merahki.ai y POK", fuente: "merahki.ai y POK" },
+        { valor: "38", etiqueta: "organizaciones en 8 países han trabajado con merahki.ai y POK", fuente: "merahki.ai y POK" },
       ],
     },
     {
       t: "casos",
       kicker: "Casos",
-      titulo: "Uniandes atiende a empresas y organismos de cooperación con merahki.ai",
+      titulo: "Farmacéuticas, entidades públicas y organismos de cooperación forman a sus públicos con cursos de merahki.ai",
       items: [
-        { cliente: "Novo Nordisk con Uniandes", contexto: "Salud · 2025 y 2026", texto: "La Dirección de Educación Continua de la Universidad de los Andes hace con Novo Nordisk el curso de obesidad. En la edición 2026, merahki.ai hizo el seguimiento personalizado a 1.000 participantes." },
-        { cliente: "UNDP con Uniandes", contexto: "Gobierno y cooperación · 2025", texto: "merahki.ai virtualizó el curso de fundamentos de inteligencia artificial y procesos legislativos que la Universidad de los Andes hizo con el UNDP." },
+        { cliente: "Novo Nordisk", contexto: "Salud · 2023-2026", texto: "Curso de obesidad de 48 conferencias que certificó a 1.627 médicos en cinco cohortes.", href: "/es/case-studies/novo-nordisk-obesidad-y-hemofilia", enlace: "Ver el caso completo" },
+        { cliente: "Merck", contexto: "Salud · 2026", texto: "Curso Hipotiroidismo 360° de 24 videos en 8 módulos. 749 médicos de Colombia, Perú y Ecuador se inscribieron en tres semanas.", href: "/es/case-studies/merck-hipotiroidismo-360", enlace: "Ver el caso completo" },
+        { cliente: "Colombia Productiva", contexto: "Gobierno · 2024", texto: "Curso de sostenibilidad para empresas que sumó 27 ediciones y +1.200 inscritos en 2024.", href: "/es/case-studies/colombia-productiva-sostenibilidad", enlace: "Ver el caso completo" },
+        { cliente: "UNDP", contexto: "Cooperación internacional · 2025", texto: "Nueve videos y los banners del curso de inteligencia artificial para legisladores, listos antes de la primera clase.", href: "/es/case-studies/undp-ia-y-procesos-legislativos", enlace: "Ver el caso completo" },
       ],
     },
     {

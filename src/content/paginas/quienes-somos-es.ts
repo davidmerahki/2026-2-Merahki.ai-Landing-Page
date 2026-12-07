@@ -105,7 +105,7 @@ export const pagina: Pagina = {
         { q: "¿merahki.ai y POK son la misma empresa?", a: "No. Son dos organizaciones que trabajan como un solo ecosistema. Nosotros diseñamos, virtualizamos y operamos los programas. POK emite las credenciales y las convierte en datos de habilidades." },
         { q: "¿Qué significa que merahki.ai sea la mesa global de servicios de POK?", a: "Que atendemos a los clientes de POK en lo que necesitan antes de la credencial. Eso es diseño, virtualización, operación y credenciales digitales, con la suite completa de POK." },
         { q: "¿Quién pone el contenido de los programas?", a: "Tu institución. Entrega el material y sus expertos lo validan. merahki.ai hace el diseño instruccional, lo adapta, lo produce y lo opera." },
-        { q: "¿En qué países trabajan?", a: "merahki.ai tiene sede en Bogotá y ha trabajado con organizaciones de 7 países. POK opera en 19 países." },
+        { q: "¿En qué países trabajan?", a: "merahki.ai tiene sede en Bogotá y sus programas han llegado a participantes de 8 países de Latinoamérica. POK opera en 19 países." },
         { q: "¿Cuánto cuesta trabajar con merahki.ai?", a: "Depende del alcance. El valor va en la propuesta y no hay precio de lista." },
       ],
     },

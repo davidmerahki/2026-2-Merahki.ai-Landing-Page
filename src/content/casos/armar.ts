@@ -33,7 +33,7 @@ export const SERVICIOS: Record<Servicio, Record<Lang, { nombre: string; href?: s
 };
 
 /** Grupo del caso en la página de Casos. */
-export type Grupo = "salud" | "gobierno" | "cajas" | "empresas" | "fundaciones";
+export type Grupo = "salud" | "gobierno" | "cajas" | "empresas" | "fundaciones" | "universidades";
 
 export interface TextoCaso {
   seo: { title: string; description: string };

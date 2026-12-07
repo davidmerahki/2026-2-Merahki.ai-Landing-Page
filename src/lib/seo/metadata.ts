@@ -271,7 +271,7 @@ export const seoEntries: Record<string, SeoEntry> = {
     es: {
       title: "David González — Fundador de merahki.ai y Country Manager de POK",
       description:
-        "David González es el fundador de merahki.ai y Country Manager de POK (Proof of Knowledge). Desde 2018 ha producido más de 20.000 horas de formación en línea para Novartis, AstraZeneca, Sanofi, el BID y la Universidad de los Andes en 7 países de Latinoamérica. Bio oficial y foto de prensa.",
+        "David González es el fundador de merahki.ai y Country Manager de POK (Proof of Knowledge). Desde 2018 ha producido más de 20.000 horas de formación en línea para Novartis, AstraZeneca, Sanofi, el BID y la Universidad de los Andes en 8 países de Latinoamérica. Bio oficial y foto de prensa.",
       ogTitle: "David González — microcredenciales y aprendizaje verificable en Latinoamérica",
       ogDescription:
         "Fundador de merahki.ai y Country Manager de POK. Más de 20.000 horas de formación en línea producidas desde 2018. Bio oficial, temas de charla y foto de prensa.",

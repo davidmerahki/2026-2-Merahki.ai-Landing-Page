@@ -60,7 +60,7 @@ export const pagina: Pagina = {
       items: [
         { valor: "1,100+", etiqueta: "organizations issue their credentials with POK", fuente: "POK" },
         { valor: "20,000+", etiqueta: "hours of online training produced since 2018", fuente: "merahki.ai" },
-        { valor: "37", etiqueta: "organizations in 7 countries have worked with merahki.ai and POK", fuente: "merahki.ai and POK" },
+        { valor: "38", etiqueta: "organizations in 8 countries have worked with merahki.ai and POK", fuente: "merahki.ai and POK" },
         { valor: "1,000", etiqueta: "participants with personalized tracking in the Obesity 2026 course", fuente: "Novo Nordisk obesity course, 2026", href: "/case-studies/novo-nordisk-obesidad-y-hemofilia" },
       ],
     },

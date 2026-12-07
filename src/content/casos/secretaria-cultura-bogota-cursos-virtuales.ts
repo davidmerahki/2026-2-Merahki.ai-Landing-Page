@@ -56,7 +56,7 @@ export const caso: CasoSpec = {
         },
         {
           titulo: "20 videos en dos jornadas",
-          texto: "Grabamos 20 videos en dos jornadas y los editamos en dos versiones con los ajustes de la Secretaría. Dos personajes, María y Manuel, acompañan los ejemplos.",
+          texto: "Grabamos 20 videos en dos jornadas y los editamos en dos versiones con los ajustes de la Secretaría. Dos personajes de ficción acompañan los ejemplos.",
         },
         {
           titulo: "Recorrido interactivo en 360°",
@@ -151,7 +151,7 @@ export const caso: CasoSpec = {
         },
         {
           titulo: "20 videos in two shooting days",
-          texto: "We filmed 20 videos in two days and edited them in two versions with the Department's adjustments. Two characters, María and Manuel, carry the examples.",
+          texto: "We filmed 20 videos in two days and edited them in two versions with the Department's adjustments. Two fictional characters carry the examples.",
         },
         {
           titulo: "Interactive 360° tour",

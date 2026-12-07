@@ -93,6 +93,15 @@ const TARJETAS: Record<string, { cliente: string; contexto: string; texto: strin
       "enlace": "Ver el caso completo"
     }
   ],
+  "universidades": [
+    {
+      "cliente": "Universidad de los Andes",
+      "contexto": "Universidades · 2026",
+      "texto": "Curso de estrategia y datos para el personal administrativo. Rediseño con el profesor, 12 videos y 6 módulos en el aula virtual, en 2026.",
+      "href": "/es/case-studies/uniandes-estrategia-y-analisis-de-datos",
+      "enlace": "Ver el caso completo"
+    }
+  ],
   "empresas": [
     {
       "cliente": "Cámara Colombo Japonesa",
@@ -155,7 +164,7 @@ const TARJETAS: Record<string, { cliente: string; contexto: string; texto: strin
     {
       "cliente": "Rama Judicial",
       "contexto": "Gobierno · 2024",
-      "texto": "Videos y piezas del curso de IA de la Escuela Judicial Rodrigo Lara Bonilla. 1.400 servidores judiciales inscritos y 1.227 certificados.",
+      "texto": "Videos y piezas del curso de IA de la Escuela Judicial. 1.400 servidores judiciales inscritos y 1.227 certificados.",
       "href": "/es/case-studies/rama-judicial-inteligencia-artificial",
       "enlace": "Ver el caso completo"
     },
@@ -175,7 +184,7 @@ const TARJETAS: Record<string, { cliente: string; contexto: string; texto: strin
     }
   ]
 };
-const CASOS_CON_PAGINA = 22;
+const CASOS_CON_PAGINA = 23;
 // </casos-generados>
 
 type Tarjeta = { cliente: string; contexto: string; texto: string; href?: string; enlace?: string };
@@ -198,7 +207,7 @@ export const pagina: Pagina = {
     kicker: "Casos",
     titulo: "Los casos de merahki.ai son programas de salud, gobierno y empresa para organizaciones que quieren ver ejemplos de su sector",
     subtitulo: `Aquí están los casos que podemos contar en público, agrupados por sector. Los ${CASOS_CON_PAGINA + 1} que tienen página cuentan la situación, lo que hicimos, los servicios y los resultados.`,
-    puntos: ["37 organizaciones en 7 países", "+20.000 horas desde 2018", "Salud, gobierno, cajas de compensación, fundaciones y empresas"],
+    puntos: ["38 organizaciones en 8 países", "+20.000 horas desde 2018", "Salud, gobierno, cajas, fundaciones, universidades y empresas"],
     transicion: { texto: "Ver los casos de salud", href: "#salud" },
   },
   bloques: [
@@ -248,6 +257,13 @@ export const pagina: Pagina = {
     },
     {
       t: "casos",
+      id: "universidades",
+      kicker: "Universidades",
+      titulo: "Con la Universidad de los Andes formamos a su personal administrativo en estrategia y datos",
+      items: grupo("universidades"),
+    },
+    {
+      t: "casos",
       id: "empresas",
       kicker: "Empresas y gremios",
       titulo: "Con empresas y gremios produjimos cursos, inducciones y videos para sus equipos y sus clientes",
@@ -258,10 +274,10 @@ export const pagina: Pagina = {
     {
       t: "cifras",
       kicker: "Cifras",
-      titulo: "Llevamos más de 20.000 horas de formación producidas en 7 países desde 2018",
+      titulo: "Llevamos más de 20.000 horas de formación producidas en 8 países desde 2018",
       items: [
-        { valor: "37", etiqueta: "organizaciones de salud, gobierno, educación y empresa", fuente: "Proyectos de merahki.ai, 2018 a 2026" },
-        { valor: "+20.000", etiqueta: "horas de formación producidas en 7 países desde 2018", fuente: "Proyectos de merahki.ai, 2018 a 2026" },
+        { valor: "38", etiqueta: "organizaciones de salud, gobierno, educación y empresa", fuente: "Proyectos de merahki.ai, 2018 a 2026" },
+        { valor: "+20.000", etiqueta: "horas de formación producidas en 8 países desde 2018", fuente: "Proyectos de merahki.ai, 2018 a 2026" },
         { valor: "1.627", etiqueta: "médicos certificados en el curso de obesidad de Novo Nordisk", fuente: "Informe de cierre de las cohortes 2024 a 2026" },
         { valor: "+1.100", etiqueta: "organizaciones emiten credenciales con POK", fuente: "POK", href: "https://pok.tech" },
       ],
@@ -282,12 +298,11 @@ export const pagina: Pagina = {
       kicker: "Preguntas",
       titulo: "Estas son las preguntas que más nos hacen sobre los casos de merahki.ai",
       items: [
-        { q: "¿Estos son todos los casos de merahki.ai?", a: "No. 37 organizaciones han trabajado con el ecosistema merahki.ai y POK. Aquí mostramos los casos que podemos contar en público." },
+        { q: "¿Estos son todos los casos de merahki.ai?", a: "No. 38 organizaciones han trabajado con merahki.ai. Aquí están los casos que podemos contar en público." },
         { q: "¿Qué cuenta cada caso?", a: "La situación del cliente, lo que hicimos, los servicios de merahki.ai y los resultados, cada uno con su fuente." },
         { q: "¿Qué quiere decir «con Uniandes»?", a: "Que el programa se hizo en alianza con la Universidad de los Andes, como el de Colsubsidio." },
-        { q: "¿Trabajan solo en salud?", a: "No. Hay casos en salud, en gobierno y cooperación internacional, con cajas de compensación, con fundaciones y con empresas." },
+        { q: "¿Trabajan solo en salud?", a: "No. Hay casos en salud, gobierno y cooperación, cajas de compensación, fundaciones, universidades y empresas." },
         { q: "¿Quién pone el contenido de los cursos?", a: "La organización y sus expertos. merahki.ai hace el diseño instruccional, adapta el material, lo produce y lo monta en la plataforma." },
-        { q: "¿En qué plataforma queda el programa?", a: "Depende de tu organización. El programa queda en tu LMS o en el LMS merahki.ai, y en los dos casos POK emite las credenciales verificables." },
       ],
     },
   ],

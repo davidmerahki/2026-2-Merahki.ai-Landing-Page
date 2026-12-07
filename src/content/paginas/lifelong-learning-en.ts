@@ -60,16 +60,18 @@ export const pagina: Pagina = {
         { valor: "13 of 20", etiqueta: "companies that asked us for a proposal want to know who is progressing", fuente: "Proposal requests received by merahki.ai" },
         { valor: "11 of 15", etiqueta: "public agencies that asked us for a proposal ask for the same", fuente: "Proposal requests received by merahki.ai" },
         { valor: "20,000+", etiqueta: "hours of online training produced since 2018", fuente: "merahki.ai" },
-        { valor: "37", etiqueta: "organizations in 7 countries have worked with merahki.ai and POK", fuente: "merahki.ai and POK" },
+        { valor: "38", etiqueta: "organizations in 8 countries have worked with merahki.ai and POK", fuente: "merahki.ai and POK" },
       ],
     },
     {
       t: "casos",
       kicker: "Case studies",
-      titulo: "Uniandes runs programs for companies and development agencies with merahki.ai",
+      titulo: "Pharmaceutical companies, public agencies and development organizations train their audiences with merahki.ai courses",
       items: [
-        { cliente: "Novo Nordisk with Uniandes", contexto: "Health · 2025 and 2026", texto: "The Office of Continuing Education at Universidad de los Andes runs the obesity course with Novo Nordisk. For the 2026 edition, merahki.ai provided personalized tracking for 1,000 participants." },
-        { cliente: "UNDP with Uniandes", contexto: "Government and development · 2025", texto: "merahki.ai produced the online version of the course on AI fundamentals and legislative processes that Universidad de los Andes delivered with UNDP." },
+        { cliente: "Novo Nordisk", contexto: "Health · 2023-2026", texto: "48-lecture obesity course that certified 1,627 physicians across five cohorts.", href: "/case-studies/novo-nordisk-obesidad-y-hemofilia", enlace: "See the full case" },
+        { cliente: "Merck", contexto: "Health · 2026", texto: "Hypothyroidism 360° course with 24 videos in 8 modules. 749 physicians from Colombia, Peru and Ecuador registered in three weeks.", href: "/case-studies/merck-hipotiroidismo-360", enlace: "See the full case" },
+        { cliente: "Colombia Productiva", contexto: "Government · 2024", texto: "Sustainability course for companies that ran 27 editions with 1,200+ enrollees in 2024.", href: "/case-studies/colombia-productiva-sostenibilidad", enlace: "See the full case" },
+        { cliente: "UNDP", contexto: "International development · 2025", texto: "Nine videos and the banners of the artificial intelligence course for legislators, ready before the first class.", href: "/case-studies/undp-ia-y-procesos-legislativos", enlace: "See the full case" },
       ],
     },
     {

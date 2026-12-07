@@ -1,9 +1,9 @@
 import type { Pagina } from "./types";
 
-// Caso Colsubsidio con Uniandes (6-dic-2026). David: «documentar el caso… a partir de los correos de Catherine y de
-// Franceli sobre las herramientas que hemos desarrollado… la lista de empresas no la puedes publicar, pero sí puedes
-// calcular el impacto a cuántos trabajadores». Fuentes: correos de Katherine Guio (Uniandes) y Francely Santiago
-// (merahki.ai) de oct-nov 2026, base de empresas del 14-oct (85 empresas: 71 en Ruta 1 y 14 en Ruta 2; 194 personas) y
+// Caso Colsubsidio con Uniandes (6-dic-2026). Instrucción: documentar el caso a partir de los correos del equipo del
+// programa sobre las herramientas desarrolladas. La lista de empresas no se publica, pero sí el impacto en trabajadores.
+// Fuentes: correos de la coordinación del programa en Uniandes y del equipo de merahki.ai
+// de oct-nov 2026, base de empresas del 14-oct (85 empresas: 71 en Ruta 1 y 14 en Ruta 2; 194 personas) y
 // fichas técnicas de la Etapa 2 (nov-2026): 57 empresas de Ruta 1 suman 3.409 empleados directos y 12 de Ruta 2 suman
 // 480, en total 3.889 en 69 de las 85 empresas. Las otras 16 no se suman. Ningún nombre de empresa sale en la página.
 // Nombre oficial del programa: «Gobierno Corporativo y/o Juntas Asesoras para MiPymes afiliadas a Colsubsidio».

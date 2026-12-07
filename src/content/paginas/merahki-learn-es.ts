@@ -56,7 +56,7 @@ export const pagina: Pagina = {
       titulo: "merahki learn reúne lo que aprendimos en más de 20.000 horas producidas desde 2018",
       items: [
         { valor: "+20.000", etiqueta: "horas de formación virtual producidas desde 2018", fuente: "merahki.ai, proyectos 2018 a 2026" },
-        { valor: "37", etiqueta: "organizaciones en 7 países han trabajado con el ecosistema", fuente: "merahki.ai, proyectos 2018 a 2026" },
+        { valor: "38", etiqueta: "organizaciones en 8 países han trabajado con el ecosistema", fuente: "merahki.ai, proyectos 2018 a 2026" },
         { valor: "1.000", etiqueta: "participantes con seguimiento personalizado en un solo curso", fuente: "Curso de obesidad de Novo Nordisk, 2026", href: "/es/case-studies/novo-nordisk-obesidad-y-hemofilia" },
         { valor: "96", etiqueta: "médicos de 8 países certificados en el programa de microbiota de Sanofi", fuente: "Caso Sanofi, 2022", href: "/es/case-studies/sanofi-educacion-medica" },
       ],
