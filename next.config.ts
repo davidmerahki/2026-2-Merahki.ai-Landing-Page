@@ -46,6 +46,9 @@ const nextConfig: NextConfig = {
       { source: "/product-adoption", destination: "/customer-education", permanent: true },
       { source: "/es/product-adoption", destination: "/es/customer-education", permanent: true },
       { source: "/education-led-growth", destination: "/customer-education", permanent: true },
+      // El caso viejo «Uniandes × Sanofi» se reemplazó el 6-dic-2026 por el caso Sanofi (solo el cliente final y cifras verificadas).
+      { source: "/case-studies/uniandes-sanofi-microbiota", destination: "/case-studies/sanofi-educacion-medica", permanent: true },
+      { source: "/es/case-studies/uniandes-sanofi-microbiota", destination: "/es/case-studies/sanofi-educacion-medica", permanent: true },
     ];
     return [...soloEs, ...retiradas, ...fusionadas];
   },

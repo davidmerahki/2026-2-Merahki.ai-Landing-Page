@@ -106,7 +106,7 @@ export const articulo: Articulo = {
         "<strong>Credential and measurement scope.</strong> Measuring Level 4 means agreeing on the metric and on access to business data during planning.",
       ],
     },
-    { t: "p", html: `Our work with Universidad de los Andes and Sanofi CHC shows the short end of the range: two certified medical education programs produced in 8 weeks for more than 200 allergists in 8 Latin American countries (<a href="/case-studies/uniandes-sanofi-microbiota">Uniandes × Sanofi case study</a>).` },
+    { t: "p", html: `Sanofi's allergy course shows how much review rounds weigh: each lecture needed slide-level references, a conflict-of-interest disclosure and Sanofi's approval code, and merahki.ai delivered four versions with Sanofi's changes (<a href="/case-studies/sanofi-educacion-medica">Sanofi case study</a>).` },
     { t: "h2", text: "Which courses can be developed for online delivery?" },
     { t: "p", html: "Almost any course whose learning shows up in a product or a decision can go fully online: data analysis, project management, compliance, consultative selling, customer education on a product. Courses that require hands-on practice with equipment, patients or machinery work better blended. Theory, cases and preparation go online, and supervised practice stays in person or moves to simulation." },
     { t: "p", html: "To decide, ask what evidence proves the learning and whether that evidence can be produced and reviewed remotely. If it can, the course can run fully online." },

@@ -57,7 +57,7 @@ export const pagina: Pagina = {
       items: [
         { valor: "13 of 20", etiqueta: "companies that asked us for a proposal want to know who is progressing", fuente: "Proposal requests received by merahki.ai" },
         { valor: "11 of 15", etiqueta: "public agencies that asked us for a proposal ask for the same", fuente: "Proposal requests received by merahki.ai" },
-        { valor: "1,000", etiqueta: "participants with personalized tracking in a single course", fuente: "Obesity 2026 course, Novo Nordisk with Uniandes" },
+        { valor: "1,000", etiqueta: "participants with personalized tracking in a single course", fuente: "Novo Nordisk obesity course, 2026", href: "/case-studies/novo-nordisk-obesidad-y-hemofilia" },
         { valor: "1,100+", etiqueta: "organizations issue credentials with POK", fuente: "POK", href: "https://pok.tech" },
       ],
     },

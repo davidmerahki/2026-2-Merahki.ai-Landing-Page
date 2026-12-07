@@ -12,7 +12,7 @@ const testimonials = [
     name: "Juliana González Cuervo",
     role: "Director of Continuing Education Projects · Faculty of Medicine, Universidad de los Andes",
     image: "/images/Images-testimonies/Juliana.png",
-    href: "/case-studies/uniandes-sanofi-microbiota#juliana-testimonial",
+    href: "/case-studies/sanofi-educacion-medica",
   },
   {
     quote:

@@ -6,7 +6,7 @@ const WEF = "https://reports.weforum.org/docs/WEF_Future_of_Jobs_Report_2025.pdf
 const QS = "https://insights.qs.com/hubfs/Reports/QS_World_Future_Skills_Index_2027.pdf";
 const OECD = "https://www.fisme.science.uu.nl/publicaties/literatuur/2023_oecd_micro_credentials.pdf";
 const COURSERA = "https://assets.ctfassets.net/2pudprfttvy6/3P06Oe48cjFLCwxNo45yEB/53de4a32ceb2d09f553bb3d32dc17d84/Micro-Credentials_Impact_Report_2026.pdf";
-const CASE = "/case-studies/uniandes-sanofi-microbiota";
+const CASE = "/case-studies/sanofi-educacion-medica";
 
 const a = (href: string, text: string) => `<a href="${href}">${text}</a>`;
 
@@ -215,14 +215,14 @@ export const articulo: Articulo = {
       html: "If your continuing education unit wants to launch its first stackable pathway or a program for corporate clients, merahki.ai designs, builds, runs and certifies it with you.",
     },
 
-    { t: "h2", text: "Case study: Universidad de los Andes and Sanofi CHC reused one modular base for two clinical audiences" },
+    { t: "h2", text: "Case study: Sanofi used one long program, one short course and 15 reels for the same physicians" },
     {
       t: "p",
-      html: "In 2022, the School of Medicine at Universidad de los Andes in Colombia had eight weeks to build and launch a certified online program on microbiota, probiotics and prebiotics, with Sanofi CHC as corporate partner and academic endorsement from the Ibero-American Society of Microbiota, Probiotics and Prebiotics. merahki.ai handled instructional design, modular course development, deployment on the university's LMS, automated communications, and weekly reports for the university and Sanofi teams.",
+      html: "Between 2022 and 2024, Sanofi sponsored three learning experiences for general practitioners and pediatricians in Latin America. merahki.ai produced a 100-hour microbiota program with 17 lectures, which certified 96 physicians from 8 countries. It then produced a 6-hour allergy course with 12 lectures.",
     },
     {
       t: "p",
-      html: `The first phase issued more than 95 digital badges to general practitioners and pediatricians in 8 Latin American countries. In the second, the same content base was restructured for a specialized audience, and more than 200 allergists were trained without producing from scratch. That is a lifelong learning strategy at the scale of one program: modular pieces, different pathways for different audiences, and a credential at every exit. Read the full ${a(CASE, "Uniandes × Sanofi CHC case study")}.`,
+      html: `In 2024 it turned excerpts from the microbiota lectures into 15 reels of 1 to 2 minutes. It also built the module that certified 214 of 246 guests at an academic event. That is lifelong learning at the scale of one client: the same content in formats of different lengths, and a certificate for those who meet the criteria. Read the full ${a(CASE, "Sanofi case study")}.`,
     },
 
     { t: "h2", text: "How to start a lifelong learning strategy at your university" },
@@ -271,7 +271,7 @@ export const articulo: Articulo = {
     { title: "QS World Future Skills Index 2027", publisher: "QS Quacquarelli Symonds", url: QS, date: "June 2026" },
     { title: "Micro-credentials for Lifelong Learning and Employability: Uses and Possibilities (Education Policy Perspectives No. 66)", publisher: "OECD", url: OECD, date: "2023" },
     { title: "Micro-Credentials Impact Report 2026", publisher: "Coursera", url: COURSERA, date: "2026", note: "Survey in seven countries" },
-    { title: "Uniandes × Sanofi CHC case study", publisher: "merahki.ai", url: "https://merahki.ai/case-studies/uniandes-sanofi-microbiota", date: "2022" },
+    { title: "Sanofi case study: medical education programs for physicians in 8 countries", publisher: "merahki.ai", url: "https://merahki.ai/case-studies/sanofi-educacion-medica", date: "2024" },
   ],
   related: [
     "micro-credentials-what-they-are-how-to-design",

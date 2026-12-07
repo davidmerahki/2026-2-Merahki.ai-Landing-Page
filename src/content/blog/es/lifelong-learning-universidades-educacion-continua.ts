@@ -9,7 +9,7 @@ const HOLONIQ = "https://www.holoniq.com/notes/2026-latin-america-edtech-100";
 const OCDE = "https://www.fisme.science.uu.nl/publicaties/literatuur/2023_oecd_micro_credentials.pdf";
 const COURSERA = "https://assets.ctfassets.net/2pudprfttvy6/3P06Oe48cjFLCwxNo45yEB/53de4a32ceb2d09f553bb3d32dc17d84/Micro-Credentials_Impact_Report_2026.pdf";
 const UNAB = "https://unab.edu.co/wp-content/uploads/2025/06/LineamientosESL_Aprendizaje_LV_23mayo20251.pdf";
-const CASO = "/es/case-studies/uniandes-sanofi-microbiota";
+const CASO = "/es/case-studies/sanofi-educacion-medica";
 
 const a = (href: string, text: string) => `<a href="${href}">${text}</a>`;
 
@@ -209,14 +209,14 @@ export const articulo: Articulo = {
       html: "Si tu unidad de educación continua quiere lanzar su primera ruta apilable o un programa para empresas, merahki.ai la diseña, la virtualiza, la opera y la certifica contigo.",
     },
 
-    { t: "h2", text: "Caso Uniandes y Sanofi CHC: una base modular para dos audiencias clínicas" },
+    { t: "h2", text: "Caso Sanofi: un programa largo, un curso corto y 15 reels para los mismos médicos" },
     {
       t: "p",
-      html: "En 2022, la Facultad de Medicina de la Universidad de los Andes tenía ocho semanas para virtualizar y lanzar un programa certificado sobre microbiota, probióticos y prebióticos, con Sanofi CHC como aliado corporativo y el aval académico de la Sociedad Iberoamericana de Microbiota, Probióticos y Prebióticos. merahki.ai hizo el diseño instruccional, la virtualización modular, el montaje en el LMS de la universidad, las comunicaciones automatizadas y los reportes semanales para los equipos de la universidad y de Sanofi.",
+      html: "Entre 2022 y 2024, Sanofi patrocinó tres experiencias para médicos generales y pediatras de América Latina. merahki.ai produjo un programa de microbiota de 100 horas, con 17 conferencias, que certificó a 96 médicos de 8 países. Después produjo un curso de alergología de 6 horas con 12 conferencias.",
     },
     {
       t: "p",
-      html: `La primera fase entregó más de 95 insignias digitales a médicos generales y pediatras de 8 países de América Latina. En la segunda, la misma base de contenido se reorganizó para una audiencia especializada y se capacitó a más de 200 alergólogos sin volver a producir desde cero. Es Lifelong Learning a escala de un programa: piezas modulares, rutas distintas para públicos distintos y una credencial en cada salida. El detalle está en el ${a(CASO, "caso Uniandes × Sanofi CHC")}.`,
+      html: `En 2024 convirtió fragmentos de las conferencias de microbiota en 15 reels de 1 a 2 minutos. También construyó el módulo que certificó a 214 de 246 invitados de un evento académico. Es Lifelong Learning a escala de un cliente: el mismo contenido en formatos de distinta duración y un certificado para quien cumple los criterios. El detalle está en el ${a(CASO, "caso Sanofi")}.`,
     },
 
     { t: "h2", text: "Cómo empezar una estrategia de Lifelong Learning en tu universidad" },
@@ -272,7 +272,7 @@ export const articulo: Articulo = {
     { title: "Micro-credentials for Lifelong Learning and Employability: Uses and Possibilities (Education Policy Perspectives No. 66)", publisher: "OCDE", url: OCDE, date: "2023" },
     { title: "Micro-Credentials Impact Report 2026", publisher: "Coursera", url: COURSERA, date: "2026", note: "Encuesta en siete países, sin Colombia" },
     { title: "Educación sin límites: Aprendizaje a lo largo de la vida. Lineamientos para programas de corta duración", publisher: "Universidad Autónoma de Bucaramanga", url: UNAB, date: "mayo de 2025" },
-    { title: "Caso Uniandes × Sanofi CHC: educación médica multinacional en 8 semanas", publisher: "merahki.ai", url: "https://merahki.ai/es/case-studies/uniandes-sanofi-microbiota", date: "2022" },
+    { title: "Caso Sanofi: programas de educación médica para médicos de 8 países", publisher: "merahki.ai", url: "https://merahki.ai/es/case-studies/sanofi-educacion-medica", date: "2024" },
   ],
   related: [
     "microcredenciales-que-son-como-disenarlas",

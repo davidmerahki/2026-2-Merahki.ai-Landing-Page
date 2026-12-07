@@ -54,7 +54,7 @@ export const servicio: Articulo = {
     },
     { t: "h2", text: "¿Cuánto tarda virtualizar un curso?" },
     { t: "p", html: "Un programa típico tarda entre 6 y 12 semanas desde la planeación hasta la primera cohorte. El plazo depende de cuatro cosas: las horas del programa, el número de módulos, la mezcla de medios (video, animación, simulaciones) y la disponibilidad de tu experto para aprobar guiones y grabar. En la solicitud de cotización te pedimos esos datos para darte un cronograma real." },
-    { t: "callout", title: "Un caso con fecha", html: "Con la Universidad de los Andes y Sanofi CHC produjimos dos programas certificados de educación médica en 8 semanas, para más de 200 alergólogos de 8 países de América Latina. <a href=\"/es/case-studies/uniandes-sanofi-microbiota\">Lee el caso completo</a>." },
+    { t: "callout", title: "Un caso con fecha", html: "Para Sanofi produjimos un programa de microbiota de 100 horas que certificó a 96 médicos de 8 países, y un curso de alergología de 12 conferencias. <a href=\"/es/case-studies/sanofi-educacion-medica\">Lee el caso completo</a>." },
     { t: "h2", text: "Qué ganas al virtualizar con merahki.ai" },
     {
       t: "ul",

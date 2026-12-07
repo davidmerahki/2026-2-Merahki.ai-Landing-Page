@@ -62,7 +62,8 @@ const palabras = (t) => (limpiar(t).match(/[\p{L}\p{N}][\p{L}\p{N}.,'’%+-]*/gu
 // Frases: corta en . ? ! seguidos de espacio y mayúscula o ¿/¡, sin cortar «merahki.ai», «1.100» ni «p. ej.».
 function frases(t) {
   const s = limpiar(t).replace(/merahki\.ai/gi, "merahkiai").replace(/(\d)\.(\d)/g, "$1$2");
-  return s.split(/(?<=[.?!])\s+(?=[¿¡A-ZÁÉÍÓÚÑ0-9«"])/u).map((x) => x.trim()).filter((x) => palabras(x) > 0);
+  // «merahki.ai» va en minúscula y puede abrir una frase: también se corta antes de «merahkiai».
+  return s.split(/(?<=[.?!])\s+(?=[¿¡A-ZÁÉÍÓÚÑ0-9«"]|merahkiai)/u).map((x) => x.trim()).filter((x) => palabras(x) > 0);
 }
 // Sílabas en español: núcleos vocálicos (vocal fuerte o débil acentuada = núcleo propio; débiles átonas se juntan).
 function silabasES(w) {
@@ -195,10 +196,22 @@ const args = process.argv.slice(2);
 const estricto = args.includes("--estricto");
 const pedidas = args.filter((a) => !a.startsWith("--"));
 const archivos = readdirSync(DIR).filter((f) => f.endsWith(".ts") && f !== "types.ts").filter((f) => !pedidas.length || pedidas.includes(f.replace(/\.ts$/, "")));
+// Casos de clientes (6-dic-2026): src/content/casos/<slug>.ts se arma con armarCaso en los dos idiomas.
+// Se piden como «caso-<slug>-es» o «caso-<slug>-en», o todos con «casos».
+const DIR_CASOS = path.join(RAIZ, "src/content/casos");
+const { armarCaso } = await import(pathToFileURL(path.join(DIR_CASOS, "armar.ts")).href);
+const paginas = [];
+for (const f of archivos) paginas.push({ f, pagina: (await import(pathToFileURL(path.join(DIR, f)).href)).pagina });
+for (const f of readdirSync(DIR_CASOS).filter((x) => x.endsWith(".ts") && x !== "armar.ts" && x !== "index.ts")) {
+  const { caso } = await import(pathToFileURL(path.join(DIR_CASOS, f)).href);
+  for (const lang of ["es", "en"]) {
+    const nombre = `caso-${caso.slug}-${lang}`;
+    if (!pedidas.length || pedidas.includes(nombre) || pedidas.includes("casos")) paginas.push({ f: `${nombre}.ts`, pagina: armarCaso(caso, lang) });
+  }
+}
 let totalFallas = 0;
 const resumen = [];
-for (const f of archivos) {
-  const { pagina } = await import(pathToFileURL(path.join(DIR, f)).href);
+for (const { f, pagina } of paginas) {
   const r = revisar(pagina);
   const sinLogo = new Set([...L.logosHero(pagina).sinLogo, ...pagina.bloques.flatMap((b) => L.repartir(b).sinLogo)]);
   if (sinLogo.size) r.avisos.push(`Nombra organizaciones sin logo todavía: ${[...sinLogo].map((c) => L.org(c).nombre).join(", ")} (falta el archivo en logos.ts)`);

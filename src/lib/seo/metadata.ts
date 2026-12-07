@@ -278,25 +278,6 @@ export const seoEntries: Record<string, SeoEntry> = {
       ogImageAlt: "David González, fundador de merahki.ai y Country Manager de POK",
     },
   },
-  "case-studies/uniandes-sanofi-microbiota": {
-    slug: "case-studies/uniandes-sanofi-microbiota",
-    type: "case-study",
-    audience: "Medical education and university continuing education leaders",
-    en: {
-      title: "Uniandes × Sanofi CHC: Multinational Medical Education in 8 Weeks | Case Study | merahki.ai",
-      description: "How merahki.ai orchestrated two certified medical education programs in 8 weeks for Universidad de los Andes and Sanofi CHC. 200+ allergists, 95+ digital badges and 8 LATAM countries.",
-      ogTitle: "Uniandes × Sanofi CHC: medical education in 8 weeks",
-      ogDescription: "Two clinical tracks, 200+ allergists, 95+ digital badges and 8 LATAM countries.",
-      ogImageAlt: "Uniandes × Sanofi CHC microbiota case study by merahki.ai",
-    },
-    es: {
-      title: "Uniandes × Sanofi CHC: educación médica multinacional en 8 semanas | Case Study | merahki.ai",
-      description: "Cómo merahki.ai orquestó dos programas certificados de educación médica continua en 8 semanas para la Universidad de los Andes y Sanofi CHC. +200 alergólogos, 95+ insignias digitales y 8 países de Latinoamérica.",
-      ogTitle: "Uniandes × Sanofi CHC: educación médica en 8 semanas",
-      ogDescription: "Dos tracks clínicos, +200 alergólogos, 95+ insignias digitales y 8 países de Latinoamérica.",
-      ogImageAlt: "Case study Uniandes × Sanofi CHC microbiota por merahki.ai",
-    },
-  },
 };
 
 export function getPath(slug: string, lang: Language) {
@@ -330,11 +311,7 @@ export function buildMetadata(key: keyof typeof seoEntries, lang: Language): Met
   const slugDe = (l: Language) => (l === "es" ? entry.slugEs ?? entry.slug : entry.slug);
   const canonical = getUrl(slugDe(lang), lang);
   const image =
-    entry.slug === "case-studies/uniandes-sanofi-microbiota"
-      ? getFallbackImage(lang)
-      : entry.slug === ""
-        ? getImage("", lang)
-        : getFallbackImage(lang);
+    entry.slug === "" ? getImage("", lang) : getFallbackImage(lang);
 
   const languages = other
     ? {

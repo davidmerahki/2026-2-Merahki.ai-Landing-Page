@@ -62,7 +62,7 @@ export const NAV: Record<Lang, NavMenu[]> = {
         ] },
         { title: "Casos", links: [
           { label: "Casos de estudio", desc: "Resultados con universidades y empresas", href: "/es/case-studies", icon: Trophy },
-          { label: "Uniandes × Sanofi", desc: "Educación médica en 8 semanas", href: "/es/case-studies/uniandes-sanofi-microbiota", icon: Stethoscope },
+          { label: "Sanofi", desc: "Educación médica: 96 médicos certificados", href: "/es/case-studies/sanofi-educacion-medica", icon: Stethoscope },
         ] },
       ],
       featured: { kicker: "Guías destacadas", title: "Microcredenciales: qué son y cómo se diseñan", text: "La guía completa para universidades y empresas, con ejemplo paso a paso.", href: "/es/blog/microcredenciales-que-son-como-disenarlas", cta: "Leer la guía" },
@@ -124,7 +124,7 @@ export const NAV: Record<Lang, NavMenu[]> = {
         ] },
         { title: "Cases", links: [
           { label: "Case studies", desc: "Results with universities and companies", href: "/case-studies", icon: Trophy },
-          { label: "Uniandes × Sanofi", desc: "Medical education in 8 weeks", href: "/case-studies/uniandes-sanofi-microbiota", icon: Stethoscope },
+          { label: "Sanofi", desc: "Medical education: 96 physicians certified", href: "/case-studies/sanofi-educacion-medica", icon: Stethoscope },
         ] },
       ],
       featured: { kicker: "Featured guide", title: "Micro-credentials: what they are and how to design them", text: "The complete guide for universities and companies, with a step-by-step example.", href: "/blog/micro-credentials-what-they-are-how-to-design", cta: "Read the guide" },

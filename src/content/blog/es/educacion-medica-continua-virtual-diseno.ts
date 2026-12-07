@@ -7,7 +7,7 @@ const OCDE = "https://www.fisme.science.uu.nl/publicaties/literatuur/2023_oecd_m
 const OB3 = "https://www.imsglobal.org/spec/ob/v3p0/";
 const VC = "https://www.w3.org/TR/vc-data-model-2.0/";
 const LEY1581 = "http://www.secretariasenado.gov.co/senado/basedoc/ley_1581_2012.html";
-const CASO = "/es/case-studies/uniandes-sanofi-microbiota";
+const CASO = "/es/case-studies/sanofi-educacion-medica";
 
 const a = (href: string, text: string) => `<a href="${href}">${text}</a>`;
 
@@ -43,7 +43,7 @@ export const articulo: Articulo = {
     },
     {
       t: "p",
-      html: "Esta guía es para facultades de medicina, sociedades científicas y áreas médicas de la industria farmacéutica que diseñan programas para médicos y otros profesionales de la salud. Usa como ejemplo el programa que merahki.ai virtualizó con la Facultad de Medicina de la Universidad de los Andes y Sanofi CHC.",
+      html: "Esta guía es para facultades de medicina, sociedades científicas y áreas médicas de la industria farmacéutica que diseñan programas para médicos y otros profesionales de la salud. Usa como ejemplo los programas de educación médica que merahki.ai produjo para Sanofi entre 2022 y 2024.",
     },
 
     { t: "h2", text: "Qué es la educación médica continua y qué le exige a un programa virtual" },
@@ -152,22 +152,22 @@ export const articulo: Articulo = {
       html: "Si tu facultad, tu sociedad científica o tu área médica necesita lanzar un programa de educación médica continua virtual con trazabilidad y credenciales verificables, merahki.ai lo diseña, lo virtualiza, lo opera y lo certifica contigo.",
     },
 
-    { t: "h2", text: "Caso Uniandes y Sanofi CHC: educación médica continua virtual en ocho semanas" },
+    { t: "h2", text: "Caso Sanofi: un programa de microbiota de 100 horas que certificó a 96 médicos de 8 países" },
     {
       t: "p",
-      html: "En 2022, la Facultad de Medicina de la Universidad de los Andes tenía ocho semanas para virtualizar y lanzar un programa certificado sobre microbiota, probióticos y prebióticos para médicos de América Latina. Sanofi CHC fue el aliado corporativo y la Sociedad Iberoamericana de Microbiota, Probióticos y Prebióticos dio el aval académico. La capacidad académica estaba. Faltaba tiempo operativo.",
+      html: "Entre 2022 y 2024, Sanofi patrocinó tres experiencias para médicos generales y pediatras de América Latina. Fueron un programa de microbiota de 100 horas, un curso de alergología y un evento académico de dos días. Sanofi revisaba cada pieza antes de publicarla: referencias por diapositiva, declaración de conflictos de interés, código de aprobación y siglas definidas.",
     },
     {
       t: "p",
-      html: "merahki.ai trabajó con el experto de la universidad en cinco frentes: inmersión en el contenido, diseño instruccional acelerado, selección de herramientas interactivas, virtualización modular con montaje en el LMS de la universidad y automatización de comunicaciones, seguimiento y reportes semanales para los equipos de Uniandes y Sanofi. El contenido cubrió microbioma, colonización normal y patológica, cepas microbiológicas y los conceptos clínicos de probióticos, prebióticos, postbióticos y simbióticos.",
+      html: "merahki.ai grabó y editó las 17 conferencias del programa de microbiota y lo montó en 10 módulos. Para el curso de alergología organizó 5 módulos y 12 conferencias de 25 minutos, cada una con un caso clínico y preguntas escritas por el especialista. En 2024 convirtió fragmentos de las conferencias en 15 reels. También construyó un módulo web que validaba la asistencia de cada invitado del evento y generaba su certificado.",
     },
     {
       t: "stats",
       items: [
-        { value: "8 semanas", label: "de la producción al lanzamiento", source: "merahki.ai, caso Uniandes × Sanofi CHC", href: "https://merahki.ai/es/case-studies/uniandes-sanofi-microbiota" },
-        { value: "95+", label: "insignias digitales para médicos generales y pediatras en la primera fase", source: "merahki.ai, caso Uniandes × Sanofi CHC", href: "https://merahki.ai/es/case-studies/uniandes-sanofi-microbiota" },
-        { value: "8 países", label: "de América Latina alcanzados", source: "merahki.ai, caso Uniandes × Sanofi CHC", href: "https://merahki.ai/es/case-studies/uniandes-sanofi-microbiota" },
-        { value: "+200", label: "alergólogos capacitados en la segunda fase", source: "merahki.ai, caso Uniandes × Sanofi CHC", href: "https://merahki.ai/es/case-studies/uniandes-sanofi-microbiota" },
+        { value: "96", label: "médicos certificados en el programa de microbiota de 100 horas", source: "merahki.ai, caso Sanofi", href: "https://merahki.ai/es/case-studies/sanofi-educacion-medica" },
+        { value: "8 países", label: "con médicos certificados en el programa de microbiota", source: "merahki.ai, caso Sanofi", href: "https://merahki.ai/es/case-studies/sanofi-educacion-medica" },
+        { value: "206", label: "inscritos en el curso de alergología, la mayoría médicos generales y pediatras", source: "merahki.ai, caso Sanofi", href: "https://merahki.ai/es/case-studies/sanofi-educacion-medica" },
+        { value: "87 %", label: "de los invitados del evento de 2024 recibieron su certificado (214 de 246)", source: "merahki.ai, caso Sanofi", href: "https://merahki.ai/es/case-studies/sanofi-educacion-medica" },
       ],
     },
     {
@@ -184,7 +184,7 @@ export const articulo: Articulo = {
     },
     {
       t: "p",
-      html: `El detalle, con los testimonios de Sanofi CHC, de la universidad y de los participantes, está en el ${a(CASO, "caso Uniandes × Sanofi CHC")}. Lo que hacemos para facultades, sociedades y farmacéuticas está en ${a("/es/medical-education", "educación médica continua con merahki.ai")}.`,
+      html: `El detalle de cada programa, con sus acciones y resultados, está en el ${a(CASO, "caso Sanofi")}. Lo que hacemos para facultades, sociedades y farmacéuticas está en ${a("/es/medical-education", "educación médica continua con merahki.ai")}.`,
     },
 
     { t: "h2", text: "Pasos para diseñar un programa de educación médica continua virtual" },
@@ -220,11 +220,11 @@ export const articulo: Articulo = {
     },
     {
       q: "¿Puede un laboratorio farmacéutico patrocinar un programa de educación médica continua?",
-      a: "Sí, como aliado corporativo, que es como participó Sanofi CHC en el caso con Uniandes. La universidad y la sociedad científica responden por el contenido clínico, y el programa conviene diseñarlo para que el mensaje comercial quede fuera de él.",
+      a: "Sí, como aliado corporativo, que es como Sanofi patrocinó sus programas de microbiota y alergología. La institución académica y la sociedad científica responden por el contenido clínico, y el programa conviene diseñarlo para que el mensaje comercial quede fuera de él.",
     },
     {
       q: "¿Cuánto tiempo toma virtualizar un programa de educación médica continua?",
-      a: "Depende del alcance y de la disponibilidad del experto. El programa de Uniandes y Sanofi CHC pasó de la producción al lanzamiento en ocho semanas, con un equipo que diseñó, virtualizó y operó en paralelo.",
+      a: "Depende del alcance y de la disponibilidad del experto. En los cronogramas de merahki.ai, un programa pasa de la planeación a la primera cohorte en 6 a 12 semanas, con un equipo que diseña, virtualiza y opera en paralelo.",
     },
   ],
   sources: [
@@ -235,7 +235,7 @@ export const articulo: Articulo = {
     { title: "Verifiable Credentials Data Model v2.0", publisher: "W3C", url: VC },
     { title: "Micro-credentials for Lifelong Learning and Employability: Uses and Possibilities", publisher: "OCDE", url: OCDE, date: "2023" },
     { title: "Ley 1581 de 2012, por la cual se dictan disposiciones generales para la protección de datos personales", publisher: "Congreso de Colombia (Secretaría del Senado)", url: LEY1581, date: "2012" },
-    { title: "Caso Uniandes × Sanofi CHC: educación médica multinacional en 8 semanas", publisher: "merahki.ai", url: "https://merahki.ai/es/case-studies/uniandes-sanofi-microbiota", date: "2022" },
+    { title: "Caso Sanofi: programas de educación médica para médicos de 8 países", publisher: "merahki.ai", url: "https://merahki.ai/es/case-studies/sanofi-educacion-medica", date: "2024" },
   ],
   related: [
     "credenciales-digitales-verificables",

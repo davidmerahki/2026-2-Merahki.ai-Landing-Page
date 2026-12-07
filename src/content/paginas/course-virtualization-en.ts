@@ -96,7 +96,7 @@ export const pagina: Pagina = {
       items: [
         { valor: "+20,000", etiqueta: "hours of online training built since 2018", fuente: "merahki.ai projects, 2018 to 2026" },
         { valor: "6 to 12", etiqueta: "weeks from planning to the first cohort", fuente: "merahki.ai schedules" },
-        { valor: "+200", etiqueta: "allergists from 8 countries trained with Uniandes and Sanofi CHC in 8 weeks", fuente: "Uniandes and Sanofi CHC case", href: "/case-studies/uniandes-sanofi-microbiota" },
+        { valor: "1,627", etiqueta: "physicians certified in Novo Nordisk's online obesity course", fuente: "Novo Nordisk case, 2024 to 2026 cohorts", href: "/case-studies/novo-nordisk-obesidad-y-hemofilia" },
       ],
     },
     {

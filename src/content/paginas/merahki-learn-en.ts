@@ -57,8 +57,8 @@ export const pagina: Pagina = {
       items: [
         { valor: "20,000+", etiqueta: "hours of online training produced since 2018", fuente: "merahki.ai, projects 2018 to 2026" },
         { valor: "37", etiqueta: "organizations in 7 countries have worked with the ecosystem", fuente: "merahki.ai, projects 2018 to 2026" },
-        { valor: "1,000", etiqueta: "participants with personalized tracking in a single course", fuente: "Obesity 2026 course, Novo Nordisk with Uniandes" },
-        { valor: "8 weeks", etiqueta: "to get the Sanofi with Uniandes microbiota program ready", fuente: "Sanofi with Uniandes case, 2022", href: "/case-studies/uniandes-sanofi-microbiota" },
+        { valor: "1,000", etiqueta: "participants with personalized tracking in a single course", fuente: "Novo Nordisk obesity course, 2026", href: "/case-studies/novo-nordisk-obesidad-y-hemofilia" },
+        { valor: "96", etiqueta: "physicians from 8 countries certified in Sanofi's microbiota program", fuente: "Sanofi case, 2022", href: "/case-studies/sanofi-educacion-medica" },
       ],
     },
     {

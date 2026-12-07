@@ -36,7 +36,7 @@ Key facts:
 - [Medical education](${B}/medical-education)
 - [Growth for universities](${B}/growth-for-universities)
 - [Methodology](${B}/methodology)
-- [Case study: Uniandes × Sanofi](${B}/case-studies/uniandes-sanofi-microbiota)
+- [Case study: Sanofi medical education](${B}/case-studies/sanofi-educacion-medica)
 - [David González, founder](${B}/david-gonzalez)
 
 ## Páginas principales (español)
@@ -50,7 +50,7 @@ Key facts:
 - [Academias de partners](${B}/es/partner-academies)
 - [Educación médica](${B}/es/medical-education)
 - [Metodología](${B}/es/methodology)
-- [Caso: Uniandes × Sanofi](${B}/es/case-studies/uniandes-sanofi-microbiota)
+- [Caso: educación médica de Sanofi](${B}/es/case-studies/sanofi-educacion-medica)
 
 ## Blog (español)
 ${blog("es")}

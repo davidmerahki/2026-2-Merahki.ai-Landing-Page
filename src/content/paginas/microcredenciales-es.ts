@@ -62,7 +62,7 @@ export const pagina: Pagina = {
         { valor: "+1.100", etiqueta: "organizaciones emiten sus credenciales con POK", fuente: "POK" },
         { valor: "+20.000", etiqueta: "horas de formación virtualizadas desde 2018", fuente: "merahki.ai" },
         { valor: "37", etiqueta: "organizaciones en 7 países han trabajado con merahki.ai y POK", fuente: "merahki.ai y POK" },
-        { valor: "1.000", etiqueta: "participantes con seguimiento personalizado en el curso de Obesidad 2026", fuente: "merahki.ai, curso de Novo Nordisk con Uniandes" },
+        { valor: "1.000", etiqueta: "participantes con seguimiento personalizado en el curso de Obesidad 2026", fuente: "Curso de obesidad de Novo Nordisk, 2026", href: "/es/case-studies/novo-nordisk-obesidad-y-hemofilia" },
       ],
     },
     {

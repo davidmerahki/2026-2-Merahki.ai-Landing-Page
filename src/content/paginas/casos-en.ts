@@ -1,14 +1,188 @@
 import type { Pagina } from "./types";
 
-// Case studies (Dec 6, 2026, version 2 with the copy framework: StoryBrand for the page and plain language for each
-// sentence). Replaces the thin /case-studies index. Only the cases already public in the home's Experience section,
-// with the same lines: no outcomes are added. The detailed Sanofi with Uniandes case stays at
-// /case-studies/uniandes-sanofi-microbiota. Mirrors casos-es.ts. No «tabla» block: on a case index the cases themselves
-// carry the before and after. Framework: «Sitio merahki.ai - Marco de copy para páginas internas (2026-12-06)».
-// Exception David asked for on Dec 6: the Colsubsidio with Uniandes case (Corporate Governance Program tools), with its own page.
+// Case studies (Dec 6, 2026, version 3). English twin of casos-es.ts: index of merahki.ai's client cases, by sector.
+// David, Dec 6: follow the Colsubsidio case for every other project and name only the end client, never Universidad de
+// los Andes. Each case with a page lives in src/content/casos/<slug>.ts and its cards are written by
+// scripts/crear-rutas-casos.mjs between the <casos-generados> markers (not edited by hand). Cards without a link are
+// clients that were already on this page and do not have their own case yet. Colsubsidio keeps «with Uniandes», as David
+// approved for that case.
 const A = 'class="underline underline-offset-2"';
-const SANOFI = "/case-studies/uniandes-sanofi-microbiota";
 const COLSUBSIDIO = "/case-studies/colsubsidio-uniandes-gobierno-corporativo";
+
+// <casos-generados> Lo escribe scripts/crear-rutas-casos.mjs desde src/content/casos: no editar a mano.
+const TARJETAS: Record<string, { cliente: string; contexto: string; texto: string; href: string; enlace: string }[]> = {
+  "salud": [
+    {
+      "cliente": "Clínica Shaio",
+      "contexto": "Health · 2026",
+      "texto": "Virtual classroom for the course on digital technologies and AI: 7 units and two groups with 16 hours of sessions each, in 2026.",
+      "href": "/case-studies/clinica-shaio-ia-profesionales-salud",
+      "enlace": "See the full case"
+    },
+    {
+      "cliente": "Merck",
+      "contexto": "Health · 2026",
+      "texto": "Hypothyroidism 360° course: 24 videos in 8 modules on the merahki.ai LMS. 749 physicians from Colombia, Peru and Ecuador registered in three weeks.",
+      "href": "/case-studies/merck-hipotiroidismo-360",
+      "enlace": "See the full case"
+    },
+    {
+      "cliente": "Hypnos",
+      "contexto": "Health · 2023",
+      "texto": "Video that teaches how to use the cushion, alone or with a caregiver: six use situations, testimonials and two cuts.",
+      "href": "/case-studies/hypnos-video-uso-cojin",
+      "enlace": "See the full case"
+    },
+    {
+      "cliente": "Novo Nordisk",
+      "contexto": "Health · 2023-2026",
+      "texto": "48-lecture obesity course that certified 1,627 physicians across five cohorts, and a 29-video hemophilia course.",
+      "href": "/case-studies/novo-nordisk-obesidad-y-hemofilia",
+      "enlace": "See the full case"
+    },
+    {
+      "cliente": "AstraZeneca",
+      "contexto": "Health · 2022",
+      "texto": "Online heart failure course with 23 lectures by 20 specialists from Colombia and Peru. 100 enrollees and an average grade of 9.2 out of 10.",
+      "href": "/case-studies/astrazeneca-insuficiencia-cardiaca",
+      "enlace": "See the full case"
+    },
+    {
+      "cliente": "Novartis",
+      "contexto": "Health · 2022",
+      "texto": "Online spondyloarthritis course for primary care: 4 modules, 9 specialist lectures, reading materials and assessments.",
+      "href": "/case-studies/novartis-espondiloartritis",
+      "enlace": "See the full case"
+    },
+    {
+      "cliente": "Sanofi",
+      "contexto": "Health · 2022-2024",
+      "texto": "100-hour microbiota program with 96 certified physicians, a 12-lecture allergy course and certification for 214 guests at an event.",
+      "href": "/case-studies/sanofi-educacion-medica",
+      "enlace": "See the full case"
+    }
+  ],
+  "fundaciones": [
+    {
+      "cliente": "Fundación Ábacos",
+      "contexto": "Foundations · 2026",
+      "texto": "Real estate trust program for judges and magistrates: five live sessions with ten experts, 28 certificates and a 74-page guide.",
+      "href": "/case-studies/abacos-fiducia-360",
+      "enlace": "See the full case"
+    },
+    {
+      "cliente": "Operación Sonrisa",
+      "contexto": "Foundations · 2025-2026",
+      "texto": "Cuenta Conmigo online program on the merahki.ai LMS: five modules and 100+ participants, 31 of whom have completed all five.",
+      "href": "/case-studies/operacion-sonrisa-cuenta-conmigo",
+      "enlace": "See the full case"
+    },
+    {
+      "cliente": "Aflora",
+      "contexto": "Foundations · 2023",
+      "texto": "Online course “Project Management Cycle” for social organizations: 18 videos, 3 podcasts, infographics and interactive readings.",
+      "href": "/case-studies/aflora-ciclo-de-gestion-de-proyectos",
+      "enlace": "See the full case"
+    },
+    {
+      "cliente": "DRC",
+      "contexto": "Foundations · 2023",
+      "texto": "20+ videos filmed, animated and edited for its entrepreneurship and employability programs for migrants, refugees and host communities.",
+      "href": "/case-studies/drc-emprendimiento-y-empleabilidad",
+      "enlace": "See the full case"
+    }
+  ],
+  "empresas": [
+    {
+      "cliente": "Cámara Colombo Japonesa",
+      "contexto": "Chamber of commerce · 2025-2026",
+      "texto": "20-hour online course in 5 modules on Japanese culture and business, after setting up its SME platform in 2025.",
+      "href": "/case-studies/camara-colombo-japonesa-ruta-a-japon",
+      "enlace": "See the full case"
+    },
+    {
+      "cliente": "Query",
+      "contexto": "SME software · 2025",
+      "texto": "7 videos under one minute that show how its management platform replaces spreadsheets in an SME.",
+      "href": "/case-studies/query-videos-de-producto",
+      "enlace": "See the full case"
+    },
+    {
+      "cliente": "Vásquez Kennedy",
+      "contexto": "Companies · 2024-2026",
+      "texto": "80+ videos for seven professional development courses, plus the interactive activities and the demo of its Conekta platform.",
+      "href": "/case-studies/vasquez-kennedy-siete-cursos-virtuales",
+      "enlace": "See the full case"
+    },
+    {
+      "cliente": "Parque Arauco",
+      "contexto": "Shopping centers · 2023-2024",
+      "texto": "21-minute occupational health and safety induction video for employees, contractors and tenants of its six shopping centers.",
+      "href": "/case-studies/parque-arauco-induccion-seguridad",
+      "enlace": "See the full case"
+    },
+    {
+      "cliente": "TAO Química",
+      "contexto": "Food industry · 2023",
+      "texto": "11-screen interactive on cheese production and two videos for its customers' production and quality teams.",
+      "href": "/case-studies/tao-quimica-interactivo-procesos",
+      "enlace": "See the full case"
+    }
+  ],
+  "gobierno": [
+    {
+      "cliente": "UNDP",
+      "contexto": "International development · 2025",
+      "texto": "Nine videos recorded and edited and the banners of the artificial intelligence course for legislators, ready before the first class.",
+      "href": "/case-studies/undp-ia-y-procesos-legislativos",
+      "enlace": "See the full case"
+    },
+    {
+      "cliente": "BID",
+      "contexto": "Government · 2024-2026",
+      "texto": "65 videos filmed on set, 26 podcasts and 12 infographics for its online course on public policy for productivity in Colombia.",
+      "href": "/case-studies/bid-politicas-publicas-productividad",
+      "enlace": "See the full case"
+    },
+    {
+      "cliente": "Colombia Productiva",
+      "contexto": "Government · 2024",
+      "texto": "Virtualization of the SDG and circular economy units of its sustainability course, which ran 27 editions with 1,200+ enrollees in 2024.",
+      "href": "/case-studies/colombia-productiva-sostenibilidad",
+      "enlace": "See the full case"
+    },
+    {
+      "cliente": "Rama Judicial",
+      "contexto": "Government · 2024",
+      "texto": "Videos and design pieces for the AI course of the Rodrigo Lara Bonilla Judicial School. 1,400 judicial employees enrolled and 1,227 certified.",
+      "href": "/case-studies/rama-judicial-inteligencia-artificial",
+      "enlace": "See the full case"
+    },
+    {
+      "cliente": "Secretaría de Cultura de Bogotá",
+      "contexto": "Government · 2024-2026",
+      "texto": "Two online courses for the cultural sector: cultural marketing, with 20 videos and a 360° tour, and legal and accounting information for nonprofits.",
+      "href": "/case-studies/secretaria-cultura-bogota-cursos-virtuales",
+      "enlace": "See the full case"
+    },
+    {
+      "cliente": "Agencia Atenea",
+      "contexto": "Government · 2023",
+      "texto": "30 videos, about 600 banners, 10 how-to guides and 10 infographics for 11 courses of Todos a la U, its scholarship program in Bogotá.",
+      "href": "/case-studies/agencia-atenea-todos-a-la-u",
+      "enlace": "See the full case"
+    }
+  ]
+};
+const CASOS_CON_PAGINA = 22;
+// </casos-generados>
+
+type Tarjeta = { cliente: string; contexto: string; texto: string; href?: string; enlace?: string };
+/** Cases with a page first, newest to oldest, then the clients that do not have one yet. */
+const grupo = (g: string, sinPagina: Tarjeta[] = []): Tarjeta[] => {
+  const con = TARJETAS[g] ?? [];
+  return [...con, ...sinPagina.filter((t) => !con.some((c) => c.cliente === t.cliente))];
+};
 
 export const pagina: Pagina = {
   clave: "casos",
@@ -16,15 +190,15 @@ export const pagina: Pagina = {
   path: "/case-studies",
   altPath: "/es/case-studies",
   seo: {
-    title: "merahki.ai case studies: health, government and business programs, many with Uniandes | merahki.ai",
-    description: "Training programs merahki.ai worked on with Sanofi, Colsubsidio, Novo Nordisk, Merck, UNDP, the IDB, Bogotá's Department of Education, Operación Sonrisa and other organizations, many with Universidad de los Andes.",
+    title: "merahki.ai case studies: health, government, foundation and business programs | merahki.ai",
+    description: "merahki.ai case studies with Sanofi, Novo Nordisk, Merck, Colsubsidio, Colombia's Judicial Branch, the IDB, UNDP, Operación Sonrisa, the Colombian-Japanese Chamber and other organizations: what we did and what it delivered.",
   },
   hero: {
     kicker: "Case studies",
     titulo: "merahki.ai's case studies are health, government and business programs for organizations that want examples from their sector",
-    subtitulo: "Uniandes and 36 other organizations have worked with the merahki.ai and POK ecosystem. These are the cases we can share publicly, grouped by sector.",
-    puntos: ["37 organizations in 7 countries", "20,000+ hours since 2018", "Health, government, family compensation funds and companies", "Many with Universidad de los Andes"],
-    transicion: { texto: "See the full Sanofi with Uniandes case", href: SANOFI },
+    subtitulo: `These are the cases we can share publicly, grouped by sector. The ${CASOS_CON_PAGINA + 1} with their own page cover the situation, what we did, the services and the results.`,
+    puntos: ["37 organizations in 7 countries", "20,000+ hours since 2018", "Health, government, compensation funds, foundations and companies"],
+    transicion: { texto: "See the health cases", href: "#health" },
   },
   bloques: [
     {
@@ -39,6 +213,15 @@ export const pagina: Pagina = {
     },
     {
       t: "casos",
+      id: "health",
+      kicker: "Health",
+      titulo: "In health we produced medical education and courses for pharmaceutical companies, clinics and health businesses",
+      items: grupo("salud", [
+        { cliente: "Abbott", contexto: "Health · 2020", texto: "Program through which 150 physicians were certified." },
+      ]),
+    },
+    {
+      t: "casos",
       id: "compensation-funds",
       kicker: "Family compensation funds",
       titulo: "With Colsubsidio and Uniandes we built the tools of a corporate governance program for SMEs",
@@ -48,42 +231,28 @@ export const pagina: Pagina = {
     },
     {
       t: "casos",
-      id: "health",
-      kicker: "Health",
-      titulo: "In health we built medical education programs with pharmaceutical companies and Clínica Shaio",
-      items: [
-        { cliente: "Sanofi with Uniandes", contexto: "Health · 2022", texto: "Programs on microbiota and probiotics for physicians, with the School of Medicine at Universidad de los Andes.", href: SANOFI, enlace: "See the full case" },
-        { cliente: "AstraZeneca", contexto: "Health · 2022", texto: "Training on heart failure." },
-        { cliente: "Novo Nordisk with Uniandes", contexto: "Health · 2025-2026", texto: "Obesity course with personalized tracking of 1,000 participants." },
-        { cliente: "Merck", contexto: "Health · 2026", texto: "Hypothyroidism 360° program." },
-        { cliente: "Clínica Shaio", contexto: "Health · 2026", texto: "Training in artificial intelligence for health professionals." },
-        { cliente: "Abbott", contexto: "Health · 2020", texto: "Program through which 150 physicians were certified." },
-      ],
-    },
-    {
-      t: "casos",
       id: "government",
       kicker: "Government and development",
-      titulo: "In government and development, every public case was done with Uniandes",
-      items: [
-        { cliente: "UNDP with Uniandes", contexto: "Government and development · 2025", texto: "Training in artificial intelligence and legislative processes." },
-        { cliente: "Colombia Productiva with Uniandes", contexto: "Government and development · 2024", texto: "Training program with Colombia Productiva and Universidad de los Andes." },
-        { cliente: "Bogotá Department of Education (SED) with Uniandes", contexto: "Government and development · 2026", texto: "Caminando Juntos program." },
-        { cliente: "IDB with Uniandes", contexto: "Government and development", texto: "Program with the School of Government at Universidad de los Andes." },
-        { cliente: "Ábacos with Uniandes", contexto: "Government and development · 2026", texto: "Fiducia 360, training in justice and fiduciary services." },
-      ],
+      titulo: "In government and development we virtualized courses for public servants, judges and citizens",
+      items: grupo("gobierno", [
+        { cliente: "Bogotá Department of Education", contexto: "Government · 2026", texto: "A 26-minute leadership masterclass for Espacio Maestro, the Department's teacher portal." },
+      ]),
     },
     {
       t: "casos",
-      id: "foundations-and-companies",
-      kicker: "Foundations and companies",
-      titulo: "With foundations and companies we built gamified training, professional courses and content",
-      items: [
-        { cliente: "Operación Sonrisa", contexto: "Foundations and companies · 2025-2026", texto: "Gamified training." },
-        { cliente: "Vásquez Kennedy", contexto: "Foundations and companies · 2024-2025", texto: "Seven professional courses." },
-        { cliente: "PMI Bogotá", contexto: "Foundations and companies · 2024-2026", texto: "Conference and content." },
-        { cliente: "Cámara Colombo Japonesa", contexto: "Foundations and companies · 2026", texto: "Training in culture and business with Japan." },
-      ],
+      id: "foundations",
+      kicker: "Foundations",
+      titulo: "With foundations we produced training for their communities, their teams and their beneficiaries",
+      items: grupo("fundaciones"),
+    },
+    {
+      t: "casos",
+      id: "companies",
+      kicker: "Companies and associations",
+      titulo: "With companies and associations we produced courses, onboarding and videos for their teams and clients",
+      items: grupo("empresas", [
+        { cliente: "PMI Bogotá", contexto: "Association · 2024-2026", texto: "Conference and content." },
+      ]),
     },
     {
       t: "cifras",
@@ -92,7 +261,7 @@ export const pagina: Pagina = {
       items: [
         { valor: "37", etiqueta: "organizations in health, government, education and business", fuente: "merahki.ai projects, 2018 to 2026" },
         { valor: "20,000+", etiqueta: "hours of training produced in 7 countries since 2018", fuente: "merahki.ai projects, 2018 to 2026" },
-        { valor: "1,000", etiqueta: "participants with personalized tracking in the Obesity 2026 course", fuente: "Obesity course, Novo Nordisk with Uniandes" },
+        { valor: "1,627", etiqueta: "physicians certified in Novo Nordisk's obesity course", fuente: "Closing report for the 2024 to 2026 cohorts" },
         { valor: "1,100+", etiqueta: "organizations issue credentials with POK", fuente: "POK", href: "https://pok.tech" },
       ],
     },
@@ -112,11 +281,11 @@ export const pagina: Pagina = {
       kicker: "Questions",
       titulo: "These are the questions we hear most about merahki.ai's case studies",
       items: [
-        { q: "Are these all of merahki.ai's cases?", a: "No. Uniandes and 36 other organizations have worked with the merahki.ai and POK ecosystem. Here we show the cases we can share publicly." },
-        { q: "What does “with Uniandes” mean?", a: "That the program was built in partnership with Universidad de los Andes." },
-        { q: "Do you only work in health?", a: "No. There are cases in health, in government and international development, with family compensation funds and with foundations and companies." },
-        { q: "Is any case told in more detail?", a: "Yes. The Sanofi with Uniandes case, built with the School of Medicine, has its own page. So does Colsubsidio with Uniandes, with the tools of its corporate governance program." },
-        { q: "Do these programs follow the merahki model?", a: "The new ones do. The merahki model plans each program from the result the organization wants to move and leaves evidence for all four levels of the Kirkpatrick Model." },
+        { q: "Are these all of merahki.ai's cases?", a: "No. 37 organizations have worked with the merahki.ai and POK ecosystem. Here we show the cases we can share publicly." },
+        { q: "What does each case cover?", a: "The client's situation, what we did, the merahki.ai services and the results, each with its source." },
+        { q: "What does “with Uniandes” mean?", a: "That the program was built in partnership with Universidad de los Andes, as in the Colsubsidio case." },
+        { q: "Do you only work in health?", a: "No. There are cases in health, in government and international development, with family compensation funds, with foundations and with companies." },
+        { q: "Who provides the course content?", a: "The organization and its experts. merahki.ai does the instructional design, adapts the material, produces it and sets it up on the platform." },
         { q: "Which platform does the program run on?", a: "That depends on your organization. The program runs in your LMS or in the merahki.ai LMS, and either way POK issues the verifiable credentials." },
       ],
     },

@@ -3,6 +3,8 @@ import { getPath, pairedSeoRoutes } from "@/lib/seo/metadata";
 import { EN_ROUTES, ES_ROUTES } from "@/lib/routes.generated";
 import { ARTICULOS } from "@/content/blog/registry.generated";
 import { alterno, urlDe } from "@/content/blog/registry";
+import { CASOS } from "@/content/casos";
+import { rutaCaso } from "@/content/casos/armar";
 
 const BASE_URL = "https://merahki.ai";
 // Rutas con página ES real (generadas desde src/app/es). Solo se publica /es/<ruta> si existe.
@@ -120,7 +122,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Páginas de servicio con ruta propia en cada idioma (24-nov-2026).
   // Páginas de producto con ProductPage (6-dic-2026): merahki model, merahki learn, LMS, Quiénes somos y el caso Colsubsidio.
-  const servicios = [["/course-virtualization", "/es/virtualizacion-de-cursos"], ["/interactive-content-types", "/es/tipos-de-contenido-interactivo"], ["/merahki-model", "/es/merahki-model"], ["/merahki-learn", "/es/merahki-learn"], ["/lms", "/es/lms"], ["/about", "/es/quienes-somos"], ["/case-studies/colsubsidio-uniandes-gobierno-corporativo", "/es/case-studies/colsubsidio-uniandes-gobierno-corporativo"]].flatMap(([en, es]) => {
+  // Casos de clientes (6-dic-2026): todos los de src/content/casos, desde el registro que escribe scripts/crear-rutas-casos.mjs.
+  const servicios = [["/course-virtualization", "/es/virtualizacion-de-cursos"], ["/interactive-content-types", "/es/tipos-de-contenido-interactivo"], ["/merahki-model", "/es/merahki-model"], ["/merahki-learn", "/es/merahki-learn"], ["/lms", "/es/lms"], ["/about", "/es/quienes-somos"], ["/case-studies/colsubsidio-uniandes-gobierno-corporativo", "/es/case-studies/colsubsidio-uniandes-gobierno-corporativo"], ...CASOS.map((c) => [rutaCaso(c.slug, "en"), rutaCaso(c.slug, "es")])].flatMap(([en, es]) => {
     const languages = { "en-US": `${BASE_URL}${en}`, es: `${BASE_URL}${es}`, "x-default": `${BASE_URL}${en}` };
     return [
       { url: languages["en-US"], lastModified, changeFrequency: "monthly" as const, priority: 0.8, alternates: { languages } },

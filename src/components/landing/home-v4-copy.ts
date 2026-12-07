@@ -94,7 +94,7 @@ export const homeCopy = {
       carouselPrev: "Curso anterior",
       carouselNext: "Curso siguiente",
       proofChips: [
-        { label: "Caso Uniandes × Sanofi: 95+ insignias, 8 países, 8 semanas", href: "/es/case-studies/uniandes-sanofi-microbiota", linkLabel: "Ver el caso completo" },
+        { label: "Caso Sanofi: 96 médicos certificados de 8 países", href: "/es/case-studies/sanofi-educacion-medica", linkLabel: "Ver el caso completo" },
         { label: "Ciberseguridad: −25% de incidentes" },
       ],
       allLabel: "Ver todo el trabajo",
@@ -258,7 +258,7 @@ export const homeCopy = {
       carouselPrev: "Previous course",
       carouselNext: "Next course",
       proofChips: [
-        { label: "Uniandes × Sanofi case: 95+ badges, 8 countries, 8 weeks", href: "/case-studies/uniandes-sanofi-microbiota", linkLabel: "See the full case" },
+        { label: "Sanofi case: 96 physicians certified from 8 countries", href: "/case-studies/sanofi-educacion-medica", linkLabel: "See the full case" },
         { label: "Cybersecurity: −25% incidents" },
       ],
       allLabel: "See all work",

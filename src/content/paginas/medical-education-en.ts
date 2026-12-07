@@ -3,11 +3,10 @@ import type { Medio, Pagina } from "./types";
 // Continuing medical education, in English (Dec 6, 2026, version 2 with the copy framework: StoryBrand for the page and plain
 // language for every sentence). Lives at /medical-education. Twin of educacion-medica-es.ts, same structure and same facts,
 // written natively in US English. Cases: the six healthcare cases from the home page. Case figures:
-// /case-studies/uniandes-sanofi-microbiota. Definitions (ACCME, WFME, Miller's pyramid, Law 1581): Spanish blog guide
+// /case-studies/sanofi-educacion-medica (Dec 6, 2026: no Uniandes, verified figures only). Definitions (ACCME, WFME, Miller's pyramid, Law 1581): Spanish blog guide
 // educacion-medica-continua-virtual-diseno (no English version yet). Framework: «Sitio merahki.ai - Marco de copy para páginas internas (2026-12-06)».
 const V = "/home-universidades/video/fases-en";
-const CASO = "/case-studies/uniandes-sanofi-microbiota";
-const F = "merahki.ai, Uniandes × Sanofi CHC case study";
+const CASO = "/case-studies/sanofi-educacion-medica";
 const a = (href: string, texto: string) => `<a class="underline underline-offset-2" href="${href}">${texto}</a>`;
 const fase = (n: number, alt: string, pie: string): Medio => ({ tipo: "video", src: `${V}/fase-${n}-720.mp4`, poster: `${V}/fase-${n}-poster.webp`, alt, pie });
 
@@ -26,7 +25,7 @@ export const pagina: Pagina = {
     subtitulo: "Your academic committee provides the content and the clinical cases, and merahki.ai designs and produces the program. We track every participant's progress each week and certify with POK.",
     puntos: ["Clinical cases that assess decisions", "Weekly report for the sponsor", "Traceability for every participant", "Verifiable credentials with POK"],
     medio: fase(3, "Course published in the LMS with a video lesson, a drag-and-drop practice and a branching scenario", "Phase 3 deliverable. Sample data."),
-    transicion: { texto: "See the Sanofi and Uniandes case", href: CASO },
+    transicion: { texto: "See the Sanofi case", href: CASO },
   },
   bloques: [
     {
@@ -51,30 +50,31 @@ export const pagina: Pagina = {
         ["An audit means rebuilding who did what", "The LMS records enrollment, progress, assessments, attendance and the credential"],
         ["A PDF certificate doesn't say what was assessed", "The POK credential shows the issuer, the endorsement, the criteria and the date"],
       ],
-      nota: `The Sanofi and Uniandes program in detail: ${a(CASO, "Uniandes × Sanofi CHC case study")}.`,
+      nota: `The Sanofi program in detail: ${a(CASO, "Sanofi case study")}.`,
     },
     {
       t: "cifras",
-      kicker: "Case study · Sanofi with Uniandes",
-      titulo: "The Sanofi program with Uniandes went from production to launch in eight weeks",
+      kicker: "Case study · Sanofi",
+      titulo: "Sanofi's microbiota program certified 96 physicians from 8 countries",
       items: [
-        { valor: "8 weeks", etiqueta: "from production to launch", fuente: F, href: CASO },
-        { valor: "95+", etiqueta: "digital badges for general practitioners and pediatricians in the first phase", fuente: F, href: CASO },
-        { valor: "8 countries", etiqueta: "reached across Latin America", fuente: F, href: CASO },
-        { valor: "200+", etiqueta: "allergists trained in the second phase, on the same module base", fuente: F, href: CASO },
+        { valor: "96", etiqueta: "physicians certified in the 100-hour microbiota program", fuente: "merahki.ai project records, 2022", href: CASO },
+          { valor: "8", etiqueta: "countries with physicians certified in the microbiota program", fuente: "Program closing video, Sanofi, 2022", href: CASO },
+          { valor: "206", etiqueta: "enrollees in the allergy course, most of them general practitioners and pediatricians", fuente: "Course enrollment form, 2024", href: CASO },
+          { valor: "87%", etiqueta: "of the guests at the 2024 event received their certificate (214 of 246)", fuente: "Event attendance and certification report, April 2024", href: CASO },
       ],
     },
     {
       t: "casos",
       kicker: "Case studies",
-      titulo: "Medical schools, pharma companies and clinics have built their healthcare programs with merahki.ai",
+      titulo: "Pharmaceutical companies, clinics and health businesses have built their programs with merahki.ai",
       items: [
-        { cliente: "Sanofi with Uniandes", contexto: "Health · 2022", texto: "A microbiota and probiotics program from the School of Medicine at Uniandes, endorsed by the Ibero-American Society of Microbiota, Probiotics and Prebiotics.", href: CASO, enlace: "See the full case" },
-        { cliente: "AstraZeneca", contexto: "Health · 2022", texto: "A medical training program on heart failure, built with Universidad de los Andes." },
-        { cliente: "Novo Nordisk with Uniandes", contexto: "Health · 2025 and 2026", texto: "The obesity course from the Office of Continuing Education at Uniandes. In 2026, merahki.ai provided personalized tracking for 1,000 participants." },
-        { cliente: "Merck", contexto: "Health · 2026", texto: "The Hypothyroidism 360° course, produced with the School of Medicine at Uniandes, with Merck as sponsor." },
-        { cliente: "Clínica Shaio", contexto: "Health · 2026", texto: "A course on artificial intelligence for healthcare professionals." },
-        { cliente: "Abbott", contexto: "Health · 2020", texto: "A training program for physicians that ended with 150 professionals certified." },
+        { cliente: "Sanofi", contexto: "Health · 2022-2024", texto: "100-hour microbiota program with 96 certified physicians, a 12-lecture allergy course and certification for 214 guests at an event.", href: "/case-studies/sanofi-educacion-medica", enlace: "See the full case" },
+          { cliente: "Novo Nordisk", contexto: "Health · 2023-2026", texto: "48-lecture obesity course that certified 1,627 physicians across five cohorts, and a 29-video hemophilia course.", href: "/case-studies/novo-nordisk-obesidad-y-hemofilia", enlace: "See the full case" },
+          { cliente: "Merck", contexto: "Health · 2026", texto: "Hypothyroidism 360° course: 24 videos in 8 modules on the merahki.ai LMS. 749 physicians from Colombia, Peru and Ecuador registered in three weeks.", href: "/case-studies/merck-hipotiroidismo-360", enlace: "See the full case" },
+          { cliente: "AstraZeneca", contexto: "Health · 2022", texto: "Online heart failure course with 23 lectures by 20 specialists from Colombia and Peru. 100 enrollees and an average grade of 9.2 out of 10.", href: "/case-studies/astrazeneca-insuficiencia-cardiaca", enlace: "See the full case" },
+          { cliente: "Novartis", contexto: "Health · 2022", texto: "Online spondyloarthritis course for primary care: 4 modules, 9 specialist lectures, reading materials and assessments.", href: "/case-studies/novartis-espondiloartritis", enlace: "See the full case" },
+          { cliente: "Clínica Shaio", contexto: "Health · 2026", texto: "Virtual classroom for the course on digital technologies and AI: 7 units and two groups with 16 hours of sessions each, in 2026.", href: "/case-studies/clinica-shaio-ia-profesionales-salud", enlace: "See the full case" },
+          { cliente: "Abbott", contexto: "Health · 2020", texto: "A training program for physicians that ended with 150 professionals certified." },
       ],
     },
     {
@@ -107,7 +107,7 @@ export const pagina: Pagina = {
       id: "traceability",
       kicker: "Delivery and traceability",
       titulo: "The university and the sponsor see each week who is progressing and who is behind",
-      texto: "The report comes out by participant, cohort and program while the course runs. Anyone who falls behind gets a reminder. In the Novo Nordisk Obesity 2026 course with Uniandes, merahki.ai provided personalized tracking for 1,000 participants.",
+      texto: "The report comes out by participant, cohort and program while the course runs. Anyone who falls behind gets a reminder. In Novo Nordisk's obesity course, merahki.ai prepared 56 enrollment and follow-up emails, and 1,627 physicians were certified across five cohorts.",
       puntos: [
         "The LMS records each participant's enrollment, progress, attempts, attendance and credential.",
         "The help desk answers within agreed response times, and an AI agent handles frequent questions.",
@@ -122,11 +122,11 @@ export const pagina: Pagina = {
       items: [
         { q: "What is continuing medical education?", a: "It is the training physicians use to maintain and expand what they bring to their patients, according to the ACCME. It covers knowledge, skills and professional performance. The World Federation for Medical Education calls it continuing professional development." },
         { q: "Who writes the clinical cases and the assessment questions?", a: "Your academic committee and your experts. We design how each learning outcome is assessed, adapt the material to each piece's format and produce it." },
-        { q: "Can a pharmaceutical company sponsor the program?", a: "Yes, as a corporate partner. That is how Sanofi CHC took part in the program with Uniandes. The university and the medical society are responsible for the clinical content, and the commercial message stays out of the program." },
+        { q: "Can a pharmaceutical company sponsor the program?", a: "Yes, as a corporate partner. That is how Sanofi, Novo Nordisk and Merck took part in their programs. The academic institution and the medical society are responsible for the clinical content, and the commercial message stays out of the program." },
         { q: "How is clinical competence assessed in an online course?", a: "With assessments that move up Miller's pyramid. Questions measure what the physician knows. Cases with decisions test whether they know how to act. Branching cases and simulations assess what they can demonstrate. Rubrics make open answers comparable." },
         { q: "What does the credential include?", a: "The issuer, the academic endorsement, the competencies, the criteria, the hours, the date and a verification link. A hospital or an insurer can check it without contacting the university." },
         { q: "How do you measure whether the program worked?", a: "With the four Kirkpatrick levels. Levels 1 and 2 are part of every program: perceived usefulness and certified learning. Levels 3 and 4 are measured when they are agreed during planning. They cover what the physician applies in practice and the indicator the organization wanted to move." },
-        { q: "Does it work with our school's LMS?", a: "Yes. The program is installed in your institution's LMS via SCORM or xAPI, or in the merahki.ai LMS if you don't have one. The Sanofi program with Uniandes was set up in the university's LMS." },
+        { q: "Does it work with our school's LMS?", a: "Yes. The program is installed in your institution's LMS via SCORM or xAPI, or in the merahki.ai LMS if you don't have one. Merck's course, for example, runs on the merahki.ai LMS." },
       ],
     },
   ],

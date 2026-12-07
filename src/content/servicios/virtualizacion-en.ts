@@ -52,7 +52,7 @@ export const servicio: Articulo = {
     },
     { t: "h2", text: "How long does it take to build a course online?" },
     { t: "p", html: "A typical program takes 6 to 12 weeks from planning to the first cohort. The timeline depends on four things: program hours, number of modules, media mix (video, animation, simulations) and how available your expert is to approve scripts and record. Your quote request asks for these details so we can give you a real schedule." },
-    { t: "callout", title: "A dated example", html: "With Universidad de los Andes and Sanofi CHC we produced two certified medical education programs in 8 weeks for more than 200 allergists in 8 Latin American countries. <a href=\"/case-studies/uniandes-sanofi-microbiota\">Read the case study</a>." },
+    { t: "callout", title: "A dated example", html: "For Sanofi we produced a 100-hour microbiota program that certified 96 physicians from 8 countries, and a 12-lecture allergy course. <a href=\"/case-studies/sanofi-educacion-medica\">Read the case study</a>." },
     { t: "h2", text: "What you gain" },
     {
       t: "ul",

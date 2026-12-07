@@ -1,0 +1,150 @@
+import type { Html, Lang, Pagina, Bloque } from "../paginas/types";
+
+// Casos de clientes con el marco Situación, Obstáculo, Acciones (6-dic-2026).
+// David: «sigue esa misma línea [la del caso Colsubsidio] para todos los siguientes proyectos […] menciona solo al
+// cliente final, no menciones a la Universidad de los Andes […] metodología de Situación Obstáculo Acciones, servicios y
+// desarrollos de merahki implementados y resultados […] cada caso alineado con los servicios de HOY de merahki […]
+// incluye logos siempre». Fuentes: «Cursos Virtualizados.xlsx» (hojas SOAR y General), las carpetas de Drive de cada
+// proyecto, correos y HubSpot. Cada caso vive en src/content/casos/<slug>.ts y exporta `caso: CasoSpec`.
+// Las rutas /case-studies/<slug> y /es/case-studies/<slug> las crea scripts/crear-rutas-casos.mjs.
+// Las páginas se arman con la misma estructura del caso Colsubsidio: hero con la tarjeta de resultados, situación y
+// obstáculos, acciones, servicios de merahki.ai, resultados con fuente, enlace al servicio, preguntas y cierre.
+
+/** Los servicios de merahki.ai que se venden hoy, con su página. «desarrollo» = herramientas y plataformas a la medida. */
+export type Servicio =
+  | "virtualizacion" | "merahki-model" | "merahki-learn" | "lms" | "microcredenciales" | "credenciales-pok"
+  | "customer-education" | "partner-education" | "formacion-equipo" | "lifelong-learning" | "educacion-medica"
+  | "contenido-interactivo" | "desarrollo";
+
+export const SERVICIOS: Record<Servicio, Record<Lang, { nombre: string; href?: string }>> = {
+  virtualizacion: { es: { nombre: "Virtualización de cursos", href: "/es/virtualizacion-de-cursos" }, en: { nombre: "Course virtualization", href: "/course-virtualization" } },
+  "merahki-model": { es: { nombre: "merahki model", href: "/es/merahki-model" }, en: { nombre: "merahki model", href: "/merahki-model" } },
+  "merahki-learn": { es: { nombre: "merahki learn", href: "/es/merahki-learn" }, en: { nombre: "merahki learn", href: "/merahki-learn" } },
+  lms: { es: { nombre: "LMS merahki.ai", href: "/es/lms" }, en: { nombre: "merahki.ai LMS", href: "/lms" } },
+  microcredenciales: { es: { nombre: "Microcredenciales", href: "/es/growth-for-universities" }, en: { nombre: "Microcredentials", href: "/growth-for-universities" } },
+  "credenciales-pok": { es: { nombre: "Credenciales con POK", href: "/es/certification" }, en: { nombre: "Credentials with POK", href: "/certification" } },
+  "customer-education": { es: { nombre: "Customer Education", href: "/es/customer-education" }, en: { nombre: "Customer Education", href: "/customer-education" } },
+  "partner-education": { es: { nombre: "Partner Education", href: "/es/partner-academies" }, en: { nombre: "Partner Education", href: "/partner-academies" } },
+  "formacion-equipo": { es: { nombre: "Formación del equipo", href: "/es/training-certification" }, en: { nombre: "Team training", href: "/training-certification" } },
+  "lifelong-learning": { es: { nombre: "Lifelong Learning", href: "/es/lifelong-learning" }, en: { nombre: "Lifelong Learning", href: "/lifelong-learning" } },
+  "educacion-medica": { es: { nombre: "Educación médica continua", href: "/es/medical-education" }, en: { nombre: "Continuing medical education", href: "/medical-education" } },
+  "contenido-interactivo": { es: { nombre: "Contenido interactivo", href: "/es/tipos-de-contenido-interactivo" }, en: { nombre: "Interactive content", href: "/interactive-content-types" } },
+  desarrollo: { es: { nombre: "Desarrollo a la medida" }, en: { nombre: "Custom development" } },
+};
+
+/** Grupo del caso en la página de Casos. */
+export type Grupo = "salud" | "gobierno" | "cajas" | "empresas" | "fundaciones";
+
+export interface TextoCaso {
+  seo: { title: string; description: string };
+  /** H1, regla 19: qué hizo merahki.ai, para quién y con qué resultado. Máximo 20 palabras. */
+  titulo: string;
+  /** Dos frases, máximo 32 palabras: qué construyó merahki.ai y el resultado principal. */
+  subtitulo: Html;
+  /** Tres chips de máximo 12 palabras: cliente, alcance y resultado. */
+  puntos: string[];
+  /** Tarjeta del hero con barras (valor 0 a 100). Solo cifras verificadas. */
+  informe?: { titulo: string; filas: { etiqueta: string; valor: number; texto: string }[]; pie: string };
+  /** Situación (lo que el cliente quería lograr) y obstáculos (lo que lo hacía difícil). */
+  situacion: { titulo: string; texto?: Html; obstaculos: { titulo: string; texto: Html }[] };
+  /** Acciones: lo que hizo merahki.ai, en orden. */
+  acciones: { titulo: string; items: { titulo: string; texto: Html }[] };
+  /** Servicios y desarrollos de merahki.ai que se usaron, con el nombre de hoy. */
+  servicios: { titulo: string; items: { servicio: Servicio; titulo: string; texto: Html }[] };
+  /** Resultados, cada uno con su fuente. */
+  resultados: { titulo: string; items: { valor: string; etiqueta: string; fuente: string }[] };
+  preguntas: { q: string; a: string }[];
+  /** Línea de la tarjeta en la página de Casos (máximo 35 palabras). */
+  resumen: string;
+}
+
+export interface CasoSpec {
+  slug: string;
+  cliente: string;
+  grupo: Grupo;
+  /** «Salud · 2023», «Gobierno · 2024». */
+  contexto: Record<Lang, string>;
+  /** Año del primer proyecto, para ordenar. */
+  anio: number;
+  servicioPrincipal: Servicio;
+  fondo?: { src: string; srcMovil?: string; alt: Record<Lang, string> };
+  es: TextoCaso;
+  en: TextoCaso;
+}
+
+const T = {
+  es: {
+    caso: "Caso", resultados: "Resultados", verResultados: "Ver los resultados", situacion: "La situación", acciones: "Lo que hicimos",
+    servicios: "Servicios de merahki.ai", servicio: "El servicio", verServicio: "Ver el servicio", preguntas: "Preguntas",
+    preguntasTitulo: "Estas son las preguntas que más nos hacen sobre este caso",
+    cierre: {
+      kicker: "Primer paso",
+      titulo: "El primer paso es una reunión de 30 minutos sobre el programa que quieres lograr",
+      texto: "Cuéntanos a quién quieres formar o acompañar y qué resultado quieres mover. Te respondemos con el alcance y el cronograma.",
+      confianza: [
+        { title: "Reunión de 30 minutos", desc: "Hablas directamente con quien va a diseñar el proyecto." },
+        { title: "Propuesta en días", desc: "Con alcance, entregables y cronograma." },
+        { title: "Sin precio de lista", desc: "El valor depende del alcance y va en la propuesta." },
+      ],
+    },
+    servicioTexto: (n: string) => `Así trabajamos el servicio de ${n} con cada organización: alcance, entregables y cronograma.`,
+  },
+  en: {
+    caso: "Case", resultados: "Results", verResultados: "See the results", situacion: "The situation", acciones: "What we did",
+    servicios: "merahki.ai services", servicio: "The service", verServicio: "See the service", preguntas: "Questions",
+    preguntasTitulo: "These are the questions we hear most about this case",
+    cierre: {
+      kicker: "First step",
+      titulo: "The first step is a 30-minute meeting about the program you want to deliver",
+      texto: "Tell us who you want to train or support and what result you want to move. We reply with the scope and the schedule.",
+      confianza: [
+        { title: "30-minute meeting", desc: "You talk directly with the person who will design the project." },
+        { title: "Proposal in days", desc: "With scope, deliverables and schedule." },
+        { title: "No list price", desc: "The fee depends on the scope and comes in the proposal." },
+      ],
+    },
+    servicioTexto: (n: string) => `This is how we deliver ${n} for each organization: scope, deliverables and schedule.`,
+  },
+};
+
+export const rutaCaso = (slug: string, lang: Lang) => (lang === "es" ? `/es/case-studies/${slug}` : `/case-studies/${slug}`);
+
+export function armarCaso(c: CasoSpec, lang: Lang): Pagina {
+  const x = c[lang];
+  const t = T[lang];
+  const otro: Lang = lang === "es" ? "en" : "es";
+  const sp = SERVICIOS[c.servicioPrincipal][lang];
+  const bloques: Bloque[] = [
+    { t: "problema", id: "situacion", kicker: t.situacion, titulo: x.situacion.titulo, texto: x.situacion.texto, items: x.situacion.obstaculos },
+    { t: "pasos", id: "acciones", kicker: t.acciones, titulo: x.acciones.titulo, items: x.acciones.items },
+    {
+      t: "funciones",
+      id: "servicios",
+      kicker: t.servicios,
+      titulo: x.servicios.titulo,
+      columnas: x.servicios.items.length % 3 === 0 ? 3 : 2,
+      items: x.servicios.items.map((s) => ({ etiqueta: SERVICIOS[s.servicio][lang].nombre, titulo: s.titulo, texto: s.texto })),
+    },
+    { t: "cifras", id: "resultados", kicker: t.resultados, titulo: x.resultados.titulo, items: x.resultados.items },
+  ];
+  if (sp.href) bloques.push({ t: "enlace", kicker: t.servicio, titulo: sp.nombre, texto: t.servicioTexto(sp.nombre), boton: { texto: t.verServicio, href: sp.href } });
+  bloques.push({ t: "preguntas", kicker: t.preguntas, titulo: t.preguntasTitulo, items: x.preguntas });
+  return {
+    clave: `caso-${c.slug}`,
+    lang,
+    path: rutaCaso(c.slug, lang),
+    altPath: rutaCaso(c.slug, otro),
+    seo: x.seo,
+    hero: {
+      kicker: `${t.caso} · ${c.cliente}`,
+      titulo: x.titulo,
+      subtitulo: x.subtitulo,
+      puntos: x.puntos,
+      transicion: { texto: t.verResultados, href: "#resultados" },
+      fondo: c.fondo ? { src: c.fondo.src, srcMovil: c.fondo.srcMovil, alt: c.fondo.alt[lang] } : undefined,
+      informe: x.informe ? { kicker: t.resultados, ...x.informe } : undefined,
+    },
+    bloques,
+    cierre: t.cierre,
+  };
+}

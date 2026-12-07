@@ -4,7 +4,7 @@ import type { Pagina } from "./types";
 // contenido y empezar a vender resultados de negocio… muy B2B… son nuestras capacidades para que la universidad pueda
 // atender al sector productivo», con animaciones, imágenes y menos texto. El H1 es su frase tal cual (copy explícito).
 // Antes era un artículo (src/content/servicios/virtualizacion-es.ts, que queda como respaldo). Hechos que se conservan:
-// 6 a 12 semanas, +20.000 horas desde 2018, LMS «Q10 o cualquier otro LMS», caso Uniandes × Sanofi CHC (8 semanas,
+// 6 a 12 semanas, +20.000 horas desde 2018, LMS «Q10 o cualquier otro LMS», caso Novo Nordisk (1.627 médicos certificados; reemplazó el 6-dic al caso Uniandes × Sanofi CHC (8 semanas,
 // +200 alergólogos de 8 países). El contenido lo entrega la universidad (regla 25): merahki.ai no escribe guiones.
 // Fotos: Higgsfield SOUL v2 (⚙️ Meta/scripts/higgsfield/generar_fotos_paginas_internas.py). Videos: las siete fases del home.
 // Gemela en inglés: course-virtualization-en.ts.
@@ -101,7 +101,7 @@ export const pagina: Pagina = {
       items: [
         { valor: "+20.000", etiqueta: "horas de formación virtualizadas desde 2018", fuente: "Proyectos de merahki.ai, 2018 a 2026" },
         { valor: "6 a 12", etiqueta: "semanas de la planeación a la primera cohorte", fuente: "Cronogramas de merahki.ai" },
-        { valor: "+200", etiqueta: "alergólogos de 8 países formados con Uniandes y Sanofi CHC en 8 semanas", fuente: "Caso Uniandes y Sanofi CHC", href: "/es/case-studies/uniandes-sanofi-microbiota" },
+        { valor: "1.627", etiqueta: "médicos certificados en el curso virtual de obesidad de Novo Nordisk", fuente: "Caso Novo Nordisk, cohortes 2024 a 2026", href: "/es/case-studies/novo-nordisk-obesidad-y-hemofilia" },
       ],
     },
     {
