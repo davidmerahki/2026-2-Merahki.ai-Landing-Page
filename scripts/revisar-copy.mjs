@@ -62,8 +62,8 @@ const palabras = (t) => (limpiar(t).match(/[\p{L}\p{N}][\p{L}\p{N}.,'’%+-]*/gu
 // Frases: corta en . ? ! seguidos de espacio y mayúscula o ¿/¡, sin cortar «merahki.ai», «1.100» ni «p. ej.».
 function frases(t) {
   const s = limpiar(t).replace(/merahki\.ai/gi, "merahkiai").replace(/(\d)\.(\d)/g, "$1$2");
-  // «merahki.ai» va en minúscula y puede abrir una frase: también se corta antes de «merahkiai».
-  return s.split(/(?<=[.?!])\s+(?=[¿¡A-ZÁÉÍÓÚÑ0-9«"]|merahkiai)/u).map((x) => x.trim()).filter((x) => palabras(x) > 0);
+  // «merahki.ai», «merahki learn» y «merahki Rembrandt» van en minúscula y pueden abrir una frase: también se corta antes de «merahki».
+  return s.split(/(?<=[.?!])\s+(?=[¿¡A-ZÁÉÍÓÚÑ0-9«"]|merahki)/u).map((x) => x.trim()).filter((x) => palabras(x) > 0);
 }
 // Sílabas en español: núcleos vocálicos (vocal fuerte o débil acentuada = núcleo propio; débiles átonas se juntan).
 function silabasES(w) {
@@ -97,7 +97,7 @@ function legibilidad(textos, lang) {
 }
 
 // Textos que ve el visitante dentro de un bloque (sin claves internas, rutas ni textos alternativos).
-const OCULTAS = new Set(["t", "id", "src", "srcMovil", "poster", "href", "tipo", "columnas", "invertir", "alt", "claves", "posicion", "valor"]);
+const OCULTAS = new Set(["t", "id", "src", "srcMovil", "poster", "href", "tipo", "columnas", "invertir", "alt", "claves", "posicion", "valor", "demo", "productos", "activos"]);
 function visibles(o) {
   if (typeof o === "string") return [o];
   if (Array.isArray(o)) return o.flatMap(visibles);
@@ -122,7 +122,7 @@ function revisar(p) {
   tope("Kicker del hero", h.kicker, P.kicker);
   texto("Subtítulo", h.subtitulo, P.subtitulo);
   (h.puntos || []).forEach((x, i) => { tope(`Chip ${i + 1}`, x, P.punto); reglas(`Chip ${i + 1}`, x); });
-  if (!h.transicion) avisos.push("Hero sin llamado de transición (StoryBrand: uno directo y uno de transición)");
+  if (!h.transicion && !h.demo) avisos.push("Hero sin llamado de transición (StoryBrand: uno directo y uno de transición)");
 
   // Bloques
   const tipos = p.bloques.map((b) => b.t);

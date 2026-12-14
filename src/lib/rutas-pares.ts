@@ -4,6 +4,7 @@ export const PARES_EN_ES: Readonly<Record<string, string>> = {
   "/companies": "/es/empresas",
   "/governments": "/es/gobiernos",
   "/about": "/es/quienes-somos",
+  "/ecosystem": "/es/ecosistema",
 };
 
 // Páginas que solo existen en español: el botón de idioma lleva a esta ruta en inglés (27-nov-2026).

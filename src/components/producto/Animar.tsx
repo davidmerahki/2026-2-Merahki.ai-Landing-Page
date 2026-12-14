@@ -8,7 +8,7 @@ import { useEffect } from "react";
 
 const REVELAR = [
   ".cabeza", ".grid > li", ".pasos > li", ".cifras > li", ".ad > li", ".fila > *", ".faq > details", ".nota",
-  ".caps > li", ".eco-col", ".eco-flujo", ".muro", ".enlace", ".tabla-wrap",
+  ".caps > li", ".eco-col", ".eco-flujo", ".muro", ".enlace", ".tabla-wrap", ".ruta > li",
 ].map((s) => `.pp .banda ${s}`).join(",");
 
 /** Cuenta de 0 al número del texto («+20.000», «36», «34 de 40»). Respeta el separador de miles y deja el texto original al final. */

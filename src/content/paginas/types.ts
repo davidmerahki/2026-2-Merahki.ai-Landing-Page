@@ -2,6 +2,8 @@
 // por idioma que lee ProductPage. Los textos admiten HTML simple (<strong>, <a>, <em>).
 // Reglas de copy: ~/.claude/work/mapa-sitio/spec.md (regla 19, sin precios, sin competidores, cifras con fuente).
 
+import type { Producto } from "../ecosistema";
+
 export type Lang = "es" | "en";
 export type Html = string;
 
@@ -33,7 +35,7 @@ export type Bloque =
   /** Funciones o capacidades en tarjetas. */
   | { t: "funciones"; id?: string; kicker?: string; titulo: string; texto?: Html; columnas?: 2 | 3 | 4; items: { titulo: string; texto: Html; etiqueta?: string; puntos?: Html[] }[] }
   /** Fila de texto con un medio al lado (imagen o loop del merahki model). */
-  | { t: "fila"; id?: string; kicker?: string; titulo: string; texto: Html; puntos?: Html[]; medio?: Medio; invertir?: boolean }
+  | { t: "fila"; id?: string; kicker?: string; titulo: string; texto: Html; puntos?: Html[]; medio?: Medio; invertir?: boolean; demo?: Producto }
   /** Pasos o fases numeradas. */
   | { t: "pasos"; id?: string; kicker?: string; titulo: string; texto?: Html; items: { numero?: string; titulo: string; texto: Html; nivel?: string }[] }
   /** Cifras destacadas. Cada una con su fuente. */
@@ -50,6 +52,11 @@ export type Bloque =
   | { t: "recorrido"; id?: string; kicker?: string; titulo: string; texto?: Html; pie?: string; items: { fase: string; titulo: string; texto: Html; video: { src: string; poster: string; alt: string } }[] }
   /** Ecosistema: los servicios de merahki.ai antes de la credencial fluyen hacia la suite de POK. */
   | { t: "ecosistema"; id?: string; kicker?: string; titulo: string; texto?: Html; servicios: { etiqueta: string; items: { titulo: string; texto: string }[] }; suite: { etiqueta: string; items: { nombre: string; texto: string; imagen?: Imagen }[] } }
+  /** Recorrido del estudiante en seis pasos (14-dic-2026). Los pasos y sus piezas viven en src/content/ecosistema.ts.
+   *  activos = pasos que resuelve el producto de la página. Sin activos sale el recorrido completo con todos los textos. */
+  | { t: "ruta"; id?: string; kicker?: string; titulo: string; texto?: Html; activos?: number[] }
+  /** Tarjetas de los productos del ecosistema, con captura y enlace. Los textos viven en src/content/ecosistema.ts. */
+  | { t: "productos"; id?: string; kicker?: string; titulo: string; texto?: Html; productos: Producto[] }
   /** Muro de logos en movimiento (solo organizaciones con logo verificado en logos.ts). */
   | { t: "muro"; id?: string; kicker?: string; titulo: string; texto?: Html; claves: string[] }
   /** Banda de enlace: título grande, texto corto y un botón (puede ir a otro sitio). */
@@ -65,8 +72,11 @@ export interface Pagina {
   /** Ruta de la versión en el otro idioma. */
   altPath: string;
   seo: { title: string; description: string };
-  /** transicion = llamado de transición de StoryBrand (menos compromiso que agendar: ver demos, ver un caso). */
-  hero: { kicker: string; titulo: string; subtitulo: Html; puntos?: Html[]; medio?: Medio; transicion?: { texto: string; href: string }; fondo?: Fondo; informe?: Informe };
+  /** Datos estructurados schema.org/Service para las páginas de producto del ecosistema. Sin precios, clientes ni calificaciones. */
+  servicio?: { nombre: string; tipo: string; audiencia: string };
+  /** transicion = llamado de transición de StoryBrand (menos compromiso que agendar: ver demos, ver un caso).
+   *  demo = en lugar de transicion, el botón «Ver el demo» del producto, con la dirección de src/content/ecosistema.ts. */
+  hero: { kicker: string; titulo: string; subtitulo: Html; puntos?: Html[]; medio?: Medio; transicion?: { texto: string; href: string }; fondo?: Fondo; informe?: Informe; demo?: Producto };
   bloques: Bloque[];
   cierre: { kicker: string; titulo: string; texto: string; confianza?: { title: string; desc: string }[] };
 }

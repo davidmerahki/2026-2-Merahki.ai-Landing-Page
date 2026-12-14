@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import type { Bloque, Informe, Medio, Pagina } from "@/content/paginas/types";
+import { MEETING, PRODUCTOS, RUTA, botonDemo, type Producto } from "@/content/ecosistema";
 import { buildFaqJsonLd } from "@/lib/seo/metadata";
 import HubSpotForm from "@/components/HubSpotForm";
 import Animar from "./Animar";
@@ -13,7 +14,6 @@ import "./product-page.css";
 // para que cada bloque de StoryBrand se lea como un capítulo. Estilos en product-page.css, todos bajo .pp.
 
 const BASE = "https://merahki.ai";
-const MEETING = "https://meetings.hubspot.com/david5040?uuid=26d4db2a-ff58-48ff-be04-a74d169db651";
 
 export function paginaMetadata(p: Pagina): Metadata {
   const url = `${BASE}${p.path}`;
@@ -142,6 +142,41 @@ function Puntos({ items, className = "puntos" }: { items: string[]; className?: 
   );
 }
 
+/** Botón «Ver el demo»: abre el demo público si existe y, mientras tanto, la reunión para verlo (src/content/ecosistema.ts). */
+function BotonDemo({ producto, lang }: { producto: Producto; lang: Lang }) {
+  const b = botonDemo(producto, lang);
+  return <a className="btn btn-g" href={b.href} target="_blank" rel="noopener" data-demo={producto}>{b.texto}</a>;
+}
+
+/** schema.org/Service y migas de las páginas de producto del ecosistema, con el mismo formato de las páginas de servicio del blog. */
+function servicioJsonLd(p: Pagina) {
+  if (!p.servicio) return null;
+  const url = `${BASE}${p.path}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": `${url}#service`,
+        name: p.servicio.nombre,
+        serviceType: p.servicio.tipo,
+        description: p.seo.description,
+        url,
+        provider: { "@id": `${BASE}/#organization` },
+        audience: { "@type": "Audience", audienceType: p.servicio.audiencia },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: p.lang === "es" ? "Inicio" : "Home", item: `${BASE}${p.lang === "es" ? "/es" : "/"}` },
+          { "@type": "ListItem", position: 2, name: p.lang === "es" ? "Ecosistema" : "Ecosystem", item: `${BASE}${p.lang === "es" ? "/es/ecosistema" : "/ecosystem"}` },
+          { "@type": "ListItem", position: 3, name: p.servicio.nombre, item: url },
+        ],
+      },
+    ],
+  };
+}
+
 const cols = (n: number, max: 2 | 3 | 4 = 3) => `g${Math.min(max, n <= 2 ? 2 : n === 4 ? (max >= 4 ? 4 : 2) : 3)}`;
 
 /**
@@ -173,7 +208,7 @@ function tonos(bloques: Bloque[]): Tono[] {
       k++;
     } else {
       const bt = bloques[i].t;
-      t.clase = bt === "tabla" || bt === "enlace" || bt === "ecosistema" ? "brillo" : bt === "casos" || bt === "recorrido" ? "brillo-izq" : "";
+      t.clase = bt === "tabla" || bt === "enlace" || bt === "ecosistema" || bt === "productos" ? "brillo" : bt === "casos" || bt === "recorrido" || bt === "ruta" ? "brillo-izq" : "";
     }
   });
   out.forEach((t, i) => {
@@ -246,6 +281,7 @@ function Contenido({ b, lang }: { b: Bloque; lang: Lang }) {
           <Rt className="lead" html={b.texto} />
           {b.puntos && b.medio && <Puntos items={b.puntos} />}
           <Logos claves={r.cabeza} alto={28} className="orgs-fila" />
+          {b.demo && <div className="btns fila-btns"><BotonDemo producto={b.demo} lang={lang} /></div>}
         </div>
       );
       if (b.medio) {
@@ -468,6 +504,58 @@ function Contenido({ b, lang }: { b: Bloque; lang: Lang }) {
           </div>
         </>
       );
+    case "ruta": {
+      const completa = !b.activos?.length;
+      return (
+        <>
+          <Cabeza kicker={b.kicker} titulo={b.titulo} texto={b.texto} logos={r.cabeza} />
+          <ol className={completa ? "ruta completa" : "ruta"}>
+            {RUTA[lang].map((paso, i) => {
+              const on = completa || b.activos!.includes(i + 1);
+              return (
+                <li key={paso.titulo} className={on ? "ruta-paso on" : "ruta-paso"}>
+                  <span className="ruta-n" aria-hidden="true">{i + 1}</span>
+                  <h3>{paso.titulo}</h3>
+                  <p className="tx">{paso.texto}</p>
+                  <p className="ruta-piezas">
+                    {paso.piezas.map((z) => (
+                      <a key={z.nombre} href={z.href}>
+                        {z.nombre === "POK"
+                          ? <span className="org-pok" role="img" aria-label="POK" dangerouslySetInnerHTML={{ __html: POK_SVG }} />
+                          : z.nombre}
+                      </a>
+                    ))}
+                  </p>
+                </li>
+              );
+            })}
+          </ol>
+        </>
+      );
+    }
+    case "productos":
+      return (
+        <>
+          <Cabeza kicker={b.kicker} titulo={b.titulo} texto={b.texto} logos={r.cabeza} />
+          <ul className={`grid ${cols(b.productos.length, 3)}`}>
+            {b.productos.map((clave) => {
+              const f = PRODUCTOS[lang][clave];
+              return (
+                <li key={clave} className="prod">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={f.imagen.src} alt={f.imagen.alt} loading="lazy" width={1440} height={900} />
+                  <div className="prod-txt">
+                    <p className="prod-que">{f.que}</p>
+                    <h3>{f.nombre}</h3>
+                    <p className="tx">{f.texto}</p>
+                    <a className="ir" href={f.href}>{f.enlace} <span aria-hidden="true">→</span></a>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      );
     case "muro": {
       const claves = b.claves.length ? b.claves : MURO.map((o) => o.clave);
       const fila = (oculta: boolean) => (
@@ -524,13 +612,16 @@ export default function ProductPage({ p }: { p: Pagina }) {
   const faq = p.bloques.flatMap((b) => (b.t === "preguntas" ? b.items : []));
   const ritmo = tonos(p.bloques);
   const heroLogos = logosHero(p).claves;
+  const servicio = servicioJsonLd(p);
   return (
     <div lang={p.lang} className="pp">
       {faq.length > 0 && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqJsonLd(faq.map((f) => ({ question: f.q, answer: f.a })))) }} />
       )}
 
-      <section className={p.hero.fondo ? "hero con-fondo" : "hero"}>
+      {servicio && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(servicio) }} />}
+
+      <section className={p.hero.fondo ? "hero con-fondo" : p.hero.demo ? "hero titulo-largo" : "hero"}>
         {p.hero.fondo && (
           <div className="hero-fondo">
             <picture>
@@ -543,7 +634,8 @@ export default function ProductPage({ p }: { p: Pagina }) {
         <div className={`wrap hero-grid${p.hero.medio || p.hero.informe ? " con-medio" : ""}`}>
           <div className="hero-texto">
             <p className="kicker">{p.hero.kicker}</p>
-            <h1>{p.hero.titulo}</h1>
+            {/* «e-commerce» no se parte en el guion. */}
+            <h1>{p.hero.titulo.split(/(e-commerce)/).map((t, i) => (t === "e-commerce" ? <span key={i} style={{ whiteSpace: "nowrap" }}>{t}</span> : t))}</h1>
             <Rt className="hero-sub" html={p.hero.subtitulo} />
             {p.hero.puntos && (
               <ul className="chips">
@@ -555,7 +647,9 @@ export default function ProductPage({ p }: { p: Pagina }) {
             )}
             <div className="btns" id="pp-cta">
               <a className="btn btn-p" href={MEETING} target="_blank" rel="noopener">{t.agendar}</a>
-              {p.hero.transicion
+              {p.hero.demo
+                ? <BotonDemo producto={p.hero.demo} lang={p.lang} />
+                : p.hero.transicion
                 ? <a className="btn btn-g" href={p.hero.transicion.href}>{p.hero.transicion.texto}</a>
                 : <a className="btn btn-g" href="#contact">{t.cotizar}</a>}
             </div>
