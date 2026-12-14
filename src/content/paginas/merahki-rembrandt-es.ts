@@ -3,7 +3,8 @@ import type { Pagina } from "./types";
 // merahki Rembrandt (14-dic-2026), el agente para interesados en la oferta académica. Título y subtítulo del README del
 // ecosistema, tal cual: pasan el presupuesto de palabras del revisor y se dejan así porque los fijó esa nota.
 // Regla de etiquetas: «Por proyecto» = por construir o por integrar según el README. Las ocho la llevan: responder con la información oficial solo está probado en un prototipo.
-// No se dice que otra institución lo usa, ni cuántas, ni resultados.
+// No se dice que otra institución usa el producto, ni cuántas, ni resultados. Sí se dice que este tipo de capacidades
+// ya funcionan en diferentes instituciones (respuesta de David, 14-dic-2026).
 const A = 'class="underline underline-offset-2"';
 const PP = "Por proyecto";
 
@@ -124,7 +125,7 @@ export const pagina: Pagina = {
       kicker: "Preguntas",
       titulo: "Estas preguntas ayudan a decidir si merahki Rembrandt le sirve a tu institución",
       items: [
-        { q: "¿Ya funciona en otra institución?", a: "Hoy puedes ver el demo, que muestra el recorrido completo con datos de ejemplo. Cada implementación se define por fases y queda escrita en la propuesta." },
+        { q: "¿Ya funciona en otra institución?", a: "Sí, este tipo de capacidades ya funcionan en diferentes instituciones. merahki Rembrandt es el producto nuevo que las reúne. Puedes ver el demo con datos de ejemplo, y cada implementación se define por fases y queda escrita en la propuesta." },
         { q: "¿De dónde saca el agente las respuestas?", a: "Del catálogo, los precios, las fechas y el reglamento que entrega tu institución. Cuando el dato no está ahí, lo dice y le pasa la conversación a una persona." },
         { q: "¿Reemplaza a los asesores de admisiones?", a: "No. Responde las preguntas que se repiten y le entrega al asesor el contacto con el resumen. El asesor llama, acompaña y cierra la inscripción." },
         { q: "¿Es el mismo asistente del LMS merahki.ai?", a: "No. merahki Rembrandt atiende a quien todavía no se ha inscrito. El asistente del LMS responde a los participantes con el contenido del curso." },

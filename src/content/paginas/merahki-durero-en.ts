@@ -123,7 +123,7 @@ export const pagina: Pagina = {
       kicker: "Questions",
       titulo: "These questions help you decide whether merahki Durero fits your institution",
       items: [
-        { q: "Does it already work at another institution?", a: "Today you can see the demo, which shows the full path with sample data. Each implementation is defined in phases and written into the proposal." },
+        { q: "Does it already work at another institution?", a: "Yes, capabilities like these already work at different institutions. merahki Durero is the new product that brings them together. You can see the demo with sample data, and each implementation is defined in phases and written into the proposal." },
         { q: "Who receives the money from the sales?", a: "Your institution. The payment goes into its account through the gateway it chooses, and merahki.ai does not receive it or hold it." },
         { q: "How is it different from course sales in the merahki.ai LMS?", a: "The LMS charges per course, per bundle or by subscription inside the campus. merahki Durero is a store with your domain, paths, sales to companies and finance reports." },
         { q: "Do we have to change our LMS?", a: "No. The person is enrolled in Moodle, Brightspace, Canvas or the merahki.ai LMS. The integration is defined in the project." },

@@ -123,7 +123,7 @@ export const pagina: Pagina = {
       kicker: "Preguntas",
       titulo: "Estas preguntas ayudan a decidir si merahki Durero le sirve a tu institución",
       items: [
-        { q: "¿Ya funciona en otra institución?", a: "Hoy puedes ver el demo, que muestra el recorrido completo con datos de ejemplo. Cada implementación se define por fases y queda escrita en la propuesta." },
+        { q: "¿Ya funciona en otra institución?", a: "Sí, este tipo de capacidades ya funcionan en diferentes instituciones. merahki Durero es el producto nuevo que las reúne. Puedes ver el demo con datos de ejemplo, y cada implementación se define por fases y queda escrita en la propuesta." },
         { q: "¿Quién recibe el dinero de las ventas?", a: "Tu institución. El pago entra a su cuenta por la pasarela que ella escoja, y merahki.ai no lo recibe ni lo retiene." },
         { q: "¿En qué se diferencia de la venta de cursos del LMS merahki.ai?", a: "El LMS cobra por curso, por paquete o por suscripción dentro del campus. merahki Durero es una tienda con tu dominio, rutas, venta a empresas y reportes para tesorería." },
         { q: "¿Tenemos que cambiar de LMS?", a: "No. La persona queda inscrita en Moodle, Brightspace, Canvas o el LMS merahki.ai. La integración se define en el proyecto." },

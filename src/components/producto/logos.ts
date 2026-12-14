@@ -75,6 +75,12 @@ export const ORGS: Org[] = [
   { clave: "teams", nombre: "Microsoft Teams", src: null, r: 4, patron: /\bTeams\b/ },
   { clave: "webex", nombre: "Webex", src: null, r: 4, patron: /Webex/ },
   { clave: "blackboard", nombre: "Blackboard", src: null, r: 4, patron: /Blackboard/ },
+  // Estas cuatro van solo con el nombre (14-dic-2026): HubSpot, Meta e Instructure (Canvas) exigen permiso para mostrar su logo,
+  // y WhatsApp pide aceptar sus términos y no deja cambiarle los colores.
+  { clave: "whatsapp", nombre: "WhatsApp", src: null, r: 4, patron: /\bWhatsApp\b/ },
+  { clave: "meta", nombre: "Meta", src: null, r: 4, patron: /API oficial de Meta|Meta's official API/ },
+  { clave: "hubspot", nombre: "HubSpot", src: null, r: 4, patron: /\bHubSpot\b/ },
+  { clave: "canvas", nombre: "Canvas", src: null, r: 4, patron: /Brightspace, Canvas/ },
   { clave: "esco", nombre: "ESCO", src: null, r: 3, patron: /\bESCO\b/ },
   { clave: "onet", nombre: "O*NET", src: null, r: 3, patron: /O\*NET/ },
   { clave: "unesco", nombre: "UNESCO", src: null, r: 3, patron: /UNESCO/ },

@@ -98,8 +98,8 @@ export const pagina: Pagina = {
       kicker: "Questions",
       titulo: "These questions help you decide where to start",
       items: [
-        { q: "Do the three products already work at another institution?", a: "Today you can see the demos, which show the full path with sample data. Each implementation is defined in phases and written into the proposal." },
-        { q: "Can we start with just one product?", a: "Yes. Each product solves one step of the path, and the others are added in later phases." },
+        { q: "Do the three products already work at another institution?", a: "Yes, capabilities like these already work at different institutions. The three products are new and bring them together. You can see the demos with sample data, and each implementation is defined in phases and written into the proposal." },
+        { q: "Can we start with just one product?", a: "Yes, the institution chooses what it needs. Each product solves one step of the path, and the others can be added in later phases." },
         { q: "Do we have to change our LMS or our CRM?", a: "No. The products connect with the systems your institution already has. Each integration is reviewed with you and goes in the proposal." },
         { q: "What does POK do in the ecosystem?", a: "It issues the verifiable credential when the person passes. merahki.ai is POK's global services desk." },
         { q: "Who provides the program content?", a: "Your institution. It provides the material and its experts validate it. merahki.ai does the instructional design and the production." },

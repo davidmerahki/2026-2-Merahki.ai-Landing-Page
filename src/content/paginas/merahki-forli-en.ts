@@ -117,7 +117,7 @@ export const pagina: Pagina = {
       kicker: "Questions",
       titulo: "These questions help you decide whether merahki Forlí fits your institution",
       items: [
-        { q: "Does it already work at another institution?", a: "Today you can see the demo, which shows the full path with sample data. Each implementation is defined in phases and written into the proposal." },
+        { q: "Does it already work at another institution?", a: "Yes, capabilities like these already work at different institutions. merahki Forlí is the new product that brings them together. You can see the demo with sample data, and each implementation is defined in phases and written into the proposal." },
         { q: "How is it different from tracking in the merahki.ai LMS?", a: "The LMS shows progress and flags who is falling behind. merahki Forlí explains the reason, brings the full history together in a CRM and drafts the message." },
         { q: "Are the messages sent automatically?", a: "No. merahki Forlí drafts the message and a person on the team approves it before it is sent." },
         { q: "Who does the tracking, our team or merahki.ai?", a: "Your team of tutors does it, or merahki.ai as part of running the program. The proposal says who takes care of each thing." },

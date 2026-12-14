@@ -117,7 +117,7 @@ export const pagina: Pagina = {
       kicker: "Preguntas",
       titulo: "Estas preguntas ayudan a decidir si merahki Forlí le sirve a tu institución",
       items: [
-        { q: "¿Ya funciona en otra institución?", a: "Hoy puedes ver el demo, que muestra el recorrido completo con datos de ejemplo. Cada implementación se define por fases y queda escrita en la propuesta." },
+        { q: "¿Ya funciona en otra institución?", a: "Sí, este tipo de capacidades ya funcionan en diferentes instituciones. merahki Forlí es el producto nuevo que las reúne. Puedes ver el demo con datos de ejemplo, y cada implementación se define por fases y queda escrita en la propuesta." },
         { q: "¿En qué se diferencia del seguimiento del LMS merahki.ai?", a: "El LMS muestra el avance y señala quién se atrasa. merahki Forlí explica la razón, reúne la historia completa en un CRM y prepara el mensaje." },
         { q: "¿Los mensajes salen solos?", a: "No. merahki Forlí prepara el mensaje y una persona del equipo lo aprueba antes de enviarlo." },
         { q: "¿Quién hace el seguimiento, nuestro equipo o merahki.ai?", a: "Lo hace tu equipo de tutores, o merahki.ai como parte de la operación del programa. La propuesta dice quién se encarga de cada cosa." },

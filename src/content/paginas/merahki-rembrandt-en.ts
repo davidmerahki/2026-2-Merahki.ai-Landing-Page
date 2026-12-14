@@ -2,7 +2,8 @@ import type { Pagina } from "./types";
 
 // merahki Rembrandt (Dec 14, 2026), the agent for people interested in the academic offering. Twin of merahki-rembrandt-es.ts:
 // same structure, same facts and the same «Per project» labels.
-// No client names, numbers or results: the page never says another institution already uses it.
+// No client names, numbers or results: the page never says another institution already uses the product. It does say that
+// capabilities like these already work at different institutions (David's answer, 14-Dec-2026).
 const A = 'class="underline underline-offset-2"';
 const PP = "Per project";
 
@@ -123,7 +124,7 @@ export const pagina: Pagina = {
       kicker: "Questions",
       titulo: "These questions help you decide whether merahki Rembrandt fits your institution",
       items: [
-        { q: "Does it already work at another institution?", a: "Today you can see the demo, which shows the full path with sample data. Each implementation is defined in phases and written into the proposal." },
+        { q: "Does it already work at another institution?", a: "Yes, capabilities like these already work at different institutions. merahki Rembrandt is the new product that brings them together. You can see the demo with sample data, and each implementation is defined in phases and written into the proposal." },
         { q: "Where does the agent get its answers?", a: "From the catalog, prices, dates and academic rules your institution provides. When the fact is not there, it says so and hands the conversation to a person." },
         { q: "Does it replace admissions advisors?", a: "No. It answers the questions that repeat and gives the advisor the contact with the summary. The advisor calls, guides the person and closes the enrollment." },
         { q: "Is it the same assistant as in the merahki.ai LMS?", a: "No. merahki Rembrandt serves people who have not enrolled yet. The LMS assistant answers participants with the course content." },

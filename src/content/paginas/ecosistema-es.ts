@@ -98,8 +98,8 @@ export const pagina: Pagina = {
       kicker: "Preguntas",
       titulo: "Estas preguntas ayudan a decidir por dónde empezar",
       items: [
-        { q: "¿Los tres productos ya funcionan en otra institución?", a: "Hoy puedes ver los demos, que muestran el recorrido completo con datos de ejemplo. Cada implementación se define por fases y queda escrita en la propuesta." },
-        { q: "¿Podemos empezar por un solo producto?", a: "Sí. Cada producto resuelve un paso del recorrido y los demás se suman en otras fases." },
+        { q: "¿Los tres productos ya funcionan en otra institución?", a: "Sí, este tipo de capacidades ya funcionan en diferentes instituciones. Los tres productos son nuevos y las reúnen. Puedes ver los demos con datos de ejemplo, y cada implementación se define por fases y queda escrita en la propuesta." },
+        { q: "¿Podemos empezar por un solo producto?", a: "Sí, la institución escoge lo que necesita. Cada producto resuelve un paso del recorrido y los demás se pueden sumar en otras fases." },
         { q: "¿Tenemos que cambiar nuestro LMS o nuestro CRM?", a: "No. Los productos se conectan con los sistemas que tu institución ya tiene. Cada integración se revisa contigo y queda en la propuesta." },
         { q: "¿Qué hace POK en el ecosistema?", a: "Emite la credencial verificable cuando la persona aprueba. merahki.ai es la mesa global de servicios de POK." },
         { q: "¿Quién pone el contenido de los programas?", a: "Tu institución. Entrega el material y sus expertos lo validan. merahki.ai hace el diseño instruccional y la producción." },
