@@ -177,7 +177,7 @@ const TARJETAS: Record<string, { cliente: string; contexto: string; texto: strin
     {
       "cliente": "Agencia Atenea",
       "contexto": "Government · 2023",
-      "texto": "30 videos, about 600 banners, 10 how-to guides and 10 infographics for 11 courses of Todos a la U, its scholarship program in Bogotá.",
+      "texto": "About 200 videos for 11 programs in three weeks of production, plus LMS operation, dashboards and student follow-up on WhatsApp.",
       "href": "/case-studies/agencia-atenea-todos-a-la-u",
       "enlace": "See the full case"
     }
