@@ -1,0 +1,28 @@
+/* Sección del ecosistema de productos en el home de universidades (14-dic-2026). Se edita a mano: no la genera integrar_sitio.py.
+   Usa las variables de color de .mhu (home-universidades.css). */
+.mhu .band.eco { background: radial-gradient(ellipse at 88% 0%, #2E1678 0%, transparent 55%), var(--bg); }
+.mhu .ecops { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+.mhu .ecop { display: flex; flex-direction: column; overflow: hidden; background: var(--card); border: 1px solid var(--line2); border-radius: var(--r); }
+.mhu .ecop img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); background: #F7F5EF; }
+.mhu .ecop-t { display: flex; flex: 1; flex-direction: column; padding: 22px 22px 14px; }
+.mhu .ecop-q { font-size: 13px; line-height: 1.4; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--lilac); }
+.mhu .ecop h3 { margin-top: 8px; font-size: 23px; line-height: 1.2; font-weight: 700; color: var(--ink); }
+.mhu .ecop-x { margin-top: 8px; flex: 1; font-size: 16px; line-height: 1.55; color: var(--body); }
+.mhu .ecop-a { margin-top: 10px; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--lilac); text-decoration: none; }
+.mhu .ecop-a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.mhu .eco-pie { margin-top: 14px; font-size: 14px; color: var(--mute); }
+.mhu .ecor-h { margin-top: 48px; font-size: 20px; line-height: 1.3; font-weight: 700; color: var(--ink); }
+.mhu .ecor { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line2); }
+.mhu .ecor li { display: grid; grid-template-columns: 34px 96px 1fr; align-items: baseline; gap: 4px 10px; padding: 12px 0; border-bottom: 1px solid var(--line2); }
+.mhu .ecor b { font-size: 15px; font-weight: 800; color: var(--lilac); }
+.mhu .ecor-t { font-size: 16px; font-weight: 700; color: var(--ink); }
+.mhu .ecor-p { font-size: 14px; line-height: 1.45; color: var(--body); }
+.mhu .ecor-p .pok-logo { height: 22px; width: auto; display: block; color: var(--ink); }
+.mhu .eco-cta { margin-top: 32px; }
+@media (min-width: 760px) { .mhu .ecops { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 760px) and (max-width: 1023px) { .mhu .ecop-t { padding: 18px 18px 10px; } .mhu .ecop h3 { font-size: 20px; } }
+@media (min-width: 1024px) {
+  .mhu .ecor { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 20px; }
+  .mhu .ecor li { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 16px 0 0; border-bottom: 0; }
+}
+@media (max-width: 620px) { .mhu .eco-cta .btn { display: flex; width: 100%; } }

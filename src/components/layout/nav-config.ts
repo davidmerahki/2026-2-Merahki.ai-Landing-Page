@@ -3,8 +3,9 @@
 // cortaba opciones y obligaba a desplazarse dentro del menú.
 // Pautas: grupos con título y paneles anchos de varias columnas (Nielsen Norman Group, mega menús),
 // todo visible sin desplazamiento interno, descripciones de una línea y menos opciones arriba.
+// «Productos» (14-dic-2026): el ecosistema, merahki Rembrandt, merahki Durero, merahki Forlí y el LMS, que estaba en «Qué hacemos».
 import {
-  Award, BadgeCheck, BookOpen, Briefcase, Building2, CalendarDays, Compass, FileText, GraduationCap, Handshake, Layers, LayoutGrid, Mail, MonitorPlay, Presentation, Sparkles, Stethoscope, Trophy, UserRound, Users,
+  Award, BadgeCheck, BookOpen, Briefcase, Building2, CalendarDays, Compass, FileText, GraduationCap, Handshake, Layers, LayoutGrid, Mail, MessagesSquare, MonitorPlay, Presentation, ShoppingBag, Sparkles, Stethoscope, Trophy, UserCheck, UserRound, Users, Workflow,
   type LucideIcon,
 } from "lucide-react";
 
@@ -37,16 +38,28 @@ export const NAV: Record<Lang, NavMenu[]> = {
       featured: { kicker: "Cómo trabajamos", title: "El merahki model en 7 fases", text: "De la planeación al informe de resultados, con el entregable de cada fase.", href: "/es/merahki-model", cta: "Ver las 7 fases" },
     },
     {
+      id: "productos", label: "Productos", width: 760,
+      columns: [
+        { title: "Para instituciones educativas", links: [
+          { label: "Ecosistema de productos", desc: "El recorrido del estudiante en seis pasos", href: "/es/ecosistema", icon: Workflow },
+          { label: "merahki Rembrandt", desc: "Agente de IA que responde a cada interesado", href: "/es/merahki-rembrandt", icon: MessagesSquare },
+          { label: "merahki Durero", desc: "E-commerce de tu oferta académica", href: "/es/merahki-durero", icon: ShoppingBag },
+          { label: "merahki Forlí", desc: "Seguimiento de cada estudiante", href: "/es/merahki-forli", icon: UserCheck },
+          { label: "LMS merahki.ai", desc: "La plataforma donde aprenden tus participantes", href: "/es/lms", icon: Layers },
+        ] },
+      ],
+      featured: { kicker: "Los demos", title: "Los tres demos se recorren en una reunión de 30 minutos", text: "Muestran el camino de una estudiante con datos de ejemplo, de la pregunta a la credencial.", href: MEETING, cta: "Agendar reunión" },
+    },
+    {
       id: "que-hacemos", label: "Qué hacemos", width: 1020,
       columns: [
         { title: "Cómo trabajamos", links: [
           { label: "merahki model", desc: "Siete fases y los cuatro niveles de Kirkpatrick", href: "/es/merahki-model", icon: Compass },
           { label: "merahki learn", desc: "Diseño y producción con IA y revisión humana", href: "/es/merahki-learn", icon: Sparkles },
         ] },
-        { title: "Servicios y plataforma", links: [
+        { title: "Servicios", links: [
           { label: "Virtualización de cursos", desc: "Del curso presencial a un programa que se mide", href: "/es/virtualizacion-de-cursos", icon: MonitorPlay },
           { label: "Catálogo de experiencias", desc: "Copiloto de IA, simuladores, 360° y más", href: "/es/tipos-de-contenido-interactivo", icon: LayoutGrid },
-          { label: "LMS merahki.ai", desc: "La plataforma donde aprenden tus participantes", href: "/es/lms", icon: Layers },
         ] },
       ],
       featured: { kicker: "Pruébalo", title: "Experiencias de aprendizaje con demo", text: "Copiloto estudiantil, simuladores, realidad aumentada y diagnóstico de entrada.", href: "/es/tipos-de-contenido-interactivo", cta: "Abrir el catálogo" },
@@ -99,16 +112,28 @@ export const NAV: Record<Lang, NavMenu[]> = {
       featured: { kicker: "How we work", title: "The merahki model in 7 phases", text: "From planning to the results report, with the deliverable of each phase.", href: "/merahki-model", cta: "See the 7 phases" },
     },
     {
+      id: "productos", label: "Products", width: 760,
+      columns: [
+        { title: "For educational institutions", links: [
+          { label: "Product ecosystem", desc: "The student's path in six steps", href: "/ecosystem", icon: Workflow },
+          { label: "merahki Rembrandt", desc: "AI agent that answers interested people", href: "/merahki-rembrandt", icon: MessagesSquare },
+          { label: "merahki Durero", desc: "E-commerce for your academic offering", href: "/merahki-durero", icon: ShoppingBag },
+          { label: "merahki Forlí", desc: "Tracking for every student", href: "/merahki-forli", icon: UserCheck },
+          { label: "merahki.ai LMS", desc: "The platform where your participants learn", href: "/lms", icon: Layers },
+        ] },
+      ],
+      featured: { kicker: "The demos", title: "You can see the three demos in a 30-minute meeting", text: "They show one student's path with sample data, from the question to the credential.", href: MEETING, cta: "Book a meeting" },
+    },
+    {
       id: "que-hacemos", label: "What we do", width: 1020,
       columns: [
         { title: "How we work", links: [
           { label: "merahki model", desc: "Seven phases and the four Kirkpatrick levels", href: "/merahki-model", icon: Compass },
           { label: "merahki learn", desc: "Design and production with AI and human review", href: "/merahki-learn", icon: Sparkles },
         ] },
-        { title: "Services and platform", links: [
+        { title: "Services", links: [
           { label: "Course virtualization", desc: "From face-to-face course to measurable program", href: "/course-virtualization", icon: MonitorPlay },
           { label: "Experiences catalog", desc: "AI copilot, simulations, 360° and more", href: "/interactive-content-types", icon: LayoutGrid },
-          { label: "merahki.ai LMS", desc: "The platform where your participants learn", href: "/lms", icon: Layers },
         ] },
       ],
       featured: { kicker: "Try it", title: "Learning experiences with live demos", text: "Student copilot, simulations, augmented reality and entry diagnostics.", href: "/interactive-content-types", cta: "Open the catalog" },

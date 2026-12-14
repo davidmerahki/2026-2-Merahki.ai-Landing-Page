@@ -195,8 +195,8 @@ export default function Navbar() {
   const pick = (a: Aud) => { setAud(a); try { localStorage.setItem(AUD_KEY, a); } catch {} };
   const menus = menusPara(NAV[isEs ? "es" : "en"], aud, isEs);
   const t = isEs
-    ? { main: "Menú principal", open: "Abrir menú", close: "Cerrar menú", cta: "Agendar reunión de 30 minutos", quote: "Solicitar cotización a la medida", quoteHref: `${AUD_HOME.es[aud]}#cotizacion`, home: "merahki.ai, inicio", need: "¿Tienes un proyecto en mente?" }
-    : { main: "Main menu", open: "Open menu", close: "Close menu", cta: "Book a 30-minute meeting", quote: "Request a custom quote", quoteHref: `${AUD_HOME.en[aud]}#cotizacion`, home: "merahki.ai home", need: "Have a project in mind?" };
+    ? { main: "Menú principal", open: "Abrir menú", close: "Cerrar menú", cta: "Agendar reunión de 30 minutos", ctaCorto: "Agendar reunión", quote: "Solicitar cotización a la medida", quoteHref: `${AUD_HOME.es[aud]}#cotizacion`, home: "merahki.ai, inicio", need: "¿Tienes un proyecto en mente?" }
+    : { main: "Main menu", open: "Open menu", close: "Close menu", cta: "Book a 30-minute meeting", ctaCorto: "Book a meeting", quote: "Request a custom quote", quoteHref: `${AUD_HOME.en[aud]}#cotizacion`, home: "merahki.ai home", need: "Have a project in mind?" };
 
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
@@ -291,7 +291,7 @@ export default function Navbar() {
                   onMouseEnter={() => openSoon(m.id)}
                   onClick={() => { clear(); setOpen(isOpen ? null : m.id); }}
                   onKeyDown={(e) => { if (e.key === "ArrowDown") { e.preventDefault(); setOpen(m.id); focusFirst(); } }}
-                  className={`flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#C084FC]/60 ${isOpen ? "bg-white/[0.08] text-white" : menuActive(m) ? "text-white" : "text-white/70 hover:text-white"}`}
+                  className={`flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-sm xl:px-3.5 font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#C084FC]/60 ${isOpen ? "bg-white/[0.08] text-white" : menuActive(m) ? "text-white" : "text-white/70 hover:text-white"}`}
                 >
                   {m.label}
                   <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} aria-hidden />
@@ -306,9 +306,10 @@ export default function Navbar() {
             href={meetingHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-accent-purple px-5 py-2 text-sm font-semibold text-white transition-all hover:bg-accent-purple/85"
+            className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-accent-purple px-5 py-2 text-sm font-semibold text-white transition-all hover:bg-accent-purple/85"
           >
-            {t.cta} <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+            {/* De 1024 a 1279 px caben los cinco menús con el texto corto (14-dic-2026). */}
+            <span className="xl:hidden">{t.ctaCorto}</span><span className="hidden xl:inline">{t.cta}</span> <ArrowRight className="h-3.5 w-3.5" aria-hidden />
           </Link>
         </div>
 

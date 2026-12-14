@@ -99,7 +99,7 @@ export const pagina: Pagina = {
       items: [
         { etiqueta: PP, titulo: "Asistente del participante", texto: "Responde solo con el contenido validado del curso. Cuando el tema lo pide, remite a la línea de atención que defina tu organización." },
         { etiqueta: "Para quien crea el curso", titulo: "merahki learn", texto: `<a ${A} href="/es/merahki-learn">merahki learn</a> diseña y produce cada curso con el material de tu organización. Una persona aprueba cada paso.` },
-        { etiqueta: "Para el seguimiento", titulo: "Agente de seguimiento", texto: "Lee el avance en cada corte y señala quién se está quedando atrás. Una persona de nuestro equipo decide qué hacer con cada alerta." },
+        { etiqueta: "Para el seguimiento", titulo: "Agente de seguimiento", texto: `Lee el avance en cada corte y señala quién se está quedando atrás. Una persona de nuestro equipo decide qué hacer con cada alerta. <a ${A} href="/es/merahki-forli">Ver merahki Forlí</a>.` },
       ],
     },
     {
@@ -110,7 +110,7 @@ export const pagina: Pagina = {
       columnas: 4,
       items: [
         { titulo: "POK Skills Intelligence", texto: `POK emite cada credencial y las convierte en datos de habilidades de tu equipo. <a ${A} href="/es/certification">Ver credenciales con POK</a>.` },
-        { etiqueta: PP, titulo: "Venta de cursos", texto: "Si tu programa se vende, el campus cobra por curso, por paquete o por suscripción." },
+        { etiqueta: PP, titulo: "Venta de cursos", texto: `Si tu programa se vende, el campus cobra por curso, por paquete o por suscripción. Para una tienda con tu dominio y venta a empresas, <a ${A} href="/es/merahki-durero">ver merahki Durero</a>.` },
         { etiqueta: PP, titulo: "Integraciones", texto: "API y webhooks, Zapier y Make, inicio de sesión único con SAML u OpenID, y paquetes SCORM y xAPI." },
         { etiqueta: PP, titulo: "Datos para tu análisis", texto: "Llevas los datos del LMS a tu CRM, a tu sistema de recursos humanos o a tu herramienta de análisis." },
       ],

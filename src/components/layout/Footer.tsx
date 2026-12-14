@@ -54,7 +54,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-white/10 bg-black/60 mt-24">
       <div className="max-w-7xl mx-auto px-6 py-16">
-        <div className="grid grid-cols-2 md:grid-cols-6 gap-10">
+        <div className="grid grid-cols-2 gap-10 md:grid-cols-4 lg:grid-cols-7 lg:gap-8">
           <div className="col-span-2 space-y-4">
             <Link href={t.home} className="inline-block">
               <span className="text-white font-bold text-lg tracking-tight">
