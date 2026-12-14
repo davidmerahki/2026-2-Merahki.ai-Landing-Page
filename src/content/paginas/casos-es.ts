@@ -178,7 +178,7 @@ const TARJETAS: Record<string, { cliente: string; contexto: string; texto: strin
     {
       "cliente": "Agencia Atenea",
       "contexto": "Gobierno · 2023",
-      "texto": "Cerca de 200 videos para 11 programas en tres semanas de producción, con operación del LMS, tableros y seguimiento de estudiantes por WhatsApp.",
+      "texto": "1.600 minutos de video para 11 programas en tres semanas de producción, con operación del LMS, tableros y seguimiento de estudiantes por WhatsApp.",
       "href": "/es/case-studies/agencia-atenea-todos-a-la-u",
       "enlace": "Ver el caso completo"
     }

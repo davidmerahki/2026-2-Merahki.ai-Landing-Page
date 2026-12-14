@@ -17,11 +17,11 @@ export const caso: CasoSpec = {
   servicioPrincipal: "virtualizacion",
   es: {
     seo: {
-      title: "Caso Agencia Atenea: cerca de 200 videos para 11 programas de Todos a la U | merahki.ai",
+      title: "Caso Agencia Atenea: 1.600 minutos de video para 11 programas de Todos a la U | merahki.ai",
       description:
-        "merahki.ai produjo cerca de 200 videos para 11 programas de Todos a la U en tres semanas de producción, y operó el LMS, los tableros y el seguimiento por WhatsApp.",
+        "merahki.ai produjo 1.600 minutos de video para 11 programas de Todos a la U en tres semanas de producción, y operó el LMS, los tableros y el seguimiento por WhatsApp.",
     },
-    titulo: "merahki.ai produjo cerca de 200 videos para 11 programas de Todos a la U en tres semanas de producción",
+    titulo: "merahki.ai produjo 1.600 minutos de video para 11 programas de Todos a la U en tres semanas de producción",
     subtitulo:
       "merahki.ai actualizó en simultáneo 11 programas de distintas facultades. También operó la plataforma LMS, los tableros de seguimiento y los mensajes automáticos de WhatsApp para los estudiantes.",
     puntos: [
@@ -60,7 +60,7 @@ export const caso: CasoSpec = {
             "Trabajamos al mismo tiempo con cada facultad y sus facilitadores, a partir del syllabus de cada programa. Un solo manual de estilo gráfico les dio la misma imagen.",
         },
         {
-          titulo: "Cerca de 200 videos de contenido",
+          titulo: "1.600 minutos de video",
           texto:
             "Grabamos con set, iluminación y teleprompter, y editamos los videos con la marca de Todos a la U. La producción tomó tres semanas.",
         },
@@ -88,7 +88,7 @@ export const caso: CasoSpec = {
           servicio: "virtualizacion",
           titulo: "11 programas con video y recursos gráficos",
           texto:
-            "Grabación y edición de cerca de 200 videos, manual de estilo gráfico, infografías, instructivos, banners y montaje en el aula virtual.",
+            "Grabación y edición de 1.600 minutos de video, manual de estilo gráfico, infografías, instructivos, banners y montaje en el aula virtual.",
         },
         {
           servicio: "lifelong-learning",
@@ -105,11 +105,11 @@ export const caso: CasoSpec = {
       ],
     },
     resultados: {
-      titulo: "merahki.ai entregó cerca de 200 videos y actualizó 11 programas en simultáneo",
+      titulo: "merahki.ai entregó 1.600 minutos de video y actualizó 11 programas en simultáneo",
       items: [
         {
-          valor: "~200",
-          etiqueta: "videos de contenido para los 11 programas",
+          valor: "1.600",
+          etiqueta: "minutos de video para los 11 programas",
           fuente: "Dirección de merahki.ai, diciembre de 2026",
         },
         {
@@ -152,15 +152,15 @@ export const caso: CasoSpec = {
       },
     ],
     resumen:
-      "Cerca de 200 videos para 11 programas en tres semanas de producción, con operación del LMS, tableros y seguimiento de estudiantes por WhatsApp.",
+      "1.600 minutos de video para 11 programas en tres semanas de producción, con operación del LMS, tableros y seguimiento de estudiantes por WhatsApp.",
   },
   en: {
     seo: {
-      title: "Agencia Atenea case: about 200 videos for 11 Todos a la U programs | merahki.ai",
+      title: "Agencia Atenea case: 1,600 minutes of video for 11 Todos a la U programs | merahki.ai",
       description:
-        "merahki.ai produced about 200 videos for 11 Todos a la U programs in three weeks of production, and ran the LMS, the dashboards and the WhatsApp follow-up.",
+        "merahki.ai produced 1,600 minutes of video for 11 Todos a la U programs in three weeks of production, and ran the LMS, the dashboards and the WhatsApp follow-up.",
     },
-    titulo: "merahki.ai produced about 200 videos for 11 Todos a la U programs in three weeks of production",
+    titulo: "merahki.ai produced 1,600 minutes of video for 11 Todos a la U programs in three weeks of production",
     subtitulo:
       "merahki.ai updated 11 programs from different schools at the same time. It also ran the LMS, the tracking dashboards and the automated WhatsApp messages for students.",
     puntos: [
@@ -199,7 +199,7 @@ export const caso: CasoSpec = {
             "We worked with every school and its facilitators in parallel, based on each program's syllabus. A single graphic style guide gave all of them the same look.",
         },
         {
-          titulo: "About 200 content videos",
+          titulo: "1,600 minutes of video",
           texto:
             "We recorded with a full set, lighting and teleprompter, and edited the videos with the Todos a la U branding. Production took three weeks.",
         },
@@ -227,7 +227,7 @@ export const caso: CasoSpec = {
           servicio: "virtualizacion",
           titulo: "11 programs with video and graphics",
           texto:
-            "Recording and editing of about 200 videos, graphic style guide, infographics, how-to guides, banners and setup on the virtual classroom.",
+            "Recording and editing of 1,600 minutes of video, graphic style guide, infographics, how-to guides, banners and setup on the virtual classroom.",
         },
         {
           servicio: "lifelong-learning",
@@ -244,11 +244,11 @@ export const caso: CasoSpec = {
       ],
     },
     resultados: {
-      titulo: "merahki.ai delivered about 200 videos and updated 11 programs at the same time",
+      titulo: "merahki.ai delivered 1,600 minutes of video and updated 11 programs at the same time",
       items: [
         {
-          valor: "~200",
-          etiqueta: "content videos for the 11 programs",
+          valor: "1,600",
+          etiqueta: "minutes of video for the 11 programs",
           fuente: "merahki.ai management, December 2026",
         },
         {
@@ -291,6 +291,6 @@ export const caso: CasoSpec = {
       },
     ],
     resumen:
-      "About 200 videos for 11 programs in three weeks of production, plus LMS operation, dashboards and student follow-up on WhatsApp.",
+      "1,600 minutes of video for 11 programs in three weeks of production, plus LMS operation, dashboards and student follow-up on WhatsApp.",
   },
 };
