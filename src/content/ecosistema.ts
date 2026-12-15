@@ -16,7 +16,7 @@ export const MEETING = "https://meetings.hubspot.com/david5040?uuid=26d4db2a-ff5
  */
 export const DEMO_URL: Record<Producto, string | null> = {
   tiziano: "https://merahki-tiziano.vercel.app",
-  durero: null,
+  durero: "https://merahki-durero.vercel.app",
   forli: "https://merahki-forli.vercel.app",
 };
 
