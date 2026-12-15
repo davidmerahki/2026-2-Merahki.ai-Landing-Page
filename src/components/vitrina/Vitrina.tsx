@@ -560,7 +560,7 @@ export default function Vitrina({ p: original, v: base }: { p: Pagina; v: V }) {
       </nav>
 
       <section className="vt-portada" aria-labelledby="vt-h1">
-        <div className="vt-portada-medio" style={{ "--enfoque": v.portada.enfoque ?? "50% 50%" } as CSSProperties}>
+        <div className={v.portada.corrimiento ? "vt-portada-medio vt-corrida" : "vt-portada-medio"} style={{ "--enfoque": v.portada.enfoque ?? "50% 50%", ...(v.portada.corrimiento ? { "--corrimiento": v.portada.corrimiento } : {}) } as CSSProperties}>
           <picture>
             <source media="(max-width: 767px)" srcSet={v.portada.fotoMovil} />
             {/* eslint-disable-next-line @next/next/no-img-element */}

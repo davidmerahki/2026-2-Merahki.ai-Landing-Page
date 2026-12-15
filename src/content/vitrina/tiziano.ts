@@ -4,7 +4,7 @@ import { DEMO, FOTO, VIDEO } from "./util";
 // merahki Tiziano en modo oscuro (14-dic-2026). Los textos aprobados siguen en src/content/paginas/merahki-tiziano-*.ts.
 // Cifras del mosaico: solo las del alcance (3.000 conversaciones al mes, 150 programas, tres meses).
 
-const PORTADA = { video: VIDEO("tiz"), foto: FOTO("tiz-hero").src, fotoMovil: FOTO("tiz-hero").movil, enfoque: "60% 45%" };
+const PORTADA = { video: VIDEO("tiz-espejo"), foto: FOTO("tiz-hero-espejo").src, fotoMovil: FOTO("tiz-hero-espejo").movil, enfoque: "70% 40%", corrimiento: "25%" };
 
 export const vitrina: Record<"es" | "en", Vitrina> = {
   es: {

@@ -136,6 +136,8 @@
   .vt-portada-medio::after { inset: 0; height: auto; background: linear-gradient(to top, rgba(0, 0, 0, .95) 0%, rgba(0, 0, 0, .78) 36%, rgba(0, 0, 0, .3) 60%, rgba(0, 0, 0, 0) 76%), linear-gradient(to right, rgba(0, 0, 0, .7) 0%, rgba(0, 0, 0, .25) 50%, rgba(0, 0, 0, 0) 70%); }
   .vt-portada-txt { margin-top: 0; padding-bottom: 72px; }
   .vt-pausa { right: 40px; bottom: 40px; }
+  /* Video corrido a la derecha (Tiziano): el título no tapa a la persona y el borde izquierdo del video se funde con el negro. */
+  .vt-corrida .vt-poster, .vt-corrida .vt-video { transform: translateX(var(--corrimiento)); -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 24%); mask-image: linear-gradient(to right, transparent 0%, #000 24%); }
 }
 
 /* ── Secciones ───────────────────────────────────────────────────────────────────────────────────────── */

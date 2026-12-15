@@ -60,7 +60,8 @@ export interface Vitrina {
   /** Nombre en la subnavegación fija: «merahki Tiziano», «Ecosistema merahki.ai». */
   nombre: string;
   producto?: Producto;
-  portada: { video: string; foto: string; fotoMovil: string; alt: string; enfoque?: string };
+  /** corrimiento: cuánto se corre el video a la derecha en computador (≥ 1024 px) para que el título no tape a la persona. */
+  portada: { video: string; foto: string; fotoMovil: string; alt: string; enfoque?: string; corrimiento?: string };
   subnav: { href: string; texto: string }[];
   /** Frases de las entradas (portada y secciones) que van en blanco sobre el gris, como pide la escala de los tokens. Solo marca: el texto no cambia. */
   resaltar?: string[];
