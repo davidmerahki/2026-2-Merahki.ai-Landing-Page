@@ -120,10 +120,16 @@ export default function Movimiento() {
         if (video.paused) { pausadoPorPersona = false; jugar(); }
         else { pausadoPorPersona = true; video.pause(); }
       }, { signal });
+      let enPantalla = false;
       const o = observar(([e]) => {
+        enPantalla = e.isIntersecting;
         if (e.isIntersecting && !pausadoPorPersona) jugar();
         else if (!e.isIntersecting && !video.paused) video.pause();
       }, { threshold: 0.25 });
+      // Si el primer play() se rechaza (video sin datos todavía o pestaña en segundo plano), se reintenta una vez que puede correr.
+      const reintentar = () => { if (enPantalla && !pausadoPorPersona && video.paused && !document.hidden) jugar(); };
+      video.addEventListener("canplay", reintentar, { signal });
+      document.addEventListener("visibilitychange", reintentar, { signal });
       o.observe(video);
       marcar();
     }

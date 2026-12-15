@@ -24,11 +24,12 @@
   overflow-x: clip;
 }
 .vt [hidden] { display: none !important; }
-.vt h1, .vt h2, .vt h3 { margin: 0; text-wrap: balance; }
-.vt p { margin: 0; text-wrap: pretty; }
-.vt ul, .vt ol, .vt dl, .vt dd { margin: 0; padding: 0; list-style: none; }
-.vt figure { margin: 0; }
-.vt img { display: block; max-width: 100%; }
+/* Reinicios con :where() para que no le ganen a los márgenes de cada pieza (.vt-lead, .vt-sub…). */
+.vt :where(h1, h2, h3) { margin: 0; text-wrap: balance; }
+.vt :where(p) { margin: 0; text-wrap: pretty; }
+.vt :where(ul, ol, dl, dd) { margin: 0; padding: 0; list-style: none; }
+.vt :where(figure) { margin: 0; }
+.vt :where(img) { display: block; max-width: 100%; }
 .vt :focus-visible { outline: 2px solid var(--mp-acento); outline-offset: 3px; border-radius: 8px; }
 .vt .nw { white-space: nowrap; }
 .vt .rt strong { color: var(--t1); font-weight: 600; }
@@ -48,7 +49,7 @@
 .vt-portada h1, .vt-h2 {
   font-size: var(--mp-seccion); line-height: var(--mp-seccion-interlineado); letter-spacing: var(--mp-seccion-tracking); font-weight: var(--mp-seccion-peso);
 }
-.vt-faq-grid .vt-h2, .vt-cierre .vt-h2, .vt-sel-txt h3 {
+.vt-portada h1.vt-h1-largo, .vt-faq-grid .vt-h2, .vt-cierre .vt-h2, .vt-sel-txt h3 {
   font-size: var(--mp-bloque); line-height: var(--mp-bloque-interlineado); letter-spacing: var(--mp-bloque-tracking); font-weight: var(--mp-bloque-peso);
 }
 .vt-pasos-n {

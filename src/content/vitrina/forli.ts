@@ -70,9 +70,9 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
     portada: { ...PORTADA, alt: "A tutor works at night in front of her laptop and takes notes" },
     subnav: [
       { href: "#demo", texto: "The demo" },
-      { href: "#funciones", texto: "Features" },
-      { href: "#implementacion", texto: "Implementation" },
-      { href: "#preguntas", texto: "Questions" },
+      { href: "#features", texto: "Features" },
+      { href: "#implementation", texto: "Implementation" },
+      { href: "#questions", texto: "Questions" },
     ],
     resaltar: ["It flags who needs help and drafts the message that a person on the team approves", "The list says whom to contact first and why", "We define with you which ones go into the first version"],
     orden: [
@@ -116,8 +116,8 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
       { t: "bloque", tipo: "pasos" },
       { t: "bloque", tipo: "nota", n: 0 },
       { t: "bloque", tipo: "cifras" },
-      { t: "comparacion", id: "comparar", kicker: "The three products", titulo: "Each product handles a different step of the path and runs from the third month", actual: "forli" },
-      { t: "bloque", tipo: "preguntas", id: "preguntas" },
+      { t: "comparacion", id: "compare", kicker: "The three products", titulo: "Each product handles a different step of the path and runs from the third month", actual: "forli" },
+      { t: "bloque", tipo: "preguntas", id: "questions" },
     ],
   },
 };

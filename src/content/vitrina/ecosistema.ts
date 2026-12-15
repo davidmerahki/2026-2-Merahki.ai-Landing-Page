@@ -154,17 +154,17 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
     nombre: "merahki.ai ecosystem",
     portada: { ...PORTADA, alt: "A woman types a question on her phone at night in the living room of her apartment" },
     subnav: [
-      { href: "#productos", texto: "Products" },
-      { href: "#recorrido", texto: "The path" },
-      { href: "#implementacion", texto: "Implementation" },
-      { href: "#preguntas", texto: "Questions" },
+      { href: "#products", texto: "Products" },
+      { href: "#path", texto: "The path" },
+      { href: "#implementation", texto: "Implementation" },
+      { href: "#questions", texto: "Questions" },
     ],
     resaltar: ["merahki Tiziano answers, merahki Durero enrolls and merahki Forlí tracks progress", "you can start with just one", "Each step of her path has a piece that handles it"],
     orden: [
       { t: "bloque", tipo: "problema" },
       {
         t: "selector",
-        id: "productos",
+        id: "products",
         kicker: "What does your institution need?",
         titulo: "Each merahki.ai product solves a different problem and you can start with just one",
         pie: "Sample data from a fictional university. Screens in Spanish.",
@@ -197,7 +197,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
       },
       {
         t: "historia",
-        id: "recorrido",
+        id: "path",
         kicker: "The full path",
         titulo: "Six steps take Valeria from her first question to her next program",
         texto: "Valeria is the sample student in all three demos. Each step of her path has a piece that handles it.",
@@ -282,8 +282,8 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
       { t: "bloque", tipo: "pasos" },
       { t: "bloque", tipo: "nota" },
       { t: "bloque", tipo: "cifras" },
-      { t: "comparacion", id: "comparar", kicker: "The three products", titulo: "Each product handles a different step of the path and runs from the third month" },
-      { t: "bloque", tipo: "preguntas", id: "preguntas" },
+      { t: "comparacion", id: "compare", kicker: "The three products", titulo: "Each product handles a different step of the path and runs from the third month" },
+      { t: "bloque", tipo: "preguntas", id: "questions" },
     ],
   },
 };

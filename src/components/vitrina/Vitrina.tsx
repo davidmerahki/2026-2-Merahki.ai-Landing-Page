@@ -424,7 +424,7 @@ function Galeria({ s, lang }: { s: Extract<Seccion, { t: "galeria" }>; lang: Lan
       <div className="vt-galeria" data-galeria="">
         <ul className="vt-gal-pista" tabIndex={0} aria-label={s.titulo}>
           {s.items.map((it) => (
-            <li key={it.titulo} className={it.img.celular ? "vt-gal-item cel" : "vt-gal-item"}>
+            <li key={it.img.src} className={it.img.celular ? "vt-gal-item cel" : "vt-gal-item"}>
               <figure>
                 <div className="vt-gal-marco"><Img i={it.img} /></div>
                 <figcaption><b>{it.titulo}.</b> {it.texto}</figcaption>
@@ -564,7 +564,7 @@ export default function Vitrina({ p: original, v: base }: { p: Pagina; v: V }) {
           <picture>
             <source media="(max-width: 767px)" srcSet={v.portada.fotoMovil} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="vt-poster" src={v.portada.foto} alt={v.portada.alt} {...({ fetchpriority: "high" } as Record<string, string>)} />
+            <img className="vt-poster" src={v.portada.foto} alt={v.portada.alt} fetchPriority="high" />
           </picture>
           <video className="vt-video" muted loop playsInline preload="metadata" aria-hidden="true" tabIndex={-1} data-portada="">
             <source src={v.portada.video} type="video/mp4" />
@@ -576,7 +576,8 @@ export default function Vitrina({ p: original, v: base }: { p: Pagina; v: V }) {
         </div>
         <div className="vt-wrap vt-portada-txt">
           <p className="vt-nombre"><span className="vt-punto" aria-hidden="true" />{p.hero.kicker}</p>
-          <h1 id="vt-h1">{p.hero.titulo.split(/(e-commerce)/).map((x, i) => (x === "e-commerce" ? <span key={i} className="nw">{x}</span> : x))}</h1>
+          {/* Los títulos de más de 135 caracteres pasan de «seccion» (56 px) a «bloque» (48 px) para quedar en cuatro líneas o menos. */}
+          <h1 id="vt-h1" className={p.hero.titulo.length > 135 ? "vt-h1-largo" : undefined}>{p.hero.titulo.split(/(e-commerce|micro-credentials)/).map((x, i) => (x === "e-commerce" || x === "micro-credentials" ? <span key={i} className="nw">{x}</span> : x))}</h1>
           <Rt className="vt-sub" html={p.hero.subtitulo} />
           <div className="vt-btns" id="pp-cta">
             <a className="vt-btn vt-btn-1" href={MEETING} target="_blank" rel="noopener">{t.agendar}</a>

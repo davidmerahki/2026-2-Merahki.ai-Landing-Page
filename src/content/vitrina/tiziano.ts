@@ -72,9 +72,9 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
     portada: { ...PORTADA, alt: "A woman reads an answer on her phone late at night in her kitchen" },
     subnav: [
       { href: "#demo", texto: "The demo" },
-      { href: "#funciones", texto: "Features" },
-      { href: "#implementacion", texto: "Implementation" },
-      { href: "#preguntas", texto: "Questions" },
+      { href: "#features", texto: "Features" },
+      { href: "#implementation", texto: "Implementation" },
+      { href: "#questions", texto: "Questions" },
     ],
     resaltar: ["recommends the one that fits", "The agent recommends which course to start with and explains why", "We define with you which ones go into the first version"],
     orden: [
@@ -121,8 +121,8 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
       { t: "bloque", tipo: "pasos" },
       { t: "bloque", tipo: "nota", n: 1 },
       { t: "bloque", tipo: "cifras" },
-      { t: "comparacion", id: "comparar", kicker: "The three products", titulo: "Each product handles a different step of the path and runs from the third month", actual: "tiziano" },
-      { t: "bloque", tipo: "preguntas", id: "preguntas" },
+      { t: "comparacion", id: "compare", kicker: "The three products", titulo: "Each product handles a different step of the path and runs from the third month", actual: "tiziano" },
+      { t: "bloque", tipo: "preguntas", id: "questions" },
     ],
   },
 };
