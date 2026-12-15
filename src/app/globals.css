@@ -1,8 +1,12 @@
+/* Design tokens de los productos (ecosistema, Tiziano, Durero y Forlí). Fuente: tokens/ del vault, no editar aquí. */
+@import "../tokens/merahki-productos.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
+  --mp-letra: var(--font-inter), system-ui, sans-serif;
   --bg-void: #000000;
   --bg-deep: #0a0010;
   --glow-indigo: #3b1fc1;
@@ -58,6 +62,7 @@ body {
   background-color: #000000;
   color: #ffffff;
   font-family: var(--font-inter), system-ui, sans-serif;
+  font-optical-sizing: none; /* el tamaño óptico solo se activa en las páginas con .mp */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   /* clip evita el scroll horizontal SIN convertir al body en contenedor de scroll

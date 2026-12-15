@@ -1,0 +1,630 @@
+import type { CSSProperties, ReactNode } from "react";
+import type { Bloque, Imagen, Pagina } from "@/content/paginas/types";
+import type { Etapa, Icono, Seccion, Tesela, Vitrina as V } from "@/content/vitrina/types";
+import { MEETING, PRODUCTOS, RUTA, botonDemo, type Producto } from "@/content/ecosistema";
+import { COMPARACION, FILAS } from "@/content/vitrina/comparacion";
+import { buildFaqJsonLd } from "@/lib/seo/metadata";
+import HubSpotForm from "@/components/HubSpotForm";
+import { servicioJsonLd } from "@/components/producto/pagina-seo";
+import { POK_SVG, conLogos } from "@/components/producto/logos";
+import { Ico } from "./iconos";
+import Movimiento from "./Movimiento";
+import "./vitrina.css";
+
+// Versión oscura de la página del ecosistema y de las tres de producto (cuarta vuelta, David, 14-dic-2026):
+// negro de verdad, subnavegación fija con «Ver el demo», portada con video y botón de pausa, el demo que se revela en
+// un portátil genérico al bajar, mosaico con las cifras del alcance, selector «¿Qué necesita tu institución?», el
+// recorrido de Valeria fijo en pantalla, galería de pantallas y comparación de los tres productos.
+// Los textos aprobados siguen en src/content/paginas/*.ts y lo nuevo en src/content/vitrina/*.ts.
+// Nada de Apple: letra Inter, marcos dibujados en CSS, fotos y videos propios generados con IA (personas ficticias).
+// Todo vive bajo .vt (vitrina.css). Movimiento.tsx hace el movimiento y respeta «reducir movimiento».
+
+type Lang = "es" | "en";
+const ORDEN: Producto[] = ["tiziano", "durero", "forli"];
+
+const T = {
+  es: {
+    agendar: "Agendar reunión de 30 minutos", pausar: "Pausar el video", reproducir: "Reproducir el video", secciones: "secciones de la página",
+    demo: "Ver el demo", demoReunion: "Ver el demo en una reunión de 30 minutos", anterior: "Pantalla anterior", siguiente: "Pantalla siguiente",
+    aqui: "Estás viendo este producto", fuente: "Fuente", cotizar: "Solicitar cotización a la medida", fotos: "Fotos ilustrativas con personas ficticias.",
+    hoy: "Hoy", ecosistema: "Ecosistema merahki.ai",
+  },
+  en: {
+    agendar: "Book a 30-minute meeting", pausar: "Pause the video", reproducir: "Play the video", secciones: "page sections",
+    demo: "See the demo", demoReunion: "See the demo in a 30-minute meeting", anterior: "Previous screen", siguiente: "Next screen",
+    aqui: "You are viewing this product", fuente: "Source", cotizar: "Request a custom quote", fotos: "Illustrative photos of fictional people.",
+    hoy: "Today", ecosistema: "merahki.ai ecosystem",
+  },
+};
+
+/** Entrada de los tokens (.mp-entrada): párrafo gris con las frases clave en blanco. Envuelve la primera aparición de cada frase en <strong>. */
+function marcar(html: string, frases: string[]): string {
+  return frases.reduce((h, f) => (h.includes(f) && !h.includes(`<strong>${f}`) ? h.replace(f, `<strong>${f}</strong>`) : h), html);
+}
+
+/** Texto con HTML simple del archivo de contenido (<strong>, <a>, <em>). */
+function Rt({ html, className, as: Tag = "p", rv }: { html: string; className?: string; as?: "p" | "span" | "li" | "div"; rv?: boolean }) {
+  return <Tag className={className ? `rt ${className}` : "rt"} data-rv={rv ? "" : undefined} dangerouslySetInnerHTML={{ __html: conLogos(html) }} />;
+}
+
+function Cabeza({ kicker, titulo, texto, centro }: { kicker?: string; titulo?: string; texto?: string; centro?: boolean }) {
+  if (!kicker && !titulo && !texto) return null;
+  return (
+    <div className={centro ? "vt-cabeza centro" : "vt-cabeza"}>
+      {kicker && <p className="vt-kicker" data-rv="">{kicker}</p>}
+      {titulo && <h2 className="vt-h2" data-rv="">{titulo}</h2>}
+      {texto && <Rt className="vt-lead" html={texto} rv />}
+    </div>
+  );
+}
+
+function Img({ i, className, lazy = true, sizes }: { i: Imagen & { movil?: string; enfoque?: string }; className?: string; lazy?: boolean; sizes?: string }) {
+  const srcSet = i.movil ? `${i.movil} 960w, ${i.src} 1920w` : undefined;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      className={className}
+      src={i.src}
+      srcSet={srcSet}
+      sizes={srcSet ? sizes ?? "(max-width: 767px) 100vw, 50vw" : undefined}
+      alt={i.alt}
+      loading={lazy ? "lazy" : undefined}
+      decoding="async"
+      style={i.enfoque ? { objectPosition: i.enfoque } : undefined}
+    />
+  );
+}
+
+/** Portátil genérico dibujado en CSS: tapa con bisel y cámara, pantalla 16:10 y base. Sin marca. */
+function Portatil({ img, lazy = true }: { img: Imagen; lazy?: boolean }) {
+  return (
+    <div className="vt-portatil">
+      <div className="vt-tapa">
+        <span className="vt-camara" aria-hidden="true" />
+        <div className="vt-pantalla"><Img i={img} lazy={lazy} /></div>
+      </div>
+      <div className="vt-base" aria-hidden="true"><span /></div>
+    </div>
+  );
+}
+
+/** Celular genérico: bisel redondeado, sin muesca ni botones de ninguna marca. */
+function Celular({ img, lazy = true }: { img: Imagen; lazy?: boolean }) {
+  return (
+    <div className="vt-celular">
+      <div className="vt-cel-pantalla"><Img i={img} lazy={lazy} /></div>
+    </div>
+  );
+}
+
+function BotonDemo({ producto, lang, clase = "vt-btn vt-btn-2" }: { producto: Producto; lang: Lang; clase?: string }) {
+  const b = botonDemo(producto, lang);
+  return <a className={clase} href={b.href} target="_blank" rel="noopener" data-demo={producto}>{b.texto}</a>;
+}
+
+/* ── Bloques del archivo de contenido, en oscuro ─────────────────────────────────────────────────────────── */
+
+function Declaracion({ b }: { b: Extract<Bloque, { t: "problema" }> }) {
+  return (
+    <>
+      <Cabeza kicker={b.kicker} titulo={b.titulo} texto={b.texto} />
+      <ol className="vt-dec">
+        {b.items.map((it, i) => (
+          <li key={it.titulo} data-rv="">
+            <span className="vt-dec-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            <p className="vt-dec-t">{it.titulo}</p>
+            <Rt className="vt-dec-x" html={it.texto} />
+          </li>
+        ))}
+      </ol>
+    </>
+  );
+}
+
+function AntesDespues({ b, lang }: { b: Extract<Bloque, { t: "tabla" }>; lang: Lang }) {
+  const [hoy, con] = b.cabecera;
+  return (
+    <>
+      <Cabeza kicker={b.kicker} titulo={b.titulo} texto={b.texto} />
+      <div className="vt-ad" role="table" aria-label={b.titulo}>
+        <div className="vt-ad-fila vt-ad-cab" role="row">
+          <span role="columnheader">{hoy ?? T[lang].hoy}</span>
+          <span aria-hidden="true" />
+          <span role="columnheader">{con}</span>
+        </div>
+        {b.filas.map((f) => (
+          <div key={f[0]} className="vt-ad-fila" role="row" data-rv="">
+            <Rt as="span" className="vt-ad-antes" html={f[0]} />
+            <span className="vt-ad-flecha" aria-hidden="true">→</span>
+            <Rt as="span" className="vt-ad-despues" html={f[1]} />
+          </div>
+        ))}
+      </div>
+      {b.nota && <Rt className="vt-pie" html={b.nota} />}
+    </>
+  );
+}
+
+function Funciones({ b, iconos = [] }: { b: Extract<Bloque, { t: "funciones" }>; iconos?: Icono[] }) {
+  return (
+    <>
+      <Cabeza kicker={b.kicker} titulo={b.titulo} texto={b.texto} />
+      <ul className={`vt-func c${Math.min(4, b.columnas ?? 4)}`}>
+        {b.items.map((it, i) => (
+          <li key={it.titulo} className="vt-tarjeta" data-rv="">
+            {iconos[i] && <span className="vt-func-ico"><Ico n={iconos[i]} /></span>}
+            {it.etiqueta && <span className="vt-etiqueta">{it.etiqueta}</span>}
+            <h3>{it.titulo}</h3>
+            <Rt className="vt-tx" html={it.texto} />
+            {it.puntos && (
+              <ul className="vt-puntos">
+                {it.puntos.map((pt) => <Rt key={pt} as="li" html={pt} />)}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+function Nota({ b }: { b: Extract<Bloque, { t: "nota" }> }) {
+  return (
+    <div className="vt-nota" data-rv="">
+      {b.titulo && <h3>{b.titulo}</h3>}
+      <Rt html={b.html} />
+    </div>
+  );
+}
+
+function Ruta({ b, lang }: { b: Extract<Bloque, { t: "ruta" }>; lang: Lang }) {
+  const completa = !b.activos?.length;
+  return (
+    <>
+      <Cabeza kicker={b.kicker} titulo={b.titulo} texto={b.texto} />
+      <ol className={completa ? "vt-ruta completa" : "vt-ruta"}>
+        {RUTA[lang].map((paso, i) => {
+          const on = completa || b.activos!.includes(i + 1);
+          return (
+            <li key={paso.titulo} className={on ? "on" : undefined} data-rv="">
+              <span className="vt-ruta-n" aria-hidden="true">{i + 1}</span>
+              <h3>{paso.titulo}</h3>
+              <p className="vt-tx">{paso.texto}</p>
+              <p className="vt-ruta-piezas">
+                {paso.piezas.map((z) => (
+                  <a key={z.nombre} href={z.href}>
+                    {z.nombre === "POK" ? <span className="vt-pok" role="img" aria-label="POK" dangerouslySetInnerHTML={{ __html: POK_SVG }} /> : z.nombre}
+                  </a>
+                ))}
+              </p>
+            </li>
+          );
+        })}
+      </ol>
+    </>
+  );
+}
+
+function Pasos({ b }: { b: Extract<Bloque, { t: "pasos" }> }) {
+  return (
+    <div data-escena="" className="vt-pasos-escena">
+      <Cabeza kicker={b.kicker} titulo={b.titulo} texto={b.texto} />
+      <div className="vt-linea" aria-hidden="true"><i /></div>
+      <ol className="vt-pasos">
+        {b.items.map((it, i) => (
+          <li key={it.titulo} data-rv="">
+            <p className="vt-pasos-n">{it.nivel ?? it.numero ?? String(i + 1)}</p>
+            <h3>{it.titulo}</h3>
+            <Rt className="vt-tx" html={it.texto} />
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+function Cifras({ b, lang }: { b: Extract<Bloque, { t: "cifras" }>; lang: Lang }) {
+  return (
+    <>
+      <Cabeza kicker={b.kicker} titulo={b.titulo} />
+      <ul className="vt-cifras">
+        {b.items.map((it, i) => (
+          <li key={it.etiqueta} data-rv="">
+            {/* Un solo degradado por sección: la primera cifra. */}
+            <p className={i === 0 ? "vt-grande vt-grad" : "vt-grande"}><span aria-hidden="true" data-contar="">{it.valor}</span><span className="sr-only">{it.valor}</span></p>
+            <p className="vt-tx">{it.etiqueta}</p>
+            <p className="vt-fuente">
+              {T[lang].fuente}: {it.href ? <a href={it.href} target={/^https?:/.test(it.href) ? "_blank" : undefined} rel="noopener">{it.fuente}</a> : it.fuente}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+function Preguntas({ b }: { b: Extract<Bloque, { t: "preguntas" }> }) {
+  return (
+    <div className="vt-faq-grid">
+      <Cabeza kicker={b.kicker} titulo={b.titulo} />
+      <div className="vt-faq">
+        {b.items.map((it) => (
+          <details key={it.q} data-rv="">
+            <summary><span>{it.q}</span><i aria-hidden="true" /></summary>
+            <p>{it.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ── Secciones nuevas de la versión oscura ───────────────────────────────────────────────────────────────── */
+
+function Revelar({ s, fila, lang }: { s: Extract<Seccion, { t: "revelar" }>; fila?: Extract<Bloque, { t: "fila" }>; lang: Lang }) {
+  return (
+    <>
+      <div className="vt-wrap">
+        <Cabeza kicker={fila?.kicker} titulo={fila?.titulo} texto={fila?.texto} />
+      </div>
+      <div className="vt-escena" data-escena="">
+        <div className="vt-escena-fija">
+          <div className={s.celular ? "vt-dispositivos con-celular" : "vt-dispositivos"}>
+            <Portatil img={s.pantalla} />
+            {s.celular && <Celular img={s.celular} />}
+          </div>
+        </div>
+      </div>
+      <div className="vt-wrap">
+        <div className="vt-revelar-pie">
+          {fila?.puntos && (
+            <ul className="vt-revelar-puntos">
+              {fila.puntos.map((pt) => <Rt key={pt} as="li" html={pt} rv />)}
+            </ul>
+          )}
+          <div className="vt-revelar-cta" data-rv="">
+            {fila?.demo && <BotonDemo producto={fila.demo} lang={lang} />}
+            <p className="vt-pie">{s.pie}</p>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+function Mosaico({ s, lang }: { s: Extract<Seccion, { t: "mosaico" }>; lang: Lang }) {
+  const hayFotos = s.items.some((it) => it.t === "foto");
+  const primera = s.items.findIndex((it) => it.t === "cifra"); // la única cifra con degradado
+  const tesela = (it: Tesela, i: number): ReactNode => {
+    switch (it.t) {
+      case "cifra":
+        return (
+          <li key={i} className="vt-tesela vt-t-cifra" data-rv="">
+            <Ico n={it.icono} />
+            <p className={i === primera ? "vt-grande vt-grad" : "vt-grande"}><span aria-hidden="true" data-contar="">{it.valor}</span><span className="sr-only">{it.valor}</span></p>
+            <p className="vt-tx">{it.texto}</p>
+          </li>
+        );
+      case "texto":
+        return (
+          <li key={i} className="vt-tesela vt-t-texto" data-rv="">
+            <Ico n={it.icono} />
+            <h3>{it.titulo}</h3>
+            <p className="vt-tx">{it.texto}</p>
+          </li>
+        );
+      case "foto":
+        return (
+          <li key={i} className={it.grande ? "vt-tesela vt-t-foto grande" : "vt-tesela vt-t-foto"} data-rv="">
+            <Img i={it.img} sizes="(max-width: 767px) 100vw, 50vw" />
+            <div className="vt-t-foto-txt">
+              <h3>{it.titulo}</h3>
+              {it.texto && <p>{it.texto}</p>}
+            </div>
+          </li>
+        );
+    }
+  };
+  return (
+    <>
+      <Cabeza kicker={s.kicker} titulo={s.titulo} texto={s.texto} />
+      <ul className="vt-mosaico">{s.items.map(tesela)}</ul>
+      {(s.pie || hayFotos) && <p className="vt-pie">{[s.pie, hayFotos ? T[lang].fotos : ""].filter(Boolean).join(" ")}</p>}
+    </>
+  );
+}
+
+function Selector({ s, lang }: { s: Extract<Seccion, { t: "selector" }>; lang: Lang }) {
+  const id = s.id ?? "selector";
+  return (
+    <>
+      <Cabeza kicker={s.kicker} titulo={s.titulo} texto={s.texto} centro />
+      <div className="vt-selector" data-selector="">
+        <div className="vt-seg" role="tablist" aria-label={s.kicker} data-rv="">
+          {s.opciones.map((o, i) => (
+            <button key={o.etiqueta} type="button" role="tab" id={`${id}-tab-${i}`} aria-controls={`${id}-panel-${i}`} aria-selected={i === 0} tabIndex={i === 0 ? 0 : -1}>
+              {o.etiqueta}
+            </button>
+          ))}
+        </div>
+        {s.opciones.map((o, i) => {
+          const f = PRODUCTOS[lang][o.producto];
+          return (
+            <div key={o.etiqueta} className={i === 0 ? "vt-sel-panel on" : "vt-sel-panel"} role="tabpanel" id={`${id}-panel-${i}`} aria-labelledby={`${id}-tab-${i}`} tabIndex={0}>
+              <div className="vt-sel-txt">
+                <p className="vt-sel-prod"><span className="vt-punto" aria-hidden="true" />{f.nombre} · {f.que}</p>
+                <h3>{o.titulo}</h3>
+                <Rt className="vt-tx" html={o.texto} />
+                <ul className="vt-sel-cambios">
+                  {o.cambios.map((c) => (
+                    <li key={c.antes}>
+                      <span className="vt-sel-antes">{c.antes}</span>
+                      <span className="vt-sel-despues">{c.despues}</span>
+                    </li>
+                  ))}
+                </ul>
+                <a className="vt-enlace" href={f.href}>{f.enlace} <span aria-hidden="true">›</span></a>
+              </div>
+              <div className="vt-sel-medio"><Portatil img={o.pantalla} /></div>
+            </div>
+          );
+        })}
+        {s.pie && <p className="vt-pie">{s.pie}</p>}
+      </div>
+    </>
+  );
+}
+
+function MedioEtapa({ m }: { m: Etapa["medio"] }) {
+  if (m.foto) return <div className="vt-hist-foto"><Img i={m} sizes="(max-width: 1023px) 100vw, 55vw" /></div>;
+  if (m.celular) return <Celular img={m} />;
+  return <div className="vt-hist-pantalla"><Img i={m} /></div>;
+}
+
+function Historia({ s }: { s: Extract<Seccion, { t: "historia" }> }) {
+  return (
+    <>
+      <Cabeza kicker={s.kicker} titulo={s.titulo} texto={s.texto} />
+      <div className="vt-historia" data-historia="">
+        <ol className="vt-hist-pasos">
+          {s.etapas.map((e, i) => (
+            <li key={e.titulo} className={i === 0 ? "vt-hist-paso on" : "vt-hist-paso"}>
+              <p className="vt-hist-n"><span>{i + 1}</span>{e.paso}</p>
+              <h3>{e.titulo}</h3>
+              <Rt className="vt-tx" html={e.texto} />
+              <p className="vt-hist-piezas">
+                {e.piezas.map((z) => (
+                  <a key={z.nombre} href={z.href}>
+                    {z.nombre === "POK" ? <span className="vt-pok" role="img" aria-label="POK" dangerouslySetInnerHTML={{ __html: POK_SVG }} /> : z.nombre}
+                  </a>
+                ))}
+              </p>
+              <div className="vt-hist-movil"><MedioEtapa m={e.medio} /></div>
+            </li>
+          ))}
+        </ol>
+        <div className="vt-hist-marco" aria-hidden="true">
+          <div className="vt-hist-capas">
+            {s.etapas.map((e, i) => (
+              <div key={e.titulo} className={i === 0 ? "vt-hist-capa on" : "vt-hist-capa"}><MedioEtapa m={e.medio} /></div>
+            ))}
+          </div>
+          <ol className="vt-hist-puntos">{s.etapas.map((e, i) => <li key={e.titulo} className={i === 0 ? "on" : undefined} />)}</ol>
+        </div>
+      </div>
+      <p className="vt-pie">{s.pie}</p>
+    </>
+  );
+}
+
+function Galeria({ s, lang }: { s: Extract<Seccion, { t: "galeria" }>; lang: Lang }) {
+  return (
+    <>
+      <div className="vt-wrap"><Cabeza kicker={s.kicker} titulo={s.titulo} texto={s.texto} /></div>
+      <div className="vt-galeria" data-galeria="">
+        <ul className="vt-gal-pista" tabIndex={0} aria-label={s.titulo}>
+          {s.items.map((it) => (
+            <li key={it.titulo} className={it.img.celular ? "vt-gal-item cel" : "vt-gal-item"}>
+              <figure>
+                <div className="vt-gal-marco"><Img i={it.img} /></div>
+                <figcaption><b>{it.titulo}.</b> {it.texto}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+        <div className="vt-wrap vt-gal-pie">
+          <p className="vt-pie">{s.pie}</p>
+          <div className="vt-gal-ctrl">
+            <button type="button" data-gal="-1" aria-label={T[lang].anterior}><span aria-hidden="true">‹</span></button>
+            <button type="button" data-gal="1" aria-label={T[lang].siguiente}><span aria-hidden="true">›</span></button>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+function Comparacion({ s, lang }: { s: Extract<Seccion, { t: "comparacion" }>; lang: Lang }) {
+  return (
+    <>
+      <Cabeza kicker={s.kicker} titulo={s.titulo} texto={s.texto} centro />
+      <div className="vt-comp" tabIndex={0} aria-label={s.titulo}>
+        {ORDEN.map((k) => {
+          const f = PRODUCTOS[lang][k];
+          const c = COMPARACION[lang][k];
+          const actual = s.actual === k;
+          return (
+            <article key={k} className={actual ? "vt-comp-col actual" : "vt-comp-col"} data-rv="">
+              <div className="vt-comp-img"><Img i={c.pantalla} /></div>
+              <p className="vt-comp-que">{f.que}</p>
+              <h3>{f.nombre}</h3>
+              <dl>
+                {FILAS[lang].map((fila) => (
+                  <div key={fila.clave}>
+                    <dt>{fila.etiqueta}</dt>
+                    <dd className={fila.clave === "produccion" ? "vt-comp-dato" : undefined}>{fila.clave === "hace" ? f.texto : c[fila.clave]}</dd>
+                  </div>
+                ))}
+              </dl>
+              {actual ? <p className="vt-comp-aqui">{T[lang].aqui}</p> : <a className="vt-enlace" href={f.href}>{f.enlace} <span aria-hidden="true">›</span></a>}
+            </article>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+/* ── Página ──────────────────────────────────────────────────────────────────────────────────────────────── */
+
+/** Busca el bloque n de un tipo en el archivo de contenido. */
+function bloque<K extends Bloque["t"]>(p: Pagina, tipo: K, n = 0): Extract<Bloque, { t: K }> | undefined {
+  return p.bloques.filter((b) => b.t === tipo)[n] as Extract<Bloque, { t: K }> | undefined;
+}
+
+function Contenido({ s, p, lang }: { s: Seccion; p: Pagina; lang: Lang }): ReactNode {
+  switch (s.t) {
+    case "bloque": {
+      const b = bloque(p, s.tipo, s.n);
+      if (!b) return null;
+      switch (b.t) {
+        case "problema": return <Declaracion b={b} />;
+        case "tabla": return <AntesDespues b={b} lang={lang} />;
+        case "funciones": return <Funciones b={b} iconos={s.iconos} />;
+        case "nota": return <Nota b={b} />;
+        case "ruta": return <Ruta b={b} lang={lang} />;
+        case "pasos": return <Pasos b={b} />;
+        case "cifras": return <Cifras b={b} lang={lang} />;
+        case "preguntas": return <Preguntas b={b} />;
+        default: return null;
+      }
+    }
+    case "revelar": return <Revelar s={s} fila={bloque(p, "fila")} lang={lang} />;
+    case "mosaico": return <Mosaico s={s} lang={lang} />;
+    case "selector": return <Selector s={s} lang={lang} />;
+    case "historia": return <Historia s={s} />;
+    case "galeria": return <Galeria s={s} lang={lang} />;
+    case "comparacion": return <Comparacion s={s} lang={lang} />;
+  }
+}
+
+/** id de la sección: el de la vitrina, o el del bloque del archivo de contenido. */
+function idDe(s: Seccion, p: Pagina): string | undefined {
+  if (s.id) return s.id;
+  if (s.t === "bloque") return bloque(p, s.tipo, s.n)?.id;
+  if (s.t === "revelar") return bloque(p, "fila")?.id;
+  return undefined;
+}
+
+/** Secciones que van a todo lo ancho (la escena y la galería manejan su propio contenedor). */
+const ANCHO: Seccion["t"][] = ["revelar", "galeria"];
+
+export default function Vitrina({ p: original, v: base }: { p: Pagina; v: V }) {
+  // Las frases de «resaltar» van en blanco en las entradas (portada y cabezas de sección). Las notas no se tocan.
+  const r = base.resaltar ?? [];
+  const p: Pagina = {
+    ...original,
+    hero: { ...original.hero, subtitulo: marcar(original.hero.subtitulo, r) },
+    bloques: original.bloques.map((b) => (b.t !== "nota" && "texto" in b && typeof b.texto === "string" ? { ...b, texto: marcar(b.texto, r) } : b)) as Bloque[],
+  };
+  const v: V = { ...base, orden: base.orden.map((s) => ("texto" in s && typeof s.texto === "string" ? { ...s, texto: marcar(s.texto, r) } : s)) as Seccion[] };
+  const lang = p.lang;
+  const t = T[lang];
+  const faq = original.bloques.flatMap((b) => (b.t === "preguntas" ? b.items : []));
+  const servicio = servicioJsonLd(original);
+  const demo = v.producto ? botonDemo(v.producto, lang) : null;
+  const pildora = demo ?? { texto: t.demoReunion, href: MEETING, publico: false };
+  // Las notas se pegan a la sección anterior: comparten fondo y van sin el espacio de arriba.
+  let alterno = false;
+  const fondos = v.orden.map((s) => {
+    const nota = s.t === "bloque" && s.tipo === "nota";
+    if (!nota) alterno = !alterno;
+    return { alt: !alterno, pegada: nota };
+  });
+
+  return (
+    <div lang={lang} className="vt mp" data-tema="oscuro" id="vt-inicio">
+      {faq.length > 0 && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqJsonLd(faq.map((f) => ({ question: f.q, answer: f.a })))) }} />
+      )}
+      {servicio && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(servicio) }} />}
+
+      <nav className="vt-subnav" aria-label={`${v.nombre}: ${t.secciones}`} data-subnav="">
+        <div className="vt-wrap vt-subnav-in">
+          <a className="vt-subnav-nombre" href="#vt-inicio">{v.nombre}</a>
+          <ul className="vt-subnav-links">
+            {v.subnav.map((l) => <li key={l.href}><a href={l.href}>{l.texto}</a></li>)}
+          </ul>
+          <a className="vt-pildora" href={pildora.href} target="_blank" rel="noopener" aria-label={pildora.publico ? t.demo : t.demoReunion}>{t.demo}</a>
+        </div>
+      </nav>
+
+      <section className="vt-portada" aria-labelledby="vt-h1">
+        <div className="vt-portada-medio" style={{ "--enfoque": v.portada.enfoque ?? "50% 50%" } as CSSProperties}>
+          <picture>
+            <source media="(max-width: 767px)" srcSet={v.portada.fotoMovil} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="vt-poster" src={v.portada.foto} alt={v.portada.alt} {...({ fetchpriority: "high" } as Record<string, string>)} />
+          </picture>
+          <video className="vt-video" muted loop playsInline preload="metadata" aria-hidden="true" tabIndex={-1} data-portada="">
+            <source src={v.portada.video} type="video/mp4" />
+          </video>
+          <button type="button" className="vt-pausa" data-pausa="" data-estado="pausa" aria-label={t.reproducir} hidden
+            data-txt-pausar={t.pausar} data-txt-reproducir={t.reproducir}>
+            <span className="vt-pausa-ico" aria-hidden="true" />
+          </button>
+        </div>
+        <div className="vt-wrap vt-portada-txt">
+          <p className="vt-nombre"><span className="vt-punto" aria-hidden="true" />{p.hero.kicker}</p>
+          <h1 id="vt-h1">{p.hero.titulo.split(/(e-commerce)/).map((x, i) => (x === "e-commerce" ? <span key={i} className="nw">{x}</span> : x))}</h1>
+          <Rt className="vt-sub" html={p.hero.subtitulo} />
+          <div className="vt-btns" id="pp-cta">
+            <a className="vt-btn vt-btn-1" href={MEETING} target="_blank" rel="noopener">{t.agendar}</a>
+            {p.hero.demo
+              ? <BotonDemo producto={p.hero.demo} lang={lang} />
+              : p.hero.transicion
+              ? <a className="vt-btn vt-btn-2" href={p.hero.transicion.href}>{p.hero.transicion.texto}</a>
+              : null}
+          </div>
+        </div>
+      </section>
+
+      {v.orden.map((s, i) => {
+        const f = fondos[i];
+        const clases = ["vt-sec", `vt-s-${s.t === "bloque" ? s.tipo : s.t}`, f.alt ? "alt" : "", f.pegada ? "pegada" : ""].filter(Boolean).join(" ");
+        const ancho = ANCHO.includes(s.t);
+        return (
+          <section key={i} id={idDe(s, p)} className={clases}>
+            {ancho ? <Contenido s={s} p={p} lang={lang} /> : <div className="vt-wrap"><Contenido s={s} p={p} lang={lang} /></div>}
+          </section>
+        );
+      })}
+
+      <section id="contact" className="vt-sec vt-cierre">
+        <div className="vt-wrap vt-cierre-grid">
+          <div>
+            <p className="vt-kicker" data-rv="">{p.cierre.kicker}</p>
+            <h2 className="vt-h2" data-rv="">{p.cierre.titulo}</h2>
+            <p className="vt-lead" data-rv="">{p.cierre.texto}</p>
+            {p.cierre.confianza && (
+              <ul className="vt-confianza">
+                {p.cierre.confianza.map((c) => (
+                  <li key={c.title} data-rv=""><b>{c.title}</b><span>{c.desc}</span></li>
+                ))}
+              </ul>
+            )}
+            <div className="vt-btns">
+              <a className="vt-btn vt-btn-1" href={MEETING} target="_blank" rel="noopener">{t.agendar}</a>
+            </div>
+          </div>
+          <div className="vt-formulario" data-tema="claro">
+            <h3>{t.cotizar}</h3>
+            <HubSpotForm />
+          </div>
+        </div>
+      </section>
+
+      <Movimiento />
+    </div>
+  );
+}

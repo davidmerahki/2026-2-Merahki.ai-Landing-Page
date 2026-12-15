@@ -1,6 +1,8 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  // Design tokens de los productos: text-mp-seccion, bg-mp-superficie, rounded-mp-tarjeta…
+  presets: [require("./src/tokens/tailwind-v3-preset.cjs")],
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",

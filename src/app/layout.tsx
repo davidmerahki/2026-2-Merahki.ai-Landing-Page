@@ -11,9 +11,11 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import HubSpotTracking from "@/components/consent/HubSpotTracking";
 import CookieBanner from "@/components/consent/CookieBanner";
 
+// Inter variable con tamaño óptico (eje opsz), la que piden los design tokens de los productos (14-dic-2026).
+// El resto del sitio la usa sin tamaño óptico (font-optical-sizing: none en globals.css), así que se ve igual que antes.
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  axes: ["opsz"],
   display: "swap",
   variable: "--font-inter",
   preload: true,

@@ -1,5 +1,4 @@
 import type { CSSProperties } from "react";
-import type { Metadata } from "next";
 import type { Bloque, Informe, Medio, Pagina } from "@/content/paginas/types";
 import { MEETING, PRODUCTOS, RUTA, botonDemo, type Producto } from "@/content/ecosistema";
 import { buildFaqJsonLd } from "@/lib/seo/metadata";
@@ -7,36 +6,14 @@ import HubSpotForm from "@/components/HubSpotForm";
 import Animar from "./Animar";
 import BarraAgendar from "./BarraAgendar";
 import { MURO, POK_SVG, chipConLogo, conLogos, factor, logoMuro, logosHero, org, repartir } from "./logos";
+import { paginaMetadata, servicioJsonLd } from "./pagina-seo";
 import "./product-page.css";
+
+export { paginaMetadata };
 
 // Página de producto o de solución de merahki.ai (6-dic-2026). El contenido vive en src/content/paginas/<clave>-<es|en>.ts.
 // Rediseño del mismo día: usa el sistema visual de los tres homes (sin tocarlos) y alterna bandas oscuras y claras
 // para que cada bloque de StoryBrand se lea como un capítulo. Estilos en product-page.css, todos bajo .pp.
-
-const BASE = "https://merahki.ai";
-
-export function paginaMetadata(p: Pagina): Metadata {
-  const url = `${BASE}${p.path}`;
-  const alt = `${BASE}${p.altPath}`;
-  const es = p.lang === "es" ? url : alt;
-  const en = p.lang === "en" ? url : alt;
-  return {
-    title: { absolute: p.seo.title },
-    description: p.seo.description,
-    alternates: { canonical: url, languages: { es, "en-US": en, "x-default": en } },
-    openGraph: {
-      title: p.seo.title,
-      description: p.seo.description,
-      url,
-      siteName: "merahki.ai",
-      locale: p.lang === "en" ? "en_US" : "es_CO",
-      type: "website",
-      images: [{ url: `${BASE}/og/og-default-${p.lang}.png`, width: 1200, height: 630, alt: p.seo.title }],
-    },
-    twitter: { card: "summary_large_image", title: p.seo.title, description: p.seo.description, images: [`${BASE}/og/og-default-${p.lang}.png`] },
-    robots: { index: true, follow: true },
-  };
-}
 
 const T = {
   es: { agendar: "Agendar reunión de 30 minutos", cotizar: "Solicitar cotización a la medida", fuente: "Fuente", abrir: "Ver el caso" },
@@ -146,35 +123,6 @@ function Puntos({ items, className = "puntos" }: { items: string[]; className?: 
 function BotonDemo({ producto, lang }: { producto: Producto; lang: Lang }) {
   const b = botonDemo(producto, lang);
   return <a className="btn btn-g" href={b.href} target="_blank" rel="noopener" data-demo={producto}>{b.texto}</a>;
-}
-
-/** schema.org/Service y migas de las páginas de producto del ecosistema, con el mismo formato de las páginas de servicio del blog. */
-function servicioJsonLd(p: Pagina) {
-  if (!p.servicio) return null;
-  const url = `${BASE}${p.path}`;
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Service",
-        "@id": `${url}#service`,
-        name: p.servicio.nombre,
-        serviceType: p.servicio.tipo,
-        description: p.seo.description,
-        url,
-        provider: { "@id": `${BASE}/#organization` },
-        audience: { "@type": "Audience", audienceType: p.servicio.audiencia },
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: p.lang === "es" ? "Inicio" : "Home", item: `${BASE}${p.lang === "es" ? "/es" : "/"}` },
-          { "@type": "ListItem", position: 2, name: p.lang === "es" ? "Ecosistema" : "Ecosystem", item: `${BASE}${p.lang === "es" ? "/es/ecosistema" : "/ecosystem"}` },
-          { "@type": "ListItem", position: 3, name: p.servicio.nombre, item: url },
-        ],
-      },
-    ],
-  };
 }
 
 const cols = (n: number, max: 2 | 3 | 4 = 3) => `g${Math.min(max, n <= 2 ? 2 : n === 4 ? (max >= 4 ? 4 : 2) : 3)}`;

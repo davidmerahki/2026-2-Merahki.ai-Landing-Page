@@ -1,0 +1,176 @@
+/* Design tokens de los productos de merahki.ai. Generado por generar_tokens.py: no editar a mano. */
+/* Letra: Inter con tamaño óptico (opsz 14-32). Cargar @fontsource-variable/inter/opsz.css o Inter de Google Fonts con el eje opsz. */
+:root {
+  --mp-letra: 'Inter Variable', 'InterVariable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mp-degradado: linear-gradient(90deg, #3b82f6 0%, #a855f7 50%, #ec4899 100%);
+  --mp-radio-tarjeta: 28px;
+  --mp-radio: 18px;
+  --mp-radio-chico: 12px;
+  --mp-radio-pildora: 980px;
+  --mp-ancho: 980px;
+  --mp-ancho-amplio: 1200px;
+  --mp-ancho-texto: 692px;
+  --mp-curva: cubic-bezier(0.28, 0.11, 0.32, 1);
+  --mp-rapido: 200ms;
+  --mp-medio: 400ms;
+  --mp-lento: 600ms;
+  --mp-revelar: 24px;
+  --mp-sombra: 0 2px 12px rgba(0, 0, 0, 0.08);
+  --mp-sombra-alta: 0 12px 40px rgba(0, 0, 0, 0.16);
+  --mp-franja: 160px;
+  --mp-portada: 80px;
+  --mp-portada-interlineado: 1.0500;
+  --mp-portada-tracking: -0.015em;
+  --mp-portada-peso: 600;
+  --mp-titular: 64px;
+  --mp-titular-interlineado: 1.0625;
+  --mp-titular-tracking: -0.009em;
+  --mp-titular-peso: 600;
+  --mp-seccion: 56px;
+  --mp-seccion-interlineado: 1.0714;
+  --mp-seccion-tracking: -0.005em;
+  --mp-seccion-peso: 600;
+  --mp-bloque: 48px;
+  --mp-bloque-interlineado: 1.0833;
+  --mp-bloque-tracking: -0.003em;
+  --mp-bloque-peso: 600;
+  --mp-cifra: 48px;
+  --mp-cifra-interlineado: 1.0833;
+  --mp-cifra-tracking: -0.003em;
+  --mp-cifra-peso: 600;
+  --mp-antetitulo-grande: 28px;
+  --mp-antetitulo-grande-interlineado: 1.1429;
+  --mp-antetitulo-grande-tracking: 0.007em;
+  --mp-antetitulo-grande-peso: 600;
+  --mp-antetitulo: 24px;
+  --mp-antetitulo-interlineado: 1.1667;
+  --mp-antetitulo-tracking: 0.009em;
+  --mp-antetitulo-peso: 600;
+  --mp-entrada: 21px;
+  --mp-entrada-interlineado: 1.3810;
+  --mp-entrada-tracking: 0.011em;
+  --mp-entrada-peso: 600;
+  --mp-titulo-tarjeta: 19px;
+  --mp-titulo-tarjeta-interlineado: 1.2105;
+  --mp-titulo-tarjeta-tracking: 0.012em;
+  --mp-titulo-tarjeta-peso: 600;
+  --mp-cuerpo: 17px;
+  --mp-cuerpo-interlineado: 1.4706;
+  --mp-cuerpo-tracking: -0.0128em;
+  --mp-cuerpo-peso: 400;
+  --mp-etiqueta: 17px;
+  --mp-etiqueta-interlineado: 1.2353;
+  --mp-etiqueta-tracking: -0.0128em;
+  --mp-etiqueta-peso: 600;
+  --mp-cuerpo-pequeno: 14px;
+  --mp-cuerpo-pequeno-interlineado: 1.4286;
+  --mp-cuerpo-pequeno-tracking: -0.0062em;
+  --mp-cuerpo-pequeno-peso: 400;
+  --mp-nota: 12px;
+  --mp-nota-interlineado: 1.3333;
+  --mp-nota-tracking: 0.0005em;
+  --mp-nota-peso: 400;
+  --mp-fondo: #000000;
+  --mp-superficie: #161617;
+  --mp-superficie-2: #1d1d1f;
+  --mp-superficie-3: #2a2a2d;
+  --mp-borde: #424245;
+  --mp-texto: #f5f5f7;
+  --mp-texto-2: #86868b;
+  --mp-texto-3: #6e6e73;
+  --mp-acento: #c084fc;
+  --mp-acento-fuerte: #9333ea;
+  --mp-sobre-acento: #ffffff;
+  --mp-exito: #30d158;
+  --mp-alerta: #ffd60a;
+  --mp-error: #ff6961;
+}
+@media (max-width: 1068px) {
+  :root {
+    --mp-franja: 120px;
+    --mp-portada: 64px;
+    --mp-portada-interlineado: 1.0625;
+    --mp-portada-tracking: -0.009em;
+    --mp-titular: 56px;
+    --mp-titular-interlineado: 1.0714;
+    --mp-titular-tracking: -0.005em;
+    --mp-seccion: 48px;
+    --mp-seccion-interlineado: 1.0833;
+    --mp-seccion-tracking: -0.003em;
+    --mp-bloque: 40px;
+    --mp-bloque-interlineado: 1.1000;
+    --mp-bloque-tracking: 0;
+    --mp-cifra: 40px;
+    --mp-cifra-interlineado: 1.1000;
+    --mp-cifra-tracking: 0;
+    --mp-antetitulo-grande: 24px;
+    --mp-antetitulo-grande-interlineado: 1.1667;
+    --mp-antetitulo-grande-tracking: 0.009em;
+    --mp-antetitulo: 21px;
+    --mp-antetitulo-interlineado: 1.1905;
+    --mp-antetitulo-tracking: 0.011em;
+  }
+}
+@media (max-width: 734px) {
+  :root {
+    --mp-franja: 80px;
+    --mp-portada: 48px;
+    --mp-portada-interlineado: 1.0833;
+    --mp-portada-tracking: -0.003em;
+    --mp-titular: 40px;
+    --mp-titular-interlineado: 1.1000;
+    --mp-titular-tracking: 0;
+    --mp-seccion: 32px;
+    --mp-seccion-interlineado: 1.1250;
+    --mp-seccion-tracking: 0.004em;
+    --mp-bloque: 28px;
+    --mp-bloque-interlineado: 1.1429;
+    --mp-bloque-tracking: 0.007em;
+    --mp-cifra: 32px;
+    --mp-cifra-interlineado: 1.1250;
+    --mp-cifra-tracking: 0.004em;
+    --mp-antetitulo-grande: 21px;
+    --mp-antetitulo-grande-interlineado: 1.1905;
+    --mp-antetitulo-grande-tracking: 0.011em;
+    --mp-antetitulo: 19px;
+    --mp-antetitulo-interlineado: 1.2105;
+    --mp-antetitulo-tracking: 0.012em;
+    --mp-entrada: 19px;
+    --mp-entrada-interlineado: 1.4211;
+    --mp-entrada-tracking: 0.012em;
+    --mp-titulo-tarjeta: 17px;
+    --mp-titulo-tarjeta-interlineado: 1.2353;
+    --mp-titulo-tarjeta-tracking: -0.0128em;
+  }
+}
+[data-tema="oscuro"] { color-scheme: dark; --mp-fondo: #000000; --mp-superficie: #161617; --mp-superficie-2: #1d1d1f; --mp-superficie-3: #2a2a2d; --mp-borde: #424245; --mp-texto: #f5f5f7; --mp-texto-2: #86868b; --mp-texto-3: #6e6e73; --mp-acento: #c084fc; --mp-acento-fuerte: #9333ea; --mp-sobre-acento: #ffffff; --mp-exito: #30d158; --mp-alerta: #ffd60a; --mp-error: #ff6961; }
+[data-tema="claro"] { color-scheme: light; --mp-fondo: #ffffff; --mp-superficie: #f5f5f7; --mp-superficie-2: #e8e8ed; --mp-superficie-3: #d2d2d7; --mp-borde: #d2d2d7; --mp-texto: #1d1d1f; --mp-texto-2: #6e6e73; --mp-texto-3: #86868b; --mp-acento: #7e22ce; --mp-acento-fuerte: #7e22ce; --mp-sobre-acento: #ffffff; --mp-exito: #1d7a38; --mp-alerta: #9a6700; --mp-error: #c0262d; }
+[data-tema="panel"] { color-scheme: light; --mp-fondo: #f4f3ff; --mp-superficie: #ffffff; --mp-superficie-2: #efeef9; --mp-superficie-3: #ebebff; --mp-borde: #e2dff3; --mp-texto: #1e1e1e; --mp-texto-2: #6e6b86; --mp-texto-3: #8c89a3; --mp-acento: #5124a6; --mp-acento-fuerte: #5124a6; --mp-sobre-acento: #ffffff; --mp-exito: #1d7a38; --mp-alerta: #9a6700; --mp-error: #c0262d; }
+.mp { font-family: var(--mp-letra); font-optical-sizing: auto; font-kerning: normal; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; background: var(--mp-fondo); color: var(--mp-texto); }
+.mp-portada { font-size: var(--mp-portada); line-height: var(--mp-portada-interlineado); letter-spacing: var(--mp-portada-tracking); font-weight: var(--mp-portada-peso); }
+.mp-titular { font-size: var(--mp-titular); line-height: var(--mp-titular-interlineado); letter-spacing: var(--mp-titular-tracking); font-weight: var(--mp-titular-peso); }
+.mp-seccion { font-size: var(--mp-seccion); line-height: var(--mp-seccion-interlineado); letter-spacing: var(--mp-seccion-tracking); font-weight: var(--mp-seccion-peso); }
+.mp-bloque { font-size: var(--mp-bloque); line-height: var(--mp-bloque-interlineado); letter-spacing: var(--mp-bloque-tracking); font-weight: var(--mp-bloque-peso); }
+.mp-cifra { font-size: var(--mp-cifra); line-height: var(--mp-cifra-interlineado); letter-spacing: var(--mp-cifra-tracking); font-weight: var(--mp-cifra-peso); font-variant-numeric: tabular-nums; }
+.mp-antetitulo-grande { font-size: var(--mp-antetitulo-grande); line-height: var(--mp-antetitulo-grande-interlineado); letter-spacing: var(--mp-antetitulo-grande-tracking); font-weight: var(--mp-antetitulo-grande-peso); }
+.mp-antetitulo { font-size: var(--mp-antetitulo); line-height: var(--mp-antetitulo-interlineado); letter-spacing: var(--mp-antetitulo-tracking); font-weight: var(--mp-antetitulo-peso); }
+.mp-entrada { font-size: var(--mp-entrada); line-height: var(--mp-entrada-interlineado); letter-spacing: var(--mp-entrada-tracking); font-weight: var(--mp-entrada-peso); }
+.mp-titulo-tarjeta { font-size: var(--mp-titulo-tarjeta); line-height: var(--mp-titulo-tarjeta-interlineado); letter-spacing: var(--mp-titulo-tarjeta-tracking); font-weight: var(--mp-titulo-tarjeta-peso); }
+.mp-cuerpo { font-size: var(--mp-cuerpo); line-height: var(--mp-cuerpo-interlineado); letter-spacing: var(--mp-cuerpo-tracking); font-weight: var(--mp-cuerpo-peso); }
+.mp-etiqueta { font-size: var(--mp-etiqueta); line-height: var(--mp-etiqueta-interlineado); letter-spacing: var(--mp-etiqueta-tracking); font-weight: var(--mp-etiqueta-peso); }
+.mp-cuerpo-pequeno { font-size: var(--mp-cuerpo-pequeno); line-height: var(--mp-cuerpo-pequeno-interlineado); letter-spacing: var(--mp-cuerpo-pequeno-tracking); font-weight: var(--mp-cuerpo-pequeno-peso); }
+.mp-nota { font-size: var(--mp-nota); line-height: var(--mp-nota-interlineado); letter-spacing: var(--mp-nota-tracking); font-weight: var(--mp-nota-peso); }
+.mp-entrada { color: var(--mp-texto-2); }
+.mp-entrada strong, .mp-entrada b, .mp-entrada .mp-resaltar { color: var(--mp-texto); font-weight: inherit; }
+.mp-degradado { background: var(--mp-degradado); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mp-secundario { color: var(--mp-texto-2); }
+.mp-numeros { font-variant-numeric: tabular-nums; }
+.mp-boton { display: inline-flex; align-items: center; gap: .4em; font: 400 17px/1.17 var(--mp-letra); letter-spacing: -0.013em; padding: 12px 22px; border-radius: var(--mp-radio-pildora); background: var(--mp-acento-fuerte); color: var(--mp-sobre-acento); border: 0; cursor: pointer; text-decoration: none; transition: filter var(--mp-rapido) var(--mp-curva), transform var(--mp-rapido) var(--mp-curva); }
+.mp-boton:hover { filter: brightness(1.1); } .mp-boton:active { transform: scale(.98); }
+.mp-boton-borde { background: transparent; color: var(--mp-acento); box-shadow: inset 0 0 0 1px currentColor; }
+.mp-enlace { color: var(--mp-acento); text-decoration: none; } .mp-enlace:hover { text-decoration: underline; }
+.mp-tarjeta { background: var(--mp-superficie); border-radius: var(--mp-radio-tarjeta); padding: clamp(24px, 3vw, 40px); }
+.mp-franja { padding-block: var(--mp-franja); } .mp-contenedor { width: min(100% - 44px, var(--mp-ancho)); margin-inline: auto; } .mp-contenedor-amplio { width: min(100% - 44px, var(--mp-ancho-amplio)); margin-inline: auto; } .mp-medida { max-width: var(--mp-ancho-texto); }
+.mp-revelar { opacity: 0; transform: translateY(var(--mp-revelar)); transition: opacity var(--mp-lento) var(--mp-curva), transform var(--mp-lento) var(--mp-curva); } .mp-revelar.mp-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .mp-revelar { opacity: 1; transform: none; transition: none; } .mp *, .mp { scroll-behavior: auto !important; } }
+:where(.mp) :focus-visible { outline: 2px solid var(--mp-acento); outline-offset: 3px; border-radius: 4px; }

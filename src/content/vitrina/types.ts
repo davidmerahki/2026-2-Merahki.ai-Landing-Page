@@ -1,0 +1,68 @@
+// Cuarta vuelta del ecosistema (David, 14-dic-2026): la página del ecosistema y las de merahki Tiziano, Durero y Forlí
+// en modo oscuro, con video de portada, escenas que se mueven con el scroll y la comparación de los tres productos.
+// Los textos aprobados (títulos, funciones, implementación, preguntas y cierre) siguen en src/content/paginas/*.ts.
+// Aquí solo va lo que agrega la versión oscura y el orden de las secciones. Lo pinta src/components/vitrina/Vitrina.tsx.
+// Reglas: README del ecosistema, sección «Cuarta vuelta». Fotos de personas ficticias: nunca clientes ni testimonios.
+
+import type { Producto } from "../ecosistema";
+import type { Bloque, Html, Imagen } from "../paginas/types";
+
+/** Íconos propios de la versión oscura (src/components/vitrina/iconos.tsx). */
+export type Icono =
+  | "reloj" | "chat" | "catalogo" | "persona" | "idioma" | "fuente" | "pago" | "cuenta" | "alerta" | "mensaje"
+  | "credencial" | "calendario" | "grupo" | "grafica" | "capas" | "escudo" | "ruta" | "conexion" | "lista" | "tienda";
+
+/** Foto ilustrativa: movil = versión de 960 px. enfoque = object-position. */
+export interface Foto extends Imagen { movil?: string; enfoque?: string }
+
+/** Pantalla de un demo. celular = captura de 390 px de ancho (va en un marco de celular). */
+export interface Pantalla extends Imagen { celular?: boolean }
+
+/** Tarjeta del mosaico. Las cifras son solo las del alcance (README): tres meses, 3.000 conversaciones, 150 programas, 1.500 estudiantes. */
+export type Tesela =
+  | { t: "cifra"; valor: string; texto: string; icono: Icono }
+  | { t: "foto"; img: Foto; titulo: string; texto?: string; grande?: boolean }
+  | { t: "texto"; icono: Icono; titulo: string; texto: string };
+
+export interface Opcion {
+  /** Lo que dice la institución: «No llenamos los cupos». */
+  etiqueta: string;
+  producto: Producto;
+  titulo: string;
+  texto: Html;
+  pantalla: Imagen;
+  cambios: { antes: string; despues: string }[];
+}
+
+export interface Etapa {
+  paso: string;
+  piezas: { nombre: string; href: string }[];
+  titulo: string;
+  texto: Html;
+  medio: Pantalla & Pick<Foto, "movil" | "enfoque"> & { foto?: boolean };
+}
+
+export type Seccion =
+  /** Un bloque del archivo de contenido de la página, pintado en oscuro. n = cuál, si hay varios del mismo tipo. */
+  | { t: "bloque"; tipo: Bloque["t"]; n?: number; id?: string; iconos?: Icono[] }
+  /** La pantalla del demo entra en un portátil que se abre con el scroll. Kicker, título, texto y puntos salen del bloque «fila». */
+  | { t: "revelar"; id?: string; pantalla: Imagen; celular?: Imagen; pie: string }
+  | { t: "mosaico"; id?: string; kicker?: string; titulo: string; texto?: Html; pie?: string; items: Tesela[] }
+  /** «¿Qué necesita tu institución?»: al escoger una opción cambian las tarjetas y aparece el producto que responde. */
+  | { t: "selector"; id?: string; kicker: string; titulo: string; texto?: Html; pie?: string; opciones: Opcion[] }
+  /** El recorrido de Valeria fijo en pantalla: las etapas bajan y la pantalla o la foto cambia. */
+  | { t: "historia"; id?: string; kicker: string; titulo: string; texto?: Html; pie: string; etapas: Etapa[] }
+  | { t: "galeria"; id?: string; kicker: string; titulo: string; texto?: Html; pie: string; items: { img: Pantalla; titulo: string; texto: string }[] }
+  /** Los tres productos lado a lado. actual = el de la página. */
+  | { t: "comparacion"; id?: string; kicker: string; titulo: string; texto?: Html; actual?: Producto };
+
+export interface Vitrina {
+  /** Nombre en la subnavegación fija: «merahki Tiziano», «Ecosistema merahki.ai». */
+  nombre: string;
+  producto?: Producto;
+  portada: { video: string; foto: string; fotoMovil: string; alt: string; enfoque?: string };
+  subnav: { href: string; texto: string }[];
+  /** Frases de las entradas (portada y secciones) que van en blanco sobre el gris, como pide la escala de los tokens. Solo marca: el texto no cambia. */
+  resaltar?: string[];
+  orden: Seccion[];
+}
