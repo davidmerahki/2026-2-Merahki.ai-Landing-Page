@@ -21,7 +21,9 @@ export type Bloque =
   | { t: "table"; head: string[]; rows: Html[][]; caption?: string }
   | { t: "callout"; title?: string; html: Html }
   /** Llamado a la acción de merahki.ai (cotización a la medida). */
-  | { t: "cta"; html?: Html };
+  | { t: "cta"; html?: Html }
+  /** HTML ya armado con clases propias (artículos de Brújula Académica, clases bj-*). Solo para contenido nuestro. */
+  | { t: "html"; html: Html };
 
 export interface Fuente {
   title: string;
@@ -60,4 +62,6 @@ export interface Articulo {
   related?: string[];
   /** Página de servicio (no artículo): ruta propia, JSON-LD Service, sin firma ni fecha. */
   servicio?: { path: string; altPath?: string; serviceType: string };
+  /** Serie con diseño propio. "brujula": Brújula Académica, el boletín de POK Colombia hecho con merahki.ai (fondo claro, morado POK). */
+  serie?: "brujula";
 }
