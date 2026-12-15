@@ -13,12 +13,12 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
     producto: "forli",
     portada: { ...PORTADA, alt: "Una tutora trabaja de noche frente al portátil y toma notas" },
     subnav: [
-      { href: "#demo", texto: "El demo" },
+      { href: "#probar", texto: "El demo" },
       { href: "#funciones", texto: "Funciones" },
       { href: "#implementacion", texto: "Implementación" },
       { href: "#preguntas", texto: "Preguntas" },
     ],
-    resaltar: ["avisa quién necesita ayuda y prepara el mensaje que una persona del equipo aprueba", "La lista dice a quién contactar primero y por qué", "Contigo definimos cuáles entran en la primera versión"],
+    resaltar: ["avisa quién necesita ayuda y prepara el mensaje que una persona del equipo aprueba", "La lista dice a quién contactar primero y por qué", "Contigo definimos cuáles entran en la primera versión", "revisa el mensaje que se le envía"],
     orden: [
       { t: "bloque", tipo: "problema" },
       {
@@ -56,6 +56,14 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
           { img: { src: DEMO("for-informe-empresa"), alt: "Informe de ejemplo para una caja de compensación: 35 de 40 personas terminaron, con el avance de cada una" }, titulo: "Informe por empresa", texto: "Una caja de compensación ve cuántas de sus 40 personas terminaron y el avance de cada una." },
         ],
       },
+      {
+        t: "probar", id: "probar", kicker: "Demo interactivo",
+        titulo: "El demo de merahki Forlí muestra a quién contacta un tutor hoy y el mensaje que le envía a una estudiante en riesgo",
+        texto: "Mira la lista del día del tutor, abre la ficha de una estudiante que se está atrasando, revisa el mensaje que se le envía y sigue su avance hasta la credencial. El demo completo, el que mostramos en las reuniones, se abre en otra pestaña.",
+        pie: "Datos de ejemplo de una universidad ficticia.",
+        pantalla: { src: DEMO("for-lista-del-dia"), alt: "Vista previa del demo de merahki Forlí: lista del día de un tutor de ejemplo" },
+        celular: { src: DEMO("for-celular-lista"), alt: "Vista previa del demo de merahki Forlí en el celular" },
+      },
       { t: "bloque", tipo: "ruta" },
       { t: "bloque", tipo: "pasos" },
       { t: "bloque", tipo: "nota", n: 0 },
@@ -69,12 +77,12 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
     producto: "forli",
     portada: { ...PORTADA, alt: "A tutor works at night in front of her laptop and takes notes" },
     subnav: [
-      { href: "#demo", texto: "The demo" },
+      { href: "#try", texto: "The demo" },
       { href: "#features", texto: "Features" },
       { href: "#implementation", texto: "Implementation" },
       { href: "#questions", texto: "Questions" },
     ],
-    resaltar: ["It flags who needs help and drafts the message that a person on the team approves", "The list says whom to contact first and why", "We define with you which ones go into the first version"],
+    resaltar: ["It flags who needs help and drafts the message that a person on the team approves", "The list says whom to contact first and why", "We define with you which ones go into the first version", "review the message she gets"],
     orden: [
       { t: "bloque", tipo: "problema" },
       {
@@ -111,6 +119,14 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
           { img: { src: DEMO("for-credencial-siguiente"), alt: "Sample screen with Valeria's credential and the next program in her path" }, titulo: "Credential and next program", texto: "When she passes, Valeria receives her credential and the next course in her path." },
           { img: { src: DEMO("for-informe-empresa"), alt: "Sample report for a family compensation fund: 35 of 40 people finished, with each person's progress" }, titulo: "Report by company", texto: "A family compensation fund sees how many of its 40 people finished and how each one is doing." },
         ],
+      },
+      {
+        t: "probar", id: "try", kicker: "Interactive demo",
+        titulo: "The merahki Forlí demo shows who a tutor contacts today and the message sent to a student at risk",
+        texto: "See the tutor's daily list, open the record of a student who is falling behind, review the message she gets and follow her progress to the credential. The demo is in Spanish. The full demo, the one we show in meetings, opens in a new tab.",
+        pie: "Sample data from a fictional university.",
+        pantalla: { src: DEMO("for-lista-del-dia"), alt: "Preview of the merahki Forlí demo: a sample tutor's daily list (in Spanish)" },
+        celular: { src: DEMO("for-celular-lista"), alt: "Preview of the merahki Forlí demo on a phone (in Spanish)" },
       },
       { t: "bloque", tipo: "ruta" },
       { t: "bloque", tipo: "pasos" },

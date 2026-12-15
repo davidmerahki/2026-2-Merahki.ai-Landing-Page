@@ -12,12 +12,12 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
     producto: "durero",
     portada: { ...PORTADA, alt: "Una mujer sonríe frente al portátil al atardecer, en la mesa de su casa" },
     subnav: [
-      { href: "#demo", texto: "El demo" },
+      { href: "#probar", texto: "El demo" },
       { href: "#funciones", texto: "Funciones" },
       { href: "#implementacion", texto: "Implementación" },
       { href: "#preguntas", texto: "Preguntas" },
     ],
-    resaltar: ["compra, paga y queda inscrita en el LMS en un solo recorrido", "revisa la ficha del programa y paga", "Contigo definimos cuáles entran en la primera versión"],
+    resaltar: ["compra, paga y queda inscrita en el LMS en un solo recorrido", "revisa la ficha del programa y paga", "Contigo definimos cuáles entran en la primera versión", "lo que le llega a tesorería"],
     orden: [
       { t: "bloque", tipo: "problema" },
       {
@@ -56,6 +56,14 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
           { img: { src: DEMO("dur-panel-ventas"), alt: "Panel de ventas de ejemplo con las ventas del mes, los inscritos y los pagos por conciliar" }, titulo: "Panel de ventas", texto: "Ventas del mes, inscritos y pagos por conciliar." },
         ],
       },
+      {
+        t: "probar", id: "probar", kicker: "Demo interactivo",
+        titulo: "El demo de merahki Durero muestra cómo una persona compra un curso y lo que ve tesorería",
+        texto: "Recorre el catálogo, abre la ficha de un curso, haz la compra simulada y mira la confirmación y lo que le llega a tesorería. Ningún pago es real. El demo completo, el que mostramos en las reuniones, se abre en otra pestaña.",
+        pie: "Datos de ejemplo de una universidad ficticia.",
+        pantalla: { src: DEMO("dur-catalogo"), alt: "Vista previa del demo de merahki Durero: catálogo de ejemplo con cursos, horas y precios" },
+        celular: { src: DEMO("dur-celular-inicio"), alt: "Vista previa del demo de merahki Durero en el celular" },
+      },
       { t: "bloque", tipo: "ruta" },
       { t: "bloque", tipo: "pasos" },
       { t: "bloque", tipo: "nota", n: 1 },
@@ -69,12 +77,12 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
     producto: "durero",
     portada: { ...PORTADA, alt: "A woman smiles at her laptop at sunset, at the table in her home" },
     subnav: [
-      { href: "#demo", texto: "The demo" },
+      { href: "#try", texto: "The demo" },
       { href: "#features", texto: "Features" },
       { href: "#implementation", texto: "Implementation" },
       { href: "#questions", texto: "Questions" },
     ],
-    resaltar: ["buys, pays and is enrolled in the LMS in one flow", "reviews the program page and pays", "We define with you which ones go into the first version"],
+    resaltar: ["buys, pays and is enrolled in the LMS in one flow", "reviews the program page and pays", "We define with you which ones go into the first version", "what reaches finance"],
     orden: [
       { t: "bloque", tipo: "problema" },
       {
@@ -112,6 +120,14 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
           { img: { src: DEMO("dur-inscripcion"), alt: "Sample screen with the completed enrollment, the receipt and what happened after the payment" }, titulo: "Enrollment complete", texto: "After paying, the person receives access to the course and the receipt." },
           { img: { src: DEMO("dur-panel-ventas"), alt: "Sample sales dashboard with the month's sales, enrollments and payments to reconcile" }, titulo: "Sales dashboard", texto: "The month's sales, enrollments and payments to reconcile." },
         ],
+      },
+      {
+        t: "probar", id: "try", kicker: "Interactive demo",
+        titulo: "The merahki Durero demo shows how a person buys a course and what finance sees",
+        texto: "Browse the catalog, open a course page, make the simulated purchase and see the confirmation and what reaches finance. No payment is real. The demo is in Spanish. The full demo, the one we show in meetings, opens in a new tab.",
+        pie: "Sample data from a fictional university.",
+        pantalla: { src: DEMO("dur-catalogo"), alt: "Preview of the merahki Durero demo: a sample catalog with courses, hours and prices (in Spanish)" },
+        celular: { src: DEMO("dur-celular-inicio"), alt: "Preview of the merahki Durero demo on a phone (in Spanish)" },
       },
       { t: "bloque", tipo: "ruta" },
       { t: "bloque", tipo: "pasos" },

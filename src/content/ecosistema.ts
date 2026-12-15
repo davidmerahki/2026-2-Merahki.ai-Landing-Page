@@ -20,6 +20,12 @@ export const DEMO_URL: Record<Producto, string | null> = {
   forli: null,
 };
 
+/** Demo sencillo para la página de cada producto: el mismo demo en ?modo=web, dentro de un iframe (sexta vuelta). */
+export function demoWeb(producto: Producto): string | null {
+  const url = DEMO_URL[producto];
+  return url ? `${url.replace(/\/$/, "")}/?modo=web` : null;
+}
+
 export function botonDemo(producto: Producto, lang: Lang): { texto: string; href: string; publico: boolean } {
   const url = DEMO_URL[producto];
   if (url) return { texto: lang === "es" ? "Ver el demo" : "See the demo", href: url, publico: true };

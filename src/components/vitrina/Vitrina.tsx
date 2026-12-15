@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { Bloque, Imagen, Pagina } from "@/content/paginas/types";
 import type { Etapa, Icono, Seccion, Tesela, Vitrina as V } from "@/content/vitrina/types";
-import { MEETING, PRODUCTOS, RUTA, botonDemo, type Producto } from "@/content/ecosistema";
+import { DEMO_URL, MEETING, PRODUCTOS, RUTA, botonDemo, demoWeb, type Producto } from "@/content/ecosistema";
 import { COMPARACION, FILAS } from "@/content/vitrina/comparacion";
 import { buildFaqJsonLd } from "@/lib/seo/metadata";
 import HubSpotForm from "@/components/HubSpotForm";
@@ -28,12 +28,14 @@ const T = {
     demo: "Ver el demo", demoReunion: "Ver el demo en una reunión de 30 minutos", anterior: "Pantalla anterior", siguiente: "Pantalla siguiente",
     aqui: "Estás viendo este producto", fuente: "Fuente", cotizar: "Solicitar cotización a la medida", fotos: "Fotos ilustrativas con personas ficticias.",
     hoy: "Hoy", ecosistema: "Ecosistema merahki.ai",
+    probar: "Probar el demo aquí", demoCompleto: "Ver el demo completo", marco: (n: string) => `Demo interactivo de ${n}, con datos de ejemplo`,
   },
   en: {
     agendar: "Book a 30-minute meeting", pausar: "Pause the video", reproducir: "Play the video", secciones: "page sections",
     demo: "See the demo", demoReunion: "See the demo in a 30-minute meeting", anterior: "Previous screen", siguiente: "Next screen",
     aqui: "You are viewing this product", fuente: "Source", cotizar: "Request a custom quote", fotos: "Illustrative photos of fictional people.",
     hoy: "Today", ecosistema: "merahki.ai ecosystem",
+    probar: "Try the demo here", demoCompleto: "See the full demo", marco: (n: string) => `Interactive ${n} demo with sample data (in Spanish)`,
   },
 };
 
@@ -292,6 +294,44 @@ function Revelar({ s, fila, lang }: { s: Extract<Seccion, { t: "revelar" }>; fil
   );
 }
 
+/**
+ * Demo sencillo (sexta vuelta): la captura hace de póster en un portátil y, en pantallas chicas, en un celular. El botón es
+ * un enlace al demo en ?modo=web: sin JavaScript abre otra pestaña, y con JavaScript Movimiento.tsx carga ahí mismo el
+ * iframe, a su tamaño de diseño (1024 × 640 o 375 × 667) y escalado al marco. Nada se descarga hasta el clic.
+ */
+function Probar({ s, producto, lang }: { s: Extract<Seccion, { t: "probar" }>; producto?: Producto; lang: Lang }) {
+  const web = producto ? demoWeb(producto) : null;
+  const completo = producto ? DEMO_URL[producto] : null;
+  if (!producto || !web || !completo) return null;
+  const t = T[lang];
+  const boton = <a className="vt-btn vt-btn-1 vt-probar-btn" href={web} target="_blank" rel="noopener" data-probar-btn="">{t.probar}</a>;
+  return (
+    <>
+      <Cabeza kicker={s.kicker} titulo={s.titulo} texto={s.texto} />
+      <div className="vt-probar" data-probar={web} data-titulo={t.marco(PRODUCTOS[lang][producto].nombre)} data-rv="">
+        <div className="vt-probar-pc">
+          <div className="vt-portatil">
+            <div className="vt-tapa">
+              <span className="vt-camara" aria-hidden="true" />
+              <div className="vt-pantalla vt-probar-marco" data-base="1024x640"><Img i={s.pantalla} />{boton}</div>
+            </div>
+            <div className="vt-base" aria-hidden="true"><span /></div>
+          </div>
+        </div>
+        <div className="vt-probar-cel">
+          <div className="vt-celular">
+            <div className="vt-cel-pantalla vt-probar-marco" data-base="375x667"><Img i={s.celular} />{boton}</div>
+          </div>
+        </div>
+      </div>
+      <div className="vt-probar-pie" data-rv="">
+        <a className="vt-enlace" href={completo} target="_blank" rel="noopener">{t.demoCompleto} <span aria-hidden="true">›</span></a>
+        <p className="vt-pie">{s.pie}</p>
+      </div>
+    </>
+  );
+}
+
 function Mosaico({ s, lang }: { s: Extract<Seccion, { t: "mosaico" }>; lang: Lang }) {
   const hayFotos = s.items.some((it) => it.t === "foto");
   const primera = s.items.findIndex((it) => it.t === "cifra"); // la única cifra con degradado
@@ -363,7 +403,10 @@ function Selector({ s, lang }: { s: Extract<Seccion, { t: "selector" }>; lang: L
                     </li>
                   ))}
                 </ul>
-                <a className="vt-enlace" href={f.href}>{f.enlace} <span aria-hidden="true">›</span></a>
+                <p className="vt-sel-enlaces">
+                  <a className="vt-enlace" href={f.href}>{f.enlace} <span aria-hidden="true">›</span></a>
+                  {DEMO_URL[o.producto] && <a className="vt-enlace" href={DEMO_URL[o.producto]!} target="_blank" rel="noopener">{T[lang].demoCompleto} <span aria-hidden="true">›</span></a>}
+                </p>
               </div>
               <div className="vt-sel-medio"><Portatil img={o.pantalla} /></div>
             </div>
@@ -466,7 +509,10 @@ function Comparacion({ s, lang }: { s: Extract<Seccion, { t: "comparacion" }>; l
                   </div>
                 ))}
               </dl>
-              {actual ? <p className="vt-comp-aqui">{T[lang].aqui}</p> : <a className="vt-enlace" href={f.href}>{f.enlace} <span aria-hidden="true">›</span></a>}
+              <div className="vt-comp-pie">
+                {actual ? <p className="vt-comp-aqui">{T[lang].aqui}</p> : <a className="vt-enlace" href={f.href}>{f.enlace} <span aria-hidden="true">›</span></a>}
+                {DEMO_URL[k] && <a className="vt-enlace" href={DEMO_URL[k]!} target="_blank" rel="noopener">{T[lang].demoCompleto} <span aria-hidden="true">›</span></a>}
+              </div>
             </article>
           );
         })}
@@ -482,7 +528,7 @@ function bloque<K extends Bloque["t"]>(p: Pagina, tipo: K, n = 0): Extract<Bloqu
   return p.bloques.filter((b) => b.t === tipo)[n] as Extract<Bloque, { t: K }> | undefined;
 }
 
-function Contenido({ s, p, lang }: { s: Seccion; p: Pagina; lang: Lang }): ReactNode {
+function Contenido({ s, p, lang, producto }: { s: Seccion; p: Pagina; lang: Lang; producto?: Producto }): ReactNode {
   switch (s.t) {
     case "bloque": {
       const b = bloque(p, s.tipo, s.n);
@@ -505,6 +551,7 @@ function Contenido({ s, p, lang }: { s: Seccion; p: Pagina; lang: Lang }): React
     case "historia": return <Historia s={s} />;
     case "galeria": return <Galeria s={s} lang={lang} />;
     case "comparacion": return <Comparacion s={s} lang={lang} />;
+    case "probar": return <Probar s={s} producto={producto} lang={lang} />;
   }
 }
 
@@ -527,7 +574,16 @@ export default function Vitrina({ p: original, v: base }: { p: Pagina; v: V }) {
     hero: { ...original.hero, subtitulo: marcar(original.hero.subtitulo, r) },
     bloques: original.bloques.map((b) => (b.t !== "nota" && "texto" in b && typeof b.texto === "string" ? { ...b, texto: marcar(b.texto, r) } : b)) as Bloque[],
   };
-  const v: V = { ...base, orden: base.orden.map((s) => ("texto" in s && typeof s.texto === "string" ? { ...s, texto: marcar(s.texto, r) } : s)) as Seccion[] };
+  // Sin demo en línea (DEMO_URL en null) no se pinta el demo sencillo, y «El demo» de la subnavegación lleva al portátil (#demo).
+  const enLinea = !!(base.producto && demoWeb(base.producto));
+  const probar = base.orden.find((s) => s.t === "probar")?.id;
+  const v: V = {
+    ...base,
+    subnav: base.subnav.map((l) => (!enLinea && probar && l.href === `#${probar}` ? { ...l, href: "#demo" } : l)),
+    orden: base.orden
+      .filter((s) => s.t !== "probar" || enLinea)
+      .map((s) => ("texto" in s && typeof s.texto === "string" ? { ...s, texto: marcar(s.texto, r) } : s)) as Seccion[],
+  };
   const lang = p.lang;
   const t = T[lang];
   const faq = original.bloques.flatMap((b) => (b.t === "preguntas" ? b.items : []));
@@ -596,7 +652,7 @@ export default function Vitrina({ p: original, v: base }: { p: Pagina; v: V }) {
         const ancho = ANCHO.includes(s.t);
         return (
           <section key={i} id={idDe(s, p)} className={clases}>
-            {ancho ? <Contenido s={s} p={p} lang={lang} /> : <div className="vt-wrap"><Contenido s={s} p={p} lang={lang} /></div>}
+            {ancho ? <Contenido s={s} p={p} lang={lang} producto={v.producto} /> : <div className="vt-wrap"><Contenido s={s} p={p} lang={lang} producto={v.producto} /></div>}
           </section>
         );
       })}

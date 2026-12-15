@@ -8,6 +8,7 @@ import { useEffect } from "react";
 // 3. El video de la portada corre solo, sin sonido, con botón de pausa, y se detiene cuando sale de la pantalla.
 // 4. La subnavegación se vuelve translúcida al bajar y marca la sección en la que va la persona.
 // 5. El selector, el recorrido de Valeria y la galería.
+// 6. El demo sencillo: el iframe se carga solo cuando la persona hace clic en «Probar el demo aquí».
 // Con «reducir movimiento» del sistema nada se mueve solo: el video espera a que la persona lo reproduzca.
 
 function contar(el: HTMLElement) {
@@ -203,6 +204,33 @@ export default function Movimiento() {
       despues.addEventListener("click", () => mover(1), { signal });
       pista.addEventListener("scroll", estado, { passive: true, signal });
       estado();
+    });
+
+    // 6. Demo sencillo. El botón es un enlace al demo (sin JavaScript abre otra pestaña). Aquí se carga el iframe dentro
+    // del marco que se ve, a su tamaño de diseño (data-base), y se escala al ancho del marco.
+    raiz.querySelectorAll<HTMLElement>("[data-probar]").forEach((caja) => {
+      caja.querySelectorAll<HTMLAnchorElement>("[data-probar-btn]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          const marco = btn.closest<HTMLElement>(".vt-probar-marco");
+          if (!marco || marco.classList.contains("activo")) return;
+          e.preventDefault();
+          const [ancho, alto] = (marco.dataset.base ?? "1024x640").split("x").map(Number);
+          const f = document.createElement("iframe");
+          f.src = caja.dataset.probar ?? btn.href;
+          f.title = caja.dataset.titulo ?? "";
+          f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups allow-forms");
+          f.style.width = `${ancho}px`;
+          f.style.height = `${alto}px`;
+          const escalar = () => marco.style.setProperty("--escala", String(marco.clientWidth / ancho));
+          escalar();
+          const ro = new ResizeObserver(escalar);
+          ro.observe(marco);
+          limpiar.push(() => ro.disconnect());
+          marco.classList.add("activo");
+          marco.append(f);
+          f.focus();
+        }, { signal });
+      });
     });
 
     return () => limpiar.forEach((f) => f());

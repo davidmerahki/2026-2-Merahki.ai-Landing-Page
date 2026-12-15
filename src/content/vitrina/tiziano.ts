@@ -12,12 +12,12 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
     producto: "tiziano",
     portada: { ...PORTADA, alt: "Una mujer lee en el celular una respuesta, tarde en la noche, en la cocina de su casa" },
     subnav: [
-      { href: "#demo", texto: "El demo" },
+      { href: "#probar", texto: "El demo" },
       { href: "#funciones", texto: "Funciones" },
       { href: "#implementacion", texto: "Implementación" },
       { href: "#preguntas", texto: "Preguntas" },
     ],
-    resaltar: ["recomienda el que le sirve a la persona", "El agente le recomienda por cuál curso empezar y le explica por qué", "Contigo definimos cuáles entran en la primera versión"],
+    resaltar: ["recomienda el que le sirve a la persona", "El agente le recomienda por cuál curso empezar y le explica por qué", "Contigo definimos cuáles entran en la primera versión", "qué recibe el equipo de admisiones"],
     orden: [
       { t: "bloque", tipo: "problema" },
       {
@@ -58,6 +58,14 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
           { img: { src: DEMO("tiz-celular-panel"), alt: "Resumen de admisiones de ejemplo en el celular", celular: true }, titulo: "El panel en el celular", texto: "Admisiones revisa el resumen desde el teléfono." },
         ],
       },
+      {
+        t: "probar", id: "probar", kicker: "Demo interactivo",
+        titulo: "El demo de merahki Tiziano muestra una conversación con una persona interesada y lo que recibe admisiones",
+        texto: "Pregúntale al agente lo que preguntaría una persona interesada, mira qué programa le recomienda y qué recibe el equipo de admisiones. El demo completo, el que mostramos en las reuniones, se abre en otra pestaña.",
+        pie: "Datos de ejemplo de una universidad ficticia.",
+        pantalla: { src: DEMO("tiz-recomendacion"), alt: "Vista previa del demo de merahki Tiziano: conversación de ejemplo en la que el agente recomienda un curso" },
+        celular: { src: DEMO("tiz-celular-recomendacion"), alt: "Vista previa del demo de merahki Tiziano en el celular" },
+      },
       { t: "bloque", tipo: "ruta" },
       { t: "bloque", tipo: "pasos" },
       { t: "bloque", tipo: "nota", n: 1 },
@@ -71,12 +79,12 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
     producto: "tiziano",
     portada: { ...PORTADA, alt: "A woman reads an answer on her phone late at night in her kitchen" },
     subnav: [
-      { href: "#demo", texto: "The demo" },
+      { href: "#try", texto: "The demo" },
       { href: "#features", texto: "Features" },
       { href: "#implementation", texto: "Implementation" },
       { href: "#questions", texto: "Questions" },
     ],
-    resaltar: ["recommends the one that fits", "The agent recommends which course to start with and explains why", "We define with you which ones go into the first version"],
+    resaltar: ["recommends the one that fits", "The agent recommends which course to start with and explains why", "We define with you which ones go into the first version", "what the admissions team receives"],
     orden: [
       { t: "bloque", tipo: "problema" },
       {
@@ -116,6 +124,14 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
           { img: { src: DEMO("tiz-queja-recorrido"), alt: "A sample complaint goes to admissions as a priority, with a summary of the case" }, titulo: "A priority complaint", texto: "The complaint goes to admissions marked as a priority, with a summary of the case." },
           { img: { src: DEMO("tiz-celular-panel"), alt: "Sample admissions summary on a phone", celular: true }, titulo: "The dashboard on a phone", texto: "Admissions checks the summary from their phone." },
         ],
+      },
+      {
+        t: "probar", id: "try", kicker: "Interactive demo",
+        titulo: "The merahki Tiziano demo shows a conversation with a prospective student and what admissions receives",
+        texto: "Ask the agent what a prospective student would ask, see which program it recommends and what the admissions team receives. The demo is in Spanish. The full demo, the one we show in meetings, opens in a new tab.",
+        pie: "Sample data from a fictional university.",
+        pantalla: { src: DEMO("tiz-recomendacion"), alt: "Preview of the merahki Tiziano demo: a sample conversation in which the agent recommends a course (in Spanish)" },
+        celular: { src: DEMO("tiz-celular-recomendacion"), alt: "Preview of the merahki Tiziano demo on a phone (in Spanish)" },
       },
       { t: "bloque", tipo: "ruta" },
       { t: "bloque", tipo: "pasos" },

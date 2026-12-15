@@ -53,6 +53,12 @@ export type Seccion =
   /** El recorrido de Valeria fijo en pantalla: las etapas bajan y la pantalla o la foto cambia. */
   | { t: "historia"; id?: string; kicker: string; titulo: string; texto?: Html; pie: string; etapas: Etapa[] }
   | { t: "galeria"; id?: string; kicker: string; titulo: string; texto?: Html; pie: string; items: { img: Pantalla; titulo: string; texto: string }[] }
+  /**
+   * Demo sencillo en la página: la captura hace de póster en un portátil (o en un celular, en pantallas chicas) y el demo
+   * en ?modo=web se carga en un iframe solo cuando la persona hace clic. Si el demo no está en línea (DEMO_URL en null),
+   * la sección no se pinta y «El demo» de la subnavegación lleva a #demo.
+   */
+  | { t: "probar"; id: string; kicker: string; titulo: string; texto?: Html; pie: string; pantalla: Imagen; celular: Imagen }
   /** Los tres productos lado a lado. actual = el de la página. */
   | { t: "comparacion"; id?: string; kicker: string; titulo: string; texto?: Html; actual?: Producto };
 
