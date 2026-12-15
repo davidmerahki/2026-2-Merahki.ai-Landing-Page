@@ -9,7 +9,7 @@ export default function BlogBackLink() {
   return (
     <Link
       href={isEs ? "/es/blog" : "/blog"}
-      className="inline-flex items-center gap-2 text-white/50 hover:text-white/80 text-sm mb-8 transition-colors"
+      className="inline-flex items-center gap-2 text-sm mb-8 transition-colors text-[color:var(--mp-texto-2)] hover:text-[color:var(--mp-texto)]"
     >
       <ArrowLeft className="w-4 h-4" />
       {isEs ? "Blog & Artículos" : "Blog & Articles"}
