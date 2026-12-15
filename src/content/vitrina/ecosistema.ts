@@ -38,7 +38,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
             producto: "tiziano",
             titulo: "merahki Tiziano responde en el momento y le pasa a admisiones cada contacto con su resumen",
             texto: "Atiende por WhatsApp y en la página web con la información oficial de cada programa, a cualquier hora.",
-            pantalla: { src: DEMO("tiz-recomendacion"), alt: "Conversación de ejemplo en la que merahki Tiziano recomienda un curso y muestra la fuente de cada dato" },
+            pantalla: { src: DEMO("tiz-recomendacion"), alt: "Conversación de ejemplo en la que merahki Tiziano recomienda un curso, y al lado se ve qué documentos consultó" },
             cambios: cambios(tizEs, [0, 2, 3]),
           },
           {
@@ -71,7 +71,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
             paso: "Pregunta",
             piezas: piezas("es", 1),
             titulo: "Valeria pregunta por WhatsApp y recibe respuesta en el momento, con la información oficial",
-            texto: "merahki Tiziano le recomienda empezar por Excel antes de Power BI y le muestra de dónde sale cada dato.",
+            texto: "merahki Tiziano le recomienda empezar por Excel antes de Power BI, con las horas y el precio del catálogo oficial.",
             medio: { src: DEMO("tiz-celular-recomendacion"), alt: "Recomendación de merahki Tiziano en WhatsApp, en el celular de Valeria", celular: true },
           },
           {
@@ -174,7 +174,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
             producto: "tiziano",
             titulo: "merahki Tiziano answers right away and hands each contact to admissions with a summary",
             texto: "It answers on WhatsApp and on your website with each program's official information, at any hour.",
-            pantalla: { src: DEMO("tiz-recomendacion"), alt: "Sample conversation in which merahki Tiziano recommends a course and shows the source of each fact (screen in Spanish)" },
+            pantalla: { src: DEMO("tiz-recomendacion"), alt: "Sample conversation in which merahki Tiziano recommends a course, next to the documents it checked (screen in Spanish)" },
             cambios: cambios(tizEn, [0, 2, 3]),
           },
           {
@@ -207,7 +207,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
             paso: "Ask",
             piezas: piezas("en", 1),
             titulo: "Valeria asks on WhatsApp and gets an answer right away, with the official information",
-            texto: "merahki Tiziano recommends that she start with Excel before Power BI and shows where each fact comes from.",
+            texto: "merahki Tiziano recommends that she start with Excel before Power BI, with the hours and price from the official catalog.",
             medio: { src: DEMO("tiz-celular-recomendacion"), alt: "merahki Tiziano's recommendation on WhatsApp, on Valeria's phone (screen in Spanish)", celular: true },
           },
           {

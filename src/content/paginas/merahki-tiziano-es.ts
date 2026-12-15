@@ -21,8 +21,8 @@ export const pagina: Pagina = {
     kicker: "merahki Tiziano",
     titulo: "merahki Tiziano es el agente de inteligencia artificial para instituciones educativas que quieren responder a cada persona interesada en su oferta académica",
     subtitulo: "Atiende por WhatsApp y en la página web con la información oficial de cada programa, recomienda el que le sirve a la persona y le entrega al equipo de admisiones el contacto con el resumen de la conversación.",
-    puntos: ["Responde a cualquier hora", "Muestra de dónde sale cada dato", "Español e inglés", "Una persona revisa y toma el relevo"],
-    medio: { tipo: "imagen", src: "/paginas/ecosistema/tiziano-1.webp", alt: "Conversación en la que merahki Tiziano recomienda empezar por Excel antes de Power BI y muestra de dónde sale cada dato", pie: "Datos de ejemplo de una universidad ficticia." },
+    puntos: ["Responde a cualquier hora", "Usa solo información publicada", "Español e inglés", "Una persona revisa y toma el relevo"],
+    medio: { tipo: "imagen", src: "/paginas/ecosistema/tiziano-1.webp", alt: "Conversación en la que merahki Tiziano recomienda empezar por Excel antes de Power BI con la información oficial del catálogo", pie: "Datos de ejemplo de una universidad ficticia." },
     demo: "tiziano",
   },
   bloques: [
@@ -43,7 +43,7 @@ export const pagina: Pagina = {
       cabecera: ["Hoy", "Con merahki Tiziano"],
       filas: [
         ["Quien escribe de noche espera hasta el día siguiente", "Recibe respuesta en el momento, a cualquier hora"],
-        ["Cada asesor responde con lo que recuerda o alcanza a buscar", "La respuesta sale del catálogo y del reglamento, y muestra la fuente"],
+        ["Cada asesor responde con lo que recuerda o alcanza a buscar", "La respuesta sale del catálogo y del reglamento, y se ve qué documento consultó el agente"],
         ["La persona escoge el programa sin ayuda", "Recibe una recomendación según lo que sabe, su meta, su tiempo y su presupuesto"],
         ["El contacto se queda en un chat", "Llega al CRM con el programa de interés y el resumen de la conversación"],
       ],
@@ -77,7 +77,7 @@ export const pagina: Pagina = {
       texto: "Contigo definimos cuáles entran en la primera versión. Las demás se agregan después.",
       columnas: 4,
       items: [
-        { titulo: "Responde con tu información oficial", texto: "El agente contesta solo con lo que tu institución le entrega.", puntos: ["Catálogo, precios, fechas y reglamento", "La fuente de cada dato a la vista"] },
+        { titulo: "Responde con tu información oficial", texto: "El agente contesta solo con lo que tu institución le entrega.", puntos: ["Catálogo, precios, fechas y reglamento", "El documento que consultó en cada respuesta"] },
         { titulo: "Atiende donde la persona escribe", texto: "La conversación empieza en el canal que ella ya usa.", puntos: ["WhatsApp, por la API oficial de Meta", "Página web y correo", "Notas de voz", "Español e inglés"] },
         { titulo: "Recomienda un programa", texto: "Pregunta antes de recomendar y explica la razón.", puntos: ["Según lo que sabe, su meta, su tiempo y su presupuesto", "Comparación entre programas", "Ruta de microcredenciales"] },
         { titulo: "Le pasa el contacto a tu equipo", texto: "El asesor empieza con el contexto completo.", puntos: ["Contacto en el CRM con programa de interés y temperatura", "Llamada agendada con un asesor", "Relevo a una persona, con el resumen"] },

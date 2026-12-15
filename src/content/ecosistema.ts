@@ -53,7 +53,7 @@ export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
       texto: "Responde por WhatsApp y en la web a cada persona interesada en tu oferta académica, con tu información oficial.",
       href: "/es/merahki-tiziano",
       enlace: "Ver merahki Tiziano",
-      imagen: { src: `${C}/tiziano-1.webp`, alt: "Conversación en la que merahki Tiziano recomienda un curso y muestra de dónde sale cada dato" },
+      imagen: { src: `${C}/tiziano-1.webp`, alt: "Conversación en la que merahki Tiziano recomienda un curso con la información oficial del catálogo" },
     },
     durero: {
       nombre: "merahki Durero",
@@ -79,7 +79,7 @@ export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
       texto: "It answers everyone interested in your academic offering on WhatsApp and on your website, using your official information.",
       href: "/merahki-tiziano",
       enlace: "See merahki Tiziano",
-      imagen: { src: `${C}/tiziano-1.webp`, alt: "Conversation in which merahki Tiziano recommends a course and shows where each fact comes from (screen in Spanish)" },
+      imagen: { src: `${C}/tiziano-1.webp`, alt: "Conversation in which merahki Tiziano recommends a course with the official catalog information (screen in Spanish)" },
     },
     durero: {
       nombre: "merahki Durero",

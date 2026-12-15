@@ -20,8 +20,8 @@ export const pagina: Pagina = {
     kicker: "merahki Tiziano",
     titulo: "merahki Tiziano is the AI agent for educational institutions that want to answer everyone interested in their academic offering",
     subtitulo: "It answers on WhatsApp and on your website with each program's official information and recommends the one that fits. Your admissions team receives the contact with a summary of the conversation.",
-    puntos: ["Answers at any hour", "Shows where each fact comes from", "Spanish and English", "A person reviews and takes over"],
-    medio: { tipo: "imagen", src: "/paginas/ecosistema/tiziano-1.webp", alt: "Conversation in which merahki Tiziano recommends starting with Excel before Power BI and shows where each fact comes from (screen in Spanish)", pie: "Sample data from a fictional university." },
+    puntos: ["Answers at any hour", "Uses only published information", "Spanish and English", "A person reviews and takes over"],
+    medio: { tipo: "imagen", src: "/paginas/ecosistema/tiziano-1.webp", alt: "Conversation in which merahki Tiziano recommends starting with Excel before Power BI with the official catalog information (screen in Spanish)", pie: "Sample data from a fictional university." },
     demo: "tiziano",
   },
   bloques: [
@@ -42,7 +42,7 @@ export const pagina: Pagina = {
       cabecera: ["Today", "With merahki Tiziano"],
       filas: [
         ["People who write at night wait until the next day", "They get an answer right away, at any hour"],
-        ["Each advisor answers from memory or with what they have time to find", "The answer comes from the catalog and the academic rules, and shows its source"],
+        ["Each advisor answers from memory or with what they have time to find", "The answer comes from the catalog and the academic rules, and you can see which document the agent checked"],
         ["People choose a program without help", "They get a recommendation based on what they know, their goal, their time and their budget"],
         ["The contact stays in a chat", "It reaches the CRM with the program of interest and a summary of the conversation"],
       ],
@@ -76,7 +76,7 @@ export const pagina: Pagina = {
       texto: "We define with you which ones go into the first version. The others are added later.",
       columnas: 4,
       items: [
-        { titulo: "Answers with your official information", texto: "The agent answers only with what your institution provides.", puntos: ["Catalog, prices, dates and academic rules", "The source of each fact in view"] },
+        { titulo: "Answers with your official information", texto: "The agent answers only with what your institution provides.", puntos: ["Catalog, prices, dates and academic rules", "The document it checked for each answer"] },
         { titulo: "Answers where people write", texto: "The conversation starts in the channel they already use.", puntos: ["WhatsApp, through Meta's official API", "Website and email", "Voice notes", "Spanish and English"] },
         { titulo: "Recommends a program", texto: "It asks before recommending and explains the reason.", puntos: ["Based on what they know, their goal, their time and their budget", "Comparison between programs", "Micro-credential path"] },
         { titulo: "Hands the contact to your team", texto: "The advisor starts with the full context.", puntos: ["Contact in the CRM with program of interest and lead temperature", "Call booked with an advisor", "Handoff to a person, with the summary"] },
