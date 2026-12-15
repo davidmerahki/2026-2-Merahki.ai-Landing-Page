@@ -218,7 +218,7 @@ export default function Movimiento() {
           const f = document.createElement("iframe");
           f.src = caja.dataset.probar ?? btn.href;
           f.title = caja.dataset.titulo ?? "";
-          f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups allow-forms");
+          f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms");
           f.style.width = `${ancho}px`;
           f.style.height = `${alto}px`;
           const escalar = () => marco.style.setProperty("--escala", String(marco.clientWidth / ancho));
