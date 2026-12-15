@@ -10,7 +10,7 @@ import "./home-ecosistema.css";
 type Lang = "es" | "en";
 
 const ANCLA = '<section class="band alt light" id="alternativas">';
-const ORDEN: Producto[] = ["rembrandt", "durero", "forli"];
+const ORDEN: Producto[] = ["tiziano", "durero", "forli"];
 
 const T: Record<Lang, { kicker: string; titulo: string; lead: string; pasos: string; pie: string; cta: string; href: string }> = {
   es: {

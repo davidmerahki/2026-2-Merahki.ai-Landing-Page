@@ -1,5 +1,5 @@
 import ProductPage, { paginaMetadata } from "@/components/producto/ProductPage";
-import { pagina } from "@/content/paginas/merahki-rembrandt-es";
+import { pagina } from "@/content/paginas/merahki-tiziano-es";
 
 export const metadata = paginaMetadata(pagina);
 

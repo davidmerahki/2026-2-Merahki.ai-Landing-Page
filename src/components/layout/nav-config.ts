@@ -3,7 +3,7 @@
 // cortaba opciones y obligaba a desplazarse dentro del menú.
 // Pautas: grupos con título y paneles anchos de varias columnas (Nielsen Norman Group, mega menús),
 // todo visible sin desplazamiento interno, descripciones de una línea y menos opciones arriba.
-// «Productos» (14-dic-2026): el ecosistema, merahki Rembrandt, merahki Durero, merahki Forlí y el LMS, que estaba en «Qué hacemos».
+// «Productos» (14-dic-2026): el ecosistema, merahki Tiziano, merahki Durero, merahki Forlí y el LMS, que estaba en «Qué hacemos».
 import {
   Award, BadgeCheck, BookOpen, Briefcase, Building2, CalendarDays, Compass, FileText, GraduationCap, Handshake, Layers, LayoutGrid, Mail, MessagesSquare, MonitorPlay, Presentation, ShoppingBag, Sparkles, Stethoscope, Trophy, UserCheck, UserRound, Users, Workflow,
   type LucideIcon,
@@ -42,7 +42,7 @@ export const NAV: Record<Lang, NavMenu[]> = {
       columns: [
         { title: "Para instituciones educativas", links: [
           { label: "Ecosistema de productos", desc: "El recorrido del estudiante en seis pasos", href: "/es/ecosistema", icon: Workflow },
-          { label: "merahki Rembrandt", desc: "Agente de IA que responde a cada interesado", href: "/es/merahki-rembrandt", icon: MessagesSquare },
+          { label: "merahki Tiziano", desc: "Agente de IA que responde a cada interesado", href: "/es/merahki-tiziano", icon: MessagesSquare },
           { label: "merahki Durero", desc: "E-commerce de tu oferta académica", href: "/es/merahki-durero", icon: ShoppingBag },
           { label: "merahki Forlí", desc: "Seguimiento de cada estudiante", href: "/es/merahki-forli", icon: UserCheck },
           { label: "LMS merahki.ai", desc: "La plataforma donde aprenden tus participantes", href: "/es/lms", icon: Layers },
@@ -116,7 +116,7 @@ export const NAV: Record<Lang, NavMenu[]> = {
       columns: [
         { title: "For educational institutions", links: [
           { label: "Product ecosystem", desc: "The student's path in six steps", href: "/ecosystem", icon: Workflow },
-          { label: "merahki Rembrandt", desc: "AI agent that answers interested people", href: "/merahki-rembrandt", icon: MessagesSquare },
+          { label: "merahki Tiziano", desc: "AI agent that answers interested people", href: "/merahki-tiziano", icon: MessagesSquare },
           { label: "merahki Durero", desc: "E-commerce for your academic offering", href: "/merahki-durero", icon: ShoppingBag },
           { label: "merahki Forlí", desc: "Tracking for every student", href: "/merahki-forli", icon: UserCheck },
           { label: "merahki.ai LMS", desc: "The platform where your participants learn", href: "/lms", icon: Layers },

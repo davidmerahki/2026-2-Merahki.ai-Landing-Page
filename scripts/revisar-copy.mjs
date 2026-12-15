@@ -62,7 +62,7 @@ const palabras = (t) => (limpiar(t).match(/[\p{L}\p{N}][\p{L}\p{N}.,'’%+-]*/gu
 // Frases: corta en . ? ! seguidos de espacio y mayúscula o ¿/¡, sin cortar «merahki.ai», «1.100» ni «p. ej.».
 function frases(t) {
   const s = limpiar(t).replace(/merahki\.ai/gi, "merahkiai").replace(/(\d)\.(\d)/g, "$1$2");
-  // «merahki.ai», «merahki learn» y «merahki Rembrandt» van en minúscula y pueden abrir una frase: también se corta antes de «merahki».
+  // «merahki.ai», «merahki learn» y «merahki Tiziano» van en minúscula y pueden abrir una frase: también se corta antes de «merahki».
   return s.split(/(?<=[.?!])\s+(?=[¿¡A-ZÁÉÍÓÚÑ0-9«"]|merahki)/u).map((x) => x.trim()).filter((x) => palabras(x) > 0);
 }
 // Sílabas en español: núcleos vocálicos (vocal fuerte o débil acentuada = núcleo propio; débiles átonas se juntan).

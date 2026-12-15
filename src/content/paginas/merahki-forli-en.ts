@@ -1,8 +1,7 @@
 import type { Pagina } from "./types";
 
 // merahki Forlí (Dec 14, 2026), student tracking up to the credential. Twin of merahki-forli-es.ts:
-// same structure, same facts and the same «Per project» labels. No label = it exists today in the merahki.ai LMS.
-const PP = "Per project";
+// same structure and same facts.
 
 export const pagina: Pagina = {
   clave: "merahki-forli",
@@ -71,30 +70,35 @@ export const pagina: Pagina = {
       id: "features",
       kicker: "Features",
       titulo: "merahki Forlí gathers the history, explains the delay and drafts the message",
-      texto: "Features marked “per project” are defined with you and written into the proposal. The others already come with the merahki.ai LMS.",
+      texto: "We define with you which ones go into the first version, and the others are added later. Surveys and permissions already come with the merahki.ai LMS.",
       columnas: 3,
       items: [
-        { etiqueta: PP, titulo: "One record per student", texto: "Your team sees the whole person on a single screen.", puntos: ["Questions, purchases and progress", "Messages and credentials"] },
-        { etiqueta: PP, titulo: "Alerts that explain the reason", texto: "Each alert says what happened, so you know how to help.", puntos: ["Has not logged in", "Missed an assignment", "Grade dropped"] },
-        { etiqueta: PP, titulo: "A daily list for each tutor", texto: "The tutor opens the list and sees whom to call and why, in order of urgency." },
-        { etiqueta: PP, titulo: "Messages a person approves", texto: "The message arrives drafted and goes out when someone on your team approves it.", puntos: ["WhatsApp, through Meta's official API", "Email"] },
-        { titulo: "Weekly report", texto: "Every week you see who is progressing, who is falling behind and who has finished.", puntos: ["By person and by cohort", "By company and by funder (per project)"] },
+        { titulo: "One record per student", texto: "Your team sees the whole person on a single screen.", puntos: ["Questions, purchases and progress", "Messages and credentials"] },
+        { titulo: "Alerts that explain the reason", texto: "Each alert says what happened, so you know how to help.", puntos: ["Has not logged in", "Missed an assignment", "Grade dropped"] },
+        { titulo: "A daily list for each tutor", texto: "The tutor opens the list and sees whom to call and why, in order of urgency." },
+        { titulo: "Messages a person approves", texto: "The message arrives drafted and goes out when someone on your team approves it.", puntos: ["WhatsApp, through Meta's official API", "Email"] },
+        { titulo: "Weekly report", texto: "Every week you see who is progressing, who is falling behind and who has finished.", puntos: ["By person and by cohort", "By company and by funder"] },
         { titulo: "Surveys", texto: "You know how people arrive, whether the program was useful and how satisfied they are.", puntos: ["Entry, usefulness and satisfaction"] },
         { titulo: "Permissions and export", texto: "Each role sees what it needs, and the data goes to Excel when you need it." },
-        { etiqueta: PP, titulo: "Next program in the path", texto: "Once certified, the person receives a recommendation for the next program in their path." },
-        { etiqueta: PP, titulo: "Connection with your systems", texto: "It works with the LMS and the CRM your institution already has." },
+        { titulo: "Next program in the path", texto: "Once certified, the person receives a recommendation for the next program in their path." },
+        { titulo: "Connection with your systems", texto: "It works with the LMS and the CRM your institution already has." },
       ],
     },
     {
       t: "pasos",
-      kicker: "How a project starts",
-      titulo: "The project starts with one cohort and grows in phases",
+      id: "implementation",
+      kicker: "Implementation in three months",
+      titulo: "merahki Forlí goes into production in the third month, after a pilot test",
       items: [
-        { titulo: "Meeting and demo", texto: "You go through the demo and tell us how you track your students today." },
-        { titulo: "Proposal in phases", texto: "You receive in writing what each phase includes, how long it takes and what it needs from your team." },
-        { titulo: "First phase", texto: "We connect one cohort's progress, and your team receives the alerts and the weekly report." },
-        { titulo: "Next phases", texto: "The CRM, WhatsApp, the list for each tutor and the other cohorts are added." },
+        { nivel: "Month 1", titulo: "Process review", texto: "We review with your tutors and technology team how you track students today. We agree on the alert rules, and access to the LMS is ready." },
+        { nivel: "Month 2", titulo: "First version with a pilot group", texto: "We connect one cohort's progress. Its tutors receive the daily list and approve the messages sent by email, and we adjust what they find." },
+        { nivel: "Month 3", titulo: "Production", texto: "Tracking becomes part of daily operations, with the weekly report. Your team is trained and the monthly subscription begins." },
       ],
+    },
+    {
+      t: "nota",
+      titulo: "What is added later",
+      html: "The connection with your CRM, WhatsApp messages and the POK credential in the student record. Also the recommendation for the next program and the comparison between cohorts. Your institution chooses the order.",
     },
     {
       t: "cifras",
@@ -109,31 +113,32 @@ export const pagina: Pagina = {
     {
       t: "productos",
       kicker: "The ecosystem",
-      titulo: "merahki Rembrandt answers the first question and merahki Durero gets the person enrolled",
-      productos: ["rembrandt", "durero"],
+      titulo: "merahki Tiziano answers the first question and merahki Durero gets the person enrolled",
+      productos: ["tiziano", "durero"],
     },
     {
       t: "preguntas",
       kicker: "Questions",
       titulo: "These questions help you decide whether merahki Forlí fits your institution",
       items: [
-        { q: "Does it already work at another institution?", a: "Yes, capabilities like these already work at different institutions. merahki Forlí is the new product that brings them together. You can see the demo with sample data, and each implementation is defined in phases and written into the proposal." },
+        { q: "Does it already work at another institution?", a: "Yes, capabilities like these already work at different institutions. merahki Forlí is new, and you would be one of the first institutions to use it. You can see the demo with sample data." },
         { q: "How is it different from tracking in the merahki.ai LMS?", a: "The LMS shows progress and flags who is falling behind. merahki Forlí explains the reason, brings the full history together in a CRM and drafts the message." },
         { q: "Are the messages sent automatically?", a: "No. merahki Forlí drafts the message and a person on the team approves it before it is sent." },
         { q: "Who does the tracking, our team or merahki.ai?", a: "Your team of tutors does it, or merahki.ai as part of running the program. The proposal says who takes care of each thing." },
-        { q: "Does it work with our LMS and our CRM?", a: "Yes, as an integration in the project. We review with you what data each system provides, and the connection is written into the proposal." },
+        { q: "Does it work with our LMS and our CRM?", a: "Yes, with those that allow the connection. In the first month we review with your technology team what data each system provides. The CRM connection is added after the LMS." },
         { q: "How is student data protected?", a: "We handle personal data in line with Colombia's Law 1581 of 2012. Each role sees only what it needs." },
-        { q: "How much does merahki Forlí cost?", a: "It depends on the number of students, the integrations and who does the tracking. The price goes in the proposal and there is no list price." },
+        { q: "How long does the implementation take?", a: "Three months from the start date agreed in the proposal. In the first one we review your processes, and in the second a pilot group tests the first version. In the third it becomes part of daily operations." },
+        { q: "How much does merahki Forlí cost?", a: "It is a monthly subscription that starts in the third month, with tracking in production. That price and the implementation price go in the proposal, and they depend on the number of students, the integrations and who does the tracking." },
       ],
     },
   ],
   cierre: {
     kicker: "First step",
     titulo: "The first step with merahki Forlí is to see the demo in a meeting",
-    texto: "Tell us how many students you have, in which LMS and who tracks them today. We will send you a proposal in phases with scope, timeline and payment terms.",
+    texto: "Tell us how many students you have, in which LMS and who tracks them today. We will send you a proposal with scope, timeline and payment terms.",
     confianza: [
       { title: "30-minute meeting", desc: "You go through the demo with sample data." },
-      { title: "Proposal in phases", desc: "With what each one includes and how long it takes." },
+      { title: "Implementation in three months", desc: "Processes, pilot group and production." },
       { title: "No list price", desc: "The price depends on the scope and goes in the proposal." },
     ],
   },

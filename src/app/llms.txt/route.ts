@@ -28,8 +28,8 @@ Key facts:
 - [Home](${B}/): what merahki.ai does for universities and companies, the merahki model in 7 phases, cases and FAQ.
 - [Course virtualization / online course development](${B}/course-virtualization)
 - [merahki.ai learning experiences catalog: AI student copilot, simulations, 360° tours, augmented reality and entry diagnostics, with live demos](${B}/interactive-content-types)
-- [Product ecosystem for educational institutions](${B}/ecosystem): the student's path in six steps and the product that covers each one. The demos use sample data and each implementation is defined per project.
-- [merahki Rembrandt](${B}/merahki-rembrandt): AI agent that answers people interested in an institution's academic offering.
+- [Product ecosystem for educational institutions](${B}/ecosystem): the student's path in six steps and the product that covers each one. The demos use sample data and each product is implemented in three months.
+- [merahki Tiziano](${B}/merahki-tiziano): AI agent that answers people interested in an institution's academic offering.
 - [merahki Durero](${B}/merahki-durero): e-commerce for micro-credentials, courses and diploma programs.
 - [merahki Forlí](${B}/merahki-forli): tracking of each student, from the first question to the credential.
 - [Lifelong Learning (continuing education for universities)](${B}/lifelong-learning)
@@ -47,8 +47,8 @@ Key facts:
 - [Inicio](${B}/es): qué hace merahki.ai para universidades y empresas, el merahki model en 7 fases, casos y preguntas frecuentes.
 - [Virtualización de cursos](${B}/es/virtualizacion-de-cursos)
 - [Catálogo de experiencias de aprendizaje de merahki.ai: copiloto estudiantil con IA, simuladores, 360°, realidad aumentada y diagnóstico de entrada, con demos](${B}/es/tipos-de-contenido-interactivo)
-- [Ecosistema de productos para instituciones educativas](${B}/es/ecosistema): el recorrido del estudiante en seis pasos y el producto que resuelve cada uno. Los demos usan datos de ejemplo y cada implementación se define por proyecto.
-- [merahki Rembrandt](${B}/es/merahki-rembrandt): agente de inteligencia artificial que responde a las personas interesadas en la oferta académica de una institución.
+- [Ecosistema de productos para instituciones educativas](${B}/es/ecosistema): el recorrido del estudiante en seis pasos y el producto que resuelve cada uno. Los demos usan datos de ejemplo y cada producto se implementa en tres meses.
+- [merahki Tiziano](${B}/es/merahki-tiziano): agente de inteligencia artificial que responde a las personas interesadas en la oferta académica de una institución.
 - [merahki Durero](${B}/es/merahki-durero): e-commerce de microcredenciales, cursos y diplomados.
 - [merahki Forlí](${B}/es/merahki-forli): seguimiento de cada estudiante, desde su primera pregunta hasta su credencial.
 - [Lifelong Learning (educación continua para universidades)](${B}/es/lifelong-learning)

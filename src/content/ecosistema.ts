@@ -1,11 +1,11 @@
 import type { Lang } from "./paginas/types";
 
-// Ecosistema de productos de merahki.ai (David, 14-dic-2026): merahki Rembrandt, merahki Durero y merahki Forlí.
+// Ecosistema de productos de merahki.ai (David, 14-dic-2026): merahki Tiziano, merahki Durero y merahki Forlí.
 // Este archivo es el único lugar del sitio con la dirección de cada demo, las capturas y el recorrido del estudiante.
 // Lo leen ProductPage (páginas de producto y del ecosistema) y la sección corta de los homes de universidades.
 // Fuente: «🚀 merahki.ai/Ecosistema de productos (2026-12-14)/README.md» en el vault. Si cambia un nombre o una función, se cambia allá primero.
 
-export type Producto = "rembrandt" | "durero" | "forli";
+export type Producto = "tiziano" | "durero" | "forli";
 
 /** Reunión de 30 minutos con merahki.ai (la misma del menú y de ProductPage). */
 export const MEETING = "https://meetings.hubspot.com/david5040?uuid=26d4db2a-ff58-48ff-be04-a74d169db651";
@@ -15,7 +15,7 @@ export const MEETING = "https://meetings.hubspot.com/david5040?uuid=26d4db2a-ff5
  * todos los botones «Ver el demo» en los dos idiomas. Con null, el botón lleva a agendar una reunión para verlo.
  */
 export const DEMO_URL: Record<Producto, string | null> = {
-  rembrandt: null,
+  tiziano: null,
   durero: null,
   forli: null,
 };
@@ -41,13 +41,13 @@ const C = "/paginas/ecosistema";
 
 export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
   es: {
-    rembrandt: {
-      nombre: "merahki Rembrandt",
+    tiziano: {
+      nombre: "merahki Tiziano",
       que: "Agente de inteligencia artificial",
       texto: "Responde por WhatsApp y en la web a cada persona interesada en tu oferta académica, con tu información oficial.",
-      href: "/es/merahki-rembrandt",
-      enlace: "Ver merahki Rembrandt",
-      imagen: { src: `${C}/rembrandt-1.webp`, alt: "Conversación en la que merahki Rembrandt recomienda un curso y muestra de dónde sale cada dato" },
+      href: "/es/merahki-tiziano",
+      enlace: "Ver merahki Tiziano",
+      imagen: { src: `${C}/tiziano-1.webp`, alt: "Conversación en la que merahki Tiziano recomienda un curso y muestra de dónde sale cada dato" },
     },
     durero: {
       nombre: "merahki Durero",
@@ -67,13 +67,13 @@ export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
     },
   },
   en: {
-    rembrandt: {
-      nombre: "merahki Rembrandt",
+    tiziano: {
+      nombre: "merahki Tiziano",
       que: "Artificial intelligence agent",
       texto: "It answers everyone interested in your academic offering on WhatsApp and on your website, using your official information.",
-      href: "/merahki-rembrandt",
-      enlace: "See merahki Rembrandt",
-      imagen: { src: `${C}/rembrandt-1.webp`, alt: "Conversation in which merahki Rembrandt recommends a course and shows where each fact comes from (screen in Spanish)" },
+      href: "/merahki-tiziano",
+      enlace: "See merahki Tiziano",
+      imagen: { src: `${C}/tiziano-1.webp`, alt: "Conversation in which merahki Tiziano recommends a course and shows where each fact comes from (screen in Spanish)" },
     },
     durero: {
       nombre: "merahki Durero",
@@ -104,19 +104,19 @@ export interface PasoRuta {
 /** Los seis pasos del recorrido completo, en el orden del README. */
 export const RUTA: Record<Lang, PasoRuta[]> = {
   es: [
-    { titulo: "Pregunta", texto: "La persona escribe por WhatsApp o en la web y recibe respuesta en el momento.", piezas: [{ nombre: "merahki Rembrandt", href: "/es/merahki-rembrandt" }] },
+    { titulo: "Pregunta", texto: "La persona escribe por WhatsApp o en la web y recibe respuesta en el momento.", piezas: [{ nombre: "merahki Tiziano", href: "/es/merahki-tiziano" }] },
     { titulo: "Compra", texto: "Escoge el programa, paga y queda inscrita.", piezas: [{ nombre: "merahki Durero", href: "/es/merahki-durero" }] },
     { titulo: "Estudia", texto: "Entra al curso en el LMS de tu institución o en el LMS merahki.ai.", piezas: [{ nombre: "merahki model", href: "/es/merahki-model" }, { nombre: "merahki learn", href: "/es/merahki-learn" }, { nombre: "LMS merahki.ai", href: "/es/lms" }] },
     { titulo: "Termina", texto: "Recibe ayuda cuando se atrasa.", piezas: [{ nombre: "merahki Forlí", href: "/es/merahki-forli" }] },
     { titulo: "Certifica", texto: "Recibe una credencial verificable que dice qué competencia certifica.", piezas: [{ nombre: "POK", href: "/es/certification" }] },
-    { titulo: "Vuelve", texto: "Recibe el siguiente programa de su ruta. Forlí avisa, Rembrandt atiende y Durero cobra.", piezas: [{ nombre: "merahki Forlí", href: "/es/merahki-forli" }, { nombre: "merahki Rembrandt", href: "/es/merahki-rembrandt" }, { nombre: "merahki Durero", href: "/es/merahki-durero" }] },
+    { titulo: "Vuelve", texto: "Recibe el siguiente programa de su ruta. Forlí avisa, Tiziano atiende y Durero cobra.", piezas: [{ nombre: "merahki Forlí", href: "/es/merahki-forli" }, { nombre: "merahki Tiziano", href: "/es/merahki-tiziano" }, { nombre: "merahki Durero", href: "/es/merahki-durero" }] },
   ],
   en: [
-    { titulo: "Ask", texto: "The person writes on WhatsApp or on the website and gets an answer right away.", piezas: [{ nombre: "merahki Rembrandt", href: "/merahki-rembrandt" }] },
+    { titulo: "Ask", texto: "The person writes on WhatsApp or on the website and gets an answer right away.", piezas: [{ nombre: "merahki Tiziano", href: "/merahki-tiziano" }] },
     { titulo: "Buy", texto: "They choose the program, pay and are enrolled.", piezas: [{ nombre: "merahki Durero", href: "/merahki-durero" }] },
     { titulo: "Study", texto: "They take the course in your institution's LMS or in the merahki.ai LMS.", piezas: [{ nombre: "merahki model", href: "/merahki-model" }, { nombre: "merahki learn", href: "/merahki-learn" }, { nombre: "merahki.ai LMS", href: "/lms" }] },
     { titulo: "Finish", texto: "They get help when they fall behind.", piezas: [{ nombre: "merahki Forlí", href: "/merahki-forli" }] },
     { titulo: "Certify", texto: "They receive a verifiable credential that states which competency it certifies.", piezas: [{ nombre: "POK", href: "/certification" }] },
-    { titulo: "Return", texto: "They receive the next program in their path. Forlí notifies, Rembrandt answers and Durero handles the payment.", piezas: [{ nombre: "merahki Forlí", href: "/merahki-forli" }, { nombre: "merahki Rembrandt", href: "/merahki-rembrandt" }, { nombre: "merahki Durero", href: "/merahki-durero" }] },
+    { titulo: "Return", texto: "They receive the next program in their path. Forlí notifies, Tiziano answers and Durero handles the payment.", piezas: [{ nombre: "merahki Forlí", href: "/merahki-forli" }, { nombre: "merahki Tiziano", href: "/merahki-tiziano" }, { nombre: "merahki Durero", href: "/merahki-durero" }] },
   ],
 };

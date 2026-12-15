@@ -1,8 +1,7 @@
 import type { Pagina } from "./types";
 
 // merahki Forlí (14-dic-2026), el seguimiento del estudiante hasta la credencial. Título y subtítulo del README del ecosistema, tal cual.
-// «Por proyecto» = por construir o por integrar según el README. Sin etiqueta = existe hoy en el LMS merahki.ai.
-const PP = "Por proyecto";
+// Las funciones van sin etiqueta «por proyecto» (14-dic-2026). Qué entra primero y qué se agrega después sale de la ficha del producto y va debajo de los tres meses.
 
 export const pagina: Pagina = {
   clave: "merahki-forli",
@@ -71,30 +70,35 @@ export const pagina: Pagina = {
       id: "funciones",
       kicker: "Funciones",
       titulo: "merahki Forlí reúne la historia, explica el atraso y prepara el mensaje",
-      texto: "Las funciones marcadas «por proyecto» se definen contigo y quedan escritas en la propuesta. Las demás ya vienen en el LMS merahki.ai.",
+      texto: "Contigo definimos cuáles entran en la primera versión, y las demás se agregan después. Las encuestas y los permisos ya vienen en el LMS merahki.ai.",
       columnas: 3,
       items: [
-        { etiqueta: PP, titulo: "Ficha única por estudiante", texto: "Tu equipo ve a la persona completa en una sola pantalla.", puntos: ["Preguntas, compras y avance", "Mensajes y credenciales"] },
-        { etiqueta: PP, titulo: "Alertas que explican la razón", texto: "Cada alerta dice qué pasó, para saber cómo ayudar.", puntos: ["No ha ingresado", "Dejó una entrega", "Bajó la nota"] },
-        { etiqueta: PP, titulo: "Lista del día para cada tutor", texto: "El tutor abre su lista y ve a quién llamar y por qué, en orden de urgencia." },
-        { etiqueta: PP, titulo: "Mensajes que una persona aprueba", texto: "El mensaje llega redactado y sale cuando alguien de tu equipo lo aprueba.", puntos: ["WhatsApp, por la API oficial de Meta", "Correo"] },
-        { titulo: "Informe semanal", texto: "Cada semana ves quién avanza, quién se atrasa y quién terminó.", puntos: ["Por persona y por cohorte", "Por empresa y por financiador (por proyecto)"] },
+        { titulo: "Ficha única por estudiante", texto: "Tu equipo ve a la persona completa en una sola pantalla.", puntos: ["Preguntas, compras y avance", "Mensajes y credenciales"] },
+        { titulo: "Alertas que explican la razón", texto: "Cada alerta dice qué pasó, para saber cómo ayudar.", puntos: ["No ha ingresado", "Dejó una entrega", "Bajó la nota"] },
+        { titulo: "Lista del día para cada tutor", texto: "El tutor abre su lista y ve a quién llamar y por qué, en orden de urgencia." },
+        { titulo: "Mensajes que una persona aprueba", texto: "El mensaje llega redactado y sale cuando alguien de tu equipo lo aprueba.", puntos: ["WhatsApp, por la API oficial de Meta", "Correo"] },
+        { titulo: "Informe semanal", texto: "Cada semana ves quién avanza, quién se atrasa y quién terminó.", puntos: ["Por persona y por cohorte", "Por empresa y por financiador"] },
         { titulo: "Encuestas", texto: "Sabes cómo llega la persona, si el programa le sirvió y qué tan satisfecha queda.", puntos: ["De entrada, de utilidad y de satisfacción"] },
         { titulo: "Permisos y exportación", texto: "Cada rol ve lo que le corresponde y los datos salen a Excel cuando los necesitas." },
-        { etiqueta: PP, titulo: "Siguiente programa de la ruta", texto: "Al certificarse, la persona recibe la recomendación del programa que sigue en su ruta." },
-        { etiqueta: PP, titulo: "Conexión con tus sistemas", texto: "Trabaja con el LMS y el CRM que tu institución ya tiene." },
+        { titulo: "Siguiente programa de la ruta", texto: "Al certificarse, la persona recibe la recomendación del programa que sigue en su ruta." },
+        { titulo: "Conexión con tus sistemas", texto: "Trabaja con el LMS y el CRM que tu institución ya tiene." },
       ],
     },
     {
       t: "pasos",
-      kicker: "Cómo empieza un proyecto",
-      titulo: "El proyecto empieza con una cohorte y crece por fases",
+      id: "implementacion",
+      kicker: "Implementación en tres meses",
+      titulo: "merahki Forlí sale a producción en el tercer mes, después de una prueba piloto",
       items: [
-        { titulo: "Reunión y demo", texto: "Recorres el demo y nos cuentas cómo siguen hoy a sus estudiantes." },
-        { titulo: "Propuesta por fases", texto: "Recibes por escrito qué incluye cada fase, cuánto dura y qué necesita de tu equipo." },
-        { titulo: "Primera fase", texto: "Conectamos el avance de una cohorte, y tu equipo recibe las alertas y el informe semanal." },
-        { titulo: "Siguientes fases", texto: "Se suman el CRM, WhatsApp, la lista por tutor y las demás cohortes." },
+        { nivel: "Mes 1", titulo: "Levantamiento de procesos", texto: "Revisamos con tus tutores y con tecnología cómo siguen hoy a los estudiantes. Acordamos las reglas de alerta y quedan listos los accesos al LMS." },
+        { nivel: "Mes 2", titulo: "Primera versión con un grupo piloto", texto: "Conectamos el avance de una cohorte. Sus tutores reciben la lista del día y aprueban los mensajes por correo, y ajustamos lo que encuentren." },
+        { nivel: "Mes 3", titulo: "Producción", texto: "El seguimiento pasa a la operación diaria, con el informe semanal. Tu equipo recibe la capacitación y comienza la suscripción mensual." },
       ],
+    },
+    {
+      t: "nota",
+      titulo: "Qué se agrega después",
+      html: "La conexión con tu CRM, los mensajes por WhatsApp y la credencial de POK en la ficha. También la recomendación del siguiente programa y la comparación entre cohortes. Tu institución escoge el orden.",
     },
     {
       t: "cifras",
@@ -109,31 +113,32 @@ export const pagina: Pagina = {
     {
       t: "productos",
       kicker: "El ecosistema",
-      titulo: "merahki Rembrandt responde la primera pregunta y merahki Durero deja inscrita a la persona",
-      productos: ["rembrandt", "durero"],
+      titulo: "merahki Tiziano responde la primera pregunta y merahki Durero deja inscrita a la persona",
+      productos: ["tiziano", "durero"],
     },
     {
       t: "preguntas",
       kicker: "Preguntas",
       titulo: "Estas preguntas ayudan a decidir si merahki Forlí le sirve a tu institución",
       items: [
-        { q: "¿Ya funciona en otra institución?", a: "Sí, este tipo de capacidades ya funcionan en diferentes instituciones. merahki Forlí es el producto nuevo que las reúne. Puedes ver el demo con datos de ejemplo, y cada implementación se define por fases y queda escrita en la propuesta." },
+        { q: "¿Ya funciona en otra institución?", a: "Sí, este tipo de capacidades ya funcionan en diferentes instituciones. merahki Forlí es nuevo, y serías una de las primeras instituciones en usarlo. Puedes ver el demo con datos de ejemplo." },
         { q: "¿En qué se diferencia del seguimiento del LMS merahki.ai?", a: "El LMS muestra el avance y señala quién se atrasa. merahki Forlí explica la razón, reúne la historia completa en un CRM y prepara el mensaje." },
         { q: "¿Los mensajes salen solos?", a: "No. merahki Forlí prepara el mensaje y una persona del equipo lo aprueba antes de enviarlo." },
         { q: "¿Quién hace el seguimiento, nuestro equipo o merahki.ai?", a: "Lo hace tu equipo de tutores, o merahki.ai como parte de la operación del programa. La propuesta dice quién se encarga de cada cosa." },
-        { q: "¿Funciona con nuestro LMS y nuestro CRM?", a: "Sí, como integración del proyecto. Revisamos contigo qué datos entrega cada sistema y la conexión queda escrita en la propuesta." },
+        { q: "¿Funciona con nuestro LMS y nuestro CRM?", a: "Sí, con los que permitan la conexión. En el primer mes revisamos con tu equipo de tecnología qué datos entrega cada sistema. La conexión con el CRM se agrega después del LMS." },
         { q: "¿Cómo se protegen los datos de los estudiantes?", a: "Tratamos los datos personales según la Ley 1581 de 2012 de Colombia. Cada rol ve solo lo que le corresponde." },
-        { q: "¿Cuánto cuesta merahki Forlí?", a: "Depende del número de estudiantes, las integraciones y quién hace el seguimiento. El valor va en la propuesta y no hay precio de lista." },
+        { q: "¿Cuánto toma la implementación?", a: "Tres meses desde la fecha de inicio que acordamos en la propuesta. En el primero revisamos tus procesos y en el segundo un grupo piloto prueba la primera versión. En el tercero pasa a la operación diaria." },
+        { q: "¿Cuánto cuesta merahki Forlí?", a: "Es una suscripción mensual que empieza en el tercer mes, con el seguimiento en producción. Ese valor y el de la implementación van en la propuesta, y dependen del número de estudiantes, las integraciones y quién hace el seguimiento." },
       ],
     },
   ],
   cierre: {
     kicker: "Primer paso",
     titulo: "El primer paso con merahki Forlí es ver el demo en una reunión",
-    texto: "Nos cuentas cuántos estudiantes tienes, en qué LMS y quién les hace seguimiento hoy. Te enviamos una propuesta por fases con alcance, cronograma y forma de pago.",
+    texto: "Nos cuentas cuántos estudiantes tienes, en qué LMS y quién les hace seguimiento hoy. Te enviamos una propuesta con alcance, cronograma y forma de pago.",
     confianza: [
       { title: "Reunión de 30 minutos", desc: "Recorres el demo con datos de ejemplo." },
-      { title: "Propuesta por fases", desc: "Con lo que incluye cada una y cuánto dura." },
+      { title: "Implementación en tres meses", desc: "Procesos, grupo piloto y producción." },
       { title: "Sin precio de lista", desc: "El valor depende del alcance y va en la propuesta." },
     ],
   },
