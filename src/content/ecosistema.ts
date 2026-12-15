@@ -15,7 +15,7 @@ export const MEETING = "https://meetings.hubspot.com/david5040?uuid=26d4db2a-ff5
  * todos los botones «Ver el demo» en los dos idiomas. Con null, el botón lleva a agendar una reunión para verlo.
  */
 export const DEMO_URL: Record<Producto, string | null> = {
-  tiziano: null,
+  tiziano: "https://merahki-tiziano.vercel.app",
   durero: null,
   forli: "https://merahki-forli.vercel.app",
 };
