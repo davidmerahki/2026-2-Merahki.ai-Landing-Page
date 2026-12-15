@@ -20,7 +20,7 @@ export const pagina: Pagina = {
     titulo: "merahki Durero is the learning portal for educational institutions that want to sell micro-credentials, courses and diploma programs online",
     subtitulo: "The person buys, pays and is enrolled in the LMS in one flow. Then the portal shows their path, their POK credentials, the skills they still need for an occupation in Colombia's CUOC 2025 classification and the courses that build them.",
     puntos: ["Payments go into your institution's account", "Immediate enrollment in the LMS", "Path, wellbeing and profile for each student", "Verifiable credentials with POK"],
-    medio: { tipo: "imagen", src: "/paginas/ecosistema/durero-1.webp", alt: "Online store of a sample university with its micro-credentials and the hours and price of each one (screen in Spanish)", pie: "Sample data from a fictional university." },
+    medio: { tipo: "imagen", src: "/paginas/ecosistema/demo/dur-portada-v8.webp", alt: "Learning portal of a sample university with the featured course and the Courses, My path, Wellbeing and My profile menu (screen in Spanish)", pie: "Sample data from a fictional university." },
     demo: "durero",
   },
   bloques: [
@@ -57,7 +57,7 @@ export const pagina: Pagina = {
         "Enrollment is done as soon as the payment is approved",
         "My profile compares her credentials with an occupation in CUOC 2025",
       ],
-      medio: { tipo: "imagen", src: "/paginas/ecosistema/durero-2.webp", alt: "Approved purchase of a sample micro-credential, with the payment received, the LMS enrollment, the CRM record and the receipt (screen in Spanish)", pie: "Sample data from a fictional university. The payment is simulated." },
+      medio: { tipo: "imagen", src: "/paginas/ecosistema/demo/dur-inscripcion-v8.webp", alt: "Approved purchase of a sample micro-credential, with the payment received, the LMS enrollment, the CRM record and the receipt (screen in Spanish)", pie: "Sample data from a fictional university. The payment is simulated." },
       invertir: true,
       demo: "durero",
     },

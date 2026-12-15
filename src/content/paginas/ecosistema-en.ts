@@ -18,7 +18,6 @@ export const pagina: Pagina = {
     titulo: "merahki.ai is the product ecosystem for educational institutions that want to serve, train and certify every student",
     subtitulo: "merahki Tiziano answers, merahki Durero enrolls and merahki Forlí tracks progress. They connect with your LMS, your CRM and POK credentials, and you can start with just one.",
     puntos: ["Artificial intelligence agent", "Learning portal and sales", "Student tracking", "Verifiable credentials with POK"],
-    medio: { tipo: "imagen", src: "/paginas/ecosistema/ecosistema.webp", alt: "Screens of merahki Tiziano, merahki Durero and merahki Forlí with the same sample student (screens in Spanish)", pie: "Sample data from a fictional university." },
     transicion: { texto: "See the three products", href: "#products" },
   },
   bloques: [

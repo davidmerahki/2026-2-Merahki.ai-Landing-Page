@@ -18,7 +18,7 @@ export const pagina: Pagina = {
     titulo: "merahki Forlí is the tracking service for educational institutions that want to know who progresses, falls behind and finishes",
     subtitulo: "It brings together each student's history in a CRM, from first question to credential. It flags who needs help and drafts the message that a person on the team approves.",
     puntos: ["Alerts that explain the reason", "A daily list for each tutor", "A person approves each message", "Works with your LMS and your CRM"],
-    medio: { tipo: "imagen", src: "/paginas/ecosistema/forli-1.webp", alt: "A tutor's daily list with the students who need help and the reason for each alert (screen in Spanish)", pie: "Sample data from a fictional university." },
+    medio: { tipo: "imagen", src: "/paginas/ecosistema/demo/for-lista-del-dia-v8.webp", alt: "A tutor's daily list with the students who need help and the reason for each alert (screen in Spanish)", pie: "Sample data from a fictional university." },
     demo: "forli",
   },
   bloques: [
@@ -55,7 +55,7 @@ export const pagina: Pagina = {
         "The tutor reads the drafted message, adjusts it and approves it",
         "The record keeps her history since the first question",
       ],
-      medio: { tipo: "imagen", src: "/paginas/ecosistema/forli-2.webp", alt: "Record of a sample student with her week-by-week path, the reason for the alert and the proposed message (screen in Spanish)", pie: "Sample data from a fictional university." },
+      medio: { tipo: "imagen", src: "/paginas/ecosistema/demo/for-ficha-valeria-v8.webp", alt: "Sample record for Valeria Ospina: the reason for the alert, the proposed message and how it reaches her on WhatsApp (screen in Spanish)", pie: "Sample data from a fictional university." },
       invertir: true,
       demo: "forli",
     },

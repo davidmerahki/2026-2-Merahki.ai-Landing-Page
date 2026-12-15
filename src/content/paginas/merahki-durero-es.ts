@@ -23,7 +23,7 @@ export const pagina: Pagina = {
     titulo: "merahki Durero es el portal de aprendizaje para instituciones educativas que quieren vender en línea sus microcredenciales, cursos y diplomados",
     subtitulo: "La persona compra, paga y queda inscrita en el LMS en un solo recorrido. Después ve en el portal su ruta, sus credenciales de POK, las habilidades que le faltan para una ocupación de la CUOC 2025 y los cursos que las desarrollan.",
     puntos: ["El pago entra a la cuenta de tu institución", "Inscripción inmediata en el LMS", "Ruta, bienestar y perfil de cada estudiante", "Credenciales verificables con POK"],
-    medio: { tipo: "imagen", src: "/paginas/ecosistema/durero-1.webp", alt: "Tienda en línea de una universidad de ejemplo con sus microcredenciales, las horas y el precio de cada una", pie: "Datos de ejemplo de una universidad ficticia." },
+    medio: { tipo: "imagen", src: "/paginas/ecosistema/demo/dur-portada-v8.webp", alt: "Portal de aprendizaje de una universidad de ejemplo con el curso destacado y el menú de Cursos, Mi ruta, Bienestar y Mi perfil", pie: "Datos de ejemplo de una universidad ficticia." },
     demo: "durero",
   },
   bloques: [
@@ -60,7 +60,7 @@ export const pagina: Pagina = {
         "La inscripción queda hecha apenas se aprueba el pago",
         "Mi perfil compara sus credenciales con una ocupación de la CUOC 2025",
       ],
-      medio: { tipo: "imagen", src: "/paginas/ecosistema/durero-2.webp", alt: "Compra aprobada de una microcredencial de ejemplo, con el pago recibido, la inscripción en el LMS, el registro en el CRM y el comprobante", pie: "Datos de ejemplo de una universidad ficticia. El pago es simulado." },
+      medio: { tipo: "imagen", src: "/paginas/ecosistema/demo/dur-inscripcion-v8.webp", alt: "Compra aprobada de una microcredencial de ejemplo, con el pago recibido, la inscripción en el LMS, el registro en el CRM y el comprobante", pie: "Datos de ejemplo de una universidad ficticia. El pago es simulado." },
       invertir: true,
       demo: "durero",
     },

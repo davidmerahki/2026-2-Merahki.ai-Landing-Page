@@ -18,7 +18,6 @@ export const pagina: Pagina = {
     titulo: "merahki.ai es el ecosistema de productos para instituciones educativas que quieren atender, formar y certificar a cada estudiante",
     subtitulo: "merahki Tiziano responde, merahki Durero inscribe y merahki Forlí hace seguimiento. Se conectan con tu LMS, tu CRM y las credenciales de POK, y puedes empezar por uno solo.",
     puntos: ["Agente de inteligencia artificial", "Portal de aprendizaje y venta", "Seguimiento del estudiante", "Credenciales verificables con POK"],
-    medio: { tipo: "imagen", src: "/paginas/ecosistema/ecosistema.webp", alt: "Pantallas de merahki Tiziano, merahki Durero y merahki Forlí con la misma estudiante de ejemplo", pie: "Datos de ejemplo de una universidad ficticia." },
     transicion: { texto: "Ver los tres productos", href: "#productos" },
   },
   bloques: [

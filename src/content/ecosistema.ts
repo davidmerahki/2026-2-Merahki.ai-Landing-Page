@@ -43,6 +43,8 @@ export interface FichaProducto {
   imagen: { src: string; alt: string };
 }
 
+/** Las imágenes de los productos son las capturas -v8 de los demos (FutureNow University). Van con la ruta escrita porque importar DEMO
+ * de vitrina/util.ts crearía una importación circular: si cambia la versión en ese archivo, cambia también aquí. */
 const C = "/paginas/ecosistema";
 
 export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
@@ -53,7 +55,7 @@ export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
       texto: "Responde por WhatsApp y en la web a cada persona interesada en tu oferta académica, con tu información oficial.",
       href: "/es/merahki-tiziano",
       enlace: "Ver merahki Tiziano",
-      imagen: { src: `${C}/tiziano-1.webp`, alt: "Conversación en la que merahki Tiziano recomienda un curso con la información oficial del catálogo" },
+      imagen: { src: `${C}/demo/tiz-recomendacion-v8.webp`, alt: "Conversación en la que merahki Tiziano recomienda un curso con la información oficial del catálogo" },
     },
     durero: {
       nombre: "merahki Durero",
@@ -61,7 +63,7 @@ export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
       texto: "Vende en línea tus microcredenciales, cursos y diplomados. La persona paga, queda inscrita en el LMS y sigue su ruta en el portal.",
       href: "/es/merahki-durero",
       enlace: "Ver merahki Durero",
-      imagen: { src: `${C}/durero-1.webp`, alt: "Tienda en línea de una universidad de ejemplo con sus microcredenciales, horas y precios" },
+      imagen: { src: `${C}/demo/dur-portada-v8.webp`, alt: "Portal de aprendizaje de una universidad de ejemplo con el curso destacado y el menú de Cursos, Mi ruta, Bienestar y Mi perfil" },
     },
     forli: {
       nombre: "merahki Forlí",
@@ -69,7 +71,7 @@ export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
       texto: "Muestra quién avanza, quién se atrasa y quién termina, y prepara el mensaje que una persona del equipo aprueba.",
       href: "/es/merahki-forli",
       enlace: "Ver merahki Forlí",
-      imagen: { src: `${C}/forli-1.webp`, alt: "Lista del día de un tutor con los estudiantes que necesitan ayuda y la razón de cada alerta" },
+      imagen: { src: `${C}/demo/for-lista-del-dia-v8.webp`, alt: "Lista del día de un tutor con los estudiantes que necesitan ayuda y la razón de cada alerta" },
     },
   },
   en: {
@@ -79,7 +81,7 @@ export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
       texto: "It answers everyone interested in your academic offering on WhatsApp and on your website, using your official information.",
       href: "/merahki-tiziano",
       enlace: "See merahki Tiziano",
-      imagen: { src: `${C}/tiziano-1.webp`, alt: "Conversation in which merahki Tiziano recommends a course with the official catalog information (screen in Spanish)" },
+      imagen: { src: `${C}/demo/tiz-recomendacion-v8.webp`, alt: "Conversation in which merahki Tiziano recommends a course with the official catalog information (screen in Spanish)" },
     },
     durero: {
       nombre: "merahki Durero",
@@ -87,7 +89,7 @@ export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
       texto: "It sells your micro-credentials, courses and diploma programs online. The person pays, is enrolled in the LMS and follows their path in the portal.",
       href: "/merahki-durero",
       enlace: "See merahki Durero",
-      imagen: { src: `${C}/durero-1.webp`, alt: "Online store of a sample university with its micro-credentials, hours and prices (screen in Spanish)" },
+      imagen: { src: `${C}/demo/dur-portada-v8.webp`, alt: "Learning portal of a sample university with the featured course and the Courses, My path, Wellbeing and My profile menu (screen in Spanish)" },
     },
     forli: {
       nombre: "merahki Forlí",
@@ -95,7 +97,7 @@ export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
       texto: "It shows who is progressing, who is falling behind and who finishes, and drafts the message a person on the team approves.",
       href: "/merahki-forli",
       enlace: "See merahki Forlí",
-      imagen: { src: `${C}/forli-1.webp`, alt: "A tutor's daily list with the students who need help and the reason for each alert (screen in Spanish)" },
+      imagen: { src: `${C}/demo/for-lista-del-dia-v8.webp`, alt: "A tutor's daily list with the students who need help and the reason for each alert (screen in Spanish)" },
     },
   },
 };

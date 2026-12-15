@@ -110,7 +110,7 @@ export const pagina: Pagina = {
       columnas: 4,
       items: [
         { titulo: "POK Skills Intelligence", texto: `POK issues the credentials and turns them into skills data about your team. <a ${A} href="/certification">See credentials with POK</a>.` },
-        { etiqueta: PP, titulo: "Course sales", texto: `If your program is sold, the campus charges per course, per bundle or by subscription. For a store with your domain and sales to companies, <a ${A} href="/merahki-durero">see merahki Durero</a>.` },
+        { etiqueta: PP, titulo: "Course sales", texto: `If your program is sold, the campus charges per course, per bundle or by subscription. For a learning portal with your domain and sales to companies, <a ${A} href="/merahki-durero">see merahki Durero</a>.` },
         { etiqueta: PP, titulo: "Integrations", texto: "API and webhooks, Zapier and Make, single sign-on with SAML or OpenID, and SCORM and xAPI packages." },
         { etiqueta: PP, titulo: "Data for your analysis", texto: "You take the LMS data to your CRM, your HR system or your analytics tool." },
       ],

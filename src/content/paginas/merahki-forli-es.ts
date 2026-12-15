@@ -18,7 +18,7 @@ export const pagina: Pagina = {
     titulo: "merahki Forlí es el servicio de seguimiento para instituciones educativas que quieren saber quién avanza, quién se atrasa y quién termina",
     subtitulo: "Reúne en un CRM la historia de cada estudiante desde su primera pregunta hasta su credencial, avisa quién necesita ayuda y prepara el mensaje que una persona del equipo aprueba.",
     puntos: ["Alertas que explican la razón del atraso", "Lista del día para cada tutor", "Una persona aprueba cada mensaje", "Trabaja con tu LMS y tu CRM"],
-    medio: { tipo: "imagen", src: "/paginas/ecosistema/forli-1.webp", alt: "Lista del día de un tutor con los estudiantes que necesitan ayuda y la razón de cada alerta", pie: "Datos de ejemplo de una universidad ficticia." },
+    medio: { tipo: "imagen", src: "/paginas/ecosistema/demo/for-lista-del-dia-v8.webp", alt: "Lista del día de un tutor con los estudiantes que necesitan ayuda y la razón de cada alerta", pie: "Datos de ejemplo de una universidad ficticia." },
     demo: "forli",
   },
   bloques: [
@@ -55,7 +55,7 @@ export const pagina: Pagina = {
         "El tutor lee el mensaje preparado, lo ajusta y lo aprueba",
         "La ficha guarda su historia desde la primera pregunta",
       ],
-      medio: { tipo: "imagen", src: "/paginas/ecosistema/forli-2.webp", alt: "Ficha de una estudiante de ejemplo con su recorrido por semanas, la razón de la alerta y el mensaje propuesto", pie: "Datos de ejemplo de una universidad ficticia." },
+      medio: { tipo: "imagen", src: "/paginas/ecosistema/demo/for-ficha-valeria-v8.webp", alt: "Ficha de ejemplo de Valeria Ospina: la razón de la alerta, el mensaje propuesto y cómo le llega por WhatsApp", pie: "Datos de ejemplo de una universidad ficticia." },
       invertir: true,
       demo: "forli",
     },
