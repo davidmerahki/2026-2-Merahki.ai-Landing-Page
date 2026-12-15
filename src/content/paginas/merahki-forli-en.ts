@@ -77,7 +77,7 @@ export const pagina: Pagina = {
         { titulo: "Alerts that explain the reason", texto: "Each alert says what happened, so you know how to help.", puntos: ["Has not logged in", "Missed an assignment", "Grade dropped"] },
         { titulo: "A daily list for each tutor", texto: "The tutor opens the list and sees whom to call and why, in order of urgency." },
         { titulo: "Messages a person approves", texto: "The message arrives drafted and goes out when someone on your team approves it.", puntos: ["WhatsApp, through Meta's official API", "Email"] },
-        { titulo: "Weekly report", texto: "Every week you see who is progressing, who is falling behind and who has finished.", puntos: ["By person and by cohort", "By company and by funder"] },
+        { titulo: "Weekly and institution-wide reports", texto: "Every week you see who is progressing, who is falling behind and who has finished. The report for the whole institution goes from sign-up to credential and shows where each person came in and which city they are in.", puntos: ["By person and by cohort", "By company and by funder"] },
         { titulo: "Surveys", texto: "You know how people arrive, whether the program was useful and how satisfied they are.", puntos: ["Entry, usefulness and satisfaction"] },
         { titulo: "Permissions and export", texto: "Each role sees what it needs, and the data goes to Excel when you need it." },
         { titulo: "Next program in the path", texto: "Once certified, the person receives a recommendation for the next program in their path." },
@@ -98,7 +98,7 @@ export const pagina: Pagina = {
     {
       t: "nota",
       titulo: "What is added later",
-      html: "The connection with your CRM, WhatsApp messages and the POK credential in the student record. Also the recommendation for the next program and the comparison between cohorts. Your institution chooses the order.",
+      html: "The connection with your CRM, WhatsApp messages and the POK credential in the student record. Also the recommendation for the next program, the comparison between cohorts and the report for the whole institution. Your institution chooses the order.",
     },
     {
       t: "cifras",

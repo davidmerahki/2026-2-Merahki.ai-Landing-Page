@@ -77,7 +77,7 @@ export const pagina: Pagina = {
         { titulo: "Alertas que explican la razón", texto: "Cada alerta dice qué pasó, para saber cómo ayudar.", puntos: ["No ha ingresado", "Dejó una entrega", "Bajó la nota"] },
         { titulo: "Lista del día para cada tutor", texto: "El tutor abre su lista y ve a quién llamar y por qué, en orden de urgencia." },
         { titulo: "Mensajes que una persona aprueba", texto: "El mensaje llega redactado y sale cuando alguien de tu equipo lo aprueba.", puntos: ["WhatsApp, por la API oficial de Meta", "Correo"] },
-        { titulo: "Informe semanal", texto: "Cada semana ves quién avanza, quién se atrasa y quién terminó.", puntos: ["Por persona y por cohorte", "Por empresa y por financiador"] },
+        { titulo: "Informe semanal y de toda la institución", texto: "Cada semana ves quién avanza, quién se atrasa y quién terminó. El informe de toda la institución va del registro a la credencial y muestra por dónde llegó cada persona y de qué ciudad es.", puntos: ["Por persona y por cohorte", "Por empresa y por financiador"] },
         { titulo: "Encuestas", texto: "Sabes cómo llega la persona, si el programa le sirvió y qué tan satisfecha queda.", puntos: ["De entrada, de utilidad y de satisfacción"] },
         { titulo: "Permisos y exportación", texto: "Cada rol ve lo que le corresponde y los datos salen a Excel cuando los necesitas." },
         { titulo: "Siguiente programa de la ruta", texto: "Al certificarse, la persona recibe la recomendación del programa que sigue en su ruta." },
@@ -98,7 +98,7 @@ export const pagina: Pagina = {
     {
       t: "nota",
       titulo: "Qué se agrega después",
-      html: "La conexión con tu CRM, los mensajes por WhatsApp y la credencial de POK en la ficha. También la recomendación del siguiente programa y la comparación entre cohortes. Tu institución escoge el orden.",
+      html: "La conexión con tu CRM, los mensajes por WhatsApp y la credencial de POK en la ficha. También la recomendación del siguiente programa, la comparación entre cohortes y el informe de toda la institución. Tu institución escoge el orden.",
     },
     {
       t: "cifras",

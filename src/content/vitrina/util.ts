@@ -14,7 +14,8 @@ const version = (sufijo: string, nombres: string[]) => nombres.forEach((n) => (V
 version("-v8", [
   "dur-catalogo", "dur-celular-inicio", "dur-celular-pago", "dur-comparacion", "dur-ficha", "dur-inscripcion", "dur-panel-ventas",
   "dur-perfil", "dur-portada",
-  "for-celular-lista", "for-celular-mensaje", "for-credencial-siguiente", "for-ficha-valeria", "for-informe-empresa", "for-lista-del-dia",
+  "for-celular-lista", "for-celular-mensaje", "for-credencial-siguiente", "for-ficha-valeria", "for-informe-empresa",
+  "for-informes-ciudades", "for-informes-llegan", "for-informes-registro", "for-lista-del-dia",
   "tiz-celular-datos", "tiz-celular-panel", "tiz-celular-recomendacion", "tiz-cupos", "tiz-limites-web", "tiz-panel", "tiz-queja-recorrido",
   "tiz-recomendacion",
 ]);

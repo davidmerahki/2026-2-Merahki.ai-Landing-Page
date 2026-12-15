@@ -57,6 +57,19 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
         ],
       },
       {
+        t: "galeria",
+        id: "informes",
+        kicker: "Informes de toda la institución",
+        titulo: "El informe de toda la institución muestra cuántas personas van del registro a la credencial, por dónde llegaron y de qué ciudad son",
+        texto: "En el demo, 214 de las 828 personas que se registraron en los últimos 90 días ya tienen su credencial. El mismo informe trae las inscripciones por ruta, el antes y el después de cada programa, si las personas vuelven después de registrarse y las credenciales verificables emitidas con POK. Las cifras de merahki Tiziano, merahki Durero y POK aparecen cuando tu institución los usa.",
+        pie: "Datos de ejemplo de una universidad ficticia.",
+        items: [
+          { img: { src: DEMO("for-informes-registro"), alt: "Informe de ejemplo de toda la institución: 1.314 personas activas, 433 credenciales emitidas y, de las 828 personas que se registraron en 90 días, 214 con su credencial" }, titulo: "Del registro a la credencial", texto: "Cuatro líneas acumuladas, semana a semana: de 828 personas que se registraron en 90 días, 214 ya tienen su credencial." },
+          { img: { src: DEMO("for-informes-llegan"), alt: "Diagrama de ejemplo con las 828 personas que se registraron en 90 días: por dónde entraron, la ruta de su primer programa y cómo van hoy. El 32 % llegó por recomendación de merahki Tiziano" }, titulo: "Cómo llegan y cómo van", texto: "Por dónde entró cada persona, la ruta de su primer programa y cómo va hoy. Las entradas son merahki Tiziano, merahki Durero, una empresa o convenio y el registro directo." },
+          { img: { src: DEMO("for-informes-ciudades"), alt: "Mapa de Colombia con las personas por ciudad y las 8 ciudades con más registros, encabezadas por Bogotá con 273, Medellín con 99 y Cali con 81" }, titulo: "Personas por ciudad", texto: "El mapa de Colombia y las 8 ciudades con más personas. En el ejemplo, Bogotá reúne 273 de las 828." },
+        ],
+      },
+      {
         t: "probar", id: "probar", kicker: "Demo interactivo",
         titulo: "El demo de merahki Forlí muestra a quién contacta un tutor hoy y el mensaje que le envía a una estudiante en riesgo",
         texto: "Mira la lista del día del tutor, abre la ficha de una estudiante que se está atrasando, revisa el mensaje que se le envía y sigue su avance hasta la credencial. El demo completo, el que mostramos en las reuniones, se abre en otra pestaña.",
@@ -118,6 +131,19 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
           { img: { src: DEMO("for-celular-mensaje"), alt: "On a phone, the reason Valeria is on today's list: eight days without logging in and one pending assignment", celular: true }, titulo: "The reason for the alert", texto: "Eight days without logging in and one pending assignment, with the rule that triggered it." },
           { img: { src: DEMO("for-credencial-siguiente"), alt: "Sample screen with Valeria's credential and the next program in her path" }, titulo: "Credential and next program", texto: "When she passes, Valeria receives her credential and the next course in her path." },
           { img: { src: DEMO("for-informe-empresa"), alt: "Sample report for a family compensation fund: 35 of 40 people finished, with each person's progress" }, titulo: "Report by company", texto: "A family compensation fund sees how many of its 40 people finished and how each one is doing." },
+        ],
+      },
+      {
+        t: "galeria",
+        id: "reports",
+        kicker: "Reports for the whole institution",
+        titulo: "The report for the whole institution shows how many people go from sign-up to credential, how they arrived and which city they are in",
+        texto: "In the demo, 214 of the 828 people who signed up in the last 90 days already have their credential. The same report shows enrollments by path, the before and after of each program, whether people come back after signing up and the verifiable credentials issued with POK. The figures from merahki Tiziano, merahki Durero and POK appear when your institution uses them.",
+        pie: "Sample data from a fictional university. Screens in Spanish.",
+        items: [
+          { img: { src: DEMO("for-informes-registro"), alt: "Sample report for the whole institution: 1,314 active people, 433 credentials issued and, of the 828 people who signed up in 90 days, 214 with their credential (screen in Spanish)" }, titulo: "From sign-up to credential", texto: "Four cumulative lines, week by week: of the 828 people who signed up in 90 days, 214 already have their credential." },
+          { img: { src: DEMO("for-informes-llegan"), alt: "Sample diagram of the 828 people who signed up in 90 days: where they came in, the path of their first program and how they are doing today. 32% came through a merahki Tiziano recommendation (screen in Spanish)" }, titulo: "How they arrive and how they are doing", texto: "Where each person came in, the path of their first program and how they are doing today. The entry points are merahki Tiziano, merahki Durero, a company or agreement, and direct sign-up." },
+          { img: { src: DEMO("for-informes-ciudades"), alt: "Map of Colombia with people by city and the 8 cities with the most sign-ups, led by Bogotá with 273, Medellín with 99 and Cali with 81 (screen in Spanish)" }, titulo: "People by city", texto: "The map of Colombia and the 8 cities with the most people. In the sample, Bogotá has 273 of the 828." },
         ],
       },
       {
