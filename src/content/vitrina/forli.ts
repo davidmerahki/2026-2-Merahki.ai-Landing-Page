@@ -50,7 +50,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
         titulo: "El demo de merahki Forlí muestra la ficha de cada estudiante y el informe para empresas",
         pie: "Datos de ejemplo de una universidad ficticia.",
         items: [
-          { img: { src: DEMO("for-ficha-valeria"), alt: "Ficha de ejemplo de Valeria Ospina con su recorrido por semanas, la razón de la alerta y el mensaje propuesto" }, titulo: "La ficha de Valeria", texto: "Su recorrido por semanas, la razón de la alerta y el mensaje propuesto." },
+          { img: { src: DEMO("for-ficha-valeria"), alt: "Ficha de ejemplo de Valeria Ospina: la razón de la alerta, el mensaje propuesto y cómo le llega por WhatsApp" }, titulo: "La ficha de Valeria", texto: "La razón de la alerta, el mensaje propuesto y cómo le llega a Valeria por WhatsApp." },
           { img: { src: DEMO("for-celular-mensaje"), alt: "En el celular, la razón por la que Valeria está en la lista de hoy: ocho días sin ingresar y una entrega pendiente", celular: true }, titulo: "La razón de la alerta", texto: "Ocho días sin ingresar y una entrega pendiente, con la regla que la activó." },
           { img: { src: DEMO("for-credencial-siguiente"), alt: "Pantalla de ejemplo con la credencial de Valeria y el siguiente programa de su ruta" }, titulo: "Credencial y siguiente programa", texto: "Al aprobar, Valeria recibe su credencial y el curso que sigue en su ruta." },
           { img: { src: DEMO("for-informe-empresa"), alt: "Informe de ejemplo para una caja de compensación: 35 de 40 personas terminaron, con el avance de cada una" }, titulo: "Informe por empresa", texto: "Una caja de compensación ve cuántas de sus 40 personas terminaron y el avance de cada una." },
@@ -114,7 +114,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
         titulo: "The merahki Forlí demo shows each student's record and the report for companies",
         pie: "Sample data from a fictional university. Screens in Spanish.",
         items: [
-          { img: { src: DEMO("for-ficha-valeria"), alt: "Sample record for Valeria Ospina with her weekly progress, the reason for the alert and the proposed message" }, titulo: "Valeria's record", texto: "Her weekly progress, the reason for the alert and the proposed message." },
+          { img: { src: DEMO("for-ficha-valeria"), alt: "Sample record for Valeria Ospina: the reason for the alert, the proposed message and how it reaches her on WhatsApp" }, titulo: "Valeria's record", texto: "The reason for the alert, the proposed message and how it reaches Valeria on WhatsApp." },
           { img: { src: DEMO("for-celular-mensaje"), alt: "On a phone, the reason Valeria is on today's list: eight days without logging in and one pending assignment", celular: true }, titulo: "The reason for the alert", texto: "Eight days without logging in and one pending assignment, with the rule that triggered it." },
           { img: { src: DEMO("for-credencial-siguiente"), alt: "Sample screen with Valeria's credential and the next program in her path" }, titulo: "Credential and next program", texto: "When she passes, Valeria receives her credential and the next course in her path." },
           { img: { src: DEMO("for-informe-empresa"), alt: "Sample report for a family compensation fund: 35 of 40 people finished, with each person's progress" }, titulo: "Report by company", texto: "A family compensation fund sees how many of its 40 people finished and how each one is doing." },

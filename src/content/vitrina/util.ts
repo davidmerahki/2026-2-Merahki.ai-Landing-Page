@@ -5,18 +5,16 @@ import { RUTA } from "../ecosistema";
 export const FOTO = (n: string) => ({ src: `/paginas/ecosistema/fotos/${n}.webp`, movil: `/paginas/ecosistema/fotos/${n}-960.webp` });
 /**
  * Versión de cada captura de los demos. public/ se guarda en caché, así que cada vez que un demo vuelve a tomar una captura
- * se copia con otro sufijo y se anota aquí. -t: sexta vuelta, con los design tokens (14-dic-2026). -v7: séptima vuelta,
- * demos world class (15-dic-2026). -v8: la universidad ficticia pasa a llamarse FutureNow University (15-dic-2026).
+ * se copia con otro sufijo y se anota aquí. Hoy todas van con -v8: la séptima vuelta, con la universidad ficticia llamada
+ * FutureNow University (15-dic-2026). Antes hubo -t (sexta vuelta, 14-dic) y -v7, que ya no se usan.
  * La que no esté en la lista sigue con su captura original, sin sufijo.
  */
 const VERSION: Record<string, string> = {};
 const version = (sufijo: string, nombres: string[]) => nombres.forEach((n) => (VERSION[n] = sufijo));
-version("-t", [
-  "for-celular-lista", "for-celular-mensaje", "for-credencial-siguiente", "for-ficha-valeria", "for-informe-empresa", "for-lista-del-dia",
-]);
 version("-v8", [
   "dur-catalogo", "dur-celular-inicio", "dur-celular-pago", "dur-comparacion", "dur-ficha", "dur-inscripcion", "dur-panel-ventas",
   "dur-perfil", "dur-portada",
+  "for-celular-lista", "for-celular-mensaje", "for-credencial-siguiente", "for-ficha-valeria", "for-informe-empresa", "for-lista-del-dia",
   "tiz-celular-datos", "tiz-celular-panel", "tiz-celular-recomendacion", "tiz-cupos", "tiz-limites-web", "tiz-panel", "tiz-queja-recorrido",
   "tiz-recomendacion",
 ]);

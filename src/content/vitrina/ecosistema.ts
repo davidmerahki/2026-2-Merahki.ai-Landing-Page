@@ -93,7 +93,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
             piezas: piezas("es", 4),
             titulo: "merahki Forlí avisa que Valeria lleva ocho días sin ingresar",
             texto: "Su tutor ve la razón en la lista del día, ajusta el mensaje preparado y lo aprueba antes de enviarlo.",
-            medio: { src: DEMO("for-ficha-valeria"), alt: "Ficha de ejemplo de Valeria con la razón de la alerta y el mensaje propuesto" },
+            medio: { src: DEMO("for-ficha-valeria"), alt: "Ficha de ejemplo de Valeria con la razón de la alerta, el mensaje propuesto y cómo le llega por WhatsApp" },
           },
           {
             paso: "Certifica",
@@ -229,7 +229,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
             piezas: piezas("en", 4),
             titulo: "merahki Forlí flags that Valeria has not logged in for eight days",
             texto: "Her tutor sees the reason on the daily list, adjusts the drafted message and approves it before it goes out.",
-            medio: { src: DEMO("for-ficha-valeria"), alt: "Sample record for Valeria with the reason for the alert and the proposed message (screen in Spanish)" },
+            medio: { src: DEMO("for-ficha-valeria"), alt: "Sample record for Valeria with the reason for the alert, the proposed message and how it reaches her on WhatsApp (screen in Spanish)" },
           },
           {
             paso: "Certify",
