@@ -4,16 +4,21 @@ import { RUTA } from "../ecosistema";
 /** Rutas de las fotos, las capturas de los demos y los videos de la versión oscura. */
 export const FOTO = (n: string) => ({ src: `/paginas/ecosistema/fotos/${n}.webp`, movil: `/paginas/ecosistema/fotos/${n}-960.webp` });
 /**
- * Capturas que los demos volvieron a tomar con los design tokens (sexta vuelta, 14-dic-2026). Van con el sufijo -t para no
- * chocar con la caché de las anteriores. La que no esté en esta lista sigue con su captura anterior.
+ * Versión de cada captura de los demos. public/ se guarda en caché, así que cada vez que un demo vuelve a tomar una captura
+ * se copia con otro sufijo y se anota aquí. -t: sexta vuelta, con los design tokens (14-dic-2026). -v7: séptima vuelta,
+ * demos world class (15-dic-2026). La que no esté en la lista sigue con su captura original, sin sufijo.
  */
-const CON_TOKENS = new Set<string>([
+const VERSION: Record<string, string> = {};
+const version = (sufijo: string, nombres: string[]) => nombres.forEach((n) => (VERSION[n] = sufijo));
+version("-t", [
   "dur-catalogo", "dur-celular-inicio", "dur-celular-pago", "dur-ficha", "dur-inscripcion", "dur-panel-ventas",
   "for-celular-lista", "for-celular-mensaje", "for-credencial-siguiente", "for-ficha-valeria", "for-informe-empresa", "for-lista-del-dia",
+]);
+version("-v7", [
   "tiz-celular-datos", "tiz-celular-panel", "tiz-celular-recomendacion", "tiz-cupos", "tiz-limites-web", "tiz-panel", "tiz-queja-recorrido",
   "tiz-recomendacion",
 ]);
-export const DEMO = (n: string) => `/paginas/ecosistema/demo/${n}${CON_TOKENS.has(n) ? "-t" : ""}.webp`;
+export const DEMO = (n: string) => `/paginas/ecosistema/demo/${n}${VERSION[n] ?? ""}.webp`;
 /** Los videos van con sufijo de versión: public/videos se sirve como inmutable un año (renombrar al cambiarlos). */
 export const VIDEO = (n: string) => `/videos/ecosistema/${n}-hero-2612.mp4`;
 
