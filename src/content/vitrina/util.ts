@@ -9,6 +9,7 @@ export const FOTO = (n: string) => ({ src: `/paginas/ecosistema/fotos/${n}.webp`
  */
 const CON_TOKENS = new Set<string>([
   "dur-catalogo", "dur-celular-inicio", "dur-celular-pago", "dur-ficha", "dur-inscripcion", "dur-panel-ventas",
+  "for-celular-lista", "for-celular-mensaje", "for-credencial-siguiente", "for-ficha-valeria", "for-informe-empresa", "for-lista-del-dia",
 ]);
 export const DEMO = (n: string) => `/paginas/ecosistema/demo/${n}${CON_TOKENS.has(n) ? "-t" : ""}.webp`;
 /** Los videos van con sufijo de versión: public/videos se sirve como inmutable un año (renombrar al cambiarlos). */
