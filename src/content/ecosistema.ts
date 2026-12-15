@@ -57,8 +57,8 @@ export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
     },
     durero: {
       nombre: "merahki Durero",
-      que: "E-commerce de tu oferta académica",
-      texto: "Vende en línea tus microcredenciales, cursos y diplomados. La persona paga y queda inscrita en el LMS.",
+      que: "Portal de aprendizaje y venta de tu oferta",
+      texto: "Vende en línea tus microcredenciales, cursos y diplomados. La persona paga, queda inscrita en el LMS y sigue su ruta en el portal.",
       href: "/es/merahki-durero",
       enlace: "Ver merahki Durero",
       imagen: { src: `${C}/durero-1.webp`, alt: "Tienda en línea de una universidad de ejemplo con sus microcredenciales, horas y precios" },
@@ -83,8 +83,8 @@ export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
     },
     durero: {
       nombre: "merahki Durero",
-      que: "E-commerce for your academic offering",
-      texto: "It sells your micro-credentials, courses and diploma programs online. The person pays and is enrolled in the LMS.",
+      que: "Learning portal and sales for your offering",
+      texto: "It sells your micro-credentials, courses and diploma programs online. The person pays, is enrolled in the LMS and follows their path in the portal.",
       href: "/merahki-durero",
       enlace: "See merahki Durero",
       imagen: { src: `${C}/durero-1.webp`, alt: "Online store of a sample university with its micro-credentials, hours and prices (screen in Spanish)" },

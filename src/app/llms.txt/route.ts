@@ -30,7 +30,7 @@ Key facts:
 - [merahki.ai learning experiences catalog: AI student copilot, simulations, 360° tours, augmented reality and entry diagnostics, with live demos](${B}/interactive-content-types)
 - [Product ecosystem for educational institutions](${B}/ecosystem): the student's path in six steps and the product that covers each one. The demos use sample data and each product is implemented in three months.
 - [merahki Tiziano](${B}/merahki-tiziano): AI agent that answers people interested in an institution's academic offering.
-- [merahki Durero](${B}/merahki-durero): e-commerce for micro-credentials, courses and diploma programs.
+- [merahki Durero](${B}/merahki-durero): learning portal to sell micro-credentials, courses and diploma programs, with each student's path and skills profile.
 - [merahki Forlí](${B}/merahki-forli): tracking of each student, from the first question to the credential.
 - [Lifelong Learning (continuing education for universities)](${B}/lifelong-learning)
 - [Customer Education](${B}/customer-education)
@@ -49,7 +49,7 @@ Key facts:
 - [Catálogo de experiencias de aprendizaje de merahki.ai: copiloto estudiantil con IA, simuladores, 360°, realidad aumentada y diagnóstico de entrada, con demos](${B}/es/tipos-de-contenido-interactivo)
 - [Ecosistema de productos para instituciones educativas](${B}/es/ecosistema): el recorrido del estudiante en seis pasos y el producto que resuelve cada uno. Los demos usan datos de ejemplo y cada producto se implementa en tres meses.
 - [merahki Tiziano](${B}/es/merahki-tiziano): agente de inteligencia artificial que responde a las personas interesadas en la oferta académica de una institución.
-- [merahki Durero](${B}/es/merahki-durero): e-commerce de microcredenciales, cursos y diplomados.
+- [merahki Durero](${B}/es/merahki-durero): portal de aprendizaje para vender microcredenciales, cursos y diplomados, con la ruta y el perfil de habilidades de cada estudiante.
 - [merahki Forlí](${B}/es/merahki-forli): seguimiento de cada estudiante, desde su primera pregunta hasta su credencial.
 - [Lifelong Learning (educación continua para universidades)](${B}/es/lifelong-learning)
 - [Customer Education](${B}/es/customer-education)
