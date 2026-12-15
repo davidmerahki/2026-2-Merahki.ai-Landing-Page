@@ -17,7 +17,7 @@ export const MEETING = "https://meetings.hubspot.com/david5040?uuid=26d4db2a-ff5
 export const DEMO_URL: Record<Producto, string | null> = {
   tiziano: null,
   durero: null,
-  forli: null,
+  forli: "https://merahki-forli.vercel.app",
 };
 
 /** Demo sencillo para la página de cada producto: el mismo demo en ?modo=web, dentro de un iframe (sexta vuelta). */
