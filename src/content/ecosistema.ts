@@ -58,7 +58,7 @@ export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
       texto: "Convierte los documentos de tu institución en un curso virtual por competencias, listo para que tu experto lo revise y lo apruebe.",
       href: "/es/merahki-vasari",
       enlace: "Ver merahki Vasari",
-      imagen: { src: `${C}/demo/VAS_CAPTURA_PRINCIPAL.webp`, alt: "VAS_ALT_ES" },
+      imagen: { src: `${C}/demo/vas-curso-armado.webp`, alt: "Lección de ejemplo armada por merahki Vasari, con la presentación y la lámina, o los minutos de la grabación, de donde sale cada parte" },
     },
     tiziano: {
       nombre: "merahki Tiziano",
@@ -92,7 +92,7 @@ export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
       texto: "It turns your institution's documents into a competency-based online course, ready for your expert to review and approve.",
       href: "/merahki-vasari",
       enlace: "See merahki Vasari",
-      imagen: { src: `${C}/demo/VAS_CAPTURA_PRINCIPAL.webp`, alt: "VAS_ALT_EN" },
+      imagen: { src: `${C}/demo/vas-curso-armado.webp`, alt: "Sample lesson built by merahki Vasari, with the presentation and slide, or the minutes of the recording, each part comes from (screen in Spanish)" },
     },
     tiziano: {
       nombre: "merahki Tiziano",

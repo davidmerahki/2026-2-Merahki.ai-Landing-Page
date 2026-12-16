@@ -85,7 +85,7 @@ export const pagina: Pagina = {
         { titulo: "English version", texto: "The same course in English, for your international programs." },
         { titulo: "It flags when a document changes", texto: "If you update a document, merahki Vasari marks which lessons are out of date." },
         { titulo: "Course library", texto: "All of your institution's courses in one place, with permissions by role." },
-        { titulo: "Privacy of your documents", texto: "They stay in your institution's account and are not used to train artificial intelligence models." },
+        { titulo: "Privacy of your documents", texto: "They stay in your institution's account and are used only to build its courses. The proposal states in writing which artificial intelligence provider is used and its commitment not to train on them." },
       ],
     },
     {
@@ -124,7 +124,7 @@ export const pagina: Pagina = {
         { q: "Is the course published automatically?", a: "No. Your expert reviews, edits and approves each module, and the course is published when all of them are approved." },
         { q: "How is it different from merahki learn?", a: "merahki learn is the service our team runs, and it takes about eight weeks. merahki Vasari is the tool your own team uses to get the first version of the course within hours. If you want the full program with our team, you move to merahki learn." },
         { q: "Does it work with our LMS?", a: "Yes. The course comes out in SCORM or xAPI, which most LMSs accept, or it is published in the merahki.ai LMS. In the first month we review with your technology team how it is published in yours." },
-        { q: "What happens to our documents?", a: "They stay in your institution's account and are not used to train artificial intelligence models. Each role sees only what it needs." },
+        { q: "What happens to our documents?", a: "They stay in your institution's account, are used only to build its courses and each role sees what it needs. merahki Vasari is designed so that no artificial intelligence model is trained on them. The proposal states in writing which provider is used and its commitment not to do so." },
         { q: "If the course is ready within hours, why does the implementation take three months?", a: "The hours are what merahki Vasari takes to build a course. The three months are for setting it up at your institution: in the first we review how you design today, in the second a group of experts creates their first courses and in the third it opens to everyone." },
         { q: "How much does merahki Vasari cost?", a: "It is a monthly subscription that starts in the third month, with the tool in production. That price and the implementation price go in the proposal, and they depend on the number of courses, the teams that use it and the integrations." },
       ],

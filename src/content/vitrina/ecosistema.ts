@@ -42,7 +42,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
             producto: "vasari",
             titulo: "merahki Vasari convierte los documentos de tu institución en un curso virtual en cuestión de horas",
             texto: "Diseña el curso por competencias, cada lección dice de qué documento sale y tu experto lo aprueba antes de publicarlo en tu LMS.",
-            pantalla: { src: DEMO("VAS_SELECTOR"), alt: "VAS_ALT_SELECTOR_ES" },
+            pantalla: { src: DEMO("vas-curso-armado"), alt: "Lección de ejemplo de un curso de Power BI armado por merahki Vasari: cada parte dice de qué documento sale" },
             cambios: cambios(vasEs, [0, 1, 3]),
           },
           {
@@ -83,7 +83,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
             paso: "Crea",
             piezas: [{ nombre: "merahki Vasari", href: "/es/merahki-vasari" }],
             titulo: "La universidad crea el curso de Power BI con los documentos de su docente",
-            texto: "merahki Vasari arma el curso por competencias con el programa, las presentaciones y la grabación de una clase. La docente lo aprueba antes de publicarlo.",
+            texto: "merahki Vasari arma el curso por competencias con el programa, las presentaciones y la grabación de una clase, y su docente lo aprueba antes de publicarlo.",
             medio: { ...FOTO("vas-docente"), alt: "Un profesor revisa un curso en el portátil con un lápiz en la mano", foto: true },
           },
           {
@@ -136,7 +136,8 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
         titulo: "Los cuatro demos usan la misma universidad de ejemplo, y tres de ellos siguen a la misma estudiante",
         pie: "Datos de ejemplo de una universidad ficticia. El pago es simulado.",
         items: [
-          { img: { src: DEMO("VAS_GALERIA"), alt: "VAS_ALT_GALERIA_ES" }, titulo: "merahki Vasari", texto: "VAS_TEXTO_GALERIA_ES" },
+          { img: { src: DEMO("vas-documentos"), alt: "Los cinco documentos de ejemplo de una docente: el programa del curso, dos presentaciones, la grabación de una clase y un Excel de práctica" }, titulo: "merahki Vasari", texto: "Los documentos que sube la docente para crear su curso de Power BI." },
+          { img: { src: DEMO("vas-falta"), alt: "Lección de ejemplo con una pieza marcada como «Falta en tus documentos» y los botones para completarla o quitarla del curso" }, titulo: "merahki Vasari", texto: "Lo que no está en los documentos queda marcado para que la docente lo complete." },
           { img: { src: DEMO("tiz-panel"), alt: "Resumen de admisiones de ejemplo con conversaciones, personas atendidas y preguntas sin respuesta" }, titulo: "merahki Tiziano", texto: "El resumen de admisiones con lo que espera al equipo hoy." },
           { img: { src: DEMO("tiz-cupos"), alt: "Conversación de ejemplo en la que una caja de compensación pide 40 cupos" }, titulo: "merahki Tiziano", texto: "Una caja de compensación pide 40 cupos y la solicitud llega completa." },
           { img: { src: DEMO("dur-comparacion"), alt: "Comparación de ejemplo de las habilidades de la estudiante con la ocupación Asistenta estadística de la CUOC 2025" }, titulo: "merahki Durero", texto: "El perfil de la estudiante frente a una ocupación de la CUOC 2025." },
@@ -194,7 +195,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
             producto: "vasari",
             titulo: "merahki Vasari turns your institution's documents into an online course in a matter of hours",
             texto: "It designs the course around competencies, each lesson shows which document it comes from and your expert approves it before it is published in your LMS.",
-            pantalla: { src: DEMO("VAS_SELECTOR"), alt: "VAS_ALT_SELECTOR_EN" },
+            pantalla: { src: DEMO("vas-curso-armado"), alt: "Sample lesson from a Power BI course built by merahki Vasari: each part shows the document it comes from (screen in Spanish)" },
             cambios: cambios(vasEn, [0, 1, 3]),
           },
           {
@@ -288,7 +289,8 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
         titulo: "The four demos use the same sample university, and three of them follow the same student",
         pie: "Sample data from a fictional university. The payment is simulated. Screens in Spanish.",
         items: [
-          { img: { src: DEMO("VAS_GALERIA"), alt: "VAS_ALT_GALERIA_EN" }, titulo: "merahki Vasari", texto: "VAS_TEXTO_GALERIA_EN" },
+          { img: { src: DEMO("vas-documentos"), alt: "An instructor's five sample documents: the course syllabus, two presentations, the recording of a class and a practice Excel file" }, titulo: "merahki Vasari", texto: "The documents the instructor uploads to create her Power BI course." },
+          { img: { src: DEMO("vas-falta"), alt: "Sample lesson with a piece flagged as «Missing from your documents» and the buttons to complete it or remove it from the course" }, titulo: "merahki Vasari", texto: "Whatever is not in the documents is flagged for the instructor to complete." },
           { img: { src: DEMO("tiz-panel"), alt: "Sample admissions summary with conversations, people helped and unanswered questions" }, titulo: "merahki Tiziano", texto: "The admissions summary with what the team has to do today." },
           { img: { src: DEMO("tiz-cupos"), alt: "Sample conversation in which a family compensation fund asks for 40 seats" }, titulo: "merahki Tiziano", texto: "A family compensation fund asks for 40 seats and the request arrives complete." },
           { img: { src: DEMO("dur-comparacion"), alt: "Sample comparison of the student's skills with the Statistical assistant occupation in CUOC 2025" }, titulo: "merahki Durero", texto: "The student's profile against an occupation in CUOC 2025, Colombia's occupational classification." },
