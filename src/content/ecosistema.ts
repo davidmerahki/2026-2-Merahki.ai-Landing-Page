@@ -1,11 +1,12 @@
 import type { Lang } from "./paginas/types";
 
 // Ecosistema de productos de merahki.ai (David, 14-dic-2026): merahki Tiziano, merahki Durero y merahki Forlí.
+// merahki Vasari se sumó el 16-dic-2026: la institución crea el curso con sus documentos, antes del primer paso del recorrido.
 // Este archivo es el único lugar del sitio con la dirección de cada demo, las capturas y el recorrido del estudiante.
 // Lo leen ProductPage (páginas de producto y del ecosistema) y la sección corta de los homes de universidades.
 // Fuente: «🚀 merahki.ai/Ecosistema de productos (2026-12-14)/README.md» en el vault. Si cambia un nombre o una función, se cambia allá primero.
 
-export type Producto = "tiziano" | "durero" | "forli";
+export type Producto = "vasari" | "tiziano" | "durero" | "forli";
 
 /** Reunión de 30 minutos con merahki.ai (la misma del menú y de ProductPage). */
 export const MEETING = "https://meetings.hubspot.com/david5040?uuid=26d4db2a-ff58-48ff-be04-a74d169db651";
@@ -15,6 +16,8 @@ export const MEETING = "https://meetings.hubspot.com/david5040?uuid=26d4db2a-ff5
  * todos los botones «Ver el demo» en los dos idiomas. Con null, el botón lleva a agendar una reunión para verlo.
  */
 export const DEMO_URL: Record<Producto, string | null> = {
+  // Vasari: el demo se está armando (16-dic-2026). Mientras siga en null, la página no muestra el demo sencillo y el botón lleva a una reunión.
+  vasari: null,
   tiziano: "https://merahki-tiziano.vercel.app",
   durero: "https://merahki-durero.vercel.app",
   forli: "https://merahki-forli.vercel.app",
@@ -49,6 +52,14 @@ const C = "/paginas/ecosistema";
 
 export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
   es: {
+    vasari: {
+      nombre: "merahki Vasari",
+      que: "Cursos a partir de tus documentos",
+      texto: "Convierte los documentos de tu institución en un curso virtual por competencias, listo para que tu experto lo revise y lo apruebe.",
+      href: "/es/merahki-vasari",
+      enlace: "Ver merahki Vasari",
+      imagen: { src: `${C}/demo/VAS_CAPTURA_PRINCIPAL.webp`, alt: "VAS_ALT_ES" },
+    },
     tiziano: {
       nombre: "merahki Tiziano",
       que: "Agente de inteligencia artificial",
@@ -75,6 +86,14 @@ export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
     },
   },
   en: {
+    vasari: {
+      nombre: "merahki Vasari",
+      que: "Courses from your documents",
+      texto: "It turns your institution's documents into a competency-based online course, ready for your expert to review and approve.",
+      href: "/merahki-vasari",
+      enlace: "See merahki Vasari",
+      imagen: { src: `${C}/demo/VAS_CAPTURA_PRINCIPAL.webp`, alt: "VAS_ALT_EN" },
+    },
     tiziano: {
       nombre: "merahki Tiziano",
       que: "Artificial intelligence agent",

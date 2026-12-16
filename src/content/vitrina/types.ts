@@ -1,5 +1,5 @@
 // Cuarta vuelta del ecosistema (David, 14-dic-2026): la página del ecosistema y las de merahki Tiziano, Durero y Forlí
-// en modo oscuro, con video de portada, escenas que se mueven con el scroll y la comparación de los tres productos.
+// en modo oscuro, con video de portada, escenas que se mueven con el scroll y la comparación de los productos (cuatro desde el 16-dic-2026).
 // Los textos aprobados (títulos, funciones, implementación, preguntas y cierre) siguen en src/content/paginas/*.ts.
 // Aquí solo va lo que agrega la versión oscura y el orden de las secciones. Lo pinta src/components/vitrina/Vitrina.tsx.
 // Reglas: README del ecosistema, sección «Cuarta vuelta». Fotos de personas ficticias: nunca clientes ni testimonios.
@@ -10,7 +10,7 @@ import type { Bloque, Html, Imagen } from "../paginas/types";
 /** Íconos propios de la versión oscura (src/components/vitrina/iconos.tsx). */
 export type Icono =
   | "reloj" | "chat" | "catalogo" | "persona" | "idioma" | "fuente" | "pago" | "cuenta" | "alerta" | "mensaje"
-  | "credencial" | "calendario" | "grupo" | "grafica" | "capas" | "escudo" | "ruta" | "conexion" | "lista" | "tienda";
+  | "credencial" | "calendario" | "grupo" | "grafica" | "capas" | "escudo" | "ruta" | "conexion" | "lista" | "tienda" | "subir";
 
 /** Foto ilustrativa: movil = versión de 960 px. enfoque = object-position. */
 export interface Foto extends Imagen { movil?: string; enfoque?: string }
@@ -59,7 +59,7 @@ export type Seccion =
    * la sección no se pinta y «El demo» de la subnavegación lleva a #demo.
    */
   | { t: "probar"; id: string; kicker: string; titulo: string; texto?: Html; pie: string; pantalla: Imagen; celular: Imagen }
-  /** Los tres productos lado a lado. actual = el de la página. */
+  /** Los productos lado a lado (cuatro desde el 16-dic-2026). actual = el de la página. */
   | { t: "comparacion"; id?: string; kicker: string; titulo: string; texto?: Html; actual?: Producto };
 
 export interface Vitrina {

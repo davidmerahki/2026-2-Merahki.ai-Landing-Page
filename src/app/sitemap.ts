@@ -122,9 +122,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Páginas de servicio con ruta propia en cada idioma (24-nov-2026).
   // Páginas de producto con ProductPage (6-dic-2026): merahki model, merahki learn, LMS, Quiénes somos y el caso Colsubsidio.
-  // Ecosistema de productos (14-dic-2026): la página del recorrido y las de merahki Tiziano, merahki Durero y merahki Forlí.
+  // Ecosistema de productos (14-dic-2026): la página del recorrido y las de merahki Tiziano, merahki Durero y merahki Forlí. merahki Vasari desde el 16-dic-2026.
   // Casos de clientes (6-dic-2026): todos los de src/content/casos, desde el registro que escribe scripts/crear-rutas-casos.mjs.
-  const servicios = [["/course-virtualization", "/es/virtualizacion-de-cursos"], ["/interactive-content-types", "/es/tipos-de-contenido-interactivo"], ["/merahki-model", "/es/merahki-model"], ["/merahki-learn", "/es/merahki-learn"], ["/lms", "/es/lms"], ["/ecosystem", "/es/ecosistema"], ["/merahki-tiziano", "/es/merahki-tiziano"], ["/merahki-durero", "/es/merahki-durero"], ["/merahki-forli", "/es/merahki-forli"], ["/about", "/es/quienes-somos"], ["/case-studies/colsubsidio-uniandes-gobierno-corporativo", "/es/case-studies/colsubsidio-uniandes-gobierno-corporativo"], ...CASOS.map((c) => [rutaCaso(c.slug, "en"), rutaCaso(c.slug, "es")])].flatMap(([en, es]) => {
+  const servicios = [["/course-virtualization", "/es/virtualizacion-de-cursos"], ["/interactive-content-types", "/es/tipos-de-contenido-interactivo"], ["/merahki-model", "/es/merahki-model"], ["/merahki-learn", "/es/merahki-learn"], ["/lms", "/es/lms"], ["/ecosystem", "/es/ecosistema"], ["/merahki-vasari", "/es/merahki-vasari"], ["/merahki-tiziano", "/es/merahki-tiziano"], ["/merahki-durero", "/es/merahki-durero"], ["/merahki-forli", "/es/merahki-forli"], ["/about", "/es/quienes-somos"], ["/case-studies/colsubsidio-uniandes-gobierno-corporativo", "/es/case-studies/colsubsidio-uniandes-gobierno-corporativo"], ...CASOS.map((c) => [rutaCaso(c.slug, "en"), rutaCaso(c.slug, "es")])].flatMap(([en, es]) => {
     const languages = { "en-US": `${BASE_URL}${en}`, es: `${BASE_URL}${es}`, "x-default": `${BASE_URL}${en}` };
     return [
       { url: languages["en-US"], lastModified, changeFrequency: "monthly" as const, priority: 0.8, alternates: { languages } },

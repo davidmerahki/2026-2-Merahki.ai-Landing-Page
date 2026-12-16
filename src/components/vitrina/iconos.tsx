@@ -23,6 +23,8 @@ const P: Record<Icono, string> = {
   conexion: "M9 15l6-6 M10.5 6.5l1.8-1.8a4 4 0 0 1 5.7 5.7l-1.8 1.8 M13.5 17.5l-1.8 1.8a4 4 0 0 1-5.7-5.7l1.8-1.8",
   lista: "M9 6h11 M9 12h11 M9 18h11 M4.5 6h.01 M4.5 12h.01 M4.5 18h.01",
   tienda: "M4 9l1.5-5h13L20 9z M5 9v11h14V9 M10 20v-5h4v5",
+  // Subir documentos (merahki Vasari, 16-dic-2026): flecha hacia arriba sobre una bandeja.
+  subir: "M12 15V4 M8 8l4-4 4 4 M4 14v6h16v-6",
 };
 
 export function Ico({ n, className }: { n: Icono; className?: string }) {

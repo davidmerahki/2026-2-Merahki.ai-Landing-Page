@@ -11,14 +11,14 @@ export const pagina: Pagina = {
   altPath: "/es/ecosistema",
   seo: {
     title: "Product ecosystem for educational institutions | merahki.ai",
-    description: "merahki Tiziano answers, merahki Durero enrolls and merahki Forlí tracks progress. They connect with your LMS, your CRM and POK verifiable credentials.",
+    description: "merahki Vasari creates the course from your documents, merahki Tiziano answers, merahki Durero enrolls and merahki Forlí tracks progress. They connect with your LMS, your CRM and POK verifiable credentials.",
   },
   hero: {
     kicker: "Product ecosystem",
-    titulo: "merahki.ai is the product ecosystem for educational institutions that want to serve, train and certify every student",
-    subtitulo: "merahki Tiziano answers, merahki Durero enrolls and merahki Forlí tracks progress. They connect with your LMS, your CRM and POK credentials, and you can start with just one.",
-    puntos: ["Artificial intelligence agent", "Learning portal and sales", "Student tracking", "Verifiable credentials with POK"],
-    transicion: { texto: "See the three products", href: "#products" },
+    titulo: "merahki.ai is the product ecosystem for educational institutions that want to create their courses and serve, train and certify every student",
+    subtitulo: "merahki Vasari creates the course from your documents, merahki Tiziano answers, merahki Durero enrolls and merahki Forlí tracks progress. They connect with your LMS, your CRM and POK credentials, and you can start with just one.",
+    puntos: ["Courses from your documents", "Artificial intelligence agent", "Learning portal and sales", "Student tracking", "Verifiable credentials with POK"],
+    transicion: { texto: "See the four products", href: "#products" },
   },
   bloques: [
     {
@@ -36,21 +36,22 @@ export const pagina: Pagina = {
       id: "path",
       kicker: "The full path",
       titulo: "Six steps take a person from their first question to their next program",
-      texto: "Each step has a piece that solves it. The ones for studying and certifying already exist, and the three new products complete what happens before and after.",
+      texto: "Each step has a piece that solves it. The ones for studying and certifying already exist, and the new products complete what happens before and after. Before the first step, merahki Vasari creates the course from your institution's documents.",
     },
     {
       t: "productos",
       id: "products",
-      kicker: "The three products",
-      titulo: "merahki Tiziano answers, merahki Durero sells and merahki Forlí tracks progress",
-      productos: ["tiziano", "durero", "forli"],
+      kicker: "The four products",
+      titulo: "merahki Vasari creates the course, merahki Tiziano answers, merahki Durero sells and merahki Forlí tracks progress",
+      productos: ["vasari", "tiziano", "durero", "forli"],
     },
     {
       t: "tabla",
       kicker: "Before and after",
-      titulo: "Your institution sees each student from the first question to the credential",
+      titulo: "Your institution gets the first version of its courses within hours and sees each student from the first question to the credential",
       cabecera: ["Today", "With the merahki.ai ecosystem"],
       filas: [
+        ["A new course takes months to launch", "The first version is ready within hours, built from your documents"],
         ["People wait for someone to answer", "They get an answer right away, with the official information"],
         ["Enrollment takes several emails", "They pay and are enrolled in the same flow"],
         ["The tutor discovers the delay at the end", "They get a daily list of who needs help and why"],
@@ -102,11 +103,11 @@ export const pagina: Pagina = {
       kicker: "Questions",
       titulo: "These questions help you decide where to start",
       items: [
-        { q: "Do the three products already work at another institution?", a: "Yes, capabilities like these already work at different institutions. The three products are new, and you would be one of the first institutions to use them. You can see the demos with sample data." },
+        { q: "Do the four products already work at another institution?", a: "Yes, capabilities like these already work at different institutions. The four products are new, and you would be one of the first institutions to use them. You can see the demos with sample data." },
         { q: "Can we start with just one product?", a: "Yes, the institution chooses what it needs. Each product solves one step of the path, and the others can be added later." },
         { q: "Do we have to change our LMS or our CRM?", a: "No. The products connect with the systems your institution already has, if they allow the connection. In the first month we review it with your technology team." },
         { q: "What does POK do in the ecosystem?", a: "It issues the verifiable credential when the person passes. merahki.ai is POK's global services desk." },
-        { q: "Who provides the program content?", a: "Your institution. It provides the material and its experts validate it. merahki.ai does the instructional design and the production." },
+        { q: "Who provides the program content?", a: "Your institution. It provides the material and its experts validate it. merahki.ai does the instructional design and the production. With merahki Vasari, your own team builds the first version of the course from those documents." },
         { q: "How long does the implementation take?", a: "Three months per product, from the start date agreed in the proposal. In the first one we review your processes, and in the second a pilot group tests the first version. In the third it goes into production." },
         { q: "How much does it cost?", a: "Each product is a monthly subscription that starts in the third month, when it goes into production. That price and the implementation price go in the proposal, and they depend on the products and the integrations." },
       ],
@@ -115,7 +116,7 @@ export const pagina: Pagina = {
   cierre: {
     kicker: "First step",
     titulo: "The first step is to see the demos in a 30-minute meeting",
-    texto: "Tell us how a person arrives, enrolls and studies at your institution today. We will send you a proposal with scope, timeline and payment terms.",
+    texto: "Tell us how you create your courses today and how a person arrives, enrolls and studies at your institution. We will send you a proposal with scope, timeline and payment terms.",
     confianza: [
       { title: "30-minute meeting", desc: "You go through the demos with sample data." },
       { title: "Implementation in three months", desc: "Processes, pilot group and production." },

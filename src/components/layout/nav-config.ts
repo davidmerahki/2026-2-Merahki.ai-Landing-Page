@@ -4,6 +4,7 @@
 // Pautas: grupos con título y paneles anchos de varias columnas (Nielsen Norman Group, mega menús),
 // todo visible sin desplazamiento interno, descripciones de una línea y menos opciones arriba.
 // «Productos» (14-dic-2026): el ecosistema, merahki Tiziano, merahki Durero, merahki Forlí y el LMS, que estaba en «Qué hacemos».
+// merahki Vasari (16-dic-2026) va antes de Tiziano, en el orden del recorrido: la institución crea el curso primero.
 import {
   Award, BadgeCheck, BookOpen, Briefcase, Building2, CalendarDays, Compass, FileText, GraduationCap, Handshake, Layers, LayoutGrid, Mail, MessagesSquare, MonitorPlay, Presentation, ShoppingBag, Sparkles, Stethoscope, Trophy, UserCheck, UserRound, Users, Workflow,
   type LucideIcon,
@@ -41,14 +42,15 @@ export const NAV: Record<Lang, NavMenu[]> = {
       id: "productos", label: "Productos", width: 760,
       columns: [
         { title: "Para instituciones educativas", links: [
-          { label: "Ecosistema de productos", desc: "El recorrido del estudiante en seis pasos", href: "/es/ecosistema", icon: Workflow },
+          { label: "Ecosistema de productos", desc: "La creación del curso y el recorrido del estudiante", href: "/es/ecosistema", icon: Workflow },
+          { label: "merahki Vasari", desc: "Cursos virtuales a partir de tus documentos", href: "/es/merahki-vasari", icon: FileText },
           { label: "merahki Tiziano", desc: "Agente de IA que responde a cada interesado", href: "/es/merahki-tiziano", icon: MessagesSquare },
           { label: "merahki Durero", desc: "Portal de aprendizaje para vender tu oferta", href: "/es/merahki-durero", icon: ShoppingBag },
           { label: "merahki Forlí", desc: "Seguimiento de cada estudiante", href: "/es/merahki-forli", icon: UserCheck },
           { label: "LMS merahki.ai", desc: "La plataforma donde aprenden tus participantes", href: "/es/lms", icon: Layers },
         ] },
       ],
-      featured: { kicker: "Los demos", title: "Los tres demos se recorren en una reunión de 30 minutos", text: "Muestran el camino de una estudiante con datos de ejemplo, de la pregunta a la credencial.", href: MEETING, cta: "Agendar reunión" },
+      featured: { kicker: "Los demos", title: "Los cuatro demos se recorren en una reunión de 30 minutos", text: "Muestran con datos de ejemplo cómo se crea un curso y el camino de una estudiante, de la pregunta a la credencial.", href: MEETING, cta: "Agendar reunión" },
     },
     {
       id: "que-hacemos", label: "Qué hacemos", width: 1020,
@@ -115,14 +117,15 @@ export const NAV: Record<Lang, NavMenu[]> = {
       id: "productos", label: "Products", width: 760,
       columns: [
         { title: "For educational institutions", links: [
-          { label: "Product ecosystem", desc: "The student's path in six steps", href: "/ecosystem", icon: Workflow },
+          { label: "Product ecosystem", desc: "Course creation and the student's path", href: "/ecosystem", icon: Workflow },
+          { label: "merahki Vasari", desc: "Online courses built from your documents", href: "/merahki-vasari", icon: FileText },
           { label: "merahki Tiziano", desc: "AI agent that answers interested people", href: "/merahki-tiziano", icon: MessagesSquare },
           { label: "merahki Durero", desc: "Learning portal to sell your offering", href: "/merahki-durero", icon: ShoppingBag },
           { label: "merahki Forlí", desc: "Tracking for every student", href: "/merahki-forli", icon: UserCheck },
           { label: "merahki.ai LMS", desc: "The platform where your participants learn", href: "/lms", icon: Layers },
         ] },
       ],
-      featured: { kicker: "The demos", title: "You can see the three demos in a 30-minute meeting", text: "They show one student's path with sample data, from the question to the credential.", href: MEETING, cta: "Book a meeting" },
+      featured: { kicker: "The demos", title: "You can see the four demos in a 30-minute meeting", text: "With sample data, they show how a course is created and one student's path, from the question to the credential.", href: MEETING, cta: "Book a meeting" },
     },
     {
       id: "que-hacemos", label: "What we do", width: 1020,

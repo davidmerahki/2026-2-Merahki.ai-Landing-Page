@@ -2,6 +2,7 @@ import type { Pagina } from "./types";
 
 // Ecosistema de productos de merahki.ai (14-dic-2026). El recorrido de seis pasos y las tarjetas de producto salen de
 // src/content/ecosistema.ts. Arquitectura: una tarjeta por producto y la misma estructura en cada página.
+// merahki Vasari se sumó el 16-dic-2026: crea el curso con los documentos de la institución, antes del primer paso.
 const A = 'class="underline underline-offset-2"';
 
 export const pagina: Pagina = {
@@ -11,14 +12,14 @@ export const pagina: Pagina = {
   altPath: "/ecosystem",
   seo: {
     title: "Ecosistema de productos para instituciones educativas | merahki.ai",
-    description: "merahki Tiziano responde, merahki Durero inscribe y merahki Forlí hace seguimiento. Se conectan con tu LMS, tu CRM y las credenciales verificables de POK.",
+    description: "merahki Vasari crea el curso con tus documentos, merahki Tiziano responde, merahki Durero inscribe y merahki Forlí hace seguimiento. Se conectan con tu LMS, tu CRM y las credenciales verificables de POK.",
   },
   hero: {
     kicker: "Ecosistema de productos",
-    titulo: "merahki.ai es el ecosistema de productos para instituciones educativas que quieren atender, formar y certificar a cada estudiante",
-    subtitulo: "merahki Tiziano responde, merahki Durero inscribe y merahki Forlí hace seguimiento. Se conectan con tu LMS, tu CRM y las credenciales de POK, y puedes empezar por uno solo.",
-    puntos: ["Agente de inteligencia artificial", "Portal de aprendizaje y venta", "Seguimiento del estudiante", "Credenciales verificables con POK"],
-    transicion: { texto: "Ver los tres productos", href: "#productos" },
+    titulo: "merahki.ai es el ecosistema de productos para instituciones educativas que quieren crear sus cursos y atender, formar y certificar a cada estudiante",
+    subtitulo: "merahki Vasari crea el curso con tus documentos, merahki Tiziano responde, merahki Durero inscribe y merahki Forlí hace seguimiento. Se conectan con tu LMS, tu CRM y las credenciales de POK, y puedes empezar por uno solo.",
+    puntos: ["Cursos a partir de tus documentos", "Agente de inteligencia artificial", "Portal de aprendizaje y venta", "Seguimiento del estudiante", "Credenciales verificables con POK"],
+    transicion: { texto: "Ver los cuatro productos", href: "#productos" },
   },
   bloques: [
     {
@@ -36,21 +37,22 @@ export const pagina: Pagina = {
       id: "recorrido",
       kicker: "El recorrido completo",
       titulo: "Seis pasos llevan a una persona de su primera pregunta a su siguiente programa",
-      texto: "Cada paso tiene una pieza que lo resuelve. Las que están en el estudio y en la certificación ya existen, y los tres productos nuevos completan lo que pasa antes y después.",
+      texto: "Cada paso tiene una pieza que lo resuelve. Las que están en el estudio y en la certificación ya existen, y los productos nuevos completan lo que pasa antes y después. Antes del primer paso, merahki Vasari crea el curso con los documentos de tu institución.",
     },
     {
       t: "productos",
       id: "productos",
-      kicker: "Los tres productos",
-      titulo: "merahki Tiziano atiende, merahki Durero vende y merahki Forlí hace seguimiento",
-      productos: ["tiziano", "durero", "forli"],
+      kicker: "Los cuatro productos",
+      titulo: "merahki Vasari crea el curso, merahki Tiziano atiende, merahki Durero vende y merahki Forlí hace seguimiento",
+      productos: ["vasari", "tiziano", "durero", "forli"],
     },
     {
       t: "tabla",
       kicker: "Antes y después",
-      titulo: "Tu institución ve a cada estudiante desde la primera pregunta hasta la credencial",
+      titulo: "Tu institución tiene la primera versión de sus cursos en horas y ve a cada estudiante desde la primera pregunta hasta la credencial",
       cabecera: ["Hoy", "Con el ecosistema merahki.ai"],
       filas: [
+        ["Un curso nuevo tarda meses en salir", "La primera versión sale en horas, a partir de tus documentos"],
         ["La persona espera a que alguien le conteste", "Recibe respuesta en el momento, con la información oficial"],
         ["La inscripción toma varios correos", "Paga y queda inscrita en el mismo recorrido"],
         ["El tutor descubre el atraso al cierre", "Recibe cada día la lista de quién necesita ayuda y por qué"],
@@ -102,11 +104,11 @@ export const pagina: Pagina = {
       kicker: "Preguntas",
       titulo: "Estas preguntas ayudan a decidir por dónde empezar",
       items: [
-        { q: "¿Los tres productos ya funcionan en otra institución?", a: "Sí, este tipo de capacidades ya funcionan en diferentes instituciones. Los tres productos son nuevos, y serías una de las primeras instituciones en usarlos. Puedes ver los demos con datos de ejemplo." },
+        { q: "¿Los cuatro productos ya funcionan en otra institución?", a: "Sí, este tipo de capacidades ya funcionan en diferentes instituciones. Los cuatro productos son nuevos, y serías una de las primeras instituciones en usarlos. Puedes ver los demos con datos de ejemplo." },
         { q: "¿Podemos empezar por un solo producto?", a: "Sí, la institución escoge lo que necesita. Cada producto resuelve un paso del recorrido y los demás se pueden sumar después." },
         { q: "¿Tenemos que cambiar nuestro LMS o nuestro CRM?", a: "No. Los productos se conectan con los sistemas que tu institución ya tiene, si permiten la conexión. En el primer mes la revisamos con tu equipo de tecnología." },
         { q: "¿Qué hace POK en el ecosistema?", a: "Emite la credencial verificable cuando la persona aprueba. merahki.ai es la mesa global de servicios de POK." },
-        { q: "¿Quién pone el contenido de los programas?", a: "Tu institución. Entrega el material y sus expertos lo validan. merahki.ai hace el diseño instruccional y la producción." },
+        { q: "¿Quién pone el contenido de los programas?", a: "Tu institución. Entrega el material y sus expertos lo validan. merahki.ai hace el diseño instruccional y la producción. Con merahki Vasari, tu propio equipo arma la primera versión del curso a partir de esos documentos." },
         { q: "¿Cuánto toma la implementación?", a: "Tres meses por producto, desde la fecha de inicio que acordamos en la propuesta. En el primero revisamos tus procesos y en el segundo un grupo piloto prueba la primera versión. En el tercero sale a producción." },
         { q: "¿Cuánto cuesta?", a: "Cada producto es una suscripción mensual que empieza en el tercer mes, cuando sale a producción. Ese valor y el de la implementación van en la propuesta, y dependen de los productos y las integraciones." },
       ],
@@ -115,7 +117,7 @@ export const pagina: Pagina = {
   cierre: {
     kicker: "Primer paso",
     titulo: "El primer paso es ver los demos en una reunión de 30 minutos",
-    texto: "Nos cuentas cómo llega, se inscribe y estudia hoy una persona en tu institución. Te enviamos una propuesta con alcance, cronograma y forma de pago.",
+    texto: "Nos cuentas cómo crean hoy sus cursos y cómo llega, se inscribe y estudia una persona en tu institución. Te enviamos una propuesta con alcance, cronograma y forma de pago.",
     confianza: [
       { title: "Reunión de 30 minutos", desc: "Recorres los demos con datos de ejemplo." },
       { title: "Implementación en tres meses", desc: "Procesos, grupo piloto y producción." },

@@ -14,13 +14,14 @@ import "./vitrina.css";
 // Versión oscura de la página del ecosistema y de las tres de producto (cuarta vuelta, David, 14-dic-2026):
 // negro de verdad, subnavegación fija con «Ver el demo», portada con video y botón de pausa, el demo que se revela en
 // un portátil genérico al bajar, mosaico con las cifras del alcance, selector «¿Qué necesita tu institución?», el
-// recorrido de Valeria fijo en pantalla, galería de pantallas y comparación de los tres productos.
+// recorrido de Valeria fijo en pantalla, galería de pantallas y comparación de los productos.
 // Los textos aprobados siguen en src/content/paginas/*.ts y lo nuevo en src/content/vitrina/*.ts.
 // Nada de Apple: letra Inter, marcos dibujados en CSS, fotos y videos propios generados con IA (personas ficticias).
 // Todo vive bajo .vt (vitrina.css). Movimiento.tsx hace el movimiento y respeta «reducir movimiento».
 
 type Lang = "es" | "en";
-const ORDEN: Producto[] = ["tiziano", "durero", "forli"];
+// merahki Vasari va primero: la institución crea el curso antes de que la persona pregunte (16-dic-2026).
+const ORDEN: Producto[] = ["vasari", "tiziano", "durero", "forli"];
 
 const T = {
   es: {

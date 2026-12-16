@@ -2,8 +2,8 @@ import type { Producto } from "../ecosistema";
 import type { Imagen, Lang } from "../paginas/types";
 import { DEMO } from "./util";
 
-// Comparación de los tres productos al final de las cuatro páginas oscuras (14-dic-2026). Qué hace cada uno sale de
-// PRODUCTOS en src/content/ecosistema.ts. Aquí van las demás filas. Los tres salen a producción en el tercer mes.
+// Comparación de los productos al final de las páginas oscuras (14-dic-2026; merahki Vasari se sumó el 16-dic). Qué hace cada
+// uno sale de PRODUCTOS en src/content/ecosistema.ts. Aquí van las demás filas. Todos salen a producción en el tercer mes.
 
 export type FilaComparacion = "equipo" | "donde" | "conecta" | "produccion";
 
@@ -27,6 +27,13 @@ export const FILAS: Record<Lang, { clave: "hace" | FilaComparacion; etiqueta: st
 
 export const COMPARACION: Record<Lang, Record<Producto, Record<FilaComparacion, string> & { pantalla: Imagen }>> = {
   es: {
+    vasari: {
+      equipo: "Docentes, expertos y diseño de cursos",
+      donde: "Una plataforma web para los equipos que crean cursos",
+      conecta: "Tu LMS, merahki Durero y POK",
+      produccion: "Desde el tercer mes",
+      pantalla: { src: DEMO("VAS_CAPTURA_PRINCIPAL"), alt: "VAS_ALT_ES" },
+    },
     tiziano: {
       equipo: "Admisiones",
       donde: "WhatsApp, página web y correo",
@@ -50,6 +57,13 @@ export const COMPARACION: Record<Lang, Record<Producto, Record<FilaComparacion, 
     },
   },
   en: {
+    vasari: {
+      equipo: "Instructors, subject experts and course design",
+      donde: "A web platform for the teams that create courses",
+      conecta: "Your LMS, merahki Durero and POK",
+      produccion: "From the third month",
+      pantalla: { src: DEMO("VAS_CAPTURA_PRINCIPAL"), alt: "VAS_ALT_EN" },
+    },
     tiziano: {
       equipo: "Admissions",
       donde: "WhatsApp, website and email",

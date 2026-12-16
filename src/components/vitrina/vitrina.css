@@ -315,7 +315,8 @@
 .vt-seg button { min-height: 44px; padding: 10px 22px; border: 0; border-radius: var(--mp-radio-pildora); background: transparent; color: var(--t2); font-family: inherit; cursor: pointer; transition: background-color var(--mp-medio) var(--curva), color var(--mp-medio) var(--curva); }
 .vt-seg button:hover { color: var(--t1); }
 .vt-seg button[aria-selected="true"] { background: var(--t1); color: var(--mp-fondo); }
-@media (min-width: 960px) { .vt-seg { flex-direction: row; width: fit-content; border-radius: var(--mp-radio-pildora); margin-bottom: 72px; } }
+/* En fila desde 1200 px: con cuatro opciones (merahki Vasari, 16-dic-2026) la fila mide unos 1.090 px. */
+@media (min-width: 1200px) { .vt-seg { flex-direction: row; width: fit-content; border-radius: var(--mp-radio-pildora); margin-bottom: 72px; } }
 .vt-sel-panel { display: none; }
 .vt-sel-panel.on { display: grid; gap: 40px; animation: vt-entra var(--mp-lento) var(--curva) both; }
 .vt-sel-panel:focus-visible { outline-offset: 12px; border-radius: 24px; }
@@ -395,9 +396,11 @@
 .vt-gal-ctrl button:disabled { opacity: .35; cursor: default; }
 
 /* ── Comparación de los tres productos (el acento es el borde del producto de la página) ─────────────── */
-.vt-comp { display: grid; grid-template-columns: repeat(3, 82%); gap: 16px; margin-inline: -22px; padding: 4px 22px 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 22px; scrollbar-width: none; }
+.vt-comp { display: grid; grid-template-columns: repeat(4, 82%); gap: 16px; margin-inline: -22px; padding: 4px 22px 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 22px; scrollbar-width: none; }
 .vt-comp::-webkit-scrollbar { display: none; }
-@media (min-width: 900px) { .vt-comp { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-inline: 0; padding: 4px 0 0; overflow: visible; } }
+/* Cuatro productos desde el 16-dic-2026: dos columnas en tableta y las cuatro juntas desde 1200 px. */
+@media (min-width: 900px) { .vt-comp { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-inline: 0; padding: 4px 0 0; overflow: visible; } }
+@media (min-width: 1200px) { .vt-comp { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .vt-comp-col { display: grid; grid-row: span 9; grid-template-rows: subgrid; row-gap: 0; padding: 18px 22px 26px; scroll-snap-align: start; border-radius: var(--r); border: 1px solid transparent; background: var(--tarjeta); }
 .vt-comp-col.actual { background: linear-gradient(var(--tarjeta2), var(--tarjeta2)) padding-box, var(--grad) border-box; }
 .vt-comp-img { overflow: hidden; aspect-ratio: 16 / 10; border-radius: var(--mp-radio-chico); border: 1px solid var(--linea); background: #000; }
