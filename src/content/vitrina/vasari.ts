@@ -3,7 +3,7 @@ import { DEMO, FOTO, VIDEO } from "./util";
 
 // merahki Vasari en modo oscuro (16-dic-2026). Los textos aprobados siguen en src/content/paginas/merahki-vasari-*.ts.
 // Cifra del mosaico: solo los tres meses del plan. «En horas» no se vuelve número: depende de los documentos.
-// Mientras el demo no tenga URL (DEMO_URL.vasari en null), la sección «probar» no se pinta y «El demo» lleva a #demo.
+// El demo está en línea desde el 16-dic-2026 (DEMO_URL.vasari): la sección «probar» abre el demo sencillo en un iframe.
 
 const PORTADA = { video: VIDEO("vas"), foto: FOTO("vas-hero").src, fotoMovil: FOTO("vas-hero").movil, enfoque: "74% 40%" };
 
