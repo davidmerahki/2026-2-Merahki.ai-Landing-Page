@@ -11,13 +11,13 @@ export const pagina: Pagina = {
   altPath: "/es/ecosistema",
   seo: {
     title: "Product ecosystem for educational institutions | merahki.ai",
-    description: "merahki Vasari creates the course from your documents, merahki Tiziano answers, merahki Durero enrolls and merahki Forlí tracks progress. They connect with your LMS, your CRM and POK verifiable credentials.",
+    description: "merahki Tiziano answers, merahki Durero enrolls, merahki Forlí tracks progress and merahki Vasari creates the course from your documents. They connect with your LMS, your CRM and POK verifiable credentials.",
   },
   hero: {
     kicker: "Product ecosystem",
     titulo: "merahki.ai is the product ecosystem for educational institutions that want to create their courses and serve, train and certify every student",
-    subtitulo: "merahki Vasari creates the course from your documents, merahki Tiziano answers, merahki Durero enrolls and merahki Forlí tracks progress. They connect with your LMS, your CRM and POK credentials, and you can start with just one.",
-    puntos: ["Courses from your documents", "Artificial intelligence agent", "Learning portal and sales", "Student tracking", "Verifiable credentials with POK"],
+    subtitulo: "merahki Tiziano answers, merahki Durero enrolls, merahki Forlí tracks progress and merahki Vasari creates the course from your documents. They connect with your LMS, your CRM and POK credentials, and you can start with just one.",
+    puntos: ["Artificial intelligence agent", "Learning portal and sales", "Student tracking", "Courses from your documents", "Verifiable credentials with POK"],
     transicion: { texto: "See the four products", href: "#products" },
   },
   bloques: [
@@ -36,14 +36,14 @@ export const pagina: Pagina = {
       id: "path",
       kicker: "The full path",
       titulo: "Six steps take a person from their first question to their next program",
-      texto: "Each step has a piece that solves it. The ones for studying and certifying already exist, and the new products complete what happens before and after. Before the first step, merahki Vasari creates the course from your institution's documents.",
+      texto: "Each step has a piece that solves it. The ones for studying and certifying already exist, and the new products complete what happens before and after. And with merahki Vasari your institution creates its courses from its own documents.",
     },
     {
       t: "productos",
       id: "products",
       kicker: "The four products",
-      titulo: "merahki Vasari creates the course, merahki Tiziano answers, merahki Durero sells and merahki Forlí tracks progress",
-      productos: ["vasari", "tiziano", "durero", "forli"],
+      titulo: "merahki Tiziano answers, merahki Durero sells, merahki Forlí tracks progress and merahki Vasari creates the course",
+      productos: ["tiziano", "durero", "forli", "vasari"],
     },
     {
       t: "tabla",

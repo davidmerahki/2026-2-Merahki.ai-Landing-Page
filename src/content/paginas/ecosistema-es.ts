@@ -2,7 +2,7 @@ import type { Pagina } from "./types";
 
 // Ecosistema de productos de merahki.ai (14-dic-2026). El recorrido de seis pasos y las tarjetas de producto salen de
 // src/content/ecosistema.ts. Arquitectura: una tarjeta por producto y la misma estructura en cada página.
-// merahki Vasari se sumó el 16-dic-2026: crea el curso con los documentos de la institución, antes del primer paso.
+// merahki Vasari se sumó el 16-dic-2026. Desde el 17-dic-2026 (David) va de cuarto, en el orden de los demos: Tiziano, Durero, Forlí y Vasari.
 const A = 'class="underline underline-offset-2"';
 
 export const pagina: Pagina = {
@@ -12,13 +12,13 @@ export const pagina: Pagina = {
   altPath: "/ecosystem",
   seo: {
     title: "Ecosistema de productos para instituciones educativas | merahki.ai",
-    description: "merahki Vasari crea el curso con tus documentos, merahki Tiziano responde, merahki Durero inscribe y merahki Forlí hace seguimiento. Se conectan con tu LMS, tu CRM y las credenciales verificables de POK.",
+    description: "merahki Tiziano responde, merahki Durero inscribe, merahki Forlí hace seguimiento y merahki Vasari crea el curso con tus documentos. Se conectan con tu LMS, tu CRM y las credenciales verificables de POK.",
   },
   hero: {
     kicker: "Ecosistema de productos",
     titulo: "merahki.ai es el ecosistema de productos para instituciones educativas que quieren crear sus cursos y atender, formar y certificar a cada estudiante",
-    subtitulo: "merahki Vasari crea el curso con tus documentos, merahki Tiziano responde, merahki Durero inscribe y merahki Forlí hace seguimiento. Se conectan con tu LMS, tu CRM y las credenciales de POK, y puedes empezar por uno solo.",
-    puntos: ["Cursos a partir de tus documentos", "Agente de inteligencia artificial", "Portal de aprendizaje y venta", "Seguimiento del estudiante", "Credenciales verificables con POK"],
+    subtitulo: "merahki Tiziano responde, merahki Durero inscribe, merahki Forlí hace seguimiento y merahki Vasari crea el curso con tus documentos. Se conectan con tu LMS, tu CRM y las credenciales de POK, y puedes empezar por uno solo.",
+    puntos: ["Agente de inteligencia artificial", "Portal de aprendizaje y venta", "Seguimiento del estudiante", "Cursos a partir de tus documentos", "Credenciales verificables con POK"],
     transicion: { texto: "Ver los cuatro productos", href: "#productos" },
   },
   bloques: [
@@ -37,14 +37,14 @@ export const pagina: Pagina = {
       id: "recorrido",
       kicker: "El recorrido completo",
       titulo: "Seis pasos llevan a una persona de su primera pregunta a su siguiente programa",
-      texto: "Cada paso tiene una pieza que lo resuelve. Las que están en el estudio y en la certificación ya existen, y los productos nuevos completan lo que pasa antes y después. Antes del primer paso, merahki Vasari crea el curso con los documentos de tu institución.",
+      texto: "Cada paso tiene una pieza que lo resuelve. Las que están en el estudio y en la certificación ya existen, y los productos nuevos completan lo que pasa antes y después. Y con merahki Vasari tu institución crea sus cursos a partir de sus documentos.",
     },
     {
       t: "productos",
       id: "productos",
       kicker: "Los cuatro productos",
-      titulo: "merahki Vasari crea el curso, merahki Tiziano atiende, merahki Durero vende y merahki Forlí hace seguimiento",
-      productos: ["vasari", "tiziano", "durero", "forli"],
+      titulo: "merahki Tiziano atiende, merahki Durero vende, merahki Forlí hace seguimiento y merahki Vasari crea el curso",
+      productos: ["tiziano", "durero", "forli", "vasari"],
     },
     {
       t: "tabla",

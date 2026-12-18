@@ -28,11 +28,11 @@ Key facts:
 - [Home](${B}/): what merahki.ai does for universities and companies, the merahki model in 7 phases, cases and FAQ.
 - [Course virtualization / online course development](${B}/course-virtualization)
 - [merahki.ai learning experiences catalog: AI student copilot, simulations, 360° tours, augmented reality and entry diagnostics, with live demos](${B}/interactive-content-types)
-- [Product ecosystem for educational institutions](${B}/ecosystem): how the institution creates the course with merahki Vasari, the student's path in six steps and the product that covers each one. The demos use sample data and each product is implemented in three months.
-- [merahki Vasari](${B}/merahki-vasari): artificial intelligence platform that turns an institution's documents into a competency-based online course, ready for its expert to review and publish in its LMS.
+- [Product ecosystem for educational institutions](${B}/ecosystem): the student's path in six steps, the product that covers each one and how the institution creates its courses with merahki Vasari. The demos use sample data and each product is implemented in three months.
 - [merahki Tiziano](${B}/merahki-tiziano): AI agent that answers people interested in an institution's academic offering.
 - [merahki Durero](${B}/merahki-durero): learning portal to sell micro-credentials, courses and diploma programs, with each student's path and skills profile.
 - [merahki Forlí](${B}/merahki-forli): tracking of each student, from the first question to the credential.
+- [merahki Vasari](${B}/merahki-vasari): artificial intelligence platform that turns an institution's documents into a competency-based online course, ready for its expert to review and publish in its LMS.
 - [Lifelong Learning (continuing education for universities)](${B}/lifelong-learning)
 - [Customer Education](${B}/customer-education)
 - [Training & Certification](${B}/training-certification)
@@ -48,11 +48,11 @@ Key facts:
 - [Inicio](${B}/es): qué hace merahki.ai para universidades y empresas, el merahki model en 7 fases, casos y preguntas frecuentes.
 - [Virtualización de cursos](${B}/es/virtualizacion-de-cursos)
 - [Catálogo de experiencias de aprendizaje de merahki.ai: copiloto estudiantil con IA, simuladores, 360°, realidad aumentada y diagnóstico de entrada, con demos](${B}/es/tipos-de-contenido-interactivo)
-- [Ecosistema de productos para instituciones educativas](${B}/es/ecosistema): cómo la institución crea el curso con merahki Vasari, el recorrido del estudiante en seis pasos y el producto que resuelve cada uno. Los demos usan datos de ejemplo y cada producto se implementa en tres meses.
-- [merahki Vasari](${B}/es/merahki-vasari): plataforma de inteligencia artificial que convierte los documentos de una institución en un curso virtual por competencias, listo para que su experto lo revise y lo publique en su LMS.
+- [Ecosistema de productos para instituciones educativas](${B}/es/ecosistema): el recorrido del estudiante en seis pasos, el producto que resuelve cada uno y cómo la institución crea sus cursos con merahki Vasari. Los demos usan datos de ejemplo y cada producto se implementa en tres meses.
 - [merahki Tiziano](${B}/es/merahki-tiziano): agente de inteligencia artificial que responde a las personas interesadas en la oferta académica de una institución.
 - [merahki Durero](${B}/es/merahki-durero): portal de aprendizaje para vender microcredenciales, cursos y diplomados, con la ruta y el perfil de habilidades de cada estudiante.
 - [merahki Forlí](${B}/es/merahki-forli): seguimiento de cada estudiante, desde su primera pregunta hasta su credencial.
+- [merahki Vasari](${B}/es/merahki-vasari): plataforma de inteligencia artificial que convierte los documentos de una institución en un curso virtual por competencias, listo para que su experto lo revise y lo publique en su LMS.
 - [Lifelong Learning (educación continua para universidades)](${B}/es/lifelong-learning)
 - [Customer Education](${B}/es/customer-education)
 - [Formación y certificación](${B}/es/training-certification)

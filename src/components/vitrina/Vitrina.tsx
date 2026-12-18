@@ -20,8 +20,8 @@ import "./vitrina.css";
 // Todo vive bajo .vt (vitrina.css). Movimiento.tsx hace el movimiento y respeta «reducir movimiento».
 
 type Lang = "es" | "en";
-// merahki Vasari va primero: la institución crea el curso antes de que la persona pregunte (16-dic-2026).
-const ORDEN: Producto[] = ["vasari", "tiziano", "durero", "forli"];
+// Orden del recorrido (David, 17-dic-2026), igual que la barra de los demos: el agente, la tienda, el LMS con el seguimiento y Vasari al final.
+const ORDEN: Producto[] = ["tiziano", "durero", "forli", "vasari"];
 
 const T = {
   es: {
