@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { track } from "@vercel/analytics";
 import { ArrowRight } from "lucide-react";
+import { medir } from "@/lib/medicion";
 
 const styles = {
   primary:
@@ -30,7 +30,7 @@ export default function CtaLink({
   rel?: string;
 }) {
   return (
-    <Link href={href} target={target} rel={rel} className={styles[variant]} onClick={() => track(event)}>
+    <Link href={href} target={target} rel={rel} className={styles[variant]} onClick={() => medir(event)}>
       {children}
       {arrow && <ArrowRight className="w-4 h-4" />}
     </Link>

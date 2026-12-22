@@ -8,6 +8,7 @@ import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { EVENTO_DECISION, leerDecision, type Decision } from "@/lib/consentimiento";
+import { sePuedeMedir } from "@/lib/medicion";
 
 const PORTAL_HUBSPOT = "51381899"; // portal de merahki.ai (account-info/v3/details), región de datos na1
 
@@ -19,7 +20,7 @@ export default function HubSpotTracking() {
 
   useEffect(() => {
     const aplicar = (decision: Decision | null) => {
-      if (decision !== "aceptadas") return;
+      if (decision !== "aceptadas" || !sePuedeMedir()) return;
       // El aviso es nuestro: se apaga el banner propio de HubSpot para no mostrar dos avisos.
       // La bandera tiene que existir antes de que cargue el script.
       window.disableHubSpotCookieBanner = true;

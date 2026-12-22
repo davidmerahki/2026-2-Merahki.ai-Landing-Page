@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import GlowBackground from "@/components/ui/GlowBackground";
 import AnimatedSection from "@/components/ui/AnimatedSection";
+import { CLARITY_ID, META_PIXEL_ID } from "@/lib/medicion";
 
 export const metadata: Metadata = {
   title: "Política de Uso y Tratamiento de Datos Personales",
@@ -51,8 +52,8 @@ export default function PoliticaDatosPersonalesPage() {
                 DATOS PERSONALES
               </h1>
               <div className="text-white/50 text-sm space-y-1 mt-6">
-                <p>Versión 1.2</p>
-                <p>Mayo de 2026 · actualizada el 24 de noviembre de 2026 (razón social y NIT) y el 26 de noviembre de 2026 (cookies del sitio web)</p>
+                <p>Versión 1.3</p>
+                <p>Mayo de 2026 · actualizada el 24 de noviembre de 2026 (razón social y NIT) y el 26 de noviembre y el 22 de diciembre de 2026 (cookies del sitio web)</p>
                 <p>Bogotá, D.C. — Colombia</p>
               </div>
             </div>
@@ -963,8 +964,8 @@ export default function PoliticaDatosPersonalesPage() {
                   </h3>
                   <p>
                     Esta sección es para quien visita merahki.ai. En el sitio
-                    funcionan tres grupos de herramientas y solo las de HubSpot
-                    necesitan tu permiso.
+                    funcionan herramientas necesarias, medición sin cookies y
+                    medición con cookies. Solo esta última necesita tu permiso.
                   </p>
                   <ul className="space-y-2 pl-4 list-disc list-inside">
                     <li>
@@ -972,7 +973,7 @@ export default function PoliticaDatosPersonalesPage() {
                       <code className="text-white/90">preferred-lang</code> guarda
                       el idioma que elegiste durante un año.{" "}
                       <code className="text-white/90">merahki-cookies</code> guarda
-                      tu decisión sobre las cookies de HubSpot y la fecha en que
+                      tu decisión sobre las cookies de medición y la fecha en que
                       la tomaste, durante seis meses. Si abres el formulario de
                       cotización, el servicio de formularios de HubSpot y su red
                       de entrega pueden poner cookies técnicas como{" "}
@@ -1000,18 +1001,49 @@ export default function PoliticaDatosPersonalesPage() {
                       visitas quedan en tu ficha de contacto, incluidas las que
                       hiciste antes desde el mismo navegador. Usamos esa
                       información para entender qué te interesa y preparar mejor
-                      la conversación comercial contigo. En este sitio no usamos
-                      cookies de publicidad.
+                      la conversación comercial contigo.
                     </li>
+                    <li>
+                      <strong className="text-white">Cookies de Google Analytics, solo si las aceptas.</strong>{" "}
+                      Google LLC pone <code className="text-white/90">_ga</code> y{" "}
+                      <code className="text-white/90">_ga_3VE9WT8K5G</code> (seis
+                      meses). Con ellas contamos visitas, vemos desde dónde
+                      llegan y qué botones se usan, como agendar una reunión o
+                      enviar una cotización. No le enviamos a Google tu nombre,
+                      tu correo ni lo que escribes en los formularios, y tenemos
+                      apagadas las funciones de publicidad.
+                    </li>
+                    {CLARITY_ID && (
+                      <li>
+                        <strong className="text-white">Cookies de Microsoft Clarity, solo si las aceptas.</strong>{" "}
+                        Microsoft Corporation pone{" "}
+                        <code className="text-white/90">_clck</code> y{" "}
+                        <code className="text-white/90">_clsk</code>. Con ellas vemos mapas
+                        de calor y grabaciones de cómo se recorre el sitio. Lo que
+                        escribes en los formularios queda oculto.
+                      </li>
+                    )}
+                    {META_PIXEL_ID ? (
+                      <li>
+                        <strong className="text-white">Cookies de publicidad de Meta, solo si las aceptas.</strong>{" "}
+                        Meta Platforms, Inc. pone{" "}
+                        <code className="text-white/90">_fbp</code> y, si llegas desde un
+                        anuncio, <code className="text-white/90">_fbc</code>. Sirven para
+                        medir el resultado de nuestros anuncios y mostrártelos en
+                        Facebook e Instagram.
+                      </li>
+                    ) : (
+                      <li>En este sitio no usamos cookies de publicidad.</li>
+                    )}
                   </ul>
                   <p>
                     La primera vez que entras al sitio ves un aviso con dos
-                    botones, Aceptar y Rechazar. El código de HubSpot no se carga
-                    hasta que eliges Aceptar, y si rechazas el sitio funciona
+                    botones, Aceptar y Rechazar. Ninguna herramienta que necesita
+                    permiso se carga hasta que eliges Aceptar, y si rechazas el sitio funciona
                     igual. Tu decisión dura seis meses y después te volvemos a
                     preguntar. Puedes cambiarla cuando quieras con el enlace
                     «Preferencias de cookies» que está al pie de cada página. Si
-                    retiras el permiso, borramos las cookies de HubSpot de tu
+                    retiras el permiso, borramos esas cookies de tu
                     navegador y dejamos de registrar tus visitas. Para pedir que
                     también borremos las visitas que ya quedaron en tu ficha,
                     escribe a datospersonales@merahki.ai, como explica la sección
@@ -1019,8 +1051,11 @@ export default function PoliticaDatosPersonalesPage() {
                   </p>
                   <p>
                     HubSpot, Inc. actúa como encargado del tratamiento y guarda
-                    estos datos en servidores de Estados Unidos. Esa transmisión
-                    internacional se rige por la sección 13 de esta política.
+                    estos datos en servidores de Estados Unidos. Las demás
+                    empresas nombradas en esta sección los tratan en Estados
+                    Unidos y en otros países donde tienen servidores. El envío de
+                    datos fuera de Colombia se rige por la sección 13 de esta
+                    política.
                   </p>
                 </div>
               </div>

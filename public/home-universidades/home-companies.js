@@ -4,8 +4,8 @@ window.initHomeCompanies = function (root) {
   var observers = []; function track(o) { observers.push(o); return o; }
 
   var body = root;
-  // eventos de Vercel Analytics (en el sitio existe window.va; en el prototipo no hace nada)
-  function ev(n){ try { window.va && window.va('event', { name: n }); } catch (e) {} }
+  // eventos de medición: los recibe src/lib/medicion.ts (en el prototipo no hacen nada)
+  function ev(n){ try { window.dispatchEvent(new CustomEvent('merahki:medir', { detail: n })); } catch (e) {} }
   // rol
   var ROLE_KEY = 'merahki-home-role';
   function setRole(r){
@@ -183,13 +183,13 @@ window.initHomeCompanies = function (root) {
   var fo = document.getElementById('hero-full-btn'), dl = document.getElementById('vid-dlg'), vf = document.getElementById('vid-full'), dc = document.getElementById('vid-dlg-close');
   if (fo && dl && vf) {
     var hvIba = false;
-    fo.addEventListener('click', function(){ hvIba = !!(hv && !hv.paused); if (hv) { try { hv.pause(); } catch (e) {} } if (dl.showModal) dl.showModal(); else dl.setAttribute('open', ''); var pr2 = vf.play(); if (pr2 && pr2.catch) pr2.catch(function(){}); try { window.va && window.va('event', { name: 'video_completo_home_universidades' }); } catch (e) {} });
+    fo.addEventListener('click', function(){ hvIba = !!(hv && !hv.paused); if (hv) { try { hv.pause(); } catch (e) {} } if (dl.showModal) dl.showModal(); else dl.setAttribute('open', ''); var pr2 = vf.play(); if (pr2 && pr2.catch) pr2.catch(function(){}); try { window.dispatchEvent(new CustomEvent('merahki:medir', { detail: 'video_completo_home_universidades' })); } catch (e) {} });
     // al cerrar (botón, clic afuera o tecla Esc): pausa el video completo y reanuda el loop solo si estaba corriendo
     var alCerrar = function(){ try { vf.pause(); } catch (e) {} if (hv && hvIba) { var p3 = hv.play(); if (p3 && p3.catch) p3.catch(function(){}); } hvIba = false; };
     var cerrar = function(){ if (dl.close) dl.close(); else { dl.removeAttribute('open'); alCerrar(); } };
     dc && dc.addEventListener('click', cerrar); dl.addEventListener('click', function(e){ if (e.target === dl) cerrar(); }); dl.addEventListener('close', alCerrar);
   }
-  // analítica de los botones de agendar (Vercel Analytics, si está cargada)
-  root.querySelectorAll('a[data-track]').forEach(function(a){ a.addEventListener('click', function(){ try { window.va && window.va('event', { name: a.getAttribute('data-track') }); } catch (e) {} }); });
+  // analítica de los botones de agendar (los reparte src/lib/medicion.ts)
+  root.querySelectorAll('a[data-track]').forEach(function(a){ a.addEventListener('click', function(){ try { window.dispatchEvent(new CustomEvent('merahki:medir', { detail: a.getAttribute('data-track') })); } catch (e) {} }); });
   return function () { observers.forEach(function (o) { o.disconnect(); }); if (window.__mhuPrism) { window.__mhuPrism.stop(); window.__mhuPrism = null; } };
 };

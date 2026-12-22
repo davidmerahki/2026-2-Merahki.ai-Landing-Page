@@ -2,50 +2,58 @@
 
 // Aviso de cookies bilingüe (26-nov-2026), conforme a la Ley 1581 de 2012 y el Decreto 1377 de 2013:
 // dice para qué son las cookies, quién responde por los datos, dónde quedan, qué derechos tiene la persona
-// y cómo retira el permiso. Aceptar y Rechazar pesan lo mismo. Sin decisión, HubSpot no se carga.
+// y cómo retira el permiso. Aceptar y Rechazar pesan lo mismo. Sin decisión, HubSpot, Google Analytics, Meta y Clarity no se cargan.
+// Los textos sobre Meta y Clarity aparecen solos cuando su ID está configurado (src/lib/medicion.ts).
 // Abajo a la derecha en escritorio para no tapar el botón de idioma (abajo a la izquierda).
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   EVENTO_ABRIR,
-  borrarCookiesHubSpot,
+  borrarCookiesConPermiso,
   guardarDecision,
   leerDecision,
   type Decision,
 } from "@/lib/consentimiento";
+import { CLARITY_ID, META_PIXEL_ID } from "@/lib/medicion";
 
 const COPY = {
   es: {
-    titulo: "merahki.ai usa cookies de HubSpot solo si las aceptas",
+    titulo: "merahki.ai usa cookies de medición solo si las aceptas",
     texto:
-      "Con ellas sabemos qué páginas de este sitio visitas. Si llenas un formulario con tu correo, esas visitas quedan en tu ficha de contacto y nos ayudan a preparar mejor la conversación contigo. Si las rechazas, el sitio funciona igual.",
+      "Con HubSpot y Google Analytics sabemos qué páginas visitas y qué botones usas. Si llenas un formulario con tu correo, las visitas que registra HubSpot quedan en tu ficha de contacto y nos ayudan a preparar mejor la conversación contigo." +
+      (CLARITY_ID ? " Microsoft Clarity graba cómo te mueves por la página, sin mostrar lo que escribes." : "") +
+      (META_PIXEL_ID ? " El píxel de Meta mide nuestros anuncios y permite mostrártelos en Facebook e Instagram." : "") +
+      " Si las rechazas, el sitio funciona igual.",
     legal:
-      "Responsable: Meraki Media S.A.S. (NIT 901402436‑1). HubSpot, Inc. guarda los datos en Estados Unidos. Puedes conocer, actualizar, rectificar o suprimir tus datos y retirar este permiso cuando quieras desde «Preferencias de cookies», al pie de cada página. Más detalle en la",
+      "Responsable: Meraki Media S.A.S. (NIT 901402436‑1). Estas empresas tratan los datos en Estados Unidos y en otros países donde tienen servidores. Puedes conocer, actualizar, rectificar o suprimir tus datos y retirar este permiso cuando quieras desde «Preferencias de cookies», al pie de cada página. Más detalle en la",
     politica: "política de privacidad",
     politicaHref: "/es/privacy-policy",
     aceptar: "Aceptar",
     rechazar: "Rechazar",
     cerrar: "Cerrar sin cambiar",
     estado: {
-      aceptadas: "Hoy tienes las cookies de HubSpot aceptadas.",
-      rechazadas: "Hoy tienes las cookies de HubSpot rechazadas.",
+      aceptadas: "Hoy tienes las cookies de medición aceptadas.",
+      rechazadas: "Hoy tienes las cookies de medición rechazadas.",
     },
   },
   en: {
-    titulo: "merahki.ai uses HubSpot cookies only if you accept them",
+    titulo: "merahki.ai uses measurement cookies only if you accept them",
     texto:
-      "They tell us which pages of this site you visit. If you fill out a form with your email, those visits are added to your contact record and help us prepare a better conversation with you. If you reject them, the site works the same.",
+      "HubSpot and Google Analytics tell us which pages you visit and which buttons you use. If you fill out a form with your email, the visits HubSpot records are added to your contact record and help us prepare a better conversation with you." +
+      (CLARITY_ID ? " Microsoft Clarity records how you move around the page, without showing what you type." : "") +
+      (META_PIXEL_ID ? " The Meta pixel measures our ads and lets us show them to you on Facebook and Instagram." : "") +
+      " If you reject them, the site works the same.",
     legal:
-      "Data controller: Meraki Media S.A.S. (Tax ID 901402436‑1). HubSpot, Inc. stores the data in the United States. You can access, update, correct or delete your data and withdraw this permission at any time from “Cookie preferences” at the bottom of every page. More details in the",
+      "Data controller: Meraki Media S.A.S. (Tax ID 901402436‑1). These companies process the data in the United States and in other countries where they have servers. You can access, update, correct or delete your data and withdraw this permission at any time from “Cookie preferences” at the bottom of every page. More details in the",
     politica: "privacy policy",
     politicaHref: "/privacy-policy",
     aceptar: "Accept",
     rechazar: "Reject",
     cerrar: "Close without changes",
     estado: {
-      aceptadas: "You currently accept HubSpot cookies.",
-      rechazadas: "You currently reject HubSpot cookies.",
+      aceptadas: "You currently accept measurement cookies.",
+      rechazadas: "You currently reject measurement cookies.",
     },
   },
 };
@@ -74,11 +82,12 @@ export default function CookieBanner() {
     guardarDecision(decision);
     setActual(decision);
     setAbierto(false);
-    // Retirar el permiso: HubSpot borra sus cookies, se borran también a mano y se recarga
-    // la página para que el script deje de correr.
-    if (decision === "rechazadas" && antes === "aceptadas") {
+    if (decision !== "rechazadas") return;
+    // Se borran siempre: quien aceptó una versión anterior del aviso puede traer cookies de esa vez.
+    borrarCookiesConPermiso();
+    // Retirar el permiso: HubSpot borra también las suyas y la página se recarga para que los scripts dejen de correr.
+    if (antes === "aceptadas") {
       (window._hsp = window._hsp || []).push(["revokeCookieConsent"]);
-      borrarCookiesHubSpot();
       window.location.reload();
     }
   }

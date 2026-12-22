@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import { medir } from "@/lib/medicion";
 
 /**
  * Formulario de cotización de HubSpot con carga diferida (24-nov-2026).
@@ -33,7 +34,14 @@ export default function HubSpotForm() {
     const create = () => {
       const w = window as unknown as { hbspt?: Hbspt };
       try {
-        w.hbspt?.forms.create({ portalId: "51381899", formId: FORMS[lang], region: "na1", target: `#${target.id}`, css: "" });
+        w.hbspt?.forms.create({
+          portalId: "51381899",
+          formId: FORMS[lang],
+          region: "na1",
+          target: `#${target.id}`,
+          css: "",
+          onFormSubmitted: () => medir("cotizacion_enviada"),
+        });
       } catch {
         /* sin formulario: el resto de la página sigue funcionando */
       }

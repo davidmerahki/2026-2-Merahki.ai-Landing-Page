@@ -6,9 +6,9 @@ import Footer from "@/components/layout/Footer";
 import HtmlRoot from "@/components/layout/HtmlRoot";
 import PerksCarousel from "@/components/sections/PerksCarousel";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
-import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import HubSpotTracking from "@/components/consent/HubSpotTracking";
+import Medicion from "@/components/consent/Medicion";
 import CookieBanner from "@/components/consent/CookieBanner";
 
 // Inter variable con tamaño óptico (eje opsz), la que piden los design tokens de los productos (14-dic-2026).
@@ -125,9 +125,9 @@ export default function RootLayout({
         <main>{children}</main>
         <PerksCarousel />
         <Footer />
-        <Analytics />
         <SpeedInsights />
-        {/* Vercel mide sin cookies. HubSpot pone cookies y por eso espera el permiso del aviso (Ley 1581). */}
+        {/* Vercel mide sin cookies. HubSpot y Google Analytics ponen cookies y por eso esperan el permiso del aviso (Ley 1581). */}
+        <Medicion />
         <HubSpotTracking />
         <CookieBanner />
       </body>
