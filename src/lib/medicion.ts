@@ -1,14 +1,14 @@
 // Medición del sitio (22-dic-2026): un solo lugar decide qué herramientas hay y a dónde va cada evento.
 // - Vercel Analytics recibe todos los eventos, porque no usa cookies ni identifica a nadie.
 // - Google Analytics, LinkedIn, Meta y Clarity solo existen si la persona aceptó el aviso de cookies (Ley 1581 de 2012).
-// Para activar LinkedIn, Meta o Clarity basta con poner su ID en las variables de entorno de Vercel: el aviso y la
+// LinkedIn va activo desde el 22-dic-2026. Para activar Meta o Clarity basta con poner su ID en las variables de entorno de Vercel: el aviso y la
 // política de privacidad cambian solos y el sitio vuelve a pedir permiso (ver VERSION_AVISO en consentimiento.ts).
 import { track } from "@vercel/analytics";
 
 // Los ID de medición son públicos: viajan en el código de cualquier página que los usa.
 export const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID ?? "G-3VE9WT8K5G";
 export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "";
-export const LINKEDIN_ID = process.env.NEXT_PUBLIC_LINKEDIN_PARTNER_ID ?? "";
+export const LINKEDIN_ID = process.env.NEXT_PUBLIC_LINKEDIN_PARTNER_ID ?? "10363730";
 export const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID ?? "";
 
 export type Datos = Record<string, string>;
