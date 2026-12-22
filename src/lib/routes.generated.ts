@@ -14,6 +14,7 @@ export const EN_ROUTES: readonly string[] = [
   "/blog/microcredenciales-nueva-arquitectura-aprendizaje",
   "/blog/que-hace-merahki",
   "/blog/reporte-2026-education-led-growth",
+  "/book-a-meeting",
   "/careers",
   "/case-studies",
   "/case-studies/abacos-fiducia-360",
@@ -72,6 +73,7 @@ export const EN_ROUTES: readonly string[] = [
 /** Rutas que tienen versión en español bajo /es (sin el prefijo /es; "/" = home ES). */
 export const ES_ROUTES: readonly string[] = [
   "/",
+  "/agendar",
   "/blog",
   "/blog/edtech-partner-continuing-education-guide",
   "/blog/guia-credenciales-digitales",

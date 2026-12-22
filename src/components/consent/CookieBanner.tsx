@@ -2,8 +2,8 @@
 
 // Aviso de cookies bilingüe (26-nov-2026), conforme a la Ley 1581 de 2012 y el Decreto 1377 de 2013:
 // dice para qué son las cookies, quién responde por los datos, dónde quedan, qué derechos tiene la persona
-// y cómo retira el permiso. Aceptar y Rechazar pesan lo mismo. Sin decisión, HubSpot, Google Analytics, Meta y Clarity no se cargan.
-// Los textos sobre Meta y Clarity aparecen solos cuando su ID está configurado (src/lib/medicion.ts).
+// y cómo retira el permiso. Aceptar y Rechazar pesan lo mismo. Sin decisión, HubSpot, Google Analytics, LinkedIn, Meta y Clarity no se cargan.
+// Los textos sobre LinkedIn, Meta y Clarity aparecen solos cuando su ID está configurado (src/lib/medicion.ts).
 // Abajo a la derecha en escritorio para no tapar el botón de idioma (abajo a la izquierda).
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -15,7 +15,7 @@ import {
   leerDecision,
   type Decision,
 } from "@/lib/consentimiento";
-import { CLARITY_ID, META_PIXEL_ID } from "@/lib/medicion";
+import { CLARITY_ID, LINKEDIN_ID, META_PIXEL_ID } from "@/lib/medicion";
 
 const COPY = {
   es: {
@@ -23,6 +23,7 @@ const COPY = {
     texto:
       "Con HubSpot y Google Analytics sabemos qué páginas visitas y qué botones usas. Si llenas un formulario con tu correo, las visitas que registra HubSpot quedan en tu ficha de contacto y nos ayudan a preparar mejor la conversación contigo." +
       (CLARITY_ID ? " Microsoft Clarity graba cómo te mueves por la página, sin mostrar lo que escribes." : "") +
+      (LINKEDIN_ID ? " La etiqueta de LinkedIn mide nuestros anuncios y permite mostrártelos en esa red." : "") +
       (META_PIXEL_ID ? " El píxel de Meta mide nuestros anuncios y permite mostrártelos en Facebook e Instagram." : "") +
       " Si las rechazas, el sitio funciona igual.",
     legal:
@@ -42,6 +43,7 @@ const COPY = {
     texto:
       "HubSpot and Google Analytics tell us which pages you visit and which buttons you use. If you fill out a form with your email, the visits HubSpot records are added to your contact record and help us prepare a better conversation with you." +
       (CLARITY_ID ? " Microsoft Clarity records how you move around the page, without showing what you type." : "") +
+      (LINKEDIN_ID ? " The LinkedIn tag measures our ads and lets us show them to you on that network." : "") +
       (META_PIXEL_ID ? " The Meta pixel measures our ads and lets us show them to you on Facebook and Instagram." : "") +
       " If you reject them, the site works the same.",
     legal:

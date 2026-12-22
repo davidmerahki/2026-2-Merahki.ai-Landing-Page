@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import GlowBackground from "@/components/ui/GlowBackground";
 import AnimatedSection from "@/components/ui/AnimatedSection";
-import { CLARITY_ID, META_PIXEL_ID } from "@/lib/medicion";
+import { CLARITY_ID, LINKEDIN_ID, META_PIXEL_ID } from "@/lib/medicion";
 
 export const metadata: Metadata = {
   title: "Política de Uso y Tratamiento de Datos Personales",
@@ -975,7 +975,7 @@ export default function PoliticaDatosPersonalesPage() {
                       <code className="text-white/90">merahki-cookies</code> guarda
                       tu decisión sobre las cookies de medición y la fecha en que
                       la tomaste, durante seis meses. Si abres el formulario de
-                      cotización, el servicio de formularios de HubSpot y su red
+                      cotización o la página para agendar, HubSpot y su red
                       de entrega pueden poner cookies técnicas como{" "}
                       <code className="text-white/90">__cf_bm</code> para proteger
                       el formulario contra bots.
@@ -1008,7 +1008,7 @@ export default function PoliticaDatosPersonalesPage() {
                       Google LLC pone <code className="text-white/90">_ga</code> y{" "}
                       <code className="text-white/90">_ga_3VE9WT8K5G</code> (seis
                       meses). Con ellas contamos visitas, vemos desde dónde
-                      llegan y qué botones se usan, como agendar una reunión o
+                      llegan, hasta dónde bajan en cada página y qué botones se usan, como agendar una reunión o
                       enviar una cotización. No le enviamos a Google tu nombre,
                       tu correo ni lo que escribes en los formularios, y tenemos
                       apagadas las funciones de publicidad.
@@ -1023,7 +1023,20 @@ export default function PoliticaDatosPersonalesPage() {
                         escribes en los formularios queda oculto.
                       </li>
                     )}
-                    {META_PIXEL_ID ? (
+                    {LINKEDIN_ID && (
+                      <li>
+                        <strong className="text-white">Cookies de publicidad de LinkedIn, solo si las aceptas.</strong>{" "}
+                        LinkedIn pone cookies como{" "}
+                        <code className="text-white/90">li_fat_id</code>,{" "}
+                        <code className="text-white/90">bcookie</code> y{" "}
+                        <code className="text-white/90">li_sugr</code>. Sirven para
+                        medir el resultado de nuestros anuncios y mostrártelos en
+                        LinkedIn según las páginas que visitaste aquí. Las que
+                        LinkedIn pone en su propio dominio se borran desde tu
+                        navegador o en la configuración de tu cuenta de LinkedIn.
+                      </li>
+                    )}
+                    {META_PIXEL_ID && (
                       <li>
                         <strong className="text-white">Cookies de publicidad de Meta, solo si las aceptas.</strong>{" "}
                         Meta Platforms, Inc. pone{" "}
@@ -1032,9 +1045,8 @@ export default function PoliticaDatosPersonalesPage() {
                         medir el resultado de nuestros anuncios y mostrártelos en
                         Facebook e Instagram.
                       </li>
-                    ) : (
-                      <li>En este sitio no usamos cookies de publicidad.</li>
                     )}
+                    {!LINKEDIN_ID && !META_PIXEL_ID && <li>En este sitio no usamos cookies de publicidad.</li>}
                   </ul>
                   <p>
                     La primera vez que entras al sitio ves un aviso con dos

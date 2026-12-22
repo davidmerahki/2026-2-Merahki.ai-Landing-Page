@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import GlowBackground from "@/components/ui/GlowBackground";
 import AnimatedSection from "@/components/ui/AnimatedSection";
-import { CLARITY_ID, META_PIXEL_ID } from "@/lib/medicion";
+import { CLARITY_ID, LINKEDIN_ID, META_PIXEL_ID } from "@/lib/medicion";
 
 // Traducción al inglés de la política. La versión que prevalece es la española,
 // servida en /es/privacy-policy (src/app/es/privacy-policy/page.tsx).
@@ -960,8 +960,8 @@ export default function PrivacyPolicyPage() {
                       the language you chose for one year.{" "}
                       <code className="text-white/90">merahki-cookies</code>{" "}
                       stores your decision about measurement cookies and the date you made
-                      it, for six months. If you open the quote form, HubSpot&apos;s
-                      forms service and its delivery network may set technical
+                      it, for six months. If you open the quote form or the booking page,
+                      HubSpot and its delivery network may set technical
                       cookies such as <code className="text-white/90">__cf_bm</code>{" "}
                       to protect the form against bots.
                     </li>
@@ -993,7 +993,7 @@ export default function PrivacyPolicyPage() {
                       Google LLC sets <code className="text-white/90">_ga</code> and{" "}
                       <code className="text-white/90">_ga_3VE9WT8K5G</code> (six
                       months). They let us count visits, see where they come from
-                      and which buttons are used, such as booking a meeting or
+                      how far down each page they go and which buttons are used, such as booking a meeting or
                       sending a quote request. We do not send Google your name,
                       your email or what you type in forms, and we keep its
                       advertising features turned off.
@@ -1008,7 +1008,20 @@ export default function PrivacyPolicyPage() {
                         you type in forms stays hidden.
                       </li>
                     )}
-                    {META_PIXEL_ID ? (
+                    {LINKEDIN_ID && (
+                      <li>
+                        <strong className="text-white">LinkedIn advertising cookies, only if you accept them.</strong>{" "}
+                        LinkedIn sets cookies such as{" "}
+                        <code className="text-white/90">li_fat_id</code>,{" "}
+                        <code className="text-white/90">bcookie</code> and{" "}
+                        <code className="text-white/90">li_sugr</code>. They measure
+                        the results of our ads and let us show them to you on
+                        LinkedIn based on the pages you visited here. The ones
+                        LinkedIn sets on its own domain are deleted from your browser
+                        or in your LinkedIn account settings.
+                      </li>
+                    )}
+                    {META_PIXEL_ID && (
                       <li>
                         <strong className="text-white">Meta advertising cookies, only if you accept them.</strong>{" "}
                         Meta Platforms, Inc. sets{" "}
@@ -1017,9 +1030,8 @@ export default function PrivacyPolicyPage() {
                         the results of our ads and let us show them to you on
                         Facebook and Instagram.
                       </li>
-                    ) : (
-                      <li>We do not use advertising cookies on this site.</li>
                     )}
+                    {!LINKEDIN_ID && !META_PIXEL_ID && <li>We do not use advertising cookies on this site.</li>}
                   </ul>
                   <p>
                     The first time you visit the site you see a notice with two

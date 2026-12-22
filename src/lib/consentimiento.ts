@@ -3,23 +3,24 @@
 // Por eso HubSpot, Google Analytics y las demás herramientas con cookies no se cargan hasta que la persona elige «Aceptar» en el aviso.
 // La decisión vive en una cookie propia y necesaria (`merahki-cookies`), con la versión del aviso y la fecha.
 // Si el aviso cambia de fondo, sube el número de VERSION_AVISO y el sitio vuelve a preguntarle a todo el mundo.
-import { CLARITY_ID, GA4_ID, META_PIXEL_ID } from "@/lib/medicion";
+import { CLARITY_ID, GA4_ID, LINKEDIN_ID, META_PIXEL_ID } from "@/lib/medicion";
 
 export type Decision = "aceptadas" | "rechazadas";
 
 export const COOKIE_CONSENTIMIENTO = "merahki-cookies";
-// Activar Meta o Clarity cambia la versión sola: el permiso anterior no los cubría.
-export const VERSION_AVISO = `v2${META_PIXEL_ID && "-meta"}${CLARITY_ID && "-clarity"}`;
+// Activar LinkedIn, Meta o Clarity cambia la versión sola: el permiso anterior no los cubría.
+export const VERSION_AVISO = `v2${LINKEDIN_ID && "-linkedin"}${META_PIXEL_ID && "-meta"}${CLARITY_ID && "-clarity"}`;
 const DURACION_SEGUNDOS = 60 * 60 * 24 * 180; // 6 meses, igual que las cookies principales de HubSpot
 
 // Eventos de ventana: el aviso avisa la decisión y el pie de página pide abrir el aviso otra vez.
 export const EVENTO_DECISION = "merahki:cookies-decision";
 export const EVENTO_ABRIR = "merahki:cookies-abrir";
 
-// Cookies que ponen las herramientas con permiso: HubSpot, Google Analytics, Meta y Clarity.
+// Cookies que ponen las herramientas con permiso: HubSpot, Google Analytics, LinkedIn, Meta y Clarity.
 const COOKIES_CON_PERMISO = [
   "__hstc", "hubspotutk", "__hssc", "__hssrc",
   "_ga", `_ga_${GA4_ID.replace(/^G-/, "")}`,
+  "li_fat_id",
   "_fbp", "_fbc",
   "_clck", "_clsk",
 ];

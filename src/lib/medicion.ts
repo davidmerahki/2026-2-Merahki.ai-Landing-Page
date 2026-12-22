@@ -1,13 +1,14 @@
 // Medición del sitio (22-dic-2026): un solo lugar decide qué herramientas hay y a dónde va cada evento.
 // - Vercel Analytics recibe todos los eventos, porque no usa cookies ni identifica a nadie.
-// - Google Analytics, Meta y Clarity solo existen si la persona aceptó el aviso de cookies (Ley 1581 de 2012).
-// Para activar Meta o Clarity basta con poner su ID en las variables de entorno de Vercel: el aviso y la
+// - Google Analytics, LinkedIn, Meta y Clarity solo existen si la persona aceptó el aviso de cookies (Ley 1581 de 2012).
+// Para activar LinkedIn, Meta o Clarity basta con poner su ID en las variables de entorno de Vercel: el aviso y la
 // política de privacidad cambian solos y el sitio vuelve a pedir permiso (ver VERSION_AVISO en consentimiento.ts).
 import { track } from "@vercel/analytics";
 
 // Los ID de medición son públicos: viajan en el código de cualquier página que los usa.
 export const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID ?? "G-3VE9WT8K5G";
 export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "";
+export const LINKEDIN_ID = process.env.NEXT_PUBLIC_LINKEDIN_PARTNER_ID ?? "";
 export const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID ?? "";
 
 export type Datos = Record<string, string>;
@@ -25,6 +26,7 @@ type Fbq = ((...args: unknown[]) => void) & {
   loaded: boolean;
   version: string;
 };
+type Lintrk = ((...args: unknown[]) => void) & { q?: unknown[] };
 type Clarity = ((...args: unknown[]) => void) & { q?: unknown[] };
 
 declare global {
@@ -33,6 +35,8 @@ declare global {
     gtag?: (...args: unknown[]) => void;
     fbq?: Fbq;
     _fbq?: Fbq;
+    lintrk?: Lintrk;
+    _linkedin_data_partner_ids?: string[];
     clarity?: Clarity;
   }
 }
@@ -102,6 +106,17 @@ function cargarMeta() {
   fbq("track", "PageView");
 }
 
+// Etiqueta de LinkedIn (Insight Tag): registra las páginas visitadas para armar audiencias de retargeting.
+function cargarLinkedIn() {
+  if (!LINKEDIN_ID || window.lintrk) return;
+  (window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || []).push(LINKEDIN_ID);
+  const lintrk: Lintrk = (...args: unknown[]) => {
+    (lintrk.q = lintrk.q || []).push(args);
+  };
+  window.lintrk = lintrk;
+  cargarScript("https://snap.licdn.com/li.lms-analytics/insight.min.js");
+}
+
 function cargarClarity() {
   if (!CLARITY_ID || window.clarity) return;
   const clarity: Clarity = (...args: unknown[]) => {
@@ -115,6 +130,7 @@ function cargarClarity() {
 // Se llama únicamente cuando la persona ya aceptó las cookies.
 export function cargarHerramientasConPermiso() {
   cargarGA4();
+  cargarLinkedIn();
   cargarMeta();
   cargarClarity();
 }
@@ -129,9 +145,15 @@ function paraGA4(evento: string, datos: Datos): [string, Datos] {
 
 const EVENTOS_META: Record<string, string> = {
   cotizacion_enviada: "Lead",
-  agendar_clic: "Schedule",
+  reunion_agendada: "Schedule",
+  agendar_clic: "Contact",
   whatsapp_clic: "Contact",
 };
+
+// Señales de comportamiento (scroll y clics en general). Van solo a Google Analytics: son muchas y Vercel cobra por evento.
+export function medirComportamiento(evento: string, datos: Datos) {
+  if (window.gtag && sePuedeMedir()) window.gtag("event", evento, datos);
+}
 
 export function medir(evento: string, datos: Datos = {}) {
   if (!sePuedeMedir()) return;

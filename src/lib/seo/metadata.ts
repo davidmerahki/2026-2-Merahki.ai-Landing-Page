@@ -47,6 +47,25 @@ export const seoEntries: Record<string, SeoEntry> = {
       ogImageAlt: "merahki.ai — Soluciones de formación para universidades",
     },
   },
+  agendar: {
+    slug: "book-a-meeting",
+    slugEs: "agendar",
+    type: "resource",
+    en: {
+      title: "Book a meeting to design your training program | merahki.ai",
+      description: "Pick a day and time to talk with merahki.ai about program design, online course production, LMS and verifiable credentials with POK.",
+      ogTitle: "Book a meeting with merahki.ai to design your training program",
+      ogDescription: "Pick a day and time to talk about program design, online course production, LMS and verifiable credentials with POK.",
+      ogImageAlt: "merahki.ai — Book a meeting",
+    },
+    es: {
+      title: "Agenda una reunión para diseñar tu programa | merahki.ai",
+      description: "Elige el día y la hora para hablar con merahki.ai sobre diseño, virtualización, LMS y credenciales verificables con POK para tu institución o empresa.",
+      ogTitle: "Agenda una reunión con merahki.ai para diseñar tu programa de formación",
+      ogDescription: "Elige el día y la hora para hablar sobre diseño, virtualización, LMS y credenciales verificables con POK.",
+      ogImageAlt: "merahki.ai — Agenda una reunión",
+    },
+  },
   empresas: {
     slug: "companies",
     slugEs: "empresas",
