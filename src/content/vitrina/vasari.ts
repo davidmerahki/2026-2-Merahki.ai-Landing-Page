@@ -42,7 +42,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
       {
         t: "probar", id: "probar", kicker: "Demo guiado",
         titulo: "Mira cómo los documentos de una docente se convierten en un curso publicado",
-        texto: "Es el demo real. Una burbuja te sugiere dónde hacer clic en cada uno de los trece momentos: los documentos, las preguntas, el curso armado con sus fuentes, la revisión de la docente y la publicación. Puedes cerrarla y recorrer el demo a tu manera.",
+        texto: "Es el demo real. Una burbuja te sugiere dónde hacer clic en cada uno de los ocho momentos: los documentos, las preguntas, el curso armado con lo que le falta, la fuente de cada texto, la aprobación de la docente y el curso publicado. Puedes cerrarla y recorrer el demo a tu manera.",
         pie: "Datos de ejemplo de una universidad ficticia. En el demo, el armado va acelerado.",
         pantalla: { src: DEMO("vas-burbuja-pc"), alt: "Inicio del demo de merahki Vasari: la biblioteca de cursos de una universidad de ejemplo y una burbuja que señala el botón «Crear curso»" },
         celular: { src: DEMO("vas-burbuja-cel"), alt: "Inicio del demo de merahki Vasari en el celular, con la burbuja que señala el botón «Crear curso»" },
@@ -89,7 +89,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
       {
         t: "probar", id: "try", kicker: "Guided demo",
         titulo: "See how an instructor's documents become a published course",
-        texto: "This is the real demo. A bubble suggests where to click at each of the thirteen moments: the documents, the questions, the course built with its sources, the instructor's review and publication. You can close it and explore the demo your own way. Outside the guided path, some screens are in Spanish.",
+        texto: "This is the real demo. A bubble suggests where to click at each of the eight moments: the documents, the questions, the course built with what it is missing, the source of each text, the instructor's approval and the published course. You can close it and explore the demo your own way. Outside the guided path, some screens are in Spanish.",
         pie: "Sample data from a fictional university. In the demo, the build is sped up.",
         pantalla: { src: DEMO("vas-burbuja-pc"), alt: "Start of the merahki Vasari demo: a sample university's course library and a bubble pointing at the button that creates a course (screen in Spanish)" },
         celular: { src: DEMO("vas-burbuja-cel"), alt: "Start of the merahki Vasari demo on a phone, with the bubble pointing at the button that creates a course (screen in Spanish)" },

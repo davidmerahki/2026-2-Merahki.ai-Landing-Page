@@ -4,6 +4,7 @@
 // Pautas: grupos con título y paneles anchos de varias columnas (Nielsen Norman Group, mega menús),
 // todo visible sin desplazamiento interno, descripciones de una línea y menos opciones arriba.
 // «Productos» (14-dic-2026): el ecosistema, merahki Tiziano, merahki Durero, merahki Forlí y el LMS, que estaba en «Qué hacemos».
+// Orden de David (25-dic-2026): Tiziano, Durero, LMS, Forlí, Vasari y Mantegna.
 // merahki Mantegna (24-dic-2026) va después de Vasari: es el producto para empresas, fuera del recorrido del estudiante.
 // merahki Vasari (16-dic-2026) va después de Forlí: desde el 17-dic-2026 el orden es el del recorrido de los demos (Tiziano, Durero, Forlí y Vasari).
 import {
@@ -46,10 +47,10 @@ export const NAV: Record<Lang, NavMenu[]> = {
           { label: "Ecosistema de productos", desc: "El recorrido del estudiante y la creación del curso", href: "/es/ecosistema", icon: Workflow },
           { label: "merahki Tiziano", desc: "Agente de IA que atiende y vende a cada interesado", href: "/es/merahki-tiziano", icon: MessagesSquare },
           { label: "merahki Durero", desc: "E-commerce para vender tu oferta académica", href: "/es/merahki-durero", icon: ShoppingBag },
+          { label: "LMS merahki.ai", desc: "La plataforma donde aprenden tus participantes", href: "/es/lms", icon: Layers },
           { label: "merahki Forlí", desc: "Seguimiento de cada estudiante", href: "/es/merahki-forli", icon: UserCheck },
           { label: "merahki Vasari", desc: "Cursos virtuales a partir de tus documentos", href: "/es/merahki-vasari", icon: FileText },
           { label: "merahki Mantegna", desc: "Entrenamiento en realidad virtual con IA", href: "/es/merahki-mantegna", icon: Glasses },
-          { label: "LMS merahki.ai", desc: "La plataforma donde aprenden tus participantes", href: "/es/lms", icon: Layers },
         ] },
       ],
       featured: { kicker: "Los demos", title: "Los cuatro demos se recorren en una reunión de 30 minutos", text: "Muestran con datos de ejemplo el camino de una estudiante, de la pregunta a la credencial, y cómo se crea un curso.", href: MEETING, cta: "Agendar reunión" },
@@ -122,10 +123,10 @@ export const NAV: Record<Lang, NavMenu[]> = {
           { label: "Product ecosystem", desc: "The student's path and course creation", href: "/ecosystem", icon: Workflow },
           { label: "merahki Tiziano", desc: "AI agent that answers and sells to everyone interested", href: "/merahki-tiziano", icon: MessagesSquare },
           { label: "merahki Durero", desc: "Online store to sell your academic offering", href: "/merahki-durero", icon: ShoppingBag },
+          { label: "merahki.ai LMS", desc: "The platform where your participants learn", href: "/lms", icon: Layers },
           { label: "merahki Forlí", desc: "Tracking for every student", href: "/merahki-forli", icon: UserCheck },
           { label: "merahki Vasari", desc: "Online courses built from your documents", href: "/merahki-vasari", icon: FileText },
           { label: "merahki Mantegna", desc: "Virtual reality training with AI", href: "/merahki-mantegna", icon: Glasses },
-          { label: "merahki.ai LMS", desc: "The platform where your participants learn", href: "/lms", icon: Layers },
         ] },
       ],
       featured: { kicker: "The demos", title: "You can see the four demos in a 30-minute meeting", text: "With sample data, they show one student's path, from the question to the credential, and how a course is created.", href: MEETING, cta: "Book a meeting" },
