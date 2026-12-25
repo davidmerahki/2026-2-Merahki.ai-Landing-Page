@@ -25,14 +25,14 @@ const ORDEN: Producto[] = ["tiziano", "durero", "forli", "vasari"];
 
 const T = {
   es: {
-    agendar: "Agendar reunión de 30 minutos", agendarCorto: "Agendar reunión", pausar: "Pausar el video", reproducir: "Reproducir el video", secciones: "secciones de la página",
+    agendar: "Agendar reunión de 30 minutos", agendarCorto: "Agendar reunión", pausar: "Pausar el video", reproducir: "Reproducir el video", otraVez: "Ver el video otra vez", secciones: "secciones de la página",
     anterior: "Pantalla anterior", siguiente: "Pantalla siguiente",
     aqui: "Estás viendo este producto", fuente: "Fuente", cotizar: "Solicitar cotización a la medida", fotos: "Fotos ilustrativas con personas ficticias.",
     hoy: "Hoy", ecosistema: "Ecosistema merahki.ai",
     probarGuiado: "Probar el demo guiado", ejemplo: "Datos de ejemplo", probar: "Probar el demo aquí", demoCompleto: "Ver el demo completo", marco: (n: string) => `Demo interactivo de ${n}, con datos de ejemplo`,
   },
   en: {
-    agendar: "Book a 30-minute meeting", agendarCorto: "Book a meeting", pausar: "Pause the video", reproducir: "Play the video", secciones: "page sections",
+    agendar: "Book a 30-minute meeting", agendarCorto: "Book a meeting", pausar: "Pause the video", reproducir: "Play the video", otraVez: "Watch the video again", secciones: "page sections",
     anterior: "Previous screen", siguiente: "Next screen",
     aqui: "You are viewing this product", fuente: "Source", cotizar: "Request a custom quote", fotos: "Illustrative photos of fictional people.",
     hoy: "Today", ecosistema: "merahki.ai ecosystem",
@@ -643,7 +643,7 @@ export default function Vitrina({ p: original, v: base }: { p: Pagina; v: V }) {
               <p className="vt-nombre"><span className="vt-punto" aria-hidden="true" />{p.hero.kicker}</p>
               <h1 id="vt-h1">{p.hero.titulo}</h1>
             </div>
-            <div className="vt-rep-medio" data-rep={v.portada.reproductor.completo}>
+            <div className="vt-rep-medio" data-rep={v.portada.reproductor.completo} data-producto={v.producto ?? "mantegna"}>
               <video className="vt-rep-video" muted loop playsInline preload="none" poster={v.portada.reproductor.poster} aria-label={v.portada.reproductor.descripcion} data-portada="">
                 <source src={v.portada.video} type="video/mp4" />
               </video>
@@ -654,11 +654,17 @@ export default function Vitrina({ p: original, v: base }: { p: Pagina; v: V }) {
                 data-txt-pausar={t.pausar} data-txt-reproducir={t.reproducir}>
                 <span className="vt-pausa-ico" aria-hidden="true" />
               </button>
+              {/* Aparece al terminar el video con sonido (Movimiento.tsx). */}
+              <div className="vt-rep-fin" data-rep-fin="" hidden>
+                <a className="vt-btn vt-btn-1" href={MEETING} target="_blank" rel="noopener">{t.agendar}</a>
+                <button type="button" className="vt-btn vt-btn-2" data-rep-otra="">{t.otraVez}</button>
+              </div>
             </div>
             <div className="vt-rep-resto">
               <Rt className="vt-sub" html={p.hero.subtitulo} />
               <div className="vt-btns" id="pp-cta">
                 <a className="vt-btn vt-btn-1" href={MEETING} target="_blank" rel="noopener">{t.agendar}</a>
+                {p.hero.transicion && <a className="vt-btn vt-btn-2" href={p.hero.transicion.href}>{p.hero.transicion.texto}</a>}
               </div>
             </div>
           </div>

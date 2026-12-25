@@ -81,7 +81,7 @@ export interface Vitrina {
   nombre: string;
   producto?: Producto;
   /** corrimiento: cuánto se corre el video a la derecha en computador (≥ 1024 px) para que el título no tape a la persona. */
-  /** pantalla: captura del producto a la derecha del título, solo en computador (≥ 1024 px). Con celular: true va en un marco de celular. */
+  /** pantalla: captura del producto a la derecha del título, solo en computador (≥ 1180 px). Con celular: true va en un marco de celular. */
   portada: { video: string; foto: string; fotoMovil: string; alt: string; enfoque?: string; corrimiento?: string; reproductor?: Reproductor; pantalla?: Pantalla };
   subnav: { href: string; texto: string }[];
   /** Plataforma propia de la página, cuando el producto no está en src/content/ecosistema.ts (merahki Mantegna). */

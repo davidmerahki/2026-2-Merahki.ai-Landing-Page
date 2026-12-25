@@ -497,7 +497,8 @@
 @media (prefers-reduced-motion: reduce) {
   .vt *, .vt *::before, .vt *::after { animation: none !important; transition: none !important; }
   .vt-escena { height: auto !important; }
-  .vt-escena-fija { position: relative !important; height: auto !important; }
+  .vt-escena-fija { position: relative !important; top: 0 !important; height: auto !important; }
+  .vt-revelar-pie { margin-top: 56px !important; }
 }
 
 /* ── Portada con reproductor (merahki Mantegna, 24-dic-2026) ─────────────────────────────────────────────
@@ -511,8 +512,11 @@
 .vt-rep-sonido:hover { filter: brightness(1.1); }
 .vt-rep-ico { width: 12px; height: 14px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .vt-rep-medio .vt-pausa { right: 14px; bottom: 14px; }
+.vt-rep-fin { position: absolute; z-index: 4; inset: 0; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 12px; padding: 16px; background: rgba(0, 0, 0, .78); }
+.vt-rep-fin[hidden] { display: none; }
 .vt-rep-resto .vt-sub { margin-top: 0; }
-@media (min-width: 1100px) {
+@media (max-width: 767px) { .vt-portada.vt-portada-rep { padding-top: 20px; } .vt-rep-grid { gap: 20px; } }
+@media (min-width: 1024px) {
   .vt-portada.vt-portada-rep { padding: 56px 0 88px; }
   .vt-rep-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: "cab medio" "resto medio"; column-gap: 56px; row-gap: 24px; align-items: start; }
   .vt-rep-cab { grid-area: cab; } .vt-rep-resto { grid-area: resto; } .vt-rep-medio { grid-area: medio; align-self: center; }

@@ -128,6 +128,7 @@ export default function Movimiento() {
       const caja = video.closest<HTMLElement>("[data-rep]");
       const sonido = caja?.querySelector<HTMLButtonElement>("[data-rep-btn]");
       if (caja && sonido) {
+        const producto = caja.dataset.producto ?? "";
         sonido.addEventListener("click", () => {
           pausadoPorPersona = true;
           video.dataset.sonido = "1";
@@ -138,6 +139,24 @@ export default function Movimiento() {
           video.currentTime = 0;
           sonido.hidden = true;
           boton.hidden = true;
+          video.play().catch(() => {});
+          video.focus();
+          registrar("video_sonido", { producto });
+        }, { signal });
+        // Al terminar, el reproductor ofrece agendar o ver el video otra vez. Solo se cuenta el primer final.
+        const fin = caja.querySelector<HTMLElement>("[data-rep-fin]");
+        let completo = false;
+        video.addEventListener("ended", () => {
+          if (!video.dataset.sonido) return;
+          video.controls = false;
+          if (fin) fin.hidden = false;
+          if (!completo) registrar("video_completo", { producto });
+          completo = true;
+        }, { signal });
+        fin?.querySelector("[data-rep-otra]")?.addEventListener("click", () => {
+          fin.hidden = true;
+          video.controls = true;
+          video.currentTime = 0;
           video.play().catch(() => {});
           video.focus();
         }, { signal });
