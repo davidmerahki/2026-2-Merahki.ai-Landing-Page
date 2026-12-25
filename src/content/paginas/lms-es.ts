@@ -46,6 +46,22 @@ export const pagina: Pagina = {
       pie: "Vista de ejemplo con personas y datos ficticios.",
     },
     {
+      t: "cursos",
+      id: "cursos",
+      kicker: "Cursos de muestra",
+      titulo: "Abre un curso y haz el módulo 1 completo",
+      texto: "Son cinco cursos de temas distintos. El módulo 1 de cada uno tiene un video, un video interactivo, una actividad y un ejercicio.",
+      pie: "Personas y voces creadas con inteligencia artificial. Los casos son inventados.",
+      boton: { texto: "Ver los cursos en el LMS", href: "https://merahki-forli.vercel.app/aula/cursos" },
+      items: [
+        { area: "Ciberseguridad", titulo: "Ciberseguridad: reconoce un fraude digital", texto: "Aprende a detectar un correo falso antes de tocar el botón.", duracion: "Módulo 1, 12 min", imagen: { src: "/lms/cursos/fraude-digital.webp", alt: "Mujer que mira un mensaje en su celular" }, href: "https://merahki-forli.vercel.app/aula/curso/fraude-digital" },
+        { area: "Bienestar", titulo: "Bienestar: dormir mejor", texto: "Acompaña a Sandra una noche y decide qué hace para volver a dormir.", duracion: "Módulo 1, 11 min", imagen: { src: "/lms/cursos/dormir-mejor.webp", alt: "Mujer despierta en la cama durante la noche" }, href: "https://merahki-forli.vercel.app/aula/curso/dormir-mejor" },
+        { area: "Analítica", titulo: "Estrategia y modelo de datos", texto: "Pasa de una pregunta del negocio a las tablas que la responden.", duracion: "Módulo 1, 12 min", imagen: { src: "/lms/cursos/estrategia-datos.webp", alt: "Instructor que habla a la cámara" }, href: "https://merahki-forli.vercel.app/aula/curso/estrategia-datos" },
+        { area: "Servicio", titulo: "Atención de incidentes en seguros", texto: "Calma a una clienta que acaba de chocar, ubícala y registra el caso.", duracion: "Módulo 1, 9 min", imagen: { src: "/lms/cursos/incidentes-seguros.webp", alt: "Carro chocado en una calle y su conductora al lado, en una simulación" }, href: "https://merahki-forli.vercel.app/aula/curso/incidentes-seguros" },
+        { area: "Productividad", titulo: "Excel básico desde cero", texto: "Escribe tus primeras fórmulas en una hoja que funciona de verdad.", duracion: "Módulo 1, 14 min", imagen: { src: "/lms/cursos/excel-basico.webp", alt: "Instructora que habla a la cámara" }, href: "https://merahki-forli.vercel.app/aula/curso/excel-basico" },
+      ],
+    },
+    {
       t: "funciones",
       id: "en-riesgo",
       kicker: "Quién está en riesgo",

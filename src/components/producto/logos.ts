@@ -185,6 +185,9 @@ export function repartir(b: Bloque): { cabeza: string[]; piezas: string[][]; sin
       // Los textos vienen de src/content/ecosistema.ts y el paso de la credencial ya lleva el logo de POK.
       cabeza = tomar(detectar(b.titulo, b.texto));
       break;
+    case "cursos":
+      cabeza = tomar(detectar(b.titulo, b.texto));
+      break;
     case "muro":
       break;
   }

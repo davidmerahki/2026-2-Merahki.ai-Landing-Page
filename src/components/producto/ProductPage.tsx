@@ -17,8 +17,8 @@ export { paginaMetadata };
 // para que cada bloque de StoryBrand se lea como un capítulo. Estilos en product-page.css, todos bajo .pp.
 
 const T = {
-  es: { agendar: "Agendar reunión de 30 minutos", cotizar: "Solicitar cotización a la medida", fuente: "Fuente", abrir: "Ver el caso" },
-  en: { agendar: "Book a 30-minute meeting", cotizar: "Request a custom quote", fuente: "Source", abrir: "See the case" },
+  es: { agendar: "Agendar reunión de 30 minutos", cotizar: "Solicitar cotización a la medida", fuente: "Fuente", abrir: "Ver el caso", abrirCurso: "Abrir el curso" },
+  en: { agendar: "Book a 30-minute meeting", cotizar: "Request a custom quote", fuente: "Source", abrir: "See the case", abrirCurso: "Open the course" },
 };
 
 type Lang = "es" | "en";
@@ -541,6 +541,30 @@ function Contenido({ b, lang }: { b: Bloque; lang: Lang }) {
         </div>
       );
     }
+    case "cursos":
+      return (
+        <>
+          <Cabeza kicker={b.kicker} titulo={b.titulo} texto={b.texto} logos={r.cabeza} />
+          <ul className="grid g3">
+            {b.items.map((c) => (
+              <li key={c.titulo} className="prod curso">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={c.imagen.src} alt={c.imagen.alt} loading="lazy" width={960} height={540} />
+                <div className="prod-txt">
+                  <p className="prod-que"><b>{c.area}</b> · {c.duracion}</p>
+                  <h3>{c.titulo}</h3>
+                  <p className="tx">{c.texto}</p>
+                  {c.href && <a className="ir" href={c.href} target="_blank" rel="noopener">{T[lang].abrirCurso}<span className="sr-only">: {c.titulo}</span> <span aria-hidden="true">→</span></a>}
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div className="lms-cierre">
+            <a className="btn btn-p" href={b.boton.href} target="_blank" rel="noopener">{b.boton.texto}</a>
+            {b.pie && <p className="src">{b.pie}</p>}
+          </div>
+        </>
+      );
     case "lms":
       return (
         <>
