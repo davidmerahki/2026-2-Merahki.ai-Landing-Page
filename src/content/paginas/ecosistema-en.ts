@@ -15,20 +15,22 @@ export const pagina: Pagina = {
   },
   hero: {
     kicker: "Product ecosystem",
-    titulo: "merahki.ai is the product ecosystem for educational institutions that want to create their courses and serve, train and certify every student",
-    subtitulo: "merahki Tiziano answers, merahki Durero enrolls, merahki Forlí tracks progress and merahki Vasari creates the course from your documents. They connect with your LMS, your CRM and POK credentials, and you can start with just one.",
-    puntos: ["Artificial intelligence agent", "Learning portal and sales", "Student tracking", "Courses from your documents", "Verifiable credentials with POK"],
-    transicion: { texto: "See the four products", href: "#products" },
+    titulo: "Answer, enroll, support and certify every student, from their first question to their credential",
+    subtitulo: "merahki.ai is an ecosystem of four products for educational institutions. merahki Tiziano answers, merahki Durero enrolls, merahki Forlí tracks progress and merahki Vasari creates the course from your documents. They connect with your LMS, and you can start with one.",
+    puntos: ["Artificial intelligence agent", "Online store for your academic offering", "Student tracking", "Courses from your documents", "Verifiable credentials with POK"],
+    transicion: { texto: "See the demos", href: "#demos" },
   },
   bloques: [
     {
       t: "problema",
       kicker: "The problem",
-      titulo: "Each step the student takes is stored in a different system",
+      titulo: "Each step the student takes lives in a different system, and nobody sees the whole picture",
+      remate: "Your team answers for seats, retention and revenue, and pieces together each student's story by hand. Someone who wanted to study should not be lost because nobody answered in time.",
       items: [
-        { titulo: "The question stays in a chat", texto: "People who asked about a program never reach a record, and nobody writes to them again." },
-        { titulo: "Enrollment depends on someone", texto: "The payment, the receipt and the enrollment go through different people and emails." },
-        { titulo: "Delays are seen at the end", texto: "When the report shows who did not finish, the course has already closed." },
+        { titulo: "The question stays in a chat", texto: "Someone who asked about a program at nine at night gets an answer the next day, or never." },
+        { titulo: "Enrollment depends on emails", texto: "The payment, the receipt and the enrollment go through different people, and each seat takes days to confirm." },
+        { titulo: "Delays show up after the course has closed", texto: "The report shows who did not finish when there is no time left to help them." },
+        { titulo: "A new course takes months", texto: "What it should teach is already in your instructors' documents, but turning it into an online course waits behind other projects." },
       ],
     },
     {
@@ -36,7 +38,7 @@ export const pagina: Pagina = {
       id: "path",
       kicker: "The full path",
       titulo: "Six steps take a person from their first question to their next program",
-      texto: "Each step has a piece that solves it. The ones for studying and certifying already exist, and the new products complete what happens before and after. And with merahki Vasari your institution creates its courses from its own documents.",
+      texto: "Each step has a piece that handles it.",
     },
     {
       t: "productos",
@@ -48,7 +50,7 @@ export const pagina: Pagina = {
     {
       t: "tabla",
       kicker: "Before and after",
-      titulo: "Your institution gets the first version of its courses within hours and sees each student from the first question to the credential",
+      titulo: "Your institution sees each student's whole path and has a course's first version in hours",
       cabecera: ["Today", "With the merahki.ai ecosystem"],
       filas: [
         ["A new course takes months to launch", "The first version is ready within hours, built from your documents"],
@@ -63,7 +65,7 @@ export const pagina: Pagina = {
       t: "funciones",
       id: "study",
       kicker: "Study and certify",
-      titulo: "Four pieces that already exist cover the course and the credential",
+      titulo: "merahki.ai also designs the course, provides the platform and certifies with POK",
       columnas: 4,
       items: [
         { titulo: "merahki model", texto: `Seven phases to plan, design, produce and measure each program. <a ${A} href="/merahki-model">See the seven phases</a>.` },
@@ -75,12 +77,12 @@ export const pagina: Pagina = {
     {
       t: "pasos",
       id: "implementation",
-      kicker: "Implementation in three months",
-      titulo: "Each product goes into production in the third month, after a pilot test",
+      kicker: "The plan",
+      titulo: "You start with a 30-minute meeting and the product is in production by the third month",
       items: [
-        { nivel: "Month 1", titulo: "Process review", texto: "We review with your team how that step of the path works today and get access to your systems ready." },
-        { nivel: "Month 2", titulo: "First version with a pilot group", texto: "A group at your institution uses the product with real data and we adjust what they find." },
-        { nivel: "Month 3", titulo: "Production", texto: "The product opens to those who need it. Your team is trained and the monthly subscription begins." },
+        { nivel: "Today", titulo: "Book a 30-minute meeting", texto: "You tell us how a person reaches, enrolls and studies at your institution today, and you walk through the demos." },
+        { nivel: "Months 1 and 2", titulo: "Try the product with a pilot group", texto: "We review your processes, connect your systems, and a group from your institution uses the first version with real data." },
+        { nivel: "Month 3", titulo: "Open it to your whole institution", texto: "The product goes into production, your team is trained and the monthly subscription begins." },
       ],
     },
     {
@@ -109,13 +111,14 @@ export const pagina: Pagina = {
         { q: "What does POK do in the ecosystem?", a: "It issues the verifiable credential when the person passes. merahki.ai is POK's global services desk." },
         { q: "Who provides the program content?", a: "Your institution. It provides the material and its experts validate it. merahki.ai does the instructional design and the production. With merahki Vasari, your own team builds the first version of the course from those documents." },
         { q: "How long does the implementation take?", a: "Three months per product, from the start date agreed in the proposal. In the first one we review your processes, and in the second a pilot group tests the first version. In the third it goes into production." },
+        { q: "Is there a product for companies?", a: "Yes. merahki Mantegna is the virtual reality training platform with artificial intelligence for company teams. It has its own page in the Products menu." },
         { q: "How much does it cost?", a: "Each product is a monthly subscription that starts in the third month, when it goes into production. That price and the implementation price go in the proposal, and they depend on the products and the integrations." },
       ],
     },
   ],
   cierre: {
     kicker: "First step",
-    titulo: "The first step is to see the demos in a 30-minute meeting",
+    titulo: "Book 30 minutes and walk through the demos with someone from our team",
     texto: "Tell us how you create your courses today and how a person arrives, enrolls and studies at your institution. We will send you a proposal with scope, timeline and payment terms.",
     confianza: [
       { title: "30-minute meeting", desc: "You go through the demos with sample data." },

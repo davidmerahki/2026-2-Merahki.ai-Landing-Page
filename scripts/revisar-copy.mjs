@@ -139,7 +139,7 @@ function revisar(p) {
     if (b.puntos) b.puntos.forEach((x, j) => texto(`${n} · punto ${j + 1}`, x, P.punto * 2));
     if (b.items) b.items.forEach((it, j) => {
       const e = `${n} · ítem ${j + 1}`;
-      if (it.titulo) { tope(`${e} · título`, it.titulo, P.tituloTarjeta); reglas(`${e} · título`, it.titulo); }
+      if (it.titulo) { tope(`${e} · título`, it.titulo, b.t === "recorrido" ? P.h2 : P.tituloTarjeta); reglas(`${e} · título`, it.titulo); }
       if (it.texto) texto(`${e} · texto`, it.texto, P.textoTarjeta);
       if (it.puntos) it.puntos.forEach((x, k) => texto(`${e} · punto ${k + 1}`, x, P.punto));
       if (it.etiqueta) tope(`${e} · etiqueta`, it.etiqueta, it.valor ? 14 : P.kicker);

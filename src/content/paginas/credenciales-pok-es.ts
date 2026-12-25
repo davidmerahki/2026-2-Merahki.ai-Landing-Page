@@ -21,21 +21,35 @@ export const pagina: Pagina = {
   },
   hero: {
     kicker: "Credenciales verificables con POK",
-    titulo: "Credenciales con POK es la certificación verificable para organizaciones que quieren saber qué domina cada persona y qué le falta",
-    subtitulo: "merahki.ai diseña qué certifica cada credencial y con qué evidencia. POK la emite desde el LMS que ya usas y la convierte en datos de habilidades.",
+    titulo: "Certifica lo que tu gente sabe hacer con credenciales que cualquiera verifica en segundos",
+    subtitulo: "merahki.ai diseña qué certifica cada credencial y con qué evidencia. POK la emite desde el LMS que ya usas y la convierte en datos de habilidades: qué domina cada persona y qué le falta.",
     puntos: ["+1.100 organizaciones emiten con POK", "Open Badges 3.0 y W3C Verifiable Credentials", "Verificación en segundos", "Emisión desde tu LMS"],
     medio: { tipo: "video", src: `${V}/fase-5-720.mp4`, poster: `${V}/fase-5-poster.webp`, alt: "Credencial verificable emitida con POK que certifica los resultados de aprendizaje del programa y se comparte y verifica en LinkedIn", pie: "Datos de ejemplo." },
-    transicion: { texto: "Ver el merahki model", href: "/es/merahki-model" },
+    transicion: { texto: "Ver una credencial de ejemplo", href: "#ejemplo" },
   },
   bloques: [
     {
       t: "problema",
       kicker: "El problema",
       titulo: "El certificado en PDF no prueba qué sabe hacer la persona ni deja datos",
+      remate: "Entregas cientos de certificados y no puedes decir qué sabe hacer tu gente. Lo que una persona aprendió debería poder comprobarse sin llamar a nadie.",
       items: [
         { titulo: "No dice qué certifica", texto: "El diseño es bonito, pero el PDF no menciona competencias ni evidencia." },
         { titulo: "Comprobarlo exige llamar a quien lo emitió", texto: "Nadie confirma que es auténtico sin preguntarle a tu organización, y cualquiera puede editar el archivo." },
         { titulo: "Emitirlo cierra el proceso sin dejar datos", texto: "Terminas el programa sin saber qué competencias tiene tu gente ni cuáles le faltan para su cargo." },
+      ],
+    },
+    {
+      t: "recorrido",
+      id: "ejemplo",
+      kicker: "Un ejemplo paso a paso",
+      titulo: "Cada credencial se emite, se suma al perfil de la persona y muestra la brecha que sigue",
+      texto: "POK es Skills Intelligence & Credential Infrastructure. Emitir es la puerta de entrada gratuita, y el producto son los datos de habilidades. <strong>merahki.ai estructura y orquesta</strong> la credencial, y POK la emite y la convierte en datos.",
+      pie: "Datos de ejemplo.",
+      items: [
+        { fase: "1 · Emite", titulo: "POK emite la credencial cuando el evaluador aprueba la evidencia", texto: "Lleva la marca de tu organización, dice qué competencias certifica y la persona la comparte en LinkedIn.", video: { src: "/home-universidades/video/fases/fase-5-720.mp4", poster: "/home-universidades/video/fases/fase-5-poster.webp", alt: "Entregable de la fase 5: la credencial verificable emitida con POK, que certifica los resultados de aprendizaje del syllabus y se comparte y verifica en LinkedIn. Datos de ejemplo." } },
+        { fase: "2 · Suma", titulo: "POK Skills Graphs suma las credenciales al perfil de cada persona", texto: "Muestra qué competencias demuestra hoy, con evidencia. Si se pacta, entre 30 y 90 días después un observador confirma qué conductas aplica en el trabajo.", video: { src: "/home-universidades/video/fases-emp/fase-6-720.mp4", poster: "/home-universidades/video/fases-emp/fase-6-poster.webp", alt: "Perfil de competencias de una analista en POK Skills Graphs, con su línea base, su nivel actual y el seguimiento en el que su jefe confirma las conductas que aplica" } },
+        { fase: "3 · Compara", titulo: "POK Skills Intelligence compara a cada persona con su cargo y propone qué formación sigue", texto: "El informe muestra la brecha antes y después del programa. Los datos de cada organización quedan en su propio espacio y ninguna otra los ve.", video: { src: "/home-universidades/video/fases-emp/fase-7-720.mp4", poster: "/home-universidades/video/fases-emp/fase-7-poster.webp", alt: "Ejemplo de informe de resultados con la brecha de aprendizaje antes y después, la cadena de evidencia del nivel 1 al 4 y la siguiente brecha" } },
       ],
     },
     {
@@ -52,26 +66,6 @@ export const pagina: Pagina = {
       ],
     },
     {
-      t: "cifras",
-      kicker: "Por qué POK",
-      titulo: "Más de 1.100 organizaciones ya emiten sus credenciales con POK",
-      items: [
-        { valor: "+1.100", etiqueta: "organizaciones emiten credenciales con POK", fuente: "POK", href: "https://pok.tech" },
-        { valor: "Convenio 500", etiqueta: "de la Agencia Atenea: merahki.ai y POK están certificadas para diseñar microcredenciales de empleabilidad", fuente: "Agencia Atenea" },
-      ],
-    },
-    {
-      t: "casos",
-      kicker: "Lo que nos piden",
-      titulo: "Las organizaciones nos piden credenciales que prueben competencias y se conecten con sus sistemas",
-      texto: "Son proyectos que nos pidieron cotizar. No publicamos el nombre de la organización.",
-      items: [
-        { cliente: "Empresa de telecomunicaciones", contexto: "Universidad corporativa", texto: "Credenciales por competencias para sus empleados y los aliados de su canal, conectadas con su sistema de gestión humana." },
-        { cliente: "Caja de compensación", contexto: "Microcredenciales para empresas afiliadas", texto: "Microcredenciales con retos aplicados en cada empresa afiliada y seguimiento a los tres meses." },
-        { cliente: "Organización social", contexto: "Certificación de microempresas", texto: "Formar gratis a microempresas hasta su certificación y darles una insignia verificable." },
-      ],
-    },
-    {
       t: "pasos",
       kicker: "Cómo empezamos",
       titulo: "Certificar con POK toma cuatro pasos, y el primero es una reunión de 30 minutos",
@@ -81,6 +75,15 @@ export const pagina: Pagina = {
         { nivel: "Fase 2 · Diseño", titulo: "merahki.ai define qué certifica", texto: "La competencia, los resultados de aprendizaje y la evidencia con su rúbrica, validados por tus expertos." },
         { nivel: "Fase 5 · Credencial", titulo: "POK emite al aprobar la evidencia", texto: "Con la marca de tu organización y con estándares abiertos, lista para compartir y verificar." },
         { nivel: "Fases 6 y 7 · Datos", titulo: "POK muestra qué domina y qué falta", texto: "POK Skills Graphs suma las credenciales al perfil de cada persona. POK Skills Intelligence muestra la brecha que sigue." },
+      ],
+    },
+    {
+      t: "cifras",
+      kicker: "Por qué POK",
+      titulo: "Más de 1.100 organizaciones ya emiten sus credenciales con POK",
+      items: [
+        { valor: "+1.100", etiqueta: "organizaciones emiten credenciales con POK", fuente: "POK", href: "https://pok.tech" },
+        { valor: "Convenio 500", etiqueta: "de la Agencia Atenea: merahki.ai y POK están certificadas para diseñar microcredenciales de empleabilidad", fuente: "Agencia Atenea" },
       ],
     },
     {
@@ -96,23 +99,11 @@ export const pagina: Pagina = {
       ],
     },
     {
-      t: "fila",
-      kicker: "Qué es POK",
-      titulo: "POK convierte cada credencial en un dato sobre las habilidades de la persona",
-      texto: "POK es Skills Intelligence & Credential Infrastructure. Emitir es la puerta de entrada gratuita, y el producto son los datos de habilidades. POK Skills Graphs suma las credenciales de cada persona y muestra qué competencias demuestra hoy, con evidencia.",
-      puntos: [
-        "<strong>Si se pacta,</strong> entre 30 y 90 días después un observador confirma qué conductas aplica la persona en el trabajo.",
-        "<strong>merahki.ai estructura y orquesta</strong> la credencial, y POK la emite y la convierte en datos.",
-      ],
-      medio: { tipo: "video", src: `${V}/fase-6-720.mp4`, poster: `${V}/fase-6-poster.webp`, alt: "Perfil de competencias de una analista en POK Skills Graphs, con su línea base, su nivel actual y el seguimiento en el que su jefe confirma las conductas que aplica", pie: "Datos de ejemplo." },
-    },
-    {
-      t: "fila",
-      kicker: "La brecha",
-      titulo: "POK Skills Intelligence compara a cada persona con su cargo y propone qué formación sigue",
-      texto: "La brecha sale de comparar las competencias que pide el cargo con las que la persona ya demostró. El informe la muestra antes y después del programa. Los datos de cada organización quedan en su propio espacio y ninguna otra organización los ve.",
-      medio: { tipo: "video", src: `${V}/fase-7-720.mp4`, poster: `${V}/fase-7-poster.webp`, alt: "Ejemplo de informe de resultados con la brecha de aprendizaje antes y después, la cadena de evidencia del nivel 1 al 4 y la siguiente brecha", pie: "Datos de ejemplo." },
-      invertir: true,
+      t: "enlace",
+      kicker: "Pruébalo",
+      titulo: "Recorre la demo de POK Skills Intelligence con datos de ejemplo",
+      texto: "El recorrido toma unos diez minutos y se abre en pok.tech. Ahí también está el de POK Skills Graphs.",
+      boton: { texto: "Empezar el recorrido", href: "https://www.pok.tech/skillsmanagement/skillsintelligence/" },
     },
     {
       t: "audiencias",
@@ -122,6 +113,17 @@ export const pagina: Pagina = {
         { titulo: "Universidades", texto: `Microcredenciales apilables con la marca de la universidad, alineadas con el Marco Nacional de Cualificaciones cuando el programa lo pide. Más en ${enlace("/es/growth-for-universities", "microcredenciales")}.` },
         { titulo: "Empresas", texto: `La certificación de tu equipo por las competencias de cada cargo, y la de tu producto para ${enlace("/es/customer-education", "tus clientes")} y ${enlace("/es/partner-academies", "tus aliados")}.` },
         { titulo: "Gobiernos", texto: `La certificación de servidores, beneficiarios y docentes, con el informe que pide el supervisor del contrato. Más en ${enlace("/es/gobiernos", "merahki.ai para gobiernos")}.` },
+      ],
+    },
+    {
+      t: "casos",
+      kicker: "Lo que nos piden",
+      titulo: "Las organizaciones nos piden credenciales que prueben competencias y se conecten con sus sistemas",
+      texto: "Son proyectos que nos pidieron cotizar. No publicamos el nombre de la organización.",
+      items: [
+        { cliente: "Empresa de telecomunicaciones", contexto: "Universidad corporativa", texto: "Credenciales por competencias para sus empleados y los aliados de su canal, conectadas con su sistema de gestión humana." },
+        { cliente: "Caja de compensación", contexto: "Microcredenciales para empresas afiliadas", texto: "Microcredenciales con retos aplicados en cada empresa afiliada y seguimiento a los tres meses." },
+        { cliente: "Organización social", contexto: "Certificación de microempresas", texto: "Formar gratis a microempresas hasta su certificación y darles una insignia verificable." },
       ],
     },
     {

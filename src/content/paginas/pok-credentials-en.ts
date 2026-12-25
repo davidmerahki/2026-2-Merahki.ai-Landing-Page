@@ -20,21 +20,35 @@ export const pagina: Pagina = {
   },
   hero: {
     kicker: "Verifiable credentials with POK",
-    titulo: "Credentials with POK is verifiable certification for organizations that want to know what each person masters and still lacks",
-    subtitulo: "merahki.ai designs what each credential certifies and with what evidence. POK issues it from the LMS you already use and turns it into skills data.",
+    titulo: "Certify what your people can do with credentials anyone can verify in seconds",
+    subtitulo: "merahki.ai designs what each credential certifies and with what evidence. POK issues it from the LMS you already use and turns it into skills data: what each person has mastered and what they still lack.",
     puntos: ["1,100+ organizations issue with POK", "Open Badges 3.0 and W3C Verifiable Credentials", "Verification in seconds", "Issued from your LMS"],
     medio: { tipo: "video", src: `${V}/fase-5-720.mp4`, poster: `${V}/fase-5-poster.webp`, alt: "Verifiable credential issued with POK that certifies the program's learning outcomes and is shared and verified on LinkedIn", pie: "Sample data." },
-    transicion: { texto: "See the merahki model", href: "/merahki-model" },
+    transicion: { texto: "See a sample credential", href: "#ejemplo" },
   },
   bloques: [
     {
       t: "problema",
       kicker: "The problem",
       titulo: "A PDF certificate does not prove what the person can do or leave any data",
+      remate: "You hand out hundreds of certificates and cannot say what your people can do. What a person learned should be verifiable without calling anyone.",
       items: [
         { titulo: "It does not say what it certifies", texto: "The design looks nice, but the PDF names no competencies and no evidence." },
         { titulo: "Checking it means calling the issuer", texto: "Nobody can confirm it is authentic without asking your organization, and anyone can edit the file." },
         { titulo: "Issuing it ends the process with no data", texto: "The program ends and you still do not know which competencies your people have or which ones their role needs." },
+      ],
+    },
+    {
+      t: "recorrido",
+      id: "ejemplo",
+      kicker: "An example, step by step",
+      titulo: "Each credential is issued, added to the person's profile and shows the next gap",
+      texto: "POK is Skills Intelligence & Credential Infrastructure. Issuing is the free entry point, and the product is the skills data. <strong>merahki.ai structures and orchestrates</strong> the credential, and POK issues it and turns it into data.",
+      pie: "Sample data.",
+      items: [
+        { fase: "1 · Issue", titulo: "POK issues the credential when the evaluator approves the evidence", texto: "It carries your organization's brand, states which competencies it certifies and the person shares it on LinkedIn.", video: { src: "/home-universidades/video/fases-en/fase-5-720.mp4", poster: "/home-universidades/video/fases-en/fase-5-poster.webp", alt: "Phase 5 deliverable: the verifiable credential issued with POK, which certifies the syllabus learning outcomes and is shared and verified on LinkedIn. Sample data." } },
+        { fase: "2 · Add up", titulo: "POK Skills Graphs adds the credentials to each person's profile", texto: "It shows which competencies they demonstrate today, with evidence. If agreed, 30 to 90 days later an observer confirms which behaviors they apply at work.", video: { src: "/home-universidades/video/fases-emp-en/fase-6-720.mp4", poster: "/home-universidades/video/fases-emp-en/fase-6-poster.webp", alt: "Skills profile of an analyst in POK Skills Graphs, with her baseline, her current level and the follow-up where her manager confirms the behaviors she applies" } },
+        { fase: "3 · Compare", titulo: "POK Skills Intelligence compares each person with their role and proposes what training comes next", texto: "The report shows the gap before and after the program. Each organization's data stays in its own space and no other organization sees it.", video: { src: "/home-universidades/video/fases-emp-en/fase-7-720.mp4", poster: "/home-universidades/video/fases-emp-en/fase-7-poster.webp", alt: "Example results report with the learning gap before and after, the chain of evidence from level 1 to 4 and the next skills gap" } },
       ],
     },
     {
@@ -51,26 +65,6 @@ export const pagina: Pagina = {
       ],
     },
     {
-      t: "cifras",
-      kicker: "Why POK",
-      titulo: "More than 1,100 organizations already issue their credentials with POK",
-      items: [
-        { valor: "1,100+", etiqueta: "organizations issue credentials with POK", fuente: "POK", href: "https://pok.tech" },
-        { valor: "Convenio 500", etiqueta: "from Agencia Atenea: merahki.ai and POK are certified to design employability micro-credentials", fuente: "Agencia Atenea" },
-      ],
-    },
-    {
-      t: "casos",
-      kicker: "What clients ask for",
-      titulo: "Organizations ask us for credentials that prove competencies and connect to their systems",
-      texto: "These are projects we were asked to quote. We do not publish the organization's name.",
-      items: [
-        { cliente: "Telecommunications company", contexto: "Corporate university", texto: "Competency-based credentials for its employees and channel partners, connected to its HR system." },
-        { cliente: "Family compensation fund", contexto: "Micro-credentials for member companies", texto: "Micro-credentials with challenges applied inside each member company and follow-up three months later." },
-        { cliente: "Social organization", contexto: "Microbusiness certification", texto: "Free training for microbusinesses through to certification, with a verifiable badge." },
-      ],
-    },
-    {
       t: "pasos",
       kicker: "How we start",
       titulo: "Certifying with POK takes four steps, beginning with a 30-minute meeting",
@@ -80,6 +74,15 @@ export const pagina: Pagina = {
         { nivel: "Phase 2 · Design", titulo: "merahki.ai defines what it certifies", texto: "The competency, the learning outcomes and the evidence with its rubric, approved by your experts." },
         { nivel: "Phase 5 · Credential", titulo: "POK issues it once the evidence is approved", texto: "Under your organization's brand and with open standards, ready to share and verify." },
         { nivel: "Phases 6 and 7 · Data", titulo: "POK shows what each person masters and lacks", texto: "POK Skills Graphs adds the credentials to each person's profile. POK Skills Intelligence shows the next gap." },
+      ],
+    },
+    {
+      t: "cifras",
+      kicker: "Why POK",
+      titulo: "More than 1,100 organizations already issue their credentials with POK",
+      items: [
+        { valor: "1,100+", etiqueta: "organizations issue credentials with POK", fuente: "POK", href: "https://pok.tech" },
+        { valor: "Convenio 500", etiqueta: "from Agencia Atenea: merahki.ai and POK are certified to design employability micro-credentials", fuente: "Agencia Atenea" },
       ],
     },
     {
@@ -95,23 +98,11 @@ export const pagina: Pagina = {
       ],
     },
     {
-      t: "fila",
-      kicker: "What POK is",
-      titulo: "POK turns every credential into data about the person's skills",
-      texto: "POK is Skills Intelligence & Credential Infrastructure. Issuing is the free entry point, and the product is the skills data. POK Skills Graphs adds up each person's credentials and shows which competencies they can demonstrate today, with evidence.",
-      puntos: [
-        "<strong>If agreed,</strong> 30 to 90 days later an observer confirms which behaviors the person applies on the job.",
-        "<strong>merahki.ai structures and orchestrates</strong> the credential, and POK issues it and turns it into data.",
-      ],
-      medio: { tipo: "video", src: `${V}/fase-6-720.mp4`, poster: `${V}/fase-6-poster.webp`, alt: "Skills profile of an analyst in POK Skills Graphs, with her baseline, her current level and the follow-up where her manager confirms the behaviors she applies", pie: "Sample data." },
-    },
-    {
-      t: "fila",
-      kicker: "The gap",
-      titulo: "POK Skills Intelligence compares each person with their role and suggests the next training",
-      texto: "The gap comes from comparing the competencies the role requires with the ones the person has already shown. The report shows it before and after the program. Each organization's data stays in its own space, and no other organization can see it.",
-      medio: { tipo: "video", src: `${V}/fase-7-720.mp4`, poster: `${V}/fase-7-poster.webp`, alt: "Example results report with the learning gap before and after, the chain of evidence from level 1 to 4 and the next skills gap", pie: "Sample data." },
-      invertir: true,
+      t: "enlace",
+      kicker: "Try it",
+      titulo: "Walk through the POK Skills Intelligence demo with sample data",
+      texto: "The tour takes about ten minutes and opens on pok.tech. The POK Skills Graphs tour is there too.",
+      boton: { texto: "Start the tour", href: "https://www.pok.tech/skillsmanagement/skillsintelligence/" },
     },
     {
       t: "audiencias",
@@ -121,6 +112,17 @@ export const pagina: Pagina = {
         { titulo: "Universities", texto: `Stackable micro-credentials under the university's brand, aligned with the national qualifications framework when the program requires it. More on ${link("/growth-for-universities", "micro-credentials")}.` },
         { titulo: "Companies", texto: `Certification of your team against the competencies of each role, and of your product for ${link("/customer-education", "your customers")} and ${link("/partner-academies", "your partners")}.` },
         { titulo: "Governments", texto: `Certification of public servants, beneficiaries and teachers, with the report the contract supervisor asks for. More on ${link("/governments", "merahki.ai for governments")}.` },
+      ],
+    },
+    {
+      t: "casos",
+      kicker: "What clients ask for",
+      titulo: "Organizations ask us for credentials that prove competencies and connect to their systems",
+      texto: "These are projects we were asked to quote. We do not publish the organization's name.",
+      items: [
+        { cliente: "Telecommunications company", contexto: "Corporate university", texto: "Competency-based credentials for its employees and channel partners, connected to its HR system." },
+        { cliente: "Family compensation fund", contexto: "Micro-credentials for member companies", texto: "Micro-credentials with challenges applied inside each member company and follow-up three months later." },
+        { cliente: "Social organization", contexto: "Microbusiness certification", texto: "Free training for microbusinesses through to certification, with a verifiable badge." },
       ],
     },
     {
