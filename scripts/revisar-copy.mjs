@@ -164,6 +164,13 @@ function revisar(p) {
         texto(`${e} · texto`, it.texto, P.textoTarjeta);
       });
     });
+    // Fichas de producto escritas en la página (25-dic-2026).
+    (b.productos || []).filter((x) => typeof x === "object").forEach((f, j) => {
+      const e = `${n} · ficha de producto ${j + 1}`;
+      tope(`${e} · promesa`, f.promesa, P.h2); reglas(`${e} · promesa`, f.promesa);
+      tope(`${e} · qué es`, f.que, P.punto); reglas(`${e} · qué es`, f.que);
+      texto(`${e} · texto`, f.texto, P.textoTarjeta);
+    });
     if (b.boton) { tope(`${n} · botón`, b.boton.texto, P.punto); reglas(`${n} · botón`, b.boton.texto); }
   });
 
@@ -187,7 +194,7 @@ function revisar(p) {
   if (tipos[tipos.length - 1] !== "preguntas") avisos.push("Las preguntas frecuentes deberían ir justo antes del llamado final");
   if (p.bloques.length > 11) avisos.push(`${p.bloques.length} bloques: en celular la página se vuelve muy larga (ideal ≤ 10)`);
 
-  const total = palabras([h.kicker, h.titulo, h.subtitulo, ...(h.puntos || []), h.transicion?.texto || ""].join(" ")) + p.bloques.reduce((a, b) => a + palabras(visibles(b).join(" ")), 0);
+  const total = palabras([h.kicker, h.titulo, h.subtitulo, ...(h.puntos || []), h.transicion?.texto || ""].join(" ")) + p.bloques.reduce((a, b) => a + palabras([...visibles(b), ...visibles((b.productos || []).filter((x) => typeof x === "object"))].join(" ")), 0);
   if (total > P.pagina) fallas.push(`Página de ~${total} palabras (máx. ${P.pagina}): recortar`);
   const leg = legibilidad(cuerpo, p.lang);
   if (leg !== null && leg < P.legibilidadMin) avisos.push(`Legibilidad ${leg} (${p.lang === "es" ? "INFLESZ" : "Flesch"}; guía: ${P.legibilidadMin} o más)`);
