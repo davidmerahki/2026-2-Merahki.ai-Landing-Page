@@ -81,7 +81,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
         titulo: "El tablero muestra quién practicó y con qué resultado, por persona y por área",
         texto: "Sirve para formar y para decidir qué entrenar. Los resultados se descargan en Excel y se conectan por API con los sistemas de tu organización.",
         items: [
-          { img: { src: PANTALLA("man-tablero-cerca"), alt: "Tabla del tablero con cada área: cuántas personas practicaron, su resultado en saber, hacer y ser, y el promedio" }, titulo: "Resultados por escenario y por área", texto: "Cuántas personas practicaron, con qué resultado promedio y cómo va cada área en saber, hacer y ser." },
+          { img: { src: PANTALLA("man-tablero-cerca"), alt: "Tabla del tablero con cada área: cuántas personas practicaron, su resultado en saber, hacer y ser, y el promedio" }, titulo: "Resultados por área", texto: "Cuántas personas practicaron, con qué resultado promedio y cómo va cada área en saber, hacer y ser." },
           { img: { src: PANTALLA("man-persona-cerca"), alt: "Detalle de una persona con sus prácticas y la frase que sustenta cada conducta" }, titulo: "Detalle de cada persona", texto: "Sus prácticas, el nivel de cada conducta y la frase que lo sustenta." },
           { img: { src: PANTALLA("man-escenarios"), alt: "Lista de escenarios del universo con su estado: publicado, en calibración o borrador" }, titulo: "Escenarios de tu universo", texto: "Cada escenario con su estado: publicado, en calibración o borrador." },
         ],
@@ -92,7 +92,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
         kicker: "La implementación",
         titulo: "En diez semanas recibes tu universo, la plataforma en tus visores y tu equipo capacitado",
         items: [
-          { t: "cifra", icono: "calendario", valor: "10 semanas", texto: "desde el levantamiento hasta la salida a producción" },
+          { t: "cifra", icono: "calendario", valor: "10", texto: "semanas desde el levantamiento hasta la salida a producción" },
           { t: "texto", icono: "capas", titulo: "Tu universo", texto: "Los entornos, los personajes y los objetos de tu operación. Cada escenario se arma con esas piezas." },
           { t: "texto", icono: "cuenta", titulo: "Licencia mensual", texto: "Empieza con la plataforma en producción. Cubre el uso, el alojamiento, el soporte y las actualizaciones, con escenarios y participantes sin tope dentro de tu universo." },
           { t: "texto", icono: "escudo", titulo: "Tus escenarios son tuyos", texto: "Los escenarios, los guiones, las rúbricas y los datos pertenecen a tu organización." },
@@ -160,7 +160,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
         texto: "It is used to train and to decide what to train next. Results download to Excel and connect by API with your organization's systems.",
         pie: "Screens in Spanish.",
         items: [
-          { img: { src: PANTALLA("man-tablero-cerca"), alt: "Dashboard table with each area: how many people practiced, their result in knowledge, skills and attitudes, and the average (screen in Spanish)" }, titulo: "Results by scenario and by area", texto: "How many people practiced, with what average result and how each area is doing in knowledge, skills and attitudes." },
+          { img: { src: PANTALLA("man-tablero-cerca"), alt: "Dashboard table with each area: how many people practiced, their result in knowledge, skills and attitudes, and the average (screen in Spanish)" }, titulo: "Results by area", texto: "How many people practiced, with what average result and how each area is doing in knowledge, skills and attitudes." },
           { img: { src: PANTALLA("man-persona-cerca"), alt: "Detail of one person with their practices and the sentence that supports each behavior (screen in Spanish)" }, titulo: "Detail for each person", texto: "Their practices, the level of each behavior and the sentence that supports it." },
           { img: { src: PANTALLA("man-escenarios"), alt: "List of the universe's scenarios with their status: published, in calibration or draft (screen in Spanish)" }, titulo: "Your universe's scenarios", texto: "Each scenario with its status: published, in calibration or draft." },
         ],
@@ -171,7 +171,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
         kicker: "The implementation",
         titulo: "In ten weeks you receive your universe, the platform on your headsets and your trained team",
         items: [
-          { t: "cifra", icono: "calendario", valor: "10 weeks", texto: "from discovery to production" },
+          { t: "cifra", icono: "calendario", valor: "10", texto: "weeks from discovery to production" },
           { t: "texto", icono: "capas", titulo: "Your universe", texto: "The environments, characters and objects of your operation. Each scenario is built with those pieces." },
           { t: "texto", icono: "cuenta", titulo: "Monthly license", texto: "It starts with the platform in production. It covers use, hosting, support and updates, with no cap on scenarios or participants within your universe." },
           { t: "texto", icono: "escudo", titulo: "Your scenarios are yours", texto: "The scenarios, the scripts, the rubrics and the data belong to your organization." },
