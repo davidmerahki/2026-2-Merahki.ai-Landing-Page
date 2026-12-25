@@ -118,7 +118,7 @@ export const pagina: Pagina = {
     {
       t: "productos",
       kicker: "The ecosystem",
-      titulo: "merahki Durero enrolls those who decide and merahki Forlí stays with them until they finish",
+      titulo: "merahki Durero enrolls those who decide and merahki Forlí shows how each program is doing",
       productos: ["durero", "forli"],
     },
     {

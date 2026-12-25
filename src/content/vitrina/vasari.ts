@@ -6,8 +6,8 @@ import { DEMO, FOTO, VIDEO } from "./util";
 // «En horas» no se vuelve número: depende de los documentos.
 // El demo está en línea desde el 16-dic-2026 (DEMO_URL.vasari): la sección «probar» abre el demo sencillo en un iframe.
 
-// La portada muestra el producto: entran los documentos y sale el curso (20 segundos, sin sonido, en bucle).
-const PORTADA = { video: "/videos/ecosistema/vas-producto-2612.mp4", foto: FOTO("vas-hero").src, fotoMovil: FOTO("vas-hero").movil };
+// La portada muestra el producto: entran los documentos y sale el curso (18 segundos, sin sonido, en bucle).
+const PORTADA = { video: "/videos/ecosistema/vas-producto-2612b.mp4", foto: FOTO("vas-hero").src, fotoMovil: FOTO("vas-hero").movil };
 
 export const vitrina: Record<"es" | "en", Vitrina> = {
   es: {
@@ -29,14 +29,14 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
         texto: "Este es el recorrido del demo, con el curso de Power BI de una docente de ejemplo.",
         pie: "Datos de ejemplo de una universidad ficticia.",
         etapas: [
-          { paso: "Subes", piezas: [], titulo: "Subes los documentos que ya tienes y dices para quién es el curso", texto: "PDF, Word, PowerPoint, Excel, videos y audios de clase. Dices a quién va el curso y qué debe saber hacer la persona al terminar.",
+          { paso: "Documentos", piezas: [], titulo: "Subes los documentos que ya tienes", texto: "PDF, Word, PowerPoint, Excel, videos y audios de clase. merahki Vasari diseña solo con lo que dicen esos documentos.",
             medio: { src: DEMO("vas-documentos"), alt: "Pantalla de ejemplo con los cinco documentos de la docente: el programa del curso, dos presentaciones, la grabación de una clase y un Excel de práctica" } },
-          { paso: "merahki Vasari arma", piezas: [], titulo: "merahki Vasari arma el curso por competencias y pregunta lo que falta", texto: "En horas tienes módulos, lecciones, actividades y evaluación. Cada parte dice de qué documento sale, y lo que no encuentra te lo pregunta.",
-            medio: { src: DEMO("vas-competencias"), alt: "Pantalla de ejemplo con los cuatro módulos del curso, la competencia y los resultados de aprendizaje con la lámina de donde sale cada uno" } },
-          { paso: "Tu experto aprueba", piezas: [], titulo: "Tu experto revisa, completa lo que falta y aprueba cada módulo", texto: "Lo que no está en tus documentos aparece marcado como «Falta en tus documentos». Nada se publica sin su aprobación.",
-            medio: { src: DEMO("vas-falta"), alt: "Lección de ejemplo con una pieza marcada como «Falta en tus documentos»: la lámina 22 cita un archivo de calendario que no está entre los documentos" } },
-          { paso: "Publicas", piezas: [], titulo: "Publicas el curso en tu LMS, con su credencial verificable", texto: "Sale en SCORM o xAPI para el LMS que ya tienes, o en el LMS merahki.ai. POK emite la credencial a quien aprueba la evaluación.",
-            medio: { src: DEMO("vas-guiado-paso-4"), alt: "Curso de ejemplo publicado, como lo ve el estudiante: cinco documentos se convirtieron en 4 módulos, 12 lecciones, 5 actividades, una evaluación y una credencial" } },
+          { paso: "Confirmar", piezas: [], titulo: "Confirmas lo que merahki Vasari entendió y respondes lo que falta", texto: "Te muestra a quién va el curso y qué debe saber hacer la persona al terminar, con la página de donde lo tomó. Lo que no encuentra te lo pregunta.",
+            medio: { src: DEMO("vas-confirmar"), alt: "Pantalla de ejemplo con lo que merahki Vasari entendió de los documentos: a quién va el curso, qué sabrá hacer la persona y la duración, cada dato con su página" } },
+          { paso: "Revisar", piezas: [], titulo: "Tu experto revisa, completa lo que falta y aprueba cada módulo", texto: "El curso llega armado, con módulos, lecciones, actividades y evaluación. Cada texto dice de qué documento sale, y lo que no está aparece marcado. Nada se publica sin su aprobación.",
+            medio: { src: DEMO("vas-competencias"), alt: "Curso de ejemplo armado, con sus cuatro módulos por aprobar y dos piezas marcadas porque no están en los documentos" } },
+          { paso: "Publicar", piezas: [], titulo: "Publicas el curso en tu LMS, con su credencial verificable", texto: "Sale en SCORM o xAPI para el LMS que ya tienes, o en el LMS merahki.ai. POK emite la credencial a quien aprueba la evaluación.",
+            medio: { src: DEMO("vas-guiado-paso-4"), alt: "Curso de ejemplo publicado, como lo ve el estudiante, con sus módulos, su evaluación y su credencial" } },
         ],
       },
       {
@@ -76,14 +76,14 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
         texto: "This is the path the demo follows, with a sample instructor's Power BI course.",
         pie: "Sample data from a fictional university. Screens in Spanish.",
         etapas: [
-          { paso: "You upload", piezas: [], titulo: "You upload the documents you already have and say who the course is for", texto: "PDF, Word, PowerPoint, Excel, class videos and audio. You say who the course is for and what the person should be able to do at the end.",
+          { paso: "Documents", piezas: [], titulo: "You upload the documents you already have", texto: "PDF, Word, PowerPoint, Excel, class videos and audio. merahki Vasari designs only with what those documents say.",
             medio: { src: DEMO("vas-documentos"), alt: "Sample screen with the instructor's five documents: the course syllabus, two presentations, the recording of a class and a practice Excel file (screen in Spanish)" } },
-          { paso: "merahki Vasari builds", piezas: [], titulo: "merahki Vasari builds the competency-based course and asks what is missing", texto: "Within hours you have modules, lessons, activities and assessment. Each part shows which document it comes from, and it asks you what it cannot find.",
-            medio: { src: DEMO("vas-competencias"), alt: "Sample screen with the course's four modules, the competency and the learning outcomes with the slide each one comes from (screen in Spanish)" } },
-          { paso: "Your expert approves", piezas: [], titulo: "Your expert reviews, completes what is missing and approves each module", texto: "Whatever is not in your documents is flagged as «Missing from your documents». Nothing is published without their approval.",
-            medio: { src: DEMO("vas-falta"), alt: "Sample lesson with a piece flagged as «Missing from your documents»: slide 22 refers to a calendar file that is not among the documents (screen in Spanish)" } },
-          { paso: "You publish", piezas: [], titulo: "You publish the course in your LMS, with its verifiable credential", texto: "It comes out in SCORM or xAPI for the LMS you already have, or in the merahki.ai LMS. POK issues the credential to whoever passes the assessment.",
-            medio: { src: DEMO("vas-guiado-paso-4"), alt: "Sample published course as the student sees it: five documents became 4 modules, 12 lessons, 5 activities, an assessment and a credential (screen in Spanish)" } },
+          { paso: "Confirm", piezas: [], titulo: "You confirm what merahki Vasari understood and answer what is missing", texto: "It shows you who the course is for and what the person should be able to do at the end, with the page it took it from. It asks you what it cannot find.",
+            medio: { src: DEMO("vas-confirmar"), alt: "Sample screen with what merahki Vasari understood from the documents: who the course is for, what the person will be able to do and the length, each with its page (screen in Spanish)" } },
+          { paso: "Review", piezas: [], titulo: "Your expert reviews, completes what is missing and approves each module", texto: "The course arrives built, with modules, lessons, activities and assessment. Each text shows which document it comes from, and whatever is missing is flagged. Nothing is published without their approval.",
+            medio: { src: DEMO("vas-competencias"), alt: "Sample course already built, with its four modules awaiting approval and two pieces flagged because they are not in the documents (screen in Spanish)" } },
+          { paso: "Publish", piezas: [], titulo: "You publish the course in your LMS, with its verifiable credential", texto: "It comes out in SCORM or xAPI for the LMS you already have, or in the merahki.ai LMS. POK issues the credential to whoever passes the assessment.",
+            medio: { src: DEMO("vas-guiado-paso-4"), alt: "Sample published course as the student sees it, with its modules, assessment and credential (screen in Spanish)" } },
         ],
       },
       {

@@ -12,12 +12,12 @@ export const pagina: Pagina = {
   altPath: "/ecosystem",
   seo: {
     title: "Ecosistema de productos para instituciones educativas | merahki.ai",
-    description: "merahki Tiziano responde, merahki Durero inscribe, merahki Forlí hace seguimiento y merahki Vasari crea el curso con tus documentos. Se conectan con tu LMS, tu CRM y las credenciales verificables de POK.",
+    description: "merahki Tiziano responde, merahki Durero inscribe, merahki Forlí mide resultados y merahki Vasari crea el curso con tus documentos. Se conectan con tu LMS, tu CRM y las credenciales verificables de POK.",
   },
   hero: {
     kicker: "Ecosistema de productos",
     titulo: "Atiende, inscribe, acompaña y certifica a cada estudiante, desde su primera pregunta hasta su credencial",
-    subtitulo: "merahki.ai es un ecosistema de cuatro productos para instituciones educativas. merahki Tiziano responde, merahki Durero inscribe, merahki Forlí hace seguimiento y merahki Vasari crea el curso con tus documentos. Se conectan con tu LMS y puedes empezar por uno solo.",
+    subtitulo: "merahki.ai es un ecosistema de cuatro productos para instituciones educativas. merahki Tiziano responde, merahki Durero inscribe, merahki Forlí mide resultados y merahki Vasari crea el curso con tus documentos. Se conectan con tu LMS y puedes empezar por uno solo.",
     puntos: ["Agente de inteligencia artificial", "E-commerce de tu oferta académica", "Seguimiento del estudiante", "Cursos a partir de tus documentos", "Credenciales verificables con POK"],
     transicion: { texto: "Ver los demos", href: "#demos" },
   },
@@ -45,7 +45,7 @@ export const pagina: Pagina = {
       t: "productos",
       id: "productos",
       kicker: "Los cuatro productos",
-      titulo: "merahki Tiziano atiende, merahki Durero vende, merahki Forlí hace seguimiento y merahki Vasari crea el curso",
+      titulo: "merahki Tiziano atiende, merahki Durero vende, merahki Forlí mide resultados y merahki Vasari crea el curso",
       productos: ["tiziano", "durero", "forli", "vasari"],
     },
     {

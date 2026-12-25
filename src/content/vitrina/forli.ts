@@ -1,10 +1,9 @@
 import type { Vitrina } from "./types";
 import { DEMO, FOTO, VIDEO } from "./util";
 
-// merahki Forlí en modo oscuro (14-dic-2026). Los textos aprobados siguen en src/content/paginas/merahki-forli-*.ts.
-// Orden del 24-dic-2026: problema, cuatro pasos y demo guiado seguidos. Desde el 25-dic-2026 el demo guía con burbujas (diez momentos) y la página ya no lista sus pasos.
-// Cifras del mosaico: solo las del alcance (1.500 estudiantes en seguimiento, tres meses). La recomendación del
-// siguiente programa y los mensajes por WhatsApp se agregan después: el mosaico no los cuenta como incluidos.
+// merahki Forlí en modo oscuro. Los textos de los bloques siguen en src/content/paginas/merahki-forli-*.ts.
+// Desde el 25-dic-2026 es el tablero de la oferta académica: el demo guía con ocho burbujas, de la institución al mapa.
+// Las capturas for-tab-* salen del demo publicado ese día. Las cifras que se ven en ellas son de ejemplo.
 
 const PORTADA = { video: VIDEO("for"), foto: FOTO("for-hero").src, fotoMovil: FOTO("for-hero").movil, enfoque: "58% 45%" };
 
@@ -12,7 +11,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
   es: {
     nombre: "merahki Forlí",
     producto: "forli",
-    portada: { ...PORTADA, alt: "Una tutora trabaja de noche frente al portátil y toma notas", pantalla: { src: DEMO("for-guiado-portada"), alt: "Paso 1 del demo de merahki Forlí en el celular: la lista del día de una tutora, con dos personas y la razón de cada alerta", celular: true } },
+    portada: { ...PORTADA, alt: "Una mujer trabaja de noche frente al portátil y toma notas", pantalla: { src: DEMO("for-tab-institucion"), alt: "Tablero de ejemplo de la dirección de educación continua, con seis indicadores de la institución y la decisión que ayuda a tomar cada uno" } },
     subnav: [
       { href: "#como-funciona", texto: "Cómo funciona" },
       { href: "#probar", texto: "El demo" },
@@ -20,47 +19,48 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
       { href: "#implementacion", texto: "Implementación" },
       { href: "#preguntas", texto: "Preguntas" },
     ],
-    resaltar: ["a quién contactar hoy y por qué", "Contigo definimos cuáles entran en la primera versión", "aprueba el mensaje"],
+    resaltar: ["Va de la institución al portafolio, al curso, a la cohorte y al estudiante en riesgo", "Contigo definimos cuáles entran en la primera versión", "Una burbuja te sugiere dónde hacer clic"],
     orden: [
       { t: "bloque", tipo: "problema" },
       { t: "bloque", tipo: "pasos", n: 0 },
       {
         t: "probar", id: "probar", kicker: "Demo guiado",
-        titulo: "Acompaña a Valeria, una estudiante de ejemplo, desde su primera semana hasta su credencial",
-        texto: "Es el demo real. Una burbuja te sugiere dónde hacer clic en cada uno de los diez momentos: el curso de Valeria, la alerta que recibe su tutora, el mensaje aprobado, la credencial y el informe para la empresa. Puedes cerrarla y recorrer el demo a tu manera.",
+        titulo: "Recorre el tablero de una universidad de ejemplo, de la institución a una estudiante en riesgo",
+        texto: "Es el demo real. Una burbuja te sugiere dónde hacer clic en cada uno de los ocho momentos: la institución, la matriz del portafolio, las cohortes de un curso, la estudiante en riesgo, el punto de equilibrio y el mapa. Puedes cerrarla y recorrer el demo a tu manera.",
         pie: "Datos de ejemplo de una universidad ficticia.",
-        pantalla: { src: DEMO("for-burbuja-pc"), alt: "Inicio del demo de merahki Forlí: el LMS de una estudiante de ejemplo y una burbuja que señala el botón «Continuar en la semana 1»" },
-        celular: { src: DEMO("for-burbuja-cel"), alt: "Inicio del demo de merahki Forlí en el celular, con la burbuja que señala el botón «Continuar en la semana 1»" },
+        pantalla: { src: DEMO("for-tab-burbuja-pc"), alt: "Inicio del demo de merahki Forlí: el tablero de la institución y una burbuja que señala el botón «Ver el portafolio»" },
+        celular: { src: DEMO("for-tab-burbuja-cel"), alt: "Inicio del demo de merahki Forlí en el celular, con la burbuja que señala el botón «Ver el portafolio»" },
       },
       { t: "bloque", tipo: "tabla" },
       {
         t: "mosaico",
         kicker: "De un vistazo",
-        titulo: "merahki Forlí en cifras: 1.500 estudiantes en seguimiento y producción en tres meses",
+        titulo: "merahki Forlí de un vistazo: seis vistas, una regla de riesgo escrita y producción en tres meses",
         items: [
-          { t: "foto", grande: true, img: { ...FOTO("for-llamada"), alt: "Un coordinador académico habla por teléfono junto a la ventana de su oficina", enfoque: "40% 40%" }, titulo: "La alerta termina en una llamada", texto: "El coordinador llama a quien lleva días sin ingresar, con la razón a la vista." },
-          { t: "cifra", icono: "grupo", valor: "1.500", texto: "estudiantes en seguimiento incluidos en la suscripción" },
+          { t: "foto", grande: true, img: { ...FOTO("for-llamada"), alt: "Un coordinador académico habla por teléfono junto a la ventana de su oficina", enfoque: "40% 40%" }, titulo: "El riesgo termina en una llamada", texto: "Tu equipo llama a quien lleva días sin entrar, con las señales a la vista." },
+          { t: "cifra", icono: "grafica", valor: "6", texto: "vistas, de la institución al estudiante" },
           { t: "cifra", icono: "calendario", valor: "3 meses", texto: "desde el levantamiento de procesos hasta la producción" },
-          { t: "foto", img: { ...FOTO("for-credencial"), alt: "Una mujer sonríe mientras mira una credencial en el celular", enfoque: "62% 35%" }, titulo: "La credencial con POK", texto: "Al aprobar, POK emite la credencial verificable de la persona." },
-          { t: "texto", icono: "alerta", titulo: "Alertas que explican la razón", texto: "No ha ingresado, dejó una entrega o bajó la nota." },
-          { t: "texto", icono: "mensaje", titulo: "Una persona aprueba cada mensaje", texto: "El mensaje llega redactado y sale cuando alguien del equipo lo aprueba." },
-          { t: "texto", icono: "lista", titulo: "Lista del día para cada tutor", texto: "A quién llamar hoy y por qué, en orden de urgencia." },
-          { t: "texto", icono: "grafica", titulo: "Informe semanal", texto: "Quién avanza, quién se atrasa y quién terminó, por persona y por cohorte." },
+          { t: "foto", img: { ...FOTO("for-credencial"), alt: "Una mujer sonríe mientras mira una credencial en el celular", enfoque: "62% 35%" }, titulo: "La credencial con POK", texto: "El tablero muestra quién terminó y todavía no tiene su credencial." },
+          { t: "texto", icono: "lista", titulo: "Cada indicador dice qué decide", texto: "Entra solo si cambia una decisión de la dirección." },
+          { t: "texto", icono: "alerta", titulo: "Regla de riesgo escrita", texto: "Con dos de tres señales, el estudiante se marca." },
+          { t: "texto", icono: "mensaje", titulo: "Una persona aprueba cada mensaje", texto: "merahki Forlí lo propone y alguien de tu equipo lo aprueba." },
+          { t: "texto", icono: "ruta", titulo: "Mapa por país y ciudad", texto: "Dónde están tus estudiantes activos y qué cursos toman." },
         ],
       },
-      { t: "bloque", tipo: "funciones", iconos: ["persona", "alerta", "lista", "mensaje", "grafica", "conexion"] },
+      { t: "bloque", tipo: "funciones", iconos: ["cuenta", "capas", "pago", "grupo", "alerta", "ruta"] },
       {
         t: "galeria",
-        id: "informes",
-        kicker: "Informes de toda la institución",
-        titulo: "Los informes responden cuántas personas terminan, por empresa y en toda la institución",
-        texto: "En el demo, 214 de las 828 personas que se registraron en los últimos 90 días ya tienen su credencial. Las cifras de merahki Tiziano, merahki Durero y POK aparecen cuando tu institución los usa.",
+        id: "vistas",
+        kicker: "Las vistas del tablero",
+        titulo: "Cada vista del tablero responde una decisión de la dirección",
+        texto: "Estas pantallas son del demo. Todas las cifras son de una universidad de ejemplo.",
         pie: "Datos de ejemplo de una universidad ficticia.",
         items: [
-          { img: { src: DEMO("for-informe-empresa"), alt: "Informe de ejemplo para una caja de compensación: 35 de 40 personas terminaron, con el avance de cada una" }, titulo: "Informe por empresa", texto: "Una caja de compensación ve cuántas de sus 40 personas terminaron y el avance de cada una." },
-          { img: { src: DEMO("for-informes-registro"), alt: "Informe de ejemplo de toda la institución: 1.314 personas activas, 433 credenciales emitidas y, de las 828 personas que se registraron en 90 días, 214 con su credencial" }, titulo: "Del registro a la credencial", texto: "Cuatro líneas acumuladas, semana a semana: de 828 personas que se registraron en 90 días, 214 ya tienen su credencial." },
-          { img: { src: DEMO("for-informes-llegan"), alt: "Diagrama de ejemplo con las 828 personas que se registraron en 90 días: por dónde entraron, la ruta de su primer programa y cómo van hoy. El 32 % llegó por recomendación de merahki Tiziano" }, titulo: "Cómo llegan y cómo van", texto: "Por dónde entró cada persona, la ruta de su primer programa y cómo va hoy. Las entradas son merahki Tiziano, merahki Durero, una empresa o convenio y el registro directo." },
-          { img: { src: DEMO("for-informes-ciudades"), alt: "Mapa de Colombia con las personas por ciudad y las 8 ciudades con más registros, encabezadas por Bogotá con 273, Medellín con 99 y Cali con 81" }, titulo: "Personas por ciudad", texto: "El mapa de Colombia y las 8 ciudades con más personas. En el ejemplo, Bogotá reúne 273 de las 828." },
+          { img: { src: DEMO("for-tab-portafolio"), alt: "Matriz de ejemplo del portafolio: cada círculo es un programa, ubicado por inscritos y margen de contribución" }, titulo: "Qué programas crecen", texto: "La matriz ubica cada programa por demanda, margen e ingresos. Los cuadrantes dicen si conviene abrir más cohortes, promover, revisar el precio o rediseñar." },
+          { img: { src: DEMO("for-tab-curso"), alt: "Tabla de ejemplo de un curso con la cohorte actual y las cuatro anteriores: inscritos, finalización, certificados con POK, NPS y margen" }, titulo: "Si un curso mejora o se desgasta", texto: "Una fila por cohorte, con inscritos, finalización, certificados con POK, NPS y margen." },
+          { img: { src: DEMO("for-tab-estudiante"), alt: "Página de ejemplo de una estudiante en riesgo, con sus tres señales y el mensaje que propone merahki Forlí" }, titulo: "A quién llamar hoy", texto: "La página de la estudiante muestra las tres señales de riesgo y el mensaje propuesto, que una persona aprueba." },
+          { img: { src: DEMO("for-tab-equilibrio"), alt: "Lista de ejemplo de cohortes con sus inscritos frente al punto de equilibrio, y cuatro que no lo alcanzan" }, titulo: "Qué cohorte se abre, se une o se aplaza", texto: "Los inscritos de cada cohorte frente al número que necesita para cubrir sus costos." },
+          { img: { src: DEMO("for-tab-mexico"), alt: "Mapa de ejemplo de México con los estudiantes activos por ciudad y los cursos que toman" }, titulo: "Dónde invertir mercadeo", texto: "Estudiantes activos por país y por ciudad. Sirve también para programar las sesiones en vivo y buscar alianzas." },
         ],
       },
       { t: "bloque", tipo: "pasos", n: 1 },
@@ -74,7 +74,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
   en: {
     nombre: "merahki Forlí",
     producto: "forli",
-    portada: { ...PORTADA, alt: "A tutor works at night in front of her laptop and takes notes", pantalla: { src: DEMO("for-guiado-portada"), alt: "Step 1 of the merahki Forlí demo on a phone: a tutor's daily list with two people and the reason for each alert (screen in Spanish)", celular: true } },
+    portada: { ...PORTADA, alt: "A woman works at night in front of her laptop and takes notes", pantalla: { src: DEMO("for-tab-institucion"), alt: "Sample dashboard for a continuing education director, with six indicators for the institution and the decision each one supports (screen in Spanish)" } },
     subnav: [
       { href: "#how-it-works", texto: "How it works" },
       { href: "#try", texto: "The demo" },
@@ -82,47 +82,48 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
       { href: "#implementation", texto: "Implementation" },
       { href: "#questions", texto: "Questions" },
     ],
-    resaltar: ["whom to contact today and why", "We define with you which ones go into the first version", "approve the message"],
+    resaltar: ["It goes from the institution to the portfolio, the course, the cohort and the student at risk", "We define with you which ones go into the first version", "A bubble suggests where to click"],
     orden: [
       { t: "bloque", tipo: "problema" },
       { t: "bloque", tipo: "pasos", n: 0 },
       {
         t: "probar", id: "try", kicker: "Guided demo",
-        titulo: "Follow Valeria, a sample student, from her first week to her credential",
-        texto: "This is the real demo. A bubble suggests where to click at each of the ten moments: Valeria's course, the alert her tutor receives, the approved message, the credential and the report for the company. You can close it and explore the demo your own way. Outside the guided path, some screens are in Spanish.",
+        titulo: "Walk through a sample university's dashboard, from the institution to a student at risk",
+        texto: "This is the real demo. A bubble suggests where to click at each of the eight moments: the institution, the portfolio matrix, a course's cohorts, the student at risk, the break-even point and the map. You can close it and explore the demo your own way. Outside the guided path, some screens are in Spanish.",
         pie: "Sample data from a fictional university.",
-        pantalla: { src: DEMO("for-burbuja-pc"), alt: "Start of the merahki Forlí demo: a sample student's LMS and a bubble pointing at the button that continues week 1 (screen in Spanish)" },
-        celular: { src: DEMO("for-burbuja-cel"), alt: "Start of the merahki Forlí demo on a phone, with the bubble pointing at the button that continues week 1 (screen in Spanish)" },
+        pantalla: { src: DEMO("for-tab-burbuja-pc"), alt: "Start of the merahki Forlí demo: the institution's dashboard and a bubble pointing at the button that opens the portfolio (screen in Spanish)" },
+        celular: { src: DEMO("for-tab-burbuja-cel"), alt: "Start of the merahki Forlí demo on a phone, with the bubble pointing at the button that opens the portfolio (screen in Spanish)" },
       },
       { t: "bloque", tipo: "tabla" },
       {
         t: "mosaico",
         kicker: "At a glance",
-        titulo: "merahki Forlí in numbers: 1,500 students tracked and production in three months",
+        titulo: "merahki Forlí at a glance: six views, a written risk rule and production in three months",
         items: [
-          { t: "foto", grande: true, img: { ...FOTO("for-llamada"), alt: "An academic coordinator talks on the phone by his office window", enfoque: "40% 40%" }, titulo: "The alert ends in a phone call", texto: "The coordinator calls whoever has not logged in for days, with the reason in view." },
-          { t: "cifra", icono: "grupo", valor: "1,500", texto: "students tracked, included in the subscription" },
+          { t: "foto", grande: true, img: { ...FOTO("for-llamada"), alt: "An academic coordinator talks on the phone by his office window", enfoque: "40% 40%" }, titulo: "The risk ends in a phone call", texto: "Your team calls whoever has not logged in for days, with the signals in view." },
+          { t: "cifra", icono: "grafica", valor: "6", texto: "views, from the institution to the student" },
           { t: "cifra", icono: "calendario", valor: "3 months", texto: "from mapping your processes to production" },
-          { t: "foto", img: { ...FOTO("for-credencial"), alt: "A woman smiles as she looks at a credential on her phone", enfoque: "62% 35%" }, titulo: "The credential with POK", texto: "When the person passes, POK issues their verifiable credential." },
-          { t: "texto", icono: "alerta", titulo: "Alerts that explain the reason", texto: "They have not logged in, missed an assignment or their grade dropped." },
-          { t: "texto", icono: "mensaje", titulo: "A person approves every message", texto: "The message arrives drafted and goes out when someone on the team approves it." },
-          { t: "texto", icono: "lista", titulo: "A daily list for each tutor", texto: "Who to call today and why, in order of urgency." },
-          { t: "texto", icono: "grafica", titulo: "Weekly report", texto: "Who is progressing, who is falling behind and who finished, by person and by cohort." },
+          { t: "foto", img: { ...FOTO("for-credencial"), alt: "A woman smiles as she looks at a credential on her phone", enfoque: "62% 35%" }, titulo: "The credential with POK", texto: "The dashboard shows who finished and still has no credential." },
+          { t: "texto", icono: "lista", titulo: "Each indicator says what it decides", texto: "It is included only if it changes a decision for the director." },
+          { t: "texto", icono: "alerta", titulo: "A written risk rule", texto: "Two of three signals flag the student." },
+          { t: "texto", icono: "mensaje", titulo: "A person approves every message", texto: "merahki Forlí suggests it and someone on your team approves it." },
+          { t: "texto", icono: "ruta", titulo: "Map by country and city", texto: "Where your active students are and which courses they take." },
         ],
       },
-      { t: "bloque", tipo: "funciones", iconos: ["persona", "alerta", "lista", "mensaje", "grafica", "conexion"] },
+      { t: "bloque", tipo: "funciones", iconos: ["cuenta", "capas", "pago", "grupo", "alerta", "ruta"] },
       {
         t: "galeria",
-        id: "reports",
-        kicker: "Reports for the whole institution",
-        titulo: "The reports answer how many people finish, by company and across the institution",
-        texto: "In the demo, 214 of the 828 people who signed up in the last 90 days already have their credential. The figures from merahki Tiziano, merahki Durero and POK appear when your institution uses them.",
+        id: "views",
+        kicker: "The dashboard views",
+        titulo: "Each view of the dashboard answers a decision for the director",
+        texto: "These screens come from the demo. All figures belong to a sample university.",
         pie: "Sample data from a fictional university. Screens in Spanish.",
         items: [
-          { img: { src: DEMO("for-informe-empresa"), alt: "Sample report for a family compensation fund: 35 of 40 people finished, with each person's progress" }, titulo: "Report by company", texto: "A family compensation fund sees how many of its 40 people finished and how each one is doing." },
-          { img: { src: DEMO("for-informes-registro"), alt: "Sample report for the whole institution: 1,314 active people, 433 credentials issued and, of the 828 people who signed up in 90 days, 214 with their credential (screen in Spanish)" }, titulo: "From sign-up to credential", texto: "Four cumulative lines, week by week: of the 828 people who signed up in 90 days, 214 already have their credential." },
-          { img: { src: DEMO("for-informes-llegan"), alt: "Sample diagram of the 828 people who signed up in 90 days: where they came in, the path of their first program and how they are doing today. 32% came through a merahki Tiziano recommendation (screen in Spanish)" }, titulo: "How they arrive and how they are doing", texto: "Where each person came in, the path of their first program and how they are doing today. The entry points are merahki Tiziano, merahki Durero, a company or agreement, and direct sign-up." },
-          { img: { src: DEMO("for-informes-ciudades"), alt: "Map of Colombia with people by city and the 8 cities with the most sign-ups, led by Bogotá with 273, Medellín with 99 and Cali with 81 (screen in Spanish)" }, titulo: "People by city", texto: "The map of Colombia and the 8 cities with the most people. In the sample, Bogotá has 273 of the 828." },
+          { img: { src: DEMO("for-tab-portafolio"), alt: "Sample portfolio matrix: each circle is a program, placed by enrollments and contribution margin (screen in Spanish)" }, titulo: "Which programs grow", texto: "The matrix places each program by demand, margin and revenue. The quadrants say whether to open more cohorts, promote, review the price or redesign." },
+          { img: { src: DEMO("for-tab-curso"), alt: "Sample table for a course with the current cohort and the four before it: enrollments, completion, POK credentials, NPS and margin (screen in Spanish)" }, titulo: "Whether a course improves or declines", texto: "One row per cohort, with enrollments, completion, POK credentials, NPS and margin." },
+          { img: { src: DEMO("for-tab-estudiante"), alt: "Sample page for a student at risk, with her three signals and the message merahki Forlí suggests (screen in Spanish)" }, titulo: "Whom to call today", texto: "The student's page shows the three risk signals and the suggested message, which a person approves." },
+          { img: { src: DEMO("for-tab-equilibrio"), alt: "Sample list of cohorts with their enrollments against the break-even point, four of them below it (screen in Spanish)" }, titulo: "Which cohort opens, merges or waits", texto: "Each cohort's enrollments against the number it needs to cover its costs." },
+          { img: { src: DEMO("for-tab-mexico"), alt: "Sample map of Mexico with active students by city and the courses they take (screen in Spanish)" }, titulo: "Where to invest in marketing", texto: "Active students by country and by city. It also helps schedule live sessions and look for partnerships." },
         ],
       },
       { t: "bloque", tipo: "pasos", n: 1 },

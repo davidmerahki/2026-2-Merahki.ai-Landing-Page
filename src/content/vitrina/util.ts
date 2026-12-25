@@ -15,12 +15,11 @@ const version = (sufijo: string, nombres: string[]) => nombres.forEach((n) => (V
 version("-v8", [
   "dur-catalogo", "dur-celular-pago", "dur-comparacion", "dur-ficha", "dur-inscripcion", "dur-panel-ventas",
   "dur-perfil", "dur-portada",
-  "for-celular-lista", "for-celular-mensaje", "for-credencial-siguiente", "for-ficha-valeria", "for-informe-empresa",
-  "for-informes-ciudades", "for-informes-llegan", "for-lista-del-dia",
   "tiz-celular-datos", "tiz-celular-panel", "tiz-celular-recomendacion", "tiz-cupos", "tiz-limites-web", "tiz-panel", "tiz-queja-recorrido",
   "tiz-recomendacion",
 ]);
-version("-v9", ["for-informes-registro"]);
+// Demos rediseñados del 25-dic-2026.
+version("-v10", ["vas-documentos", "vas-competencias", "vas-curso-armado", "vas-guiado-paso-4", "vas-burbuja-pc", "vas-burbuja-cel", "vas-producto-poster"]);
 export const DEMO = (n: string) => `/paginas/ecosistema/demo/${n}${VERSION[n] ?? ""}.webp`;
 /** Los videos van con sufijo de versión: public/videos se sirve como inmutable un año (renombrar al cambiarlos). */
 export const VIDEO = (n: string) => `/videos/ecosistema/${n}-hero-2612.mp4`;

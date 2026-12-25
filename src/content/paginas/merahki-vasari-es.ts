@@ -55,7 +55,7 @@ export const pagina: Pagina = {
       t: "ruta",
       kicker: "Después de crear el curso",
       titulo: "El curso que crea merahki Vasari entra al recorrido completo de tus estudiantes",
-      texto: "merahki Tiziano lo recomienda, merahki Durero lo vende, merahki Forlí acompaña a cada estudiante y POK lo certifica.",
+      texto: "merahki Tiziano lo recomienda, merahki Durero lo vende, merahki Forlí muestra cómo va cada cohorte y POK lo certifica.",
     },
     {
       t: "funciones",

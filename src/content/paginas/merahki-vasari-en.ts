@@ -51,7 +51,7 @@ export const pagina: Pagina = {
       t: "ruta",
       kicker: "After the course is created",
       titulo: "The course merahki Vasari creates joins your students' whole path",
-      texto: "merahki Tiziano recommends it, merahki Durero sells it, merahki Forlí supports each student and POK certifies it.",
+      texto: "merahki Tiziano recommends it, merahki Durero sells it, merahki Forlí shows how each cohort is doing and POK certifies it.",
     },
     {
       t: "funciones",

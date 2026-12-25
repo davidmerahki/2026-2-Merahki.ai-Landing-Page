@@ -80,12 +80,12 @@ export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
     },
     forli: {
       nombre: "merahki Forlí",
-      promesa: "Detecta a tiempo a cada estudiante que se atrasa y ayúdale a terminar",
-      que: "Seguimiento de cada estudiante",
-      texto: "Le dice a cada tutor a quién contactar hoy y por qué, y prepara el mensaje que una persona del equipo aprueba.",
+      promesa: "Decide qué programas crecen, cuáles se ajustan y cuáles se cierran",
+      que: "Tablero de la oferta académica",
+      texto: "Reúne los ingresos, el margen, la demanda y el avance de cada programa, y llega hasta el estudiante en riesgo.",
       href: "/es/merahki-forli",
       enlace: "Ver merahki Forlí",
-      imagen: { src: `${C}/demo/for-lista-del-dia-recorte.webp`, alt: "Lista del día de un tutor de ejemplo, con la razón de cada alerta y el botón para escribirle a cada persona" },
+      imagen: { src: `${C}/demo/for-tab-portafolio-recorte.webp`, alt: "Matriz de ejemplo del portafolio: cada círculo es un programa, ubicado por inscritos y margen" },
     },
     vasari: {
       nombre: "merahki Vasari",
@@ -94,7 +94,7 @@ export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
       texto: "Sube tus documentos y recibe el curso por competencias, con la fuente de cada lección, listo para que tu experto lo revise y lo apruebe.",
       href: "/es/merahki-vasari",
       enlace: "Ver merahki Vasari",
-      imagen: { src: `${C}/demo/vas-competencias-recorte.webp`, alt: "Módulos de un curso de ejemplo armado por merahki Vasari a partir de los documentos de una docente" },
+      imagen: { src: `${C}/demo/vas-curso-recorte.webp`, alt: "Módulos de un curso de ejemplo armado por merahki Vasari a partir de los documentos de una docente" },
     },
   },
   en: {
@@ -118,12 +118,12 @@ export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
     },
     forli: {
       nombre: "merahki Forlí",
-      promesa: "Spot every student who falls behind in time and help them finish",
-      que: "Tracking for every student",
-      texto: "It tells each tutor whom to contact today and why, and drafts the message a person on the team approves.",
+      promesa: "Decide which programs to grow, which to adjust and which to close",
+      que: "Academic portfolio dashboard",
+      texto: "It brings together each program's revenue, margin, demand and progress, and drills down to the student at risk.",
       href: "/merahki-forli",
       enlace: "See merahki Forlí",
-      imagen: { src: `${C}/demo/for-lista-del-dia-recorte.webp`, alt: "A sample tutor's daily list, with the reason for each alert and the button to write to each person (screen in Spanish)" },
+      imagen: { src: `${C}/demo/for-tab-portafolio-recorte.webp`, alt: "Sample portfolio matrix: each circle is a program, placed by enrollments and margin (screen in Spanish)" },
     },
     vasari: {
       nombre: "merahki Vasari",
@@ -132,7 +132,7 @@ export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
       texto: "Upload your documents and get a competency-based course, with the source of each lesson, ready for your expert to review and approve.",
       href: "/merahki-vasari",
       enlace: "See merahki Vasari",
-      imagen: { src: `${C}/demo/vas-competencias-recorte.webp`, alt: "Modules of a sample course built by merahki Vasari from an instructor's documents (screen in Spanish)" },
+      imagen: { src: `${C}/demo/vas-curso-recorte.webp`, alt: "Modules of a sample course built by merahki Vasari from an instructor's documents (screen in Spanish)" },
     },
   },
 };
@@ -152,7 +152,7 @@ export const RUTA: Record<Lang, PasoRuta[]> = {
     { titulo: "Estudia", texto: "Entra al curso en el LMS de tu institución o en el LMS merahki.ai.", piezas: [{ nombre: "merahki model", href: "/es/merahki-model" }, { nombre: "merahki learn", href: "/es/merahki-learn" }, { nombre: "LMS merahki.ai", href: "/es/lms" }] },
     { titulo: "Termina", texto: "Recibe ayuda cuando se atrasa.", piezas: [{ nombre: "merahki Forlí", href: "/es/merahki-forli" }] },
     { titulo: "Certifica", texto: "Recibe una credencial verificable que dice qué competencia certifica.", piezas: [{ nombre: "POK", href: "/es/certification" }] },
-    { titulo: "Vuelve", texto: "Recibe el siguiente programa de su ruta. Forlí avisa, Tiziano atiende y Durero cobra.", piezas: [{ nombre: "merahki Forlí", href: "/es/merahki-forli" }, { nombre: "merahki Tiziano", href: "/es/merahki-tiziano" }, { nombre: "merahki Durero", href: "/es/merahki-durero" }] },
+    { titulo: "Vuelve", texto: "Recibe el siguiente programa de su ruta. Tiziano atiende y Durero cobra.", piezas: [{ nombre: "merahki Tiziano", href: "/es/merahki-tiziano" }, { nombre: "merahki Durero", href: "/es/merahki-durero" }] },
   ],
   en: [
     { titulo: "Ask", texto: "The person writes on WhatsApp or on the website and gets an answer right away.", piezas: [{ nombre: "merahki Tiziano", href: "/merahki-tiziano" }] },
@@ -160,6 +160,6 @@ export const RUTA: Record<Lang, PasoRuta[]> = {
     { titulo: "Study", texto: "They take the course in your institution's LMS or in the merahki.ai LMS.", piezas: [{ nombre: "merahki model", href: "/merahki-model" }, { nombre: "merahki learn", href: "/merahki-learn" }, { nombre: "merahki.ai LMS", href: "/lms" }] },
     { titulo: "Finish", texto: "They get help when they fall behind.", piezas: [{ nombre: "merahki Forlí", href: "/merahki-forli" }] },
     { titulo: "Certify", texto: "They receive a verifiable credential that states which competency it certifies.", piezas: [{ nombre: "POK", href: "/certification" }] },
-    { titulo: "Return", texto: "They receive the next program in their path. Forlí notifies, Tiziano answers and Durero handles the payment.", piezas: [{ nombre: "merahki Forlí", href: "/merahki-forli" }, { nombre: "merahki Tiziano", href: "/merahki-tiziano" }, { nombre: "merahki Durero", href: "/merahki-durero" }] },
+    { titulo: "Return", texto: "They receive the next program in their path. Tiziano answers and Durero handles the payment.", piezas: [{ nombre: "merahki Tiziano", href: "/merahki-tiziano" }, { nombre: "merahki Durero", href: "/merahki-durero" }] },
   ],
 };

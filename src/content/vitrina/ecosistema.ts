@@ -37,7 +37,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
       { href: "#demos", texto: "Demos" },
       { href: "#preguntas", texto: "Preguntas" },
     ],
-    resaltar: ["merahki Tiziano responde, merahki Durero inscribe, merahki Forlí hace seguimiento y merahki Vasari crea el curso con tus documentos", "puedes empezar por uno solo"],
+    resaltar: ["merahki Tiziano responde, merahki Durero inscribe, merahki Forlí mide resultados y merahki Vasari crea el curso con tus documentos", "puedes empezar por uno solo"],
     orden: [
       { t: "bloque", tipo: "problema" },
       {
@@ -64,11 +64,11 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
             cambios: cambios(durEs, [0, 1, 3]),
           },
           {
-            etiqueta: "Los estudiantes se retiran",
+            etiqueta: "Decidimos la oferta sin datos",
             producto: "forli",
             titulo: PRODUCTOS.es.forli.promesa,
-            texto: "Reúne lo que pasa con cada estudiante en una ficha y prepara el mensaje que una persona del equipo aprueba.",
-            pantalla: { src: DEMO("for-lista-del-dia"), alt: "Lista del día de un tutor de ejemplo con los estudiantes atrasados y la razón de cada alerta" },
+            texto: "Reúne los ingresos, el margen, la demanda y el avance de cada programa, y llega hasta el estudiante en riesgo.",
+            pantalla: { src: DEMO("for-tab-portafolio"), alt: "Matriz de ejemplo del portafolio: cada círculo es un programa, ubicado por inscritos y margen de contribución" },
             cambios: cambios(forEs, [1, 2, 3]),
           },
           {
@@ -115,9 +115,9 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
           {
             paso: "Termina",
             piezas: piezas("es", 4),
-            titulo: "merahki Forlí avisa que Valeria lleva ocho días sin ingresar",
-            texto: "Su tutor ve la razón en la lista del día, ajusta el mensaje preparado y lo aprueba antes de enviarlo.",
-            medio: { src: DEMO("for-ficha-valeria"), alt: "Ficha de ejemplo de Valeria con la razón de la alerta, el mensaje propuesto y cómo le llega por WhatsApp" },
+            titulo: "merahki Forlí marca a Valeria en riesgo: lleva 7 días sin entrar",
+            texto: "Su página muestra las tres señales de riesgo. merahki Forlí propone el mensaje y una persona del equipo lo aprueba antes de enviarlo.",
+            medio: { src: DEMO("for-tab-estudiante"), alt: "Página de ejemplo de Valeria con sus tres señales de riesgo y el mensaje que propone merahki Forlí" },
           },
           {
             paso: "Certifica",
@@ -130,8 +130,8 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
             paso: "Vuelve",
             piezas: piezas("es", 6),
             titulo: "Valeria recibe el siguiente programa de su ruta",
-            texto: "merahki Forlí avisa, merahki Tiziano responde sus dudas y merahki Durero cobra la inscripción.",
-            medio: { src: DEMO("for-credencial-siguiente"), alt: "Pantalla de ejemplo con la credencial de Valeria y el siguiente programa de su ruta" },
+            texto: "merahki Tiziano responde sus dudas y merahki Durero cobra la inscripción.",
+            medio: { src: DEMO("dur-ficha"), alt: "Página de un curso de ejemplo en el e-commerce, con el valor y el botón para inscribirse" },
           },
           {
             paso: "Y tu equipo crea el curso",
@@ -152,7 +152,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
         items: [
           { img: { src: DEMO("tiz-panel"), alt: "Resumen de admisiones de ejemplo con conversaciones, personas atendidas y preguntas sin respuesta" }, titulo: "1. merahki Tiziano", texto: "Escribe una pregunta como aspirante y mira la respuesta con la fuente de cada dato. Después abre el resumen que recibe admisiones.", enlace: abrir("es", "tiziano") },
           { img: { src: DEMO("dur-panel-ventas"), alt: "Panel de ventas de ejemplo con las ventas de los últimos 30 días, los inscritos y los pagos por conciliar" }, titulo: "2. merahki Durero", texto: "Elige un curso, haz el pago simulado y entra al portal con la ruta de la estudiante.", enlace: abrir("es", "durero") },
-          { img: { src: DEMO("for-lista-del-dia"), alt: "Lista del día de un tutor de ejemplo con 120 inscritos y sus alertas" }, titulo: "3. merahki Forlí", texto: "Abre la lista del día del tutor, mira la razón de una alerta y aprueba el mensaje preparado.", enlace: abrir("es", "forli") },
+          { img: { src: DEMO("for-tab-institucion"), alt: "Tablero de ejemplo de la dirección de educación continua, con seis indicadores de la institución" }, titulo: "3. merahki Forlí", texto: "Abre el tablero de la dirección, entra a un programa y llega hasta una estudiante en riesgo.", enlace: abrir("es", "forli") },
           { img: { src: DEMO("vas-documentos"), alt: "Los cinco documentos de ejemplo de una docente: el programa del curso, dos presentaciones, la grabación de una clase y un Excel de práctica" }, titulo: "4. merahki Vasari", texto: "Mira los documentos que sube la docente y la lección que sale de ellos, con la fuente de cada parte.", enlace: abrir("es", "vasari") },
         ],
       },
@@ -173,7 +173,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
       { href: "#demos", texto: "Demos" },
       { href: "#questions", texto: "Questions" },
     ],
-    resaltar: ["merahki Tiziano answers, merahki Durero enrolls, merahki Forlí tracks progress and merahki Vasari creates the course from your documents", "you can start with one"],
+    resaltar: ["merahki Tiziano answers, merahki Durero enrolls, merahki Forlí measures results and merahki Vasari creates the course from your documents", "you can start with one"],
     orden: [
       { t: "bloque", tipo: "problema" },
       {
@@ -200,11 +200,11 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
             cambios: cambios(durEn, [0, 1, 3]),
           },
           {
-            etiqueta: "Our students drop out",
+            etiqueta: "We decide our programs without data",
             producto: "forli",
             titulo: PRODUCTOS.en.forli.promesa,
-            texto: "It brings everything about each student into one record and drafts the message a person on the team approves.",
-            pantalla: { src: DEMO("for-lista-del-dia"), alt: "A sample tutor's daily list with the students who are behind and the reason for each alert (screen in Spanish)" },
+            texto: "It brings together each program's revenue, margin, demand and progress, and drills down to the student at risk.",
+            pantalla: { src: DEMO("for-tab-portafolio"), alt: "Sample portfolio matrix: each circle is a program, placed by enrollments and contribution margin (screen in Spanish)" },
             cambios: cambios(forEn, [1, 2, 3]),
           },
           {
@@ -251,9 +251,9 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
           {
             paso: "Finish",
             piezas: piezas("en", 4),
-            titulo: "merahki Forlí flags that Valeria has not logged in for eight days",
-            texto: "Her tutor sees the reason on the daily list, adjusts the drafted message and approves it before it goes out.",
-            medio: { src: DEMO("for-ficha-valeria"), alt: "Sample record for Valeria with the reason for the alert, the proposed message and how it reaches her on WhatsApp (screen in Spanish)" },
+            titulo: "merahki Forlí flags Valeria as at risk: 7 days without logging in",
+            texto: "Her page shows the three risk signals. merahki Forlí suggests the message and a person on the team approves it before it goes out.",
+            medio: { src: DEMO("for-tab-estudiante"), alt: "Sample page for Valeria with her three risk signals and the message merahki Forlí suggests (screen in Spanish)" },
           },
           {
             paso: "Certify",
@@ -266,8 +266,8 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
             paso: "Return",
             piezas: piezas("en", 6),
             titulo: "Valeria receives the next program in her path",
-            texto: "merahki Forlí notifies her, merahki Tiziano answers her questions and merahki Durero handles the payment.",
-            medio: { src: DEMO("for-credencial-siguiente"), alt: "Sample screen with Valeria's credential and the next program in her path (screen in Spanish)" },
+            texto: "merahki Tiziano answers her questions and merahki Durero handles the payment.",
+            medio: { src: DEMO("dur-ficha"), alt: "Sample course page in the online store, with the price and the enroll button (screen in Spanish)" },
           },
           {
             paso: "And your team creates the course",
@@ -288,7 +288,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
         items: [
           { img: { src: DEMO("tiz-panel"), alt: "Sample admissions summary with conversations, people helped and unanswered questions" }, titulo: "1. merahki Tiziano", texto: "Type a question as an applicant and see the answer with the source of each fact. Then open the summary admissions receives.", enlace: abrir("en", "tiziano") },
           { img: { src: DEMO("dur-panel-ventas"), alt: "Sample sales dashboard with sales for the last 30 days, enrollments and payments to reconcile" }, titulo: "2. merahki Durero", texto: "Choose a course, make the simulated payment and enter the portal with the student's path.", enlace: abrir("en", "durero") },
-          { img: { src: DEMO("for-lista-del-dia"), alt: "A sample tutor's daily list with 120 students and their alerts" }, titulo: "3. merahki Forlí", texto: "Open the tutor's daily list, see the reason for an alert and approve the drafted message.", enlace: abrir("en", "forli") },
+          { img: { src: DEMO("for-tab-institucion"), alt: "Sample dashboard for a continuing education director, with six indicators for the institution" }, titulo: "3. merahki Forlí", texto: "Open the director's dashboard, enter a program and drill down to a student at risk.", enlace: abrir("en", "forli") },
           { img: { src: DEMO("vas-documentos"), alt: "An instructor's five sample documents: the course syllabus, two presentations, the recording of a class and a practice Excel file" }, titulo: "4. merahki Vasari", texto: "See the documents the instructor uploads and the lesson built from them, with the source of each part.", enlace: abrir("en", "vasari") },
         ],
       },
