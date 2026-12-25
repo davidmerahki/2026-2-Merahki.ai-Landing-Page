@@ -88,7 +88,7 @@ export const pagina: Pagina = {
       id: "como-funciona",
       kicker: "Cómo funciona",
       titulo: "Así ayuda merahki Forlí a que una estudiante atrasada termine, en cuatro pasos",
-      texto: "Son los mismos cuatro pasos del demo que está justo debajo.",
+      texto: "El demo que está justo debajo muestra estos cuatro pasos con Valeria, una estudiante de ejemplo.",
       items: [
         { nivel: "Paso 1", titulo: "La lista del día", texto: "Cada tutor abre su lista y ve a quién contactar primero y la razón: no ha ingresado, dejó una entrega o bajó la nota." },
         { nivel: "Paso 2", titulo: "La ficha", texto: "Una sola pantalla reúne la historia de la persona, desde su primera pregunta hasta hoy." },

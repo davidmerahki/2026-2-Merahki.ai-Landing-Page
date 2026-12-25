@@ -13,7 +13,7 @@ export const FOTO = (n: string) => ({ src: `/paginas/ecosistema/fotos/${n}.webp`
 const VERSION: Record<string, string> = {};
 const version = (sufijo: string, nombres: string[]) => nombres.forEach((n) => (VERSION[n] = sufijo));
 version("-v8", [
-  "dur-catalogo", "dur-celular-inicio", "dur-celular-pago", "dur-comparacion", "dur-ficha", "dur-inscripcion", "dur-panel-ventas",
+  "dur-catalogo", "dur-celular-pago", "dur-comparacion", "dur-ficha", "dur-inscripcion", "dur-panel-ventas",
   "dur-perfil", "dur-portada",
   "for-celular-lista", "for-celular-mensaje", "for-credencial-siguiente", "for-ficha-valeria", "for-informe-empresa",
   "for-informes-ciudades", "for-informes-llegan", "for-lista-del-dia",

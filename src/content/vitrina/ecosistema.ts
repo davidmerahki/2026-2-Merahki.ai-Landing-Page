@@ -145,9 +145,9 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
       {
         t: "galeria",
         id: "demos",
-        kicker: "Demos con recorrido guiado",
+        kicker: "Demos guiados",
         titulo: "Recorre los cuatro demos en el orden en que los vive un estudiante",
-        texto: "Los cuatro usan la misma universidad de ejemplo. Cada uno tiene un botón «Recorrido» que te lleva paso a paso, y puedes pausarlo para explorar por tu cuenta.",
+        texto: "Los cuatro usan la misma universidad de ejemplo. En cada uno, una burbuja te sugiere dónde hacer clic, y puedes cerrarla para explorar por tu cuenta.",
         pie: "Datos de ejemplo de una universidad ficticia. El pago y los envíos son simulados.",
         items: [
           { img: { src: DEMO("tiz-panel"), alt: "Resumen de admisiones de ejemplo con conversaciones, personas atendidas y preguntas sin respuesta" }, titulo: "1. merahki Tiziano", texto: "Escribe una pregunta como aspirante y mira la respuesta con la fuente de cada dato. Después abre el resumen que recibe admisiones.", enlace: abrir("es", "tiziano") },
@@ -281,9 +281,9 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
       {
         t: "galeria",
         id: "demos",
-        kicker: "Demos with a guided tour",
+        kicker: "Guided demos",
         titulo: "Walk through the four demos in the order a student lives them",
-        texto: "All four use the same sample university. Each has a «Recorrido» (tour) button that takes you step by step, and you can pause it to explore on your own.",
+        texto: "All four use the same sample university. In each one, a bubble suggests where to click, and you can close it to explore on your own.",
         pie: "Sample data from a fictional university. Payments and messages are simulated. Screens in Spanish.",
         items: [
           { img: { src: DEMO("tiz-panel"), alt: "Sample admissions summary with conversations, people helped and unanswered questions" }, titulo: "1. merahki Tiziano", texto: "Type a question as an applicant and see the answer with the source of each fact. Then open the summary admissions receives.", enlace: abrir("en", "tiziano") },
