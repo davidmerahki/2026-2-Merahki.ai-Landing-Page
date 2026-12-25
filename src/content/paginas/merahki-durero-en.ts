@@ -22,7 +22,7 @@ export const pagina: Pagina = {
     titulo: "Launch your online store for courses, diploma programs and micro-credentials",
     subtitulo: "merahki Durero is a white-label e-commerce platform for selling your academic offering online. The person pays, is enrolled in your LMS and the money goes to your account.",
     puntos: ["Your brand, on your domain", "Verifiable credentials issued by POK"],
-    medio: { tipo: "imagen", src: "/paginas/ecosistema/demo/dur-portada-v8.webp", alt: "Online store of a sample university with the featured course and the enroll button (screen in Spanish)", pie: "Sample data from a fictional university." },
+    medio: { tipo: "imagen", src: "/paginas/ecosistema/demo/dur-portada-v11.webp", alt: "Online store of a sample university with the featured course and the enroll button (screen in Spanish)", pie: "Sample data from a fictional university." },
     demo: "durero",
   },
   bloques: [
@@ -80,7 +80,6 @@ export const pagina: Pagina = {
         { titulo: "Sales to companies and partners", texto: "An organization buys seats for its people.", puntos: ["Purchase order and participant upload", "Prices for alumni, members and groups"] },
         { titulo: "Control for each area", texto: "Each area sees what it needs.", puntos: ["Each school manages its offering", "Sales, reconciliation and invoice data for finance"] },
         { titulo: "Paths and cohorts", texto: "A program is sold on its own, within a path or by cohort.", puntos: ["Paths with one price for the whole path", "Cohorts with a date, minimum enrollment and waiting list"] },
-        { titulo: "My path and Wellbeing", texto: "The person sees the progress of their path and books your institution's wellbeing sessions.", puntos: ["Next step and hours left", "Workshops, psychological support and cohort meetups"] },
         { titulo: "My profile with POK", texto: `POK issues the verifiable credential when the person passes. In My profile they keep it, share it and see which skills they still need for the occupation they want. <a ${A} href="/certification">See credentials with POK</a>.`, puntos: ["Credential wallet with verification", "Comparison with occupations in Colombia's CUOC 2025"] },
       ],
     },
@@ -103,7 +102,7 @@ export const pagina: Pagina = {
     {
       t: "nota",
       titulo: "What is added later",
-      html: "The first version covers sales and enrollment. My path, Wellbeing and My profile are added later, with the POK wallet. So are discount codes, the waiting list, reminders and permissions for each school. If you sell mostly to companies, we start with seats bought by purchase order.",
+      html: "The first version covers sales and enrollment. My profile is added later, with the POK wallet. So are discount codes, the waiting list, reminders and permissions for each school. If you sell mostly to companies, we start with seats bought by purchase order.",
     },
     {
       t: "cifras",

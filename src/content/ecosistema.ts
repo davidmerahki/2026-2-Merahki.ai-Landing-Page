@@ -67,7 +67,7 @@ export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
       texto: "Contesta por WhatsApp y en la web con tu información oficial, recomienda un programa, envía el enlace de inscripción y le pasa cada contacto a admisiones.",
       href: "/es/merahki-tiziano",
       enlace: "Ver merahki Tiziano",
-      imagen: { src: `${C}/demo/tiz-recomendacion-recorte.webp`, alt: "Chat de ejemplo: la persona dice cuánto tiempo tiene y merahki Tiziano le recomienda por dónde empezar" },
+      imagen: { src: `${C}/demo/tiz-recomendacion-recorte-v11.webp`, alt: "Chat de ejemplo: la persona dice cuánto tiempo tiene y merahki Tiziano le recomienda por dónde empezar" },
     },
     durero: {
       nombre: "merahki Durero",
@@ -76,7 +76,7 @@ export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
       texto: "La persona elige el programa, paga y queda inscrita en tu LMS. El dinero llega a la cuenta de tu institución.",
       href: "/es/merahki-durero",
       enlace: "Ver merahki Durero",
-      imagen: { src: `${C}/demo/dur-ficha-recorte.webp`, alt: "Página de un curso de ejemplo con el valor y el botón para inscribirse" },
+      imagen: { src: `${C}/demo/dur-ficha-recorte-v11.webp`, alt: "Página de un curso de ejemplo con el valor y el botón para inscribirse" },
     },
     forli: {
       nombre: "merahki Forlí",
@@ -105,7 +105,7 @@ export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
       texto: "It answers on WhatsApp and on your website with your official information, recommends a program, sends the enrollment link and hands each contact to admissions.",
       href: "/merahki-tiziano",
       enlace: "See merahki Tiziano",
-      imagen: { src: `${C}/demo/tiz-recomendacion-recorte.webp`, alt: "Sample chat: the person says how much time they have and merahki Tiziano recommends where to start (screen in Spanish)" },
+      imagen: { src: `${C}/demo/tiz-recomendacion-recorte-v11.webp`, alt: "Sample chat: the person says how much time they have and merahki Tiziano recommends where to start (screen in Spanish)" },
     },
     durero: {
       nombre: "merahki Durero",
@@ -114,7 +114,7 @@ export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
       texto: "The person chooses the program, pays and is enrolled in your LMS. The money goes to your institution's account.",
       href: "/merahki-durero",
       enlace: "See merahki Durero",
-      imagen: { src: `${C}/demo/dur-ficha-recorte.webp`, alt: "Sample course page with the price and the enroll button (screen in Spanish)" },
+      imagen: { src: `${C}/demo/dur-ficha-recorte-v11.webp`, alt: "Sample course page with the price and the enroll button (screen in Spanish)" },
     },
     forli: {
       nombre: "merahki Forlí",

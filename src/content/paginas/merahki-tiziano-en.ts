@@ -21,7 +21,7 @@ export const pagina: Pagina = {
     titulo: "Answer and sell to everyone interested in your programs, 24 hours a day, 7 days a week",
     subtitulo: "merahki Tiziano is an AI agent that answers on WhatsApp and on your website using your official information. It recommends a program, sends the enrollment link and hands each contact to admissions.",
     puntos: ["Answers at any hour", "Uses only published information", "Spanish and English", "A person reviews and takes over"],
-    medio: { tipo: "imagen", src: "/paginas/ecosistema/demo/tiz-recomendacion-v8.webp", alt: "Conversation in which merahki Tiziano recommends starting with Excel before Power BI with the official catalog information (screen in Spanish)", pie: "Sample data from a fictional university." },
+    medio: { tipo: "imagen", src: "/paginas/ecosistema/demo/tiz-recomendacion-v11.webp", alt: "Conversation in which merahki Tiziano recommends starting with Excel before Power BI with the official catalog information (screen in Spanish)", pie: "Sample data from a fictional university." },
     demo: "tiziano",
   },
   bloques: [
@@ -60,7 +60,7 @@ export const pagina: Pagina = {
         "When it does not know something, it says so and calls a person",
         "Admissions sees the questions that were left unanswered",
       ],
-      medio: { tipo: "imagen", src: "/paginas/ecosistema/demo/tiz-panel-v8.webp", alt: "Admissions dashboard with the month's conversations, the unanswered questions and the programs people ask for (screen in Spanish)", pie: "Sample data from a fictional university." },
+      medio: { tipo: "imagen", src: "/paginas/ecosistema/demo/tiz-panel-v11.webp", alt: "Admissions figures: the month's conversations, contacts with consent, enrollment links and the programs people ask for (screen in Spanish)", pie: "Sample data from a fictional university." },
       invertir: true,
       demo: "tiziano",
     },
