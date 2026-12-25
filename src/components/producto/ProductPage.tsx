@@ -484,7 +484,7 @@ function Contenido({ b, lang }: { b: Bloque; lang: Lang }) {
       );
     }
     case "productos": {
-      const fichas = [...b.productos.map((clave) => PRODUCTOS[lang][clave]), ...(b.adicionales ?? [])];
+      const fichas = b.productos.map((x) => (typeof x === "string" ? PRODUCTOS[lang][x] : x));
       return (
         <>
           <Cabeza kicker={b.kicker} titulo={b.titulo} texto={b.texto} logos={r.cabeza} />

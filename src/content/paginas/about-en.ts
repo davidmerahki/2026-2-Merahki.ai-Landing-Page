@@ -77,17 +77,10 @@ export const pagina: Pagina = {
       kicker: "Our products",
       titulo: "Six products of our own cover what happens before and after each course",
       texto: `You can contract each one separately. See how they connect in the <a class="underline underline-offset-2" href="/ecosystem">product ecosystem</a>.`,
-      productos: ["tiziano", "durero", "forli", "vasari"],
-      adicionales: [
-        {
-          nombre: "merahki Mantegna",
-          promesa: "Train your team in the difficult situations of their work and measure how they respond",
-          que: "Virtual reality training with AI for companies",
-          texto: "Each person talks by voice with a character in a Meta Quest headset and receives a result for each behavior.",
-          href: "/merahki-mantegna",
-          enlace: "See merahki Mantegna",
-          imagen: { src: "/paginas/ecosistema/mantegna/man-abierta.webp", alt: "Practice in merahki Mantegna: a driver distressed after a crash talks with the person in training (screen in Spanish)" },
-        },
+      // Orden de David (25-dic-2026): Tiziano, Durero, LMS, Forlí, Vasari y Mantegna.
+      productos: [
+        "tiziano",
+        "durero",
         {
           nombre: "merahki.ai LMS",
           promesa: "Open your online campus under your brand and know every week who is moving forward",
@@ -96,6 +89,17 @@ export const pagina: Pagina = {
           href: "/lms",
           enlace: "See the merahki.ai LMS",
           imagen: { src: "/home-universidades/video/fases/fase-4-poster.webp", alt: "Weekly report of a sample cohort in the merahki.ai LMS, with active participants, participants at risk and progress (screen in Spanish)" },
+        },
+        "forli",
+        "vasari",
+        {
+          nombre: "merahki Mantegna",
+          promesa: "Train your team in the difficult situations of their work and measure how they respond",
+          que: "Virtual reality training with AI for companies",
+          texto: "Each person talks by voice with a character in a Meta Quest headset and receives a result for each behavior.",
+          href: "/merahki-mantegna",
+          enlace: "See merahki Mantegna",
+          imagen: { src: "/paginas/ecosistema/mantegna/man-abierta.webp", alt: "Practice in merahki Mantegna: a driver distressed after a crash talks with the person in training (screen in Spanish)" },
         },
       ],
     },

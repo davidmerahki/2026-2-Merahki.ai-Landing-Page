@@ -57,8 +57,8 @@ export type Bloque =
    *  activos = pasos que resuelve el producto de la página. Sin activos sale el recorrido completo con todos los textos. */
   | { t: "ruta"; id?: string; kicker?: string; titulo: string; texto?: Html; activos?: number[] }
   /** Tarjetas de los productos del ecosistema, con captura y enlace. Los textos viven en src/content/ecosistema.ts.
-   *  adicionales = productos que no hacen parte del recorrido del estudiante (merahki Mantegna y el LMS), con su ficha en la página. */
-  | { t: "productos"; id?: string; kicker?: string; titulo: string; texto?: Html; productos: Producto[]; adicionales?: FichaProducto[] }
+   *  Salen en el orden de la lista. Un producto que no está en ecosistema.ts (merahki Mantegna y el LMS) va con su ficha escrita en la página. */
+  | { t: "productos"; id?: string; kicker?: string; titulo: string; texto?: Html; productos: (Producto | FichaProducto)[] }
   /** Muro de logos en movimiento (solo organizaciones con logo verificado en logos.ts). */
   | { t: "muro"; id?: string; kicker?: string; titulo: string; texto?: Html; claves: string[] }
   /** Banda de enlace: título grande, texto corto y un botón (puede ir a otro sitio). */

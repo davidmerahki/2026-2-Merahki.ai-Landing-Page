@@ -83,17 +83,10 @@ export const pagina: Pagina = {
       kicker: "Nuestros productos",
       titulo: "Seis productos propios cubren lo que pasa antes y después de cada curso",
       texto: `Cada uno se contrata por separado. Mira cómo se conectan en el <a class="underline underline-offset-2" href="/es/ecosistema">ecosistema de productos</a>.`,
-      productos: ["tiziano", "durero", "forli", "vasari"],
-      adicionales: [
-        {
-          nombre: "merahki Mantegna",
-          promesa: "Entrena a tu equipo en las situaciones difíciles de su trabajo y mide cómo responde",
-          que: "Entrenamiento en realidad virtual con IA para empresas",
-          texto: "Cada persona conversa por voz con un personaje en un visor Meta Quest y recibe un resultado por conducta.",
-          href: "/es/merahki-mantegna",
-          enlace: "Ver merahki Mantegna",
-          imagen: { src: "/paginas/ecosistema/mantegna/man-abierta.webp", alt: "Práctica en merahki Mantegna: una conductora angustiada después de un choque conversa con la persona en entrenamiento" },
-        },
+      // Orden de David (25-dic-2026): Tiziano, Durero, LMS, Forlí, Vasari y Mantegna.
+      productos: [
+        "tiziano",
+        "durero",
         {
           nombre: "LMS merahki.ai",
           promesa: "Abre tu campus virtual con tu marca y entérate cada semana de quién avanza",
@@ -102,6 +95,17 @@ export const pagina: Pagina = {
           href: "/es/lms",
           enlace: "Ver el LMS merahki.ai",
           imagen: { src: "/home-universidades/video/fases/fase-4-poster.webp", alt: "Informe semanal de una cohorte de ejemplo en el LMS merahki.ai, con participantes activos, en riesgo y avance" },
+        },
+        "forli",
+        "vasari",
+        {
+          nombre: "merahki Mantegna",
+          promesa: "Entrena a tu equipo en las situaciones difíciles de su trabajo y mide cómo responde",
+          que: "Entrenamiento en realidad virtual con IA para empresas",
+          texto: "Cada persona conversa por voz con un personaje en un visor Meta Quest y recibe un resultado por conducta.",
+          href: "/es/merahki-mantegna",
+          enlace: "Ver merahki Mantegna",
+          imagen: { src: "/paginas/ecosistema/mantegna/man-abierta.webp", alt: "Práctica en merahki Mantegna: una conductora angustiada después de un choque conversa con la persona en entrenamiento" },
         },
       ],
     },
