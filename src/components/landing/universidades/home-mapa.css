@@ -1,0 +1,80 @@
+/* Diagrama «Qué hace merahki.ai» del home de universidades (25-dic-2026). Se edita a mano: no lo genera integrar_sitio.py.
+   Usa las variables de color de .mhu (home-universidades.css). Base para celular; a partir de 1024 px va en columnas. */
+.mhu .mapa h3, .mhu .mapa-r h3 { font-size: 16px; line-height: 1.3; font-weight: 700; color: var(--ink); }
+.mhu .mapa ol, .mhu .mapa ul, .mhu .mapa-r ul { list-style: none; margin: 0; padding: 0; }
+.mhu .mapa-i { flex: none; color: var(--violet); }
+
+.mhu #integracion .h2 { max-width: 26em; }
+
+/* Lo que pone la universidad */
+.mhu .mapa { display: grid; }
+.mhu .mapa-u { display: flex; flex-direction: column; gap: 12px; }
+.mhu .mapa-u ol { display: grid; gap: 8px; }
+.mhu .mapa-u li { display: flex; align-items: center; gap: 12px; padding: 14px 16px; font-size: 17px; line-height: 1.3; font-weight: 600; color: var(--ink); background: var(--card); border: 1px solid var(--line2); border-radius: 14px; box-shadow: var(--shadow); }
+/* Las tres líneas se juntan hacia abajo: el dibujo va girado y el margen compensa el espacio que deja el giro. */
+.mhu .mapa-c { justify-self: center; width: 36px; height: 120px; margin-block: -42px; transform: rotate(90deg); }
+.mhu .mapa-c path { fill: none; stroke: var(--lilac); stroke-width: 2; vector-effect: non-scaling-stroke; }
+
+/* Lo que pone merahki.ai y lo que vive el estudiante, fila por fila */
+.mhu .mapa-m { padding: 20px 16px; background: var(--sel); border: 1.5px solid var(--lilac); border-radius: var(--r); }
+.mhu .mapa-h h3 { display: flex; align-items: center; gap: 10px; }
+/* En celular no hay columnas: este título explica los números morados de cada tarjeta. */
+.mhu .mapa-h h3 + h3 { margin-top: 14px; }
+.mhu .mapa-h h3 + h3::before { content: ""; flex: none; width: 14px; height: 14px; background: var(--btn); border-radius: 50%; }
+.mhu .mapa-h img { height: 36px; width: auto; padding: 9px 16px; background: #0A0010; border-radius: 999px; }
+.mhu .mapa-filas { display: grid; gap: 10px; margin-top: 16px !important; }
+.mhu .mapa-filas li { overflow: hidden; background: var(--card); border: 1px solid var(--line2); border-radius: 14px; }
+.mhu .mapa-p { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 9px 14px; text-decoration: none; }
+.mhu .mapa-p b { display: block; font-size: 16px; line-height: 1.3; font-weight: 700; color: var(--ink); }
+.mhu .mapa-p small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.3; color: var(--lilac); }
+.mhu .mapa-p:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.mhu .mapa-p .pok-logo { display: block; width: auto; height: 18px; color: var(--ink); }
+.mhu .mapa-f { display: none; width: 40px; height: 20px; fill: none; stroke: var(--lilac); stroke-width: 2.2; }
+.mhu .mapa-f .flow { stroke-dasharray: 5 5; animation: orqFlow 1.4s linear infinite; }
+.mhu .mapa-e { display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 1.3; font-weight: 600; color: var(--ink); }
+.mhu .mapa-e b { display: grid; place-items: center; flex: none; width: 28px; height: 28px; font-size: 14px; line-height: 1; font-weight: 700; color: #fff; background: var(--btn); border-radius: 50%; }
+.mhu .mapa-b { margin-top: 16px; }
+.mhu .mapa-b ul { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 8px; }
+.mhu .mapa-b li { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; color: var(--ink); }
+
+/* Lo que obtiene la universidad */
+.mhu .mapa-r { display: grid; gap: 12px; margin-top: 16px; padding: 20px; background: #0A0010; border-radius: var(--r); }
+.mhu .mapa-r h3 { color: #F5F2FA; }
+.mhu .mapa-r ul { display: grid; gap: 8px; }
+.mhu .mapa-r li { font-size: 16px; line-height: 1.35; font-weight: 600; color: #F5F2FA; }
+.mhu .mapa-cta { margin-top: 24px; }
+
+@media (max-width: 619px) {
+  .mhu .mapa-e { gap: 9px; padding: 9px 14px 10px 11px; border-top: 1px solid var(--line); }
+}
+@media (min-width: 620px) {
+  .mhu .mapa-u ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mhu .mapa-m { padding: 22px 24px; }
+  .mhu .mapa-h, .mhu .mapa-filas li { display: grid; grid-template-columns: minmax(0, 1.2fr) 40px minmax(0, 1fr); gap: 0 16px; align-items: center; }
+  .mhu .mapa-h h3 + h3 { grid-column: 3; margin-top: 0; }
+  .mhu .mapa-h h3 + h3::before { display: none; }
+  .mhu .mapa-filas { gap: 8px; }
+  .mhu .mapa-filas li { overflow: visible; background: none; border: 0; border-radius: 0; }
+  .mhu .mapa-p { background: var(--card); border: 1px solid var(--line2); border-radius: 14px; }
+  .mhu .mapa-p:hover { border-color: var(--lilac); }
+  .mhu .mapa-f { display: block; }
+  /* El recorrido del estudiante: una línea une los seis pasos y cruza el espacio entre filas. */
+  .mhu .mapa-e { position: relative; align-self: stretch; font-size: 17px; }
+  .mhu .mapa-e b { position: relative; }
+  .mhu .mapa-filas li:not(:last-child) .mapa-e::before { content: ""; position: absolute; left: 13px; top: 50%; width: 2px; height: calc(100% + 8px); background: var(--btn); opacity: .35; }
+  .mhu .mapa-b { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 16px; border-top: 1px solid var(--line2); }
+  .mhu .mapa-b ul { margin: 0; gap: 8px 24px; }
+  .mhu .mapa-r ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .mhu .mapa { grid-template-columns: 252px 56px minmax(0, 1fr); }
+  .mhu .mapa-u ol { flex: 1; grid-template-columns: 1fr; grid-auto-rows: 1fr; gap: 12px; }
+  .mhu .mapa-u li { flex-direction: column; align-items: flex-start; justify-content: center; padding: 18px; font-size: 19px; }
+  .mhu .mapa-u .mapa-i { width: 28px; height: 28px; }
+  .mhu .mapa-c { width: 56px; height: calc(100% - 33px); margin: 33px 0 0; transform: none; }
+  .mhu .mapa-r { grid-template-columns: 252px minmax(0, 1fr); gap: 0 56px; align-items: center; padding: 22px 24px; }
+  .mhu .mapa-r ul { grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 0 20px; }
+}
+/* Hasta 1080 px la barra fija de abajo (.mcta) ya muestra el mismo botón. */
+@media (max-width: 1080px) { .mhu .mapa-cta { display: none; } }
+@media (prefers-reduced-motion: reduce) { .mhu .mapa-f .flow { animation: none; } }
