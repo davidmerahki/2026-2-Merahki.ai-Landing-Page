@@ -12,7 +12,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
   es: {
     nombre: "merahki Forlí",
     producto: "forli",
-    portada: { ...PORTADA, alt: "Una tutora trabaja de noche frente al portátil y toma notas", pantalla: { src: DEMO("for-celular-lista"), alt: "La lista del día en el celular de una tutora: Valeria Ospina, con ocho días sin ingresar y una entrega pendiente", celular: true } },
+    portada: { ...PORTADA, alt: "Una tutora trabaja de noche frente al portátil y toma notas", pantalla: { src: DEMO("for-guiado-portada"), alt: "Paso 1 del demo de merahki Forlí en el celular: la lista del día de una tutora, con dos personas y la razón de cada alerta", celular: true } },
     subnav: [
       { href: "#como-funciona", texto: "Cómo funciona" },
       { href: "#probar", texto: "El demo" },
@@ -29,8 +29,8 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
         titulo: "Prueba aquí los cuatro pasos con Valeria, una estudiante de ejemplo",
         texto: "Toca a Valeria en la lista, abre su ficha, aprueba el mensaje y mira cómo termina con su credencial. Toma menos de dos minutos. El demo completo, el que mostramos en las reuniones, se abre en otra pestaña.",
         pie: "Datos de ejemplo de una universidad ficticia.",
-        pantalla: { src: DEMO("for-lista-del-dia"), alt: "Vista previa del demo de merahki Forlí: lista del día de un tutor de ejemplo" },
-        celular: { src: DEMO("for-celular-lista"), alt: "Vista previa del demo de merahki Forlí en el celular" },
+        pantalla: { src: DEMO("for-guiado-paso-1"), alt: "Paso 1 del demo de merahki Forlí: la lista del día de una tutora, con tres personas y la razón de cada alerta" },
+        celular: { src: DEMO("for-guiado-celular-paso-1"), alt: "Paso 1 del demo de merahki Forlí en el celular: la lista del día de una tutora, con dos personas y la razón de cada alerta" },
       },
       { t: "bloque", tipo: "tabla" },
       {
@@ -74,7 +74,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
   en: {
     nombre: "merahki Forlí",
     producto: "forli",
-    portada: { ...PORTADA, alt: "A tutor works at night in front of her laptop and takes notes", pantalla: { src: DEMO("for-celular-lista"), alt: "The daily list on a tutor's phone: Valeria Ospina, with eight days without logging in and one pending assignment (screen in Spanish)", celular: true } },
+    portada: { ...PORTADA, alt: "A tutor works at night in front of her laptop and takes notes", pantalla: { src: DEMO("for-guiado-portada"), alt: "Step 1 of the merahki Forlí demo on a phone: a tutor's daily list with two people and the reason for each alert (screen in Spanish)", celular: true } },
     subnav: [
       { href: "#how-it-works", texto: "How it works" },
       { href: "#try", texto: "The demo" },
@@ -91,8 +91,8 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
         titulo: "Try the four steps here with Valeria, a sample student",
         texto: "Tap Valeria on the list, open her record, approve the message and see how she finishes with her credential. It takes less than two minutes and is in Spanish. The full demo, the one we show in meetings, opens in another tab.",
         pie: "Sample data from a fictional university.",
-        pantalla: { src: DEMO("for-lista-del-dia"), alt: "Preview of the merahki Forlí demo: a sample tutor's daily list (in Spanish)" },
-        celular: { src: DEMO("for-celular-lista"), alt: "Preview of the merahki Forlí demo on a phone (in Spanish)" },
+        pantalla: { src: DEMO("for-guiado-paso-1"), alt: "Step 1 of the merahki Forlí demo: a tutor's daily list with three people and the reason for each alert (screen in Spanish)" },
+        celular: { src: DEMO("for-guiado-celular-paso-1"), alt: "Step 1 of the merahki Forlí demo on a phone: a tutor's daily list with two people and the reason for each alert (screen in Spanish)" },
       },
       { t: "bloque", tipo: "tabla" },
       {
