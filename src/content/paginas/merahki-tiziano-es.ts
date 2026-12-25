@@ -119,7 +119,7 @@ export const pagina: Pagina = {
     {
       t: "productos",
       kicker: "El ecosistema",
-      titulo: "merahki Durero recibe a quien ya decidió y merahki Forlí lo acompaña hasta terminar",
+      titulo: "merahki Durero recibe a quien ya decidió y merahki Forlí muestra cómo va cada programa",
       productos: ["durero", "forli"],
     },
     {
