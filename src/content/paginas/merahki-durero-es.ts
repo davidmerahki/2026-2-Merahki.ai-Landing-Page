@@ -24,7 +24,7 @@ export const pagina: Pagina = {
     titulo: "Lanza tu e-commerce de cursos, diplomados y microcredenciales",
     subtitulo: "merahki Durero es una plataforma de e-commerce de marca blanca para vender tu oferta académica en línea. La persona paga, queda inscrita en tu LMS y el dinero entra a tu cuenta.",
     puntos: ["Con tu marca y en tu dominio", "Credenciales verificables emitidas por POK"],
-    medio: { tipo: "imagen", src: "/paginas/ecosistema/demo/dur-portada-v8.webp", alt: "E-commerce de una universidad de ejemplo con el curso destacado y el botón para inscribirse", pie: "Datos de ejemplo de una universidad ficticia." },
+    medio: { tipo: "imagen", src: "/paginas/ecosistema/demo/dur-portada-v11.webp", alt: "E-commerce de una universidad de ejemplo con el curso destacado y el botón para inscribirse", pie: "Datos de ejemplo de una universidad ficticia." },
     demo: "durero",
   },
   bloques: [
@@ -82,7 +82,6 @@ export const pagina: Pagina = {
         { titulo: "Venta a empresas y convenios", texto: "Una organización compra cupos para su gente.", puntos: ["Orden de compra y carga de participantes", "Precios para egresados, afiliados y grupos"] },
         { titulo: "Control para cada área", texto: "Cada quien ve lo que le corresponde.", puntos: ["Cada facultad administra su oferta", "Ventas, conciliación y datos de factura para tesorería"] },
         { titulo: "Rutas y cohortes", texto: "Un programa se vende suelto, dentro de una ruta o por cohorte.", puntos: ["Rutas con precio por la ruta completa", "Cohortes con fecha, mínimo de inscritos y lista de espera"] },
-        { titulo: "Mi ruta y Bienestar", texto: "La persona ve el avance de su ruta y reserva los espacios de bienestar de tu institución.", puntos: ["Siguiente paso y horas que faltan", "Talleres, apoyo psicológico y encuentros de la cohorte"] },
         { titulo: "Mi perfil con POK", texto: `POK emite la credencial verificable cuando la persona aprueba. En Mi perfil la guarda, la comparte y ve qué habilidades le faltan para la ocupación que busca. <a ${A} href="/es/certification">Ver credenciales con POK</a>.`, puntos: ["Billetera de credenciales con verificación", "Comparación con ocupaciones de la CUOC 2025 del DANE"] },
       ],
     },
@@ -105,7 +104,7 @@ export const pagina: Pagina = {
     {
       t: "nota",
       titulo: "Qué se agrega después",
-      html: "La primera versión cubre la venta y la inscripción. Después se agregan Mi ruta, Bienestar y Mi perfil, con la billetera de POK. También los códigos de descuento, la lista de espera, los recordatorios y los permisos por facultad. Si le vendes sobre todo a empresas o a cajas, empezamos por la compra de cupos.",
+      html: "La primera versión cubre la venta y la inscripción. Después se agrega Mi perfil, con la billetera de POK. También los códigos de descuento, la lista de espera, los recordatorios y los permisos por facultad. Si le vendes sobre todo a empresas o a cajas, empezamos por la compra de cupos.",
     },
     {
       t: "cifras",
