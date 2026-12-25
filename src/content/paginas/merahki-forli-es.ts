@@ -1,6 +1,6 @@
 import type { Pagina } from "./types";
 
-// merahki Forlí (14-dic-2026), el seguimiento del estudiante hasta la credencial. Título y subtítulo del README del ecosistema, tal cual.
+// merahki Forlí (14-dic-2026), el seguimiento del estudiante hasta la credencial. Desde el 24-dic-2026 el título dice lo que logra la institución y la definición va en el subtítulo.
 // Las funciones van sin etiqueta «por proyecto» (14-dic-2026). Qué entra primero y qué se agrega después sale de la ficha del producto y va debajo de los tres meses.
 
 export const pagina: Pagina = {
@@ -10,13 +10,13 @@ export const pagina: Pagina = {
   altPath: "/merahki-forli",
   seo: {
     title: "merahki Forlí: seguimiento de estudiantes con CRM | merahki.ai",
-    description: "Servicio de seguimiento que reúne en un CRM la historia de cada estudiante, avisa quién necesita ayuda y prepara el mensaje que una persona de tu equipo aprueba.",
+    description: "Detecta a tiempo a cada estudiante que se atrasa. merahki Forlí le dice a cada tutor a quién contactar hoy y por qué, y prepara el mensaje que una persona aprueba.",
   },
   servicio: { nombre: "merahki Forlí", tipo: "Seguimiento de estudiantes", audiencia: "Instituciones educativas" },
   hero: {
-    kicker: "merahki Forlí",
-    titulo: "merahki Forlí es el servicio de seguimiento para instituciones educativas que quieren saber quién avanza, quién se atrasa y quién termina",
-    subtitulo: "Reúne en un CRM la historia de cada estudiante desde su primera pregunta hasta su credencial, avisa quién necesita ayuda y prepara el mensaje que una persona del equipo aprueba.",
+    kicker: "merahki Forlí · Seguimiento de estudiantes",
+    titulo: "Detecta a tiempo a cada estudiante que se atrasa y ayúdale a terminar",
+    subtitulo: "merahki Forlí es el servicio de seguimiento que le dice a cada tutor a quién contactar hoy y por qué. Prepara el mensaje y una persona de tu equipo lo aprueba.",
     puntos: ["Alertas que explican la razón del atraso", "Lista del día para cada tutor", "Una persona aprueba cada mensaje", "Trabaja con tu LMS y tu CRM"],
     medio: { tipo: "imagen", src: "/paginas/ecosistema/demo/for-lista-del-dia-v8.webp", alt: "Lista del día de un tutor con los estudiantes que necesitan ayuda y la razón de cada alerta", pie: "Datos de ejemplo de una universidad ficticia." },
     demo: "forli",
@@ -25,12 +25,14 @@ export const pagina: Pagina = {
     {
       t: "problema",
       kicker: "El problema",
-      titulo: "El avance está en el LMS y nadie alcanza a mirarlo a tiempo",
+      titulo: "Cuando el informe muestra quién no terminó, el curso ya cerró",
       items: [
+        { titulo: "El atraso se descubre al cierre", texto: "El avance está en el LMS y nadie alcanza a mirarlo cada día. Cuando alguien lo revisa, ya no queda tiempo de ayudar." },
         { titulo: "La historia está repartida", texto: "Las preguntas quedan en un chat, el pago en tesorería y el avance en el LMS. Nadie ve a la persona completa." },
-        { titulo: "El atraso se descubre al cierre", texto: "Cuando el informe muestra quién no terminó, el curso ya cerró y no queda tiempo de ayudarle." },
-        { titulo: "Todos reciben el mismo recordatorio", texto: "A quien nunca ingresó y a quien le falta una entrega les llega el mismo correo." },
+        { titulo: "Cada tutor adivina a quién llamar", texto: "Con decenas de estudiantes a cargo, reparte su tiempo sin saber quién lo necesita hoy. Al final, a todos les llega el mismo recordatorio." },
+        { titulo: "La respuesta toma días", texto: "La rectoría, la empresa o el financiador preguntan cuántas personas van a terminar. Armar esa respuesta toma días de hojas de cálculo." },
       ],
+      remate: "Una persona que se inscribió y empezó no debería abandonar solo porque nadie se dio cuenta a tiempo. merahki Forlí avisa cuando todavía se le puede ayudar.",
     },
     {
       t: "tabla",
@@ -70,7 +72,7 @@ export const pagina: Pagina = {
       id: "funciones",
       kicker: "Funciones",
       titulo: "merahki Forlí reúne la historia, explica el atraso y prepara el mensaje",
-      texto: "Contigo definimos cuáles entran en la primera versión, y las demás se agregan después. Las encuestas y los permisos ya vienen en el LMS merahki.ai.",
+      texto: "Contigo definimos cuáles entran en la primera versión, y las demás se agregan después. Las encuestas, los permisos por rol y la exportación a Excel ya vienen en el LMS merahki.ai.",
       columnas: 3,
       items: [
         { titulo: "Ficha única por estudiante", texto: "Tu equipo ve a la persona completa en una sola pantalla.", puntos: ["Preguntas, compras y avance", "Mensajes y credenciales"] },
@@ -78,10 +80,20 @@ export const pagina: Pagina = {
         { titulo: "Lista del día para cada tutor", texto: "El tutor abre su lista y ve a quién llamar y por qué, en orden de urgencia." },
         { titulo: "Mensajes que una persona aprueba", texto: "El mensaje llega redactado y sale cuando alguien de tu equipo lo aprueba.", puntos: ["WhatsApp, por la API oficial de Meta", "Correo"] },
         { titulo: "Informe semanal y de toda la institución", texto: "Cada semana ves quién avanza, quién se atrasa y quién terminó. El informe de toda la institución va del registro a la credencial y muestra por dónde llegó cada persona y de qué ciudad es.", puntos: ["Por persona y por cohorte", "Por empresa y por financiador"] },
-        { titulo: "Encuestas", texto: "Sabes cómo llega la persona, si el programa le sirvió y qué tan satisfecha queda.", puntos: ["De entrada, de utilidad y de satisfacción"] },
-        { titulo: "Permisos y exportación", texto: "Cada rol ve lo que le corresponde y los datos salen a Excel cuando los necesitas." },
-        { titulo: "Siguiente programa de la ruta", texto: "Al certificarse, la persona recibe la recomendación del programa que sigue en su ruta." },
         { titulo: "Conexión con tus sistemas", texto: "Trabaja con el LMS y el CRM que tu institución ya tiene." },
+      ],
+    },
+    {
+      t: "pasos",
+      id: "como-funciona",
+      kicker: "Cómo funciona",
+      titulo: "Así ayuda merahki Forlí a que una estudiante atrasada termine, en cuatro pasos",
+      texto: "Son los mismos cuatro pasos del demo que está justo debajo.",
+      items: [
+        { nivel: "Paso 1", titulo: "La lista del día", texto: "Cada tutor abre su lista y ve a quién contactar primero y la razón: no ha ingresado, dejó una entrega o bajó la nota." },
+        { nivel: "Paso 2", titulo: "La ficha", texto: "Una sola pantalla reúne la historia de la persona, desde su primera pregunta hasta hoy." },
+        { nivel: "Paso 3", titulo: "El mensaje", texto: "El mensaje llega redactado. El tutor lo ajusta, lo aprueba y sale por correo, o por WhatsApp cuando tu institución lo activa." },
+        { nivel: "Paso 4", titulo: "La credencial", texto: "La persona se pone al día y termina. Recibe su credencial, emitida con POK, y el siguiente programa de su ruta." },
       ],
     },
     {
@@ -121,7 +133,7 @@ export const pagina: Pagina = {
       kicker: "Preguntas",
       titulo: "Estas preguntas ayudan a decidir si merahki Forlí le sirve a tu institución",
       items: [
-        { q: "¿Ya funciona en otra institución?", a: "Sí, este tipo de capacidades ya funcionan en diferentes instituciones. merahki Forlí es nuevo, y serías una de las primeras instituciones en usarlo. Puedes ver el demo con datos de ejemplo." },
+        { q: "¿Ya funciona en otra institución?", a: "merahki Forlí es nuevo y tu institución sería de las primeras en usarlo. El LMS merahki.ai, que ya está en uso, muestra el avance y señala quién se atrasa. merahki Forlí agrega la razón de cada alerta, la ficha y el mensaje. Puedes probar el demo con datos de ejemplo." },
         { q: "¿En qué se diferencia del seguimiento del LMS merahki.ai?", a: "El LMS muestra el avance y señala quién se atrasa. merahki Forlí explica la razón, reúne la historia completa en un CRM y prepara el mensaje." },
         { q: "¿Los mensajes salen solos?", a: "No. merahki Forlí prepara el mensaje y una persona del equipo lo aprueba antes de enviarlo." },
         { q: "¿Quién hace el seguimiento, nuestro equipo o merahki.ai?", a: "Lo hace tu equipo de tutores, o merahki.ai como parte de la operación del programa. La propuesta dice quién se encarga de cada cosa." },
