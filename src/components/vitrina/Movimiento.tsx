@@ -273,14 +273,18 @@ export default function Movimiento() {
           registrar("demo_abierto", { producto });
           // El demo avisa en cada burbuja con { tipo: "demo_paso", producto, paso, total }. Solo se atiende a este iframe y cada paso
           // cuenta una vez. El producto se toma de la página, no del aviso: el demo de Tiziano puede decir «rembrandt» o «tiziano».
+          // La excepción es el portal del LMS, que vive dentro del demo de Forlí y tiene su propio recorrido.
           const origen = new URL(f.src).origin;
-          const vistos = new Set<number>();
+          const vistos = new Set<string>();
           window.addEventListener("message", (m) => {
             if (m.origin !== origen || m.source !== f.contentWindow || m.data?.tipo !== "demo_paso") return;
             const n = Number(m.data.paso);
-            if (!Number.isInteger(n) || n < 1 || n > 20 || vistos.has(n)) return;
-            vistos.add(n);
-            registrar("demo_paso", { producto, paso: String(n) });
+            if (!Number.isInteger(n) || n < 1 || n > 20) return;
+            const deQuien = m.data.producto === "lms" ? "lms" : producto;
+            const clave = `${deQuien}:${n}`;
+            if (vistos.has(clave)) return;
+            vistos.add(clave);
+            registrar("demo_paso", { producto: deQuien, paso: String(n) });
           }, { signal });
         }, { signal });
       });
