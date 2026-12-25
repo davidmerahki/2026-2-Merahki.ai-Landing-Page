@@ -3,8 +3,10 @@ import type { Pagina } from "./types";
 // merahki Mantegna (24-dic-2026): entrenamiento en realidad virtual con inteligencia artificial para empresas.
 // Regla de David del 24-dic-2026: el producto se muestra terminado, lo que cada organización recibe con su implementación.
 // Ningún texto lleva avisos de muestra ni de falta de acabado, y no se nombran clientes, testimonios ni cifras de resultados.
-// Título y subtítulo salen del plano del producto. Sin precios. Meta Quest va en texto, sin logo.
-// Las frases entre comillas angulares son conductas de una rúbrica de la plataforma.
+// Segunda vuelta (25-dic-2026, auditoría de claridad): el título dice lo que logra la empresa y la definición baja al subtítulo.
+// La página sigue StoryBrand: problema, cómo funciona, la práctica, lo que se mide, antes y después, el estudio, el tablero,
+// la implementación, preguntas y cierre. El video de la portada muestra los cuatro pasos de «Cómo funciona».
+// Sin precios. Meta Quest va en texto, sin logo. Las frases entre comillas angulares son conductas de una rúbrica de la plataforma.
 
 export const pagina: Pagina = {
   clave: "merahki-mantegna",
@@ -13,38 +15,51 @@ export const pagina: Pagina = {
   altPath: "/merahki-mantegna",
   seo: {
     title: "merahki Mantegna: entrenamiento en realidad virtual con inteligencia artificial | merahki.ai",
-    description: "Plataforma de entrenamiento en realidad virtual con inteligencia artificial. Cada persona practica en un visor Meta Quest una situación de su trabajo, conversa por voz con un personaje y recibe un resultado por conducta en saber, hacer y ser.",
+    description: "Entrena a tu equipo en las situaciones difíciles de su trabajo. Cada persona practica en un visor Meta Quest, conversa por voz con un personaje y recibe un resultado por conducta en saber, hacer y ser.",
   },
   servicio: { nombre: "merahki Mantegna", tipo: "Entrenamiento en realidad virtual con inteligencia artificial", audiencia: "Empresas" },
   hero: {
-    kicker: "merahki Mantegna",
-    titulo: "merahki Mantegna es la plataforma de entrenamiento en realidad virtual con inteligencia artificial para empresas que quieren medir cómo sus equipos aplican conocimientos, habilidades y actitudes en situaciones reales de trabajo",
-    subtitulo: "Tu equipo de formación arma cada escenario en un estudio web. Cada persona lo vive en un visor Meta Quest y conversa por voz con un personaje. El tablero registra qué hizo y cómo lo hizo frente a una rúbrica.",
+    kicker: "merahki Mantegna · Para empresas",
+    titulo: "Entrena a tu equipo en las situaciones difíciles de su trabajo y mide cómo responde cada persona",
+    subtitulo: "merahki Mantegna es la plataforma de entrenamiento en realidad virtual con inteligencia artificial. Cada persona conversa por voz con un personaje en un visor Meta Quest y recibe un resultado por conducta.",
+    transicion: { texto: "Ver cómo funciona", href: "#como-funciona" },
   },
   bloques: [
     {
-      t: "funciones",
-      id: "practica",
-      kicker: "La práctica",
-      titulo: "La persona entra con el visor a una situación de su trabajo y la practica de tres maneras",
-      texto: "Cada escenario dura entre 5 y 12 minutos y combina un entorno, de uno a tres personajes, una situación y una rúbrica.",
-      columnas: 3,
+      t: "problema",
+      kicker: "El problema",
+      titulo: "Un curso muestra quién aprobó, pero no cómo responde cada persona ante una situación real",
+      texto: "Nadie debería enfrentar por primera vez una situación difícil delante de un cliente real.",
       items: [
-        { titulo: "Conversación abierta", texto: "La persona habla con sus palabras y el personaje le responde por voz. El personaje llega tranquilo, apurado, molesto, angustiado o desconfiado, y su ánimo cambia según lo que la persona le dice." },
-        { titulo: "Conversación guiada", texto: "La persona escoge entre opciones en cada turno. Cada opción mueve el ánimo del personaje y queda como evidencia en el resultado." },
-        { titulo: "Observación", texto: "La persona recorre la escena y señala lo que está mal o lo que falta." },
+        { titulo: "La primera vez ocurre con un cliente real", texto: "La persona conoce el protocolo, pero nunca lo ha dicho en voz alta ante alguien molesto o angustiado. Lo ensaya el día que le toca." },
+        { titulo: "El juego de roles no alcanza para todos", texto: "Practicar entre compañeros exige un facilitador y saca al equipo de la operación. Además cambia según quién haga de cliente." },
+        { titulo: "El examen mide lo que la persona recuerda", texto: "El cuestionario al final del curso dice quién aprobó. No muestra qué hace la persona ni cómo trata a quien tiene al frente." },
+        { titulo: "Formación responde con una lista de asistencia", texto: "La gerencia pregunta si el equipo está listo. Tu área sabe quién asistió, pero no qué conducta reforzar ni en qué equipo." },
+      ],
+    },
+    {
+      t: "pasos",
+      id: "como-funciona",
+      kicker: "Cómo funciona",
+      titulo: "Cada persona practica, recibe su resultado y tu equipo decide qué entrenar después",
+      texto: "El video de la portada muestra estos cuatro pasos en dos minutos.",
+      items: [
+        { nivel: "Paso 1", titulo: "La práctica", texto: "La persona se pone el visor y entra a una situación de su trabajo. Conversa por voz con un personaje que llega molesto, angustiado o apurado." },
+        { nivel: "Paso 2", titulo: "El resultado", texto: "Al terminar ve su nivel en cada conducta de saber, hacer y ser, con la frase de la conversación que lo sustenta." },
+        { nivel: "Paso 3", titulo: "El tablero", texto: "Tu equipo de formación ve quién practicó y con qué resultado, por persona y por área. Con eso decide qué reforzar." },
+        { nivel: "Paso 4", titulo: "El estudio", texto: "Tu equipo crea el siguiente escenario desde el navegador. Carga el protocolo, revisa el guion y la rúbrica, y lo publica a los visores." },
       ],
     },
     {
       t: "funciones",
       id: "medicion",
       kicker: "Lo que se mide",
-      titulo: "Cada práctica termina con un resultado por conducta en saber, hacer y ser, con la frase que lo sustenta",
+      titulo: "Cada práctica termina con un resultado por conducta, con la frase que lo sustenta",
       texto: "La evaluación compara lo que la persona dijo e hizo con la rúbrica de tu organización. Cada rúbrica tiene hasta seis conductas observables, con cuatro niveles descritos. Mide lo que la persona dice y hace, y no analiza el rostro, la voz ni datos biométricos.",
       columnas: 4,
       items: [
         { titulo: "Saber", texto: "Lo que la persona conoce y explica.", puntos: ["«Explica qué información necesita para registrar el caso»"] },
-        { titulo: "Hacer", texto: "Lo que hace y en qué orden.", puntos: ["«Pregunta primero si hay personas heridas y si está en un lugar seguro»"] },
+        { titulo: "Hacer", texto: "Lo que hace y en qué orden.", puntos: ["«Confirma la ubicación antes de pedir los datos del vehículo»"] },
         { titulo: "Ser", texto: "Cómo trata a la otra persona.", puntos: ["«Valida la angustia de la clienta antes de pedir datos»"] },
         { titulo: "La evidencia", texto: "Cada resultado cita la frase de la conversación que lo sustenta, y los errores críticos del protocolo quedan marcados." },
       ],
@@ -55,11 +70,24 @@ export const pagina: Pagina = {
       html: "Cada persona autoriza el tratamiento de sus datos antes de su primera sesión. Se guardan la transcripción y el resultado, y el audio no se guarda. Los datos de tu organización están separados de los de cualquier otra.",
     },
     {
+      t: "tabla",
+      kicker: "Antes y después",
+      titulo: "Qué cambia cuando tu equipo practica con merahki Mantegna",
+      cabecera: ["Hoy", "Con merahki Mantegna"],
+      filas: [
+        ["La persona dice el protocolo por primera vez ante un cliente real.", "Lo practica antes, las veces que necesite, con un personaje que reacciona a lo que dice."],
+        ["El juego de roles cambia según quién haga de cliente.", "Cada persona vive la misma situación y se evalúa con la misma rúbrica."],
+        ["La evaluación es un cuestionario al final del curso.", "El resultado muestra cada conducta en saber, hacer y ser, con la frase que lo sustenta."],
+        ["Formación reporta quién asistió.", "El tablero muestra quién practicó y con qué resultado, por persona y por área."],
+        ["Cada situación nueva es un proyecto aparte.", "Tu equipo crea y publica el escenario desde el navegador, sin reinstalar nada en los visores."],
+      ],
+    },
+    {
       t: "fila",
       id: "estudio",
       kicker: "El estudio",
       titulo: "Tu equipo de formación crea cada escenario desde el navegador en cinco pasos",
-      texto: "La inteligencia artificial redacta el guion y la rúbrica con el protocolo que tu equipo carga, y una persona de tu organización los aprueba antes de publicar. Publicar un escenario nuevo no exige reinstalar nada en los visores.",
+      texto: "La inteligencia artificial redacta el guion y la rúbrica con el protocolo que tu equipo carga. Una persona de tu organización los aprueba antes de publicar. Publicar un escenario nuevo no exige reinstalar nada en los visores.",
       puntos: [
         "<strong>1. Entorno.</strong> El lugar donde ocurre la situación.",
         "<strong>2. Personajes.</strong> De uno a tres, cada uno con su ánimo inicial, su dificultad, lo que lo calma y lo que lo altera.",
@@ -80,15 +108,18 @@ export const pagina: Pagina = {
       ],
     },
     {
-      t: "funciones",
-      id: "requisitos",
-      kicker: "Lo que se necesita",
-      titulo: "Tu organización pone los visores, el wifi y un protocolo por situación",
-      columnas: 3,
+      t: "preguntas",
+      id: "preguntas",
+      kicker: "Preguntas",
+      titulo: "Lo que preguntan los equipos de formación antes de empezar",
       items: [
-        { titulo: "Visores Meta Quest 3 o 3S", texto: "Son visores autónomos. La aplicación corre en el visor y recibe cada escenario que publicas." },
-        { titulo: "Wifi en el sitio de práctica", texto: "Con los dominios de la plataforma habilitados en la red de tu organización." },
-        { titulo: "Un protocolo por situación", texto: "Tu organización entrega la situación, el protocolo y los criterios de evaluación. Con eso la inteligencia artificial redacta el guion y la rúbrica." },
+        { q: "¿Qué pone mi organización?", a: "Los visores Meta Quest 3 o 3S, wifi en el sitio de práctica y un protocolo por cada situación. Los visores son autónomos y no necesitan computador. La red debe tener habilitados los dominios de la plataforma." },
+        { q: "¿Quién crea los escenarios?", a: "Tu equipo de formación, desde el navegador. Los primeros escenarios los creamos contigo durante la implementación. La inteligencia artificial redacta el guion y la rúbrica con tu protocolo, y una persona de tu organización los aprueba antes de publicar." },
+        { q: "¿Cómo se evalúa a cada persona?", a: "Con la rúbrica de tu organización. Cada rúbrica tiene hasta seis conductas en saber, hacer y ser, con cuatro niveles descritos. El resultado cita la frase de la conversación que sustenta cada nivel." },
+        { q: "¿Qué datos de las personas se guardan?", a: "La transcripción de la conversación y el resultado. El audio no se guarda, y la plataforma no analiza el rostro, la voz ni datos biométricos. Cada persona autoriza el tratamiento de sus datos antes de su primera sesión." },
+        { q: "¿Cuánto dura una práctica?", a: "Entre 5 y 12 minutos por escenario. La persona puede repetirla, y cada práctica queda registrada en el tablero." },
+        { q: "¿Cuánto toma la implementación?", a: "Diez semanas, del levantamiento a la salida a producción. En ese tiempo quedan listos tu universo, tus primeros escenarios, la plataforma en tus visores y tu equipo capacitado." },
+        { q: "¿De quién son los escenarios?", a: "De tu organización. Los escenarios, los guiones, las rúbricas y los datos te pertenecen." },
       ],
     },
   ],
