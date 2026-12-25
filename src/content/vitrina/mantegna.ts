@@ -12,6 +12,7 @@ const PANTALLA = (n: string) => `/paginas/ecosistema/mantegna/${n}.webp`;
 // Plataforma en el navegador: NEXT_PUBLIC_MANTEGNA_URL trae la dirección de la versión de producto (sin nombre de cliente).
 // Mientras no esté definida, la sección «La plataforma» no se pinta y su enlace sale de la subnavegación.
 // Las capturas terminadas en «-cerca» son recortes de las completas, para que el texto se lea en celular.
+// Con la plataforma en línea sale «El tablero» de la subnavegación: a 1024 px solo caben seis enlaces en una línea.
 // Segunda vuelta (25-dic-2026, auditoría de claridad): la página abre con el problema y «Cómo funciona», la plataforma sube
 // al tercer lugar, la práctica queda en una sola sección con sus pantallas y entran el antes y después y las preguntas.
 
@@ -39,7 +40,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
       { href: "#plataforma", texto: "La plataforma" },
       { href: "#practica", texto: "La práctica" },
       { href: "#estudio", texto: "El estudio" },
-      { href: "#tablero", texto: "El tablero" },
+      ...(PLATAFORMA ? [] : [{ href: "#tablero", texto: "El tablero" }]),
       { href: "#implementacion", texto: "Implementación" },
       { href: "#preguntas", texto: "Preguntas" },
     ],
@@ -116,7 +117,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
       { href: "#platform", texto: "The platform" },
       { href: "#practice", texto: "The practice" },
       { href: "#studio", texto: "The studio" },
-      { href: "#dashboard", texto: "The dashboard" },
+      ...(PLATAFORMA ? [] : [{ href: "#dashboard", texto: "The dashboard" }]),
       { href: "#implementation", texto: "Implementation" },
       { href: "#questions", texto: "Questions" },
     ],
