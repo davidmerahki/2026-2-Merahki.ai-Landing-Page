@@ -89,7 +89,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
       {
         t: "probar", id: "try", kicker: "Guided demo",
         titulo: "Try the four steps here with Valeria, a sample student",
-        texto: "Tap Valeria on the list, open her record, approve the message and see how she finishes with her credential. It takes less than two minutes and is in Spanish. The full demo, the one we show in meetings, opens in another tab.",
+        texto: "Tap Valeria on the list, open her record, approve the message and see how she finishes with her credential. It takes less than two minutes. The full demo, the one we show in meetings, is in Spanish and opens in another tab.",
         pie: "Sample data from a fictional university.",
         pantalla: { src: DEMO("for-guiado-paso-1"), alt: "Step 1 of the merahki Forlí demo: a tutor's daily list with three people and the reason for each alert (screen in Spanish)" },
         celular: { src: DEMO("for-guiado-celular-paso-1"), alt: "Step 1 of the merahki Forlí demo on a phone: a tutor's daily list with two people and the reason for each alert (screen in Spanish)" },

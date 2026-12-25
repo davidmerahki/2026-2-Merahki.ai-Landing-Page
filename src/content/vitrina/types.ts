@@ -71,7 +71,8 @@ export type Seccion =
  * Corre en silencio y en bucle (portada.video, sin pista de audio) y, cuando la persona hace clic, empieza de nuevo con
  * sonido y controles (completo). Nada se descarga antes de que la página termine de cargar.
  */
-export interface Reproductor { completo: string; poster: string; boton: string; descripcion: string }
+/** completo y boton: versión con sonido y su botón. Sin ellos, el video corre en bucle y sin sonido (merahki Vasari). */
+export interface Reproductor { completo?: string; poster: string; boton?: string; descripcion: string }
 
 /** url = dirección de la plataforma en el navegador. Con null no se pinta la sección «probar». */
 export interface Plataforma { url: string | null; probar: string; abrir: string; marco: string }

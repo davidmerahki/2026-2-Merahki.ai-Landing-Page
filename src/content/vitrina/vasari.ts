@@ -6,13 +6,14 @@ import { DEMO, FOTO, VIDEO } from "./util";
 // «En horas» no se vuelve número: depende de los documentos.
 // El demo está en línea desde el 16-dic-2026 (DEMO_URL.vasari): la sección «probar» abre el demo sencillo en un iframe.
 
-const PORTADA = { video: VIDEO("vas"), foto: FOTO("vas-hero").src, fotoMovil: FOTO("vas-hero").movil, enfoque: "74% 40%" };
+// La portada muestra el producto: entran los documentos y sale el curso (20 segundos, sin sonido, en bucle).
+const PORTADA = { video: "/videos/ecosistema/vas-producto-2612.mp4", foto: FOTO("vas-hero").src, fotoMovil: FOTO("vas-hero").movil };
 
 export const vitrina: Record<"es" | "en", Vitrina> = {
   es: {
     nombre: "merahki Vasari",
     producto: "vasari",
-    portada: { ...PORTADA, alt: "Una diseñadora instruccional trabaja de noche frente al portátil, con documentos impresos sobre la mesa", pantalla: { src: DEMO("vas-publicado"), alt: "Curso de ejemplo publicado en el LMS, listo para los estudiantes y con su credencial de POK" } },
+    portada: { ...PORTADA, alt: "", reproductor: { poster: DEMO("vas-producto-poster"), descripcion: "Video del demo de merahki Vasari: una docente sube cinco documentos, responde preguntas, el curso se arma, se aprueba y se ve como lo ve el estudiante" } },
     subnav: [
       { href: "#como-funciona", texto: "Cómo funciona" },
       { href: "#probar", texto: "El demo" },
@@ -35,7 +36,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
           { paso: "Tu experto aprueba", piezas: [], titulo: "Tu experto revisa, completa lo que falta y aprueba cada módulo", texto: "Lo que no está en tus documentos aparece marcado como «Falta en tus documentos». Nada se publica sin su aprobación.",
             medio: { src: DEMO("vas-falta"), alt: "Lección de ejemplo con una pieza marcada como «Falta en tus documentos»: la lámina 22 cita un archivo de calendario que no está entre los documentos" } },
           { paso: "Publicas", piezas: [], titulo: "Publicas el curso en tu LMS, con su credencial verificable", texto: "Sale en SCORM o xAPI para el LMS que ya tienes, o en el LMS merahki.ai. POK emite la credencial a quien aprueba la evaluación.",
-            medio: { src: DEMO("vas-publicado"), alt: "Curso de ejemplo publicado en el LMS merahki.ai, con la microcredencial de POK y el enlace al catálogo de merahki Durero" } },
+            medio: { src: DEMO("vas-guiado-paso-4"), alt: "Curso de ejemplo publicado, como lo ve el estudiante: cinco documentos se convirtieron en 4 módulos, 12 lecciones, 5 actividades, una evaluación y una credencial" } },
         ],
       },
       {
@@ -43,13 +44,13 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
         titulo: "Prueba el demo y arma un curso de ejemplo en un par de minutos",
         texto: "Trabajas con los documentos de una docente ficticia. El demo completo, el que mostramos en las reuniones, se abre en otra pestaña.",
         pasos: [
-          { titulo: "Documentos", texto: "Mira los cinco archivos de la docente, ya cargados" },
+          { titulo: "Documentos", texto: "Toca «Subir los documentos de ejemplo»" },
           { titulo: "Preguntas", texto: "Responde lo que merahki Vasari necesita saber" },
-          { titulo: "Armado", texto: "Mira cómo el curso se arma con esos documentos" },
-          { titulo: "Revisión", texto: "Apruébalo como lo haría tu experto" },
+          { titulo: "Armado", texto: "Mira cómo se arma el curso, con sus módulos y lecciones" },
+          { titulo: "Revisión", texto: "Apruébalo y míralo como lo ve el estudiante" },
         ],
         pie: "Datos de ejemplo de una universidad ficticia. En el demo, el armado va acelerado.",
-        pantalla: { src: DEMO("vas-documentos"), alt: "Vista previa del demo de merahki Vasari" },
+        pantalla: { src: DEMO("vas-guiado-paso-1"), alt: "Paso 1 del demo de merahki Vasari: una docente sube los cinco documentos de su curso" },
         celular: { src: DEMO("vas-celular-curso"), alt: "Vista previa del demo de merahki Vasari en el celular" },
       },
       { t: "bloque", tipo: "tabla" },
@@ -65,7 +66,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
   en: {
     nombre: "merahki Vasari",
     producto: "vasari",
-    portada: { ...PORTADA, alt: "An instructional designer works at night at a laptop, with printed documents on the desk", pantalla: { src: DEMO("vas-publicado"), alt: "Sample course published in the LMS, ready for students and with its POK credential (screen in Spanish)" } },
+    portada: { ...PORTADA, alt: "", reproductor: { poster: DEMO("vas-producto-poster"), descripcion: "Video of the merahki Vasari demo: an instructor uploads five documents, answers questions, the course is built, approved and shown as the student sees it (screens in Spanish)" } },
     subnav: [
       { href: "#how-it-works", texto: "How it works" },
       { href: "#try", texto: "The demo" },
@@ -88,21 +89,21 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
           { paso: "Your expert approves", piezas: [], titulo: "Your expert reviews, completes what is missing and approves each module", texto: "Whatever is not in your documents is flagged as «Missing from your documents». Nothing is published without their approval.",
             medio: { src: DEMO("vas-falta"), alt: "Sample lesson with a piece flagged as «Missing from your documents»: slide 22 refers to a calendar file that is not among the documents (screen in Spanish)" } },
           { paso: "You publish", piezas: [], titulo: "You publish the course in your LMS, with its verifiable credential", texto: "It comes out in SCORM or xAPI for the LMS you already have, or in the merahki.ai LMS. POK issues the credential to whoever passes the assessment.",
-            medio: { src: DEMO("vas-publicado"), alt: "Sample course published in the merahki.ai LMS, with the POK microcredential and the link to the merahki Durero catalog (screen in Spanish)" } },
+            medio: { src: DEMO("vas-guiado-paso-4"), alt: "Sample published course as the student sees it: five documents became 4 modules, 12 lessons, 5 activities, an assessment and a credential (screen in Spanish)" } },
         ],
       },
       {
         t: "probar", id: "try", kicker: "Interactive demo",
         titulo: "Try the demo and build a sample course in a couple of minutes",
-        texto: "You work with a fictional instructor's documents. The demo is in Spanish. The full demo, the one we show in meetings, opens in a new tab.",
+        texto: "You work with a fictional instructor's documents. The full demo, the one we show in meetings, is in Spanish and opens in a new tab.",
         pasos: [
-          { titulo: "Documents", texto: "Look at the instructor's five files, already uploaded" },
+          { titulo: "Documents", texto: "Click “Upload the sample documents”" },
           { titulo: "Questions", texto: "Answer what merahki Vasari needs to know" },
-          { titulo: "Build", texto: "Watch the course being built from those documents" },
-          { titulo: "Review", texto: "Approve it as your expert would" },
+          { titulo: "Build", texto: "Watch the course being built, with its modules and lessons" },
+          { titulo: "Review", texto: "Approve it and see it as the student does" },
         ],
         pie: "Sample data from a fictional university. In the demo, the build is sped up.",
-        pantalla: { src: DEMO("vas-documentos"), alt: "Preview of the merahki Vasari demo (in Spanish)" },
+        pantalla: { src: DEMO("vas-guiado-paso-1"), alt: "Step 1 of the merahki Vasari demo: an instructor uploads the five documents of her course (screen in Spanish)" },
         celular: { src: DEMO("vas-celular-curso"), alt: "Preview of the merahki Vasari demo on a phone (in Spanish)" },
       },
       { t: "bloque", tipo: "tabla" },

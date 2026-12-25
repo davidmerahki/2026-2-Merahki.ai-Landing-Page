@@ -21,7 +21,7 @@ const FASE = (lang: "es" | "en", n: number) => `/home-universidades/video/${lang
 /** Botón de cada demo guiado. */
 const abrir = (lang: "es" | "en", p: Producto) => {
   const nombre = PRODUCTOS[lang][p].nombre;
-  return { texto: lang === "es" ? `Abrir el demo de ${nombre}` : `Open the ${nombre} demo`, href: demoCompleto(p) ?? PRODUCTOS[lang][p].href };
+  return { texto: lang === "es" ? `Abrir el demo de ${nombre}` : `Open the ${nombre} demo (in Spanish)`, href: demoCompleto(p) ?? PRODUCTOS[lang][p].href };
 };
 
 const PORTADA = { video: VIDEO("eco"), foto: FOTO("eco-hero").src, fotoMovil: FOTO("eco-hero").movil, enfoque: "66% 45%" };
