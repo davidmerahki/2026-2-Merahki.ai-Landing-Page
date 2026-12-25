@@ -5,6 +5,7 @@ import { buildFaqJsonLd } from "@/lib/seo/metadata";
 import HubSpotForm from "@/components/HubSpotForm";
 import Animar from "./Animar";
 import BarraAgendar from "./BarraAgendar";
+import DemoLms from "./DemoLms";
 import { MURO, POK_SVG, chipConLogo, conLogos, factor, logoMuro, logosHero, org, repartir } from "./logos";
 import { paginaMetadata, servicioJsonLd } from "./pagina-seo";
 import "./product-page.css";
@@ -147,7 +148,7 @@ function tonos(bloques: Bloque[]): Tono[] {
   const u = bloques.length - 1;
   if (u >= 0 && bloques[u].t === "preguntas") out[u].claro = true;
   // La banda de enlace es siempre oscura y con brillo: es la invitación más fuerte de la página.
-  bloques.forEach((b, i) => { if (b.t === "enlace" || b.t === "ecosistema") out[i].claro = false; });
+  bloques.forEach((b, i) => { if (b.t === "enlace" || b.t === "ecosistema" || b.t === "lms") out[i].claro = false; });
   let k = 0;
   out.forEach((t, i) => {
     if (t.pegada) return;
@@ -156,7 +157,7 @@ function tonos(bloques: Bloque[]): Tono[] {
       k++;
     } else {
       const bt = bloques[i].t;
-      t.clase = bt === "tabla" || bt === "enlace" || bt === "ecosistema" || bt === "productos" ? "brillo" : bt === "casos" || bt === "recorrido" || bt === "ruta" ? "brillo-izq" : "";
+      t.clase = bt === "tabla" || bt === "enlace" || bt === "ecosistema" || bt === "productos" || bt === "lms" ? "brillo" : bt === "casos" || bt === "recorrido" || bt === "ruta" ? "brillo-izq" : "";
     }
   });
   out.forEach((t, i) => {
@@ -540,6 +541,17 @@ function Contenido({ b, lang }: { b: Bloque; lang: Lang }) {
         </div>
       );
     }
+    case "lms":
+      return (
+        <>
+          <Cabeza kicker={b.kicker} titulo={b.titulo} texto={b.texto} centro />
+          <DemoLms lang={lang} />
+          <div className="lms-cierre">
+            <a className="btn btn-p" href={MEETING} target="_blank" rel="noopener">{T[lang].agendar}</a>
+            {b.pie && <p className="src">{b.pie}</p>}
+          </div>
+        </>
+      );
     case "preguntas":
       return (
         <>

@@ -63,6 +63,8 @@ export type Bloque =
   | { t: "muro"; id?: string; kicker?: string; titulo: string; texto?: Html; claves: string[] }
   /** Banda de enlace: título grande, texto corto y un botón (puede ir a otro sitio). */
   | { t: "enlace"; id?: string; kicker?: string; titulo: string; texto?: Html; boton: { texto: string; href: string }; logos?: string[] }
+  /** Vista interactiva del LMS (src/components/producto/DemoLms.tsx). Sus textos viven en src/content/lms-demo.ts. */
+  | { t: "lms"; id?: string; kicker?: string; titulo: string; texto?: Html; pie?: string }
   /** Preguntas frecuentes (también van al JSON-LD). Las respuestas en texto plano. */
   | { t: "preguntas"; id?: string; kicker?: string; titulo: string; items: { q: string; a: string }[] };
 

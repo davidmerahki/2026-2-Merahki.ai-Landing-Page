@@ -3,12 +3,10 @@ import type { Pagina } from "./types";
 // LMS merahki.ai (6-dic-2026, versión 2 con el marco de copy: StoryBrand para la página y lenguaje claro para cada frase).
 // Reemplaza las nueve páginas de funciones (/es/flexible-courses, /es/interactive-video, /es/live-sessions, /es/ai-assistant,
 // /es/mobile-app-builder, /es/website-builder, /es/analytics-reports, /es/survey-builder, /es/integrations).
-// Las ocho categorías de funciones siguen la lista del LMS de Intellum que pasó David, con lo que el LMS merahki.ai hace hoy.
-// Lo que se configura en cada proyecto lleva la etiqueta «Por proyecto». No se promete gamificación, SOC 2, BigQuery ni
+// Versión 3 (25-dic-2026, David: «el UX/UI no es claro»): la página muestra el LMS en una vista interactiva con dos papeles
+// y agrupa las funciones por quien las usa. Lo que se configura en cada proyecto dice «(por proyecto)». No se promete gamificación, SOC 2, BigQuery ni
 // disponibilidad garantizada: no están verificados. Marco: «Sitio merahki.ai - Marco de copy para páginas internas (2026-12-06)».
-const V = "/home-universidades/video";
 const A = 'class="underline underline-offset-2"';
-const PP = "Por proyecto";
 
 export const pagina: Pagina = {
   clave: "lms",
@@ -21,11 +19,11 @@ export const pagina: Pagina = {
   },
   hero: {
     kicker: "LMS merahki.ai",
-    titulo: "Abre tu campus virtual con tu marca y entérate cada semana de quién avanza",
-    subtitulo: "El LMS merahki.ai es la plataforma donde aprenden tus participantes. Reúne cursos, sesiones en vivo, seguimiento por persona y credenciales verificables con POK, y nuestro equipo lo opera contigo. Para universidades, empresas y entidades públicas.",
-    puntos: ["Informe semanal por persona", "Sesiones en Meet, Zoom y Teams", "Credenciales verificables con POK", "Con tu marca y tu dominio"],
-    medio: { tipo: "video", src: `${V}/fases/fase-3-720.mp4`, poster: `${V}/fases/fase-3-poster.webp`, alt: "Curso publicado en el LMS merahki.ai con la lección en video de la experta, una práctica de arrastrar y soltar y un escenario ramificado", pie: "Datos de ejemplo." },
-    transicion: { texto: "Ver lo que recibe tu equipo", href: "#recorrido" },
+    titulo: "Un LMS donde cada estudiante sabe qué sigue y tu equipo sabe a quién ayudar",
+    subtitulo: "El LMS merahki.ai es la plataforma donde aprenden tus participantes. Lleva tu marca y te muestra quién va al día, quién está en riesgo y quién ya tiene su credencial. Para universidades, empresas y entidades públicas.",
+    puntos: ["Informe semanal por persona", "Credenciales verificables con POK", "Con tu marca y tu dominio"],
+    medio: { tipo: "imagen", src: "/lms/equipo-es.webp", alt: "Lista de personas de una cohorte en el LMS merahki.ai, con su avance y su estado: en riesgo, al día o certificado", pie: "Datos de ejemplo." },
+    transicion: { texto: "Probar el LMS aquí", href: "#demo" },
   },
   bloques: [
     {
@@ -40,15 +38,37 @@ export const pagina: Pagina = {
       ],
     },
     {
-      t: "recorrido",
-      id: "recorrido",
-      kicker: "Lo que recibe tu equipo",
-      titulo: "Tu equipo ve el avance, la credencial y las competencias de cada persona",
-      pie: "Datos de ejemplo.",
+      t: "lms",
+      id: "demo",
+      kicker: "Pruébalo aquí",
+      titulo: "Entra como estudiante y después como tu equipo",
+      texto: "Una burbuja te sugiere dónde hacer clic. También puedes recorrerlo como quieras.",
+      pie: "Vista de ejemplo con personas y datos ficticios.",
+    },
+    {
+      t: "funciones",
+      id: "en-riesgo",
+      kicker: "Quién está en riesgo",
+      titulo: "Con dos de estas tres señales, la persona queda en riesgo",
+      texto: "Todo tu equipo lee «en riesgo» de la misma manera. El límite de cada señal se define contigo para cada programa.",
+      columnas: 3,
       items: [
-        { fase: "Cada semana", titulo: "El informe dice quién participa, quién avanza y quién se atrasa", texto: "Quien se atrasa recibe un recordatorio y tu equipo sabe a quién llamar.", video: { src: "/home-universidades/video/fases/fase-4-720.mp4", poster: "/home-universidades/video/fases/fase-4-poster.webp", alt: "Entregable de la fase 4: el informe semanal de la cohorte, con participantes activos, en riesgo, utilidad percibida y avance, y el recordatorio por WhatsApp a quien se atrasa. Datos de ejemplo." } },
-        { fase: "Al aprobar", titulo: "POK emite una credencial verificable por cada aprobación", texto: "Dice qué competencias certifica y cualquiera la comprueba con un enlace.", video: { src: "/home-universidades/video/fases/fase-5-720.mp4", poster: "/home-universidades/video/fases/fase-5-poster.webp", alt: "Entregable de la fase 5: la credencial verificable emitida con POK, que certifica los resultados de aprendizaje del syllabus y se comparte y verifica en LinkedIn. Datos de ejemplo." } },
-        { fase: "Con el tiempo", titulo: "Las credenciales se suman en el mapa de competencias de cada persona", texto: "POK Skills Graphs muestra qué demuestra hoy cada una.", video: { src: "/home-universidades/video/fases/fase-6-720.mp4", poster: "/home-universidades/video/fases/fase-6-poster.webp", alt: "Entregable de la fase 6: el perfil de competencias de cada persona y, cuando se pacta, el seguimiento a 60 días en el que su jefe confirma las conductas observables. Datos de ejemplo." } },
+        { titulo: "Lleva días sin entrar", texto: "Pasó más días sin abrir el campus de los que permite el programa." },
+        { titulo: "Avanza por debajo del ritmo", texto: "Ha terminado menos lecciones de las que se esperan a la fecha." },
+        { titulo: "Tiene evaluaciones sin entregar", texto: "Se venció al menos una evaluación y no la ha entregado." },
+      ],
+    },
+    {
+      t: "funciones",
+      id: "funciones",
+      kicker: "Qué incluye",
+      titulo: "Esto es lo que recibe cada parte",
+      texto: "Lo marcado «por proyecto» se define contigo y queda escrito en la propuesta.",
+      columnas: 3,
+      items: [
+        { titulo: "Quien estudia", texto: "Encuentra en un solo lugar lo que necesita para terminar.", puntos: ["Video con preguntas, subtítulos y transcripción", "Sesiones en Google Meet, Zoom, Microsoft Teams o Webex", "Foro y comentarios en cada unidad", "Credencial verificable con POK al aprobar", "Asistente de IA y uso sin conexión (por proyecto)"] },
+        { titulo: "Quien administra", texto: "Sabe cómo va cada persona sin armar informes a mano.", puntos: ["Informe semanal por persona y cohorte", "Recordatorios por correo, y por WhatsApp (por proyecto)", "Inscripción manual, masiva o automática", "Roles de administrador, operador y lector", "Exportación a Excel o CSV"] },
+        { titulo: "Tu organización", texto: "Tiene un campus propio, conectado con lo que ya usa.", puntos: ["Tu logo, tus colores y tu dominio", `Cursos producidos con <a ${A} href="/es/merahki-learn">merahki learn</a>`, "SAML, OpenID, SCORM, xAPI y API (por proyecto)", `Venta de cursos con <a ${A} href="/es/merahki-durero">merahki Durero</a> (por proyecto)`, `Lista diaria para cada tutor con <a ${A} href="/es/merahki-forli">merahki Forlí</a>`] },
       ],
     },
     {
@@ -62,17 +82,6 @@ export const pagina: Pagina = {
       ],
     },
     {
-      t: "tabla",
-      kicker: "Antes y después",
-      titulo: "Con el LMS merahki.ai tu equipo ve cada semana lo que hoy no ve",
-      cabecera: ["Hoy", "Con el LMS merahki.ai"],
-      filas: [
-        ["Sabes quién terminó cuando el curso ya cerró", "Cada semana llega el informe de quién participa, quién avanza y quién se atrasa"],
-        ["A quien se atrasa nadie le escribe", "Quien se atrasa recibe un recordatorio y tu equipo sabe a quién llamar"],
-        ["Todos reciben el mismo curso", "Una valoración de entrada asigna a cada persona sus cursos (por proyecto)"],
-      ],
-    },
-    {
       t: "cifras",
       kicker: "Por qué merahki.ai",
       titulo: "Quien forma a cientos de personas nos pide lo mismo: saber quién avanza",
@@ -81,49 +90,6 @@ export const pagina: Pagina = {
         { valor: "11 de 15", etiqueta: "entidades públicas que nos pidieron propuesta piden lo mismo", fuente: "Solicitudes de propuesta recibidas por merahki.ai" },
         { valor: "1.000", etiqueta: "participantes con seguimiento personalizado en un solo curso", fuente: "Curso de obesidad de Novo Nordisk, 2026", href: "/es/case-studies/novo-nordisk-obesidad-y-hemofilia" },
         { valor: "+1.100", etiqueta: "organizaciones emiten credenciales con POK", fuente: "POK", href: "https://pok.tech" },
-      ],
-    },
-    {
-      t: "funciones",
-      id: "funciones",
-      kicker: "Funciones",
-      titulo: "El LMS merahki.ai cubre la formación completa, de la inscripción a la credencial",
-      texto: "Las funciones marcadas «por proyecto» se definen contigo y quedan escritas en la propuesta.",
-      columnas: 4,
-      items: [
-        { titulo: "Gestión del aprendizaje", texto: "Tu equipo administra personas, cursos y permisos.", puntos: ["Registro con correo o documento", "Inscripción manual, masiva o automática", "Roles de administrador, operador y lector", "Rutas con prerrequisitos y nota mínima"] },
-        { titulo: "Aprendizaje personalizado", texto: "Cada programa tiene su entrada y cada persona su ruta.", puntos: ["Páginas de registro por programa", "Campus con tu logo, colores y dominio", "Ruta según una valoración de entrada (por proyecto)"] },
-        { titulo: "Cursos producidos con IA", texto: "merahki learn produce cada curso con el material de tu organización.", puntos: ["Agentes de IA con revisión humana", "Cinco aprobaciones antes de avanzar", "Diseño con el merahki model"] },
-        { titulo: "Sesiones en vivo", texto: "Los encuentros quedan dentro del curso.", puntos: ["Google Meet, Zoom, Microsoft Teams y Webex", "Acceso solo para inscritos", "La grabación queda en el curso"] },
-        { titulo: "Video interactivo y encuestas", texto: "La persona practica mientras ve el video.", puntos: ["Preguntas, capítulos y subtítulos", "Transcripción del video", "Encuestas de entrada, utilidad y satisfacción"] },
-        { titulo: "Seguimiento y analítica", texto: "Ves el avance de cada persona y de cada cohorte.", puntos: ["Avance, tiempo y video visto", "Informe semanal por persona y cohorte", "Exportación a Excel o CSV"] },
-        { titulo: "Evaluación y credenciales", texto: "Cada aprobación queda certificada con evidencia.", puntos: ["Evaluaciones con nota mínima", "Entregas calificadas con rúbrica", "Credencial verificable con POK"] },
-        { titulo: "Comunidad y recordatorios", texto: "La cohorte conversa dentro del curso y quien se atrasa recibe aviso.", puntos: ["Comentarios y foro en cada unidad", "Recordatorios por correo", "WhatsApp por la API oficial de Meta (por proyecto)"] },
-      ],
-    },
-    {
-      t: "funciones",
-      id: "agentes",
-      kicker: "Agentes de IA",
-      titulo: "Tres agentes de IA trabajan con revisión humana",
-      columnas: 3,
-      items: [
-        { etiqueta: PP, titulo: "Asistente del participante", texto: "Responde solo con el contenido validado del curso. Cuando el tema lo pide, remite a la línea de atención que defina tu organización." },
-        { etiqueta: "Para quien crea el curso", titulo: "merahki learn", texto: `<a ${A} href="/es/merahki-learn">merahki learn</a> diseña y produce cada curso con el material de tu organización. Una persona aprueba cada paso.` },
-        { etiqueta: "Para el seguimiento", titulo: "Agente de seguimiento", texto: `Señala quién se atrasa y una persona de nuestro equipo decide qué hacer. merahki Forlí le da a cada tutor una lista diaria, con la razón y el mensaje por aprobar. <a ${A} href="/es/merahki-forli">Ver merahki Forlí</a>.` },
-      ],
-    },
-    {
-      t: "funciones",
-      id: "extensiones",
-      kicker: "Extensiones e integraciones",
-      titulo: "POK, la venta de cursos y las integraciones amplían lo que hace el LMS",
-      columnas: 4,
-      items: [
-        { titulo: "POK Skills Intelligence", texto: `POK emite cada credencial y las convierte en datos de habilidades de tu equipo. <a ${A} href="/es/certification">Ver credenciales con POK</a>.` },
-        { etiqueta: PP, titulo: "Venta de cursos", texto: `Si tu programa se vende, el campus cobra por curso, por paquete o por suscripción. Para un e-commerce con tu dominio y venta a empresas, <a ${A} href="/es/merahki-durero">ver merahki Durero</a>.` },
-        { etiqueta: PP, titulo: "Integraciones", texto: "API y webhooks, Zapier y Make, inicio de sesión único con SAML u OpenID, y paquetes SCORM y xAPI." },
-        { etiqueta: PP, titulo: "Datos para tu análisis", texto: "Llevas los datos del LMS a tu CRM, a tu sistema de recursos humanos o a tu herramienta de análisis." },
       ],
     },
     {
