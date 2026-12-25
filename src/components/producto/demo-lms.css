@@ -139,7 +139,7 @@
 .pp .lms-veredicto { margin: 14px 0 0 !important; font-size: 15px; line-height: 1.5; color: var(--body); }
 .pp .lms-veredicto + .lms-pok { margin-top: 14px; }
 .pp .lms-mensaje { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line2); }
-.pp .lms-mensaje blockquote { margin: 8px 0 14px; padding: 14px 16px; border-radius: 12px; background: #fff; border: 1px solid var(--line2); font-size: 16px; line-height: 1.5; }
+.pp .lms-mensaje textarea { display: block; width: 100%; margin: 8px 0 14px; resize: vertical; font-family: inherit; color: var(--ink); padding: 14px 16px; border-radius: 12px; background: #fff; border: 1px solid var(--line2); font-size: 16px; line-height: 1.5; }
 .pp .lms-vacia { font-size: 16px; color: var(--mute); }
 @media (max-width: 1023px) {
   .pp .lms-equipo.con-ficha .lms-lista { display: none; }
@@ -155,19 +155,26 @@
   .pp .lms .solo-movil { display: none; }
 }
 
-/* Cursos */
-.pp .lms-cursos li { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: center; padding: 18px 0; border-top: 1px solid var(--line); font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.pp .lms-cursos li b, .pp .lms-cursos li > span:last-child { grid-column: 1 / -1; font-weight: 650; }
-.pp .lms-cursos li > span:last-child:empty { display: none; }
-.pp .lms-cursos small { display: block; font-size: 13px; font-weight: 500; color: var(--mute); }
-.pp .lms-cursos .cab { display: none; }
-@media (min-width: 768px) {
-  .pp .lms-cursos li { grid-template-columns: minmax(0, 2.2fr) repeat(3, minmax(0, .7fr)) 170px; }
-  .pp .lms-cursos li b, .pp .lms-cursos li > span:last-child { grid-column: auto; }
-  .pp .lms-cursos li > span:last-child:empty { display: block; }
-  .pp .lms-cursos small { display: none; }
-  .pp .lms-cursos .cab { display: grid; padding: 0 0 12px; border-top: 0; font-size: 14px; color: var(--mute); }
-}
+/* Informe semanal */
+.pp .lms-informe { display: grid; gap: 28px; }
+.pp .lms-informe h3 { margin-top: 4px; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.2; font-weight: 700; }
+.pp .lms-resumen { margin-top: 10px !important; font-size: 17px; line-height: 1.5; color: var(--body); }
+.pp .lms-informe dl { margin: 18px 0 0; }
+.pp .lms-informe dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 16px; }
+.pp .lms-informe dt { color: var(--body); }
+.pp .lms-informe dd { margin: 0; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pp .lms-informe-riesgo { align-self: start; padding: 22px; border-radius: 16px; background: var(--card2); border: 1px solid var(--line); }
+.pp .lms-informe h4 { margin: 0; font-size: 17px; font-weight: 700; }
+.pp .lms-informe-riesgo li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 16px; }
+.pp .lms-informe-riesgo li:first-child { border-top: 0; }
+.pp .lms-informe-riesgo li b { font-weight: 600; }
+.pp .lms-informe-riesgo small { font-size: 14px; color: var(--mute); }
+.pp .lms-informe-riesgo .lms-btn { margin-top: 12px; }
+@media (min-width: 1024px) { .pp .lms-informe { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px; } }
+
+/* Cierre del recorrido: qué acaba de ver la persona, justo antes del botón de agendar. */
+.pp .lms-fin { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: 16px; padding: 18px 22px; border-radius: 16px; background: var(--card); border: 1px solid var(--line2); font-size: 16px; line-height: 1.5; color: var(--body); }
+.pp .lms-fin b { font-size: 18px; color: var(--ink); }
 
 .pp .lms-pie { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; margin-top: 14px; }
 .pp .lms-pie button { min-height: 44px; padding: 0 4px; border: 0; background: none; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; color: var(--body); }
