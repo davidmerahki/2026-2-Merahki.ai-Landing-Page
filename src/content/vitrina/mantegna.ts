@@ -9,8 +9,9 @@ const PANTALLA = (n: string) => `/paginas/ecosistema/mantegna/${n}.webp`;
 // Video de la portada: public/videos se sirve como inmutable un año. Si el video cambia, cambia el nombre del archivo.
 //   man-portada-…  1280 × 720, sin pista de audio: corre solo, en silencio y en bucle.
 //   man-sonido-…   1280 × 720, con locución y música: se carga cuando la persona hace clic.
-// Plataforma en el navegador: NEXT_PUBLIC_MANTEGNA_URL trae la dirección de la versión de producto (sin nombre de cliente).
-// Mientras no esté definida, la sección «La plataforma» no se pinta y su enlace sale de la subnavegación.
+// Plataforma en el navegador (25-dic-2026): public/recorridos/mantegna es la misma web de la plataforma, sin ingreso ni servidor,
+// con personas inventadas y una burbuja que sugiere dónde hacer clic en 13 momentos. No se edita aquí: se arma en el repositorio
+// de la plataforma con `npm run recorrido -w @mantegna/web` y se copia la carpeta web/dist-recorrido. En inglés cambia la burbuja.
 // Las capturas terminadas en «-cerca» son recortes de las completas, para que el texto se lea en celular.
 // Con la plataforma en línea sale «El tablero» de la subnavegación: a 1024 px solo caben seis enlaces en una línea.
 // Segunda vuelta (25-dic-2026, auditoría de claridad): la página abre con el problema y «Cómo funciona», la plataforma sube
@@ -23,7 +24,7 @@ const PORTADA = {
   fotoMovil: "/paginas/ecosistema/fotos/man-poster.webp",
 };
 const SONIDO = `/videos/ecosistema/man-sonido-${V}.mp4`;
-const PLATAFORMA = process.env.NEXT_PUBLIC_MANTEGNA_URL?.replace(/\/$/, "") || null;
+const PLATAFORMA: string | null = "/recorridos/mantegna/index.html";
 
 export const vitrina: Record<"es" | "en", Vitrina> = {
   es: {
@@ -50,10 +51,10 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
       { t: "bloque", tipo: "pasos", n: 0 },
       {
         t: "probar", id: "plataforma", kicker: "La plataforma",
-        titulo: "Recorre la plataforma aquí: la práctica con Carolina, el resultado, el tablero y el estudio",
-        texto: "Empieza por la práctica. Conversa con Carolina, mira el resultado por conducta, abre el tablero y crea un escenario en el estudio.",
-        pantalla: { src: PANTALLA("man-inicio"), alt: "Entrada de la plataforma de merahki Mantegna con sus tres secciones: estudio, práctica y tablero" },
-        celular: { src: PANTALLA("man-celular-inicio"), alt: "Entrada de la plataforma de merahki Mantegna en el celular" },
+        titulo: "Practica con Carolina y mira lo que ve quien forma al equipo",
+        texto: "Son las mismas pantallas de la plataforma. Una burbuja te sugiere dónde hacer clic, de la práctica al resultado, al tablero del equipo y al escenario. Puedes cerrarla y recorrer la plataforma a tu manera.",
+        pantalla: { src: PANTALLA("man-recorrido-pc"), alt: "Inicio de quien practica en merahki Mantegna, con su siguiente práctica y una burbuja que señala dónde empezar" },
+        celular: { src: PANTALLA("man-recorrido-cel"), alt: "Inicio de quien practica en merahki Mantegna en el celular, con la burbuja que señala dónde empezar" },
       },
       {
         t: "galeria",
@@ -73,18 +74,18 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
       { t: "bloque", tipo: "tabla" },
       {
         t: "revelar",
-        pantalla: { src: PANTALLA("man-estudio"), alt: "Paso 3 del estudio: el protocolo cargado, el botón para redactar con inteligencia artificial y el guion del escenario listo para revisar" },
+        pantalla: { src: PANTALLA("man-estudio-pasos"), alt: "Los cuatro pasos de un escenario en el estudio, con el paso de la situación abierto: objetivo, contexto y primera frase del personaje" },
       },
       {
         t: "galeria",
         id: "tablero",
         kicker: "El tablero",
-        titulo: "El tablero muestra quién practicó y con qué resultado, por persona y por área",
+        titulo: "El tablero muestra primero quién necesita atención y qué conviene entrenar",
         texto: "Sirve para formar y para decidir qué entrenar. Los resultados se descargan en Excel y se conectan por API con los sistemas de tu organización.",
         items: [
-          { img: { src: PANTALLA("man-tablero-cerca"), alt: "Tabla del tablero con cada área: cuántas personas practicaron, su resultado en saber, hacer y ser, y el promedio" }, titulo: "Resultados por área", texto: "Cuántas personas practicaron, con qué resultado promedio y cómo va cada área en saber, hacer y ser." },
-          { img: { src: PANTALLA("man-persona-cerca"), alt: "Detalle de una persona con sus prácticas y la frase que sustenta cada conducta" }, titulo: "Detalle de cada persona", texto: "Sus prácticas, el nivel de cada conducta y la frase que lo sustenta." },
-          { img: { src: PANTALLA("man-escenarios"), alt: "Lista de escenarios del universo con su estado: publicado, en calibración o borrador" }, titulo: "Escenarios de tu universo", texto: "Cada escenario con su estado: publicado, en calibración o borrador." },
+          { img: { src: PANTALLA("man-equipo-cerca"), alt: "Tablero del equipo: conversaciones por revisar, personas con error crítico, por reforzar y sin practicar, y cuánto mejoró quien repitió" }, titulo: "Lo que necesita atención", texto: "Quién tuvo un error crítico, quién debe reforzar, quién no ha practicado y cuánto mejoró quien repitió. De ahí bajas al área, al escenario o a la persona." },
+          { img: { src: PANTALLA("man-siguiente-cerca"), alt: "Detalle de una persona: el error crítico con la frase que lo sustenta, el escenario que conviene repetir y el botón para copiar el mensaje" }, titulo: "Qué hacer con cada persona", texto: "Qué pasó, qué conducta reforzar y un mensaje listo para pedirle la siguiente práctica." },
+          { img: { src: PANTALLA("man-escenarios-lista"), alt: "Lista de escenarios del universo con el tipo de práctica, los grupos que lo reciben y su estado" }, titulo: "Escenarios de tu universo", texto: "Cada escenario con su tipo de práctica, los grupos que lo reciben y si está publicado." },
         ],
       },
       {
@@ -111,7 +112,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
       alt: "A person wearing a virtual reality headset practices a conversation in a training room",
       reproductor: { completo: SONIDO, poster: PORTADA.foto, boton: "Watch the 2-minute video", descripcion: "merahki Mantegna video: the practice in the headset, the result by behavior, the five-step studio and the dashboard (in Spanish)" },
     },
-    plataforma: { url: PLATAFORMA, probar: "Explore the platform here", abrir: "Open the platform in a new tab", marco: "merahki Mantegna platform (in Spanish)" },
+    plataforma: { url: PLATAFORMA && `${PLATAFORMA}?lang=en`, probar: "Explore the platform here", abrir: "Open the platform in a new tab", marco: "merahki Mantegna platform (in Spanish)" },
     subnav: [
       { href: "#how-it-works", texto: "How it works" },
       { href: "#platform", texto: "The platform" },
@@ -127,10 +128,10 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
       { t: "bloque", tipo: "pasos", n: 0 },
       {
         t: "probar", id: "platform", kicker: "The platform",
-        titulo: "Explore the platform here: the practice with Carolina, the result, the dashboard and the studio",
-        texto: "Start with the practice. Talk with Carolina, see the result for each behavior, open the dashboard and create a scenario in the studio. The platform is in Spanish.",
-        pantalla: { src: PANTALLA("man-inicio"), alt: "Home of the merahki Mantegna platform with its three sections: studio, practice and dashboard (in Spanish)" },
-        celular: { src: PANTALLA("man-celular-inicio"), alt: "Home of the merahki Mantegna platform on a phone (in Spanish)" },
+        titulo: "Practice with Carolina and see what the training lead sees",
+        texto: "These are the platform's own screens. A bubble suggests where to click, from the practice to the result, the team dashboard and the scenario. You can close it and explore your own way. The bubble is in English and the platform is in Spanish.",
+        pantalla: { src: PANTALLA("man-recorrido-pc"), alt: "Home of a person who practices in merahki Mantegna, with their next practice and a bubble pointing at where to start (screen in Spanish)" },
+        celular: { src: PANTALLA("man-recorrido-cel"), alt: "Home of a person who practices in merahki Mantegna on a phone, with the bubble pointing at where to start (screen in Spanish)" },
       },
       {
         t: "galeria",
@@ -151,19 +152,19 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
       { t: "bloque", tipo: "tabla" },
       {
         t: "revelar",
-        pantalla: { src: PANTALLA("man-estudio"), alt: "Step 3 of the studio: the uploaded protocol, the button to draft with artificial intelligence and the scenario script ready for review (screen in Spanish)" },
+        pantalla: { src: PANTALLA("man-estudio-pasos"), alt: "The four steps of a scenario in the studio, with the situation step open: goal, context and the character's first sentence (screen in Spanish)" },
       },
       {
         t: "galeria",
         id: "dashboard",
         kicker: "The dashboard",
-        titulo: "The dashboard shows who practiced and with what result, by person and by area",
+        titulo: "The dashboard first shows who needs attention and what to train next",
         texto: "It is used to train and to decide what to train next. Results download to Excel and connect by API with your organization's systems.",
         pie: "Screens in Spanish.",
         items: [
-          { img: { src: PANTALLA("man-tablero-cerca"), alt: "Dashboard table with each area: how many people practiced, their result in knowledge, skills and attitudes, and the average (screen in Spanish)" }, titulo: "Results by area", texto: "How many people practiced, with what average result and how each area is doing in knowledge, skills and attitudes." },
-          { img: { src: PANTALLA("man-persona-cerca"), alt: "Detail of one person with their practices and the sentence that supports each behavior (screen in Spanish)" }, titulo: "Detail for each person", texto: "Their practices, the level of each behavior and the sentence that supports it." },
-          { img: { src: PANTALLA("man-escenarios"), alt: "List of the universe's scenarios with their status: published, in calibration or draft (screen in Spanish)" }, titulo: "Your universe's scenarios", texto: "Each scenario with its status: published, in calibration or draft." },
+          { img: { src: PANTALLA("man-equipo-cerca"), alt: "Team dashboard: conversations to review, people with a critical error, to reinforce and yet to practice, and how much those who repeated improved (screen in Spanish)" }, titulo: "What needs attention", texto: "Who made a critical error, who needs reinforcement, who has not practiced and how much those who repeated improved. From there you go down to the area, the scenario or the person." },
+          { img: { src: PANTALLA("man-siguiente-cerca"), alt: "Detail of one person: the critical error with the sentence that supports it, the scenario to repeat and the button to copy the message (screen in Spanish)" }, titulo: "What to do with each person", texto: "What happened, which behavior to reinforce and a message ready to ask for the next practice." },
+          { img: { src: PANTALLA("man-escenarios-lista"), alt: "List of the universe's scenarios with the type of practice, the groups that receive it and its status (screen in Spanish)" }, titulo: "Your universe's scenarios", texto: "Each scenario with its type of practice, the groups that receive it and whether it is published." },
         ],
       },
       {
