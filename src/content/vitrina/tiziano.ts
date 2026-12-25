@@ -4,7 +4,7 @@ import { DEMO, FOTO, VIDEO } from "./util";
 // merahki Tiziano en modo oscuro (14-dic-2026). Los textos aprobados siguen en src/content/paginas/merahki-tiziano-*.ts.
 // Orden nuevo (24-dic-2026): problema, cómo funciona, demo guiado, antes y después, funciones y plan.
 // La portada va sin captura del producto: el celular tapaba la cara de la persona del video.
-// tiz-contacto-resumen es un recorte de tiz-cupos-v8: el chat y la ficha del contacto, para que se lea en pequeño.
+// tiz-contacto-admisiones es un recorte de la vista de admisiones: el chat y la ficha de Valeria, para que se lea en pequeño.
 
 const PORTADA = { video: VIDEO("tiz-espejo"), foto: FOTO("tiz-hero-espejo").src, fotoMovil: FOTO("tiz-hero-espejo").movil, enfoque: "70% 40%", corrimiento: "25%" };
 
@@ -50,8 +50,8 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
           {
             paso: "Admisiones", piezas: [],
             titulo: "Tu equipo recibe el contacto con el resumen y el siguiente paso",
-            texto: "El asesor ve qué pidió cada persona, qué autorizó y qué tan cerca está de inscribirse, sin leer todo el chat.",
-            medio: { src: DEMO("tiz-contacto-resumen"), alt: "Otro contacto de ejemplo en admisiones, con el resumen de la conversación, la temperatura y el siguiente paso" },
+            texto: "El asesor ve qué pidió Valeria, qué autorizó y qué tan cerca está de inscribirse, sin leer todo el chat.",
+            medio: { src: DEMO("tiz-contacto-admisiones"), alt: "Contacto de ejemplo en admisiones: Valeria Ospina, con el resumen de la conversación, la temperatura y el siguiente paso" },
           },
         ],
       },
@@ -66,8 +66,8 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
           { titulo: "Una persona", texto: "Pide hablar con alguien y autoriza tus datos" },
           { titulo: "Admisiones", texto: "Mira el contacto que recibe el equipo", textoMovil: "Toca la pestaña «Admisiones» para ver el contacto" },
         ],
-        pantalla: { src: DEMO("tiz-recomendacion"), alt: "Vista previa del demo de merahki Tiziano: conversación de ejemplo en la que el agente recomienda un curso" },
-        celular: { src: DEMO("tiz-celular-recomendacion"), alt: "Vista previa del demo de merahki Tiziano en el celular" },
+        pantalla: { src: DEMO("tiz-web-paso1"), alt: "Paso 1 del demo de merahki Tiziano: el chat de una universidad de ejemplo y, al lado, lo que recibe admisiones" },
+        celular: { src: DEMO("tiz-celular-web-paso1"), alt: "Vista previa del demo de merahki Tiziano en el celular" },
       },
       { t: "bloque", tipo: "tabla" },
       { t: "bloque", tipo: "funciones", iconos: ["chat", "fuente", "tienda", "persona"] },
@@ -131,8 +131,8 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
           {
             paso: "Admissions", piezas: [],
             titulo: "Your team receives the contact with the summary and the next step",
-            texto: "The advisor sees what each person asked for, what they authorized and how close they are to enrolling, without reading the whole chat.",
-            medio: { src: DEMO("tiz-contacto-resumen"), alt: "Another sample contact in admissions, with the conversation summary, lead temperature and next step (screen in Spanish)" },
+            texto: "The advisor sees what Valeria asked for, what she authorized and how close she is to enrolling, without reading the whole chat.",
+            medio: { src: DEMO("tiz-contacto-admisiones"), alt: "Sample contact in admissions: Valeria Ospina, with the conversation summary, lead temperature and next step (screen in Spanish)" },
           },
         ],
       },
@@ -147,8 +147,8 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
           { titulo: "A person", texto: "Ask to talk to someone and give consent" },
           { titulo: "Admissions", texto: "See the contact the team receives", textoMovil: "Tap the \"Admisiones\" tab to see the contact" },
         ],
-        pantalla: { src: DEMO("tiz-recomendacion"), alt: "Preview of the merahki Tiziano demo: a sample conversation in which the agent recommends a course (in Spanish)" },
-        celular: { src: DEMO("tiz-celular-recomendacion"), alt: "Preview of the merahki Tiziano demo on a phone (in Spanish)" },
+        pantalla: { src: DEMO("tiz-web-paso1"), alt: "Step 1 of the merahki Tiziano demo: a sample university's chat next to what admissions receives (screen in Spanish)" },
+        celular: { src: DEMO("tiz-celular-web-paso1"), alt: "Preview of the merahki Tiziano demo on a phone (in Spanish)" },
       },
       { t: "bloque", tipo: "tabla" },
       { t: "bloque", tipo: "funciones", iconos: ["chat", "fuente", "tienda", "persona"] },
