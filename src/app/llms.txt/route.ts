@@ -29,9 +29,9 @@ Key facts:
 - [Course virtualization / online course development](${B}/course-virtualization)
 - [merahki.ai learning experiences catalog: AI student copilot, simulations, 360° tours, augmented reality and entry diagnostics, with live demos](${B}/interactive-content-types)
 - [Product ecosystem for educational institutions](${B}/ecosystem): the student's path in six steps, the product that covers each one and how the institution creates its courses with merahki Vasari. The demos use sample data and each product is implemented in three months.
-- [merahki Tiziano](${B}/merahki-tiziano): AI agent that answers people interested in an institution's academic offering.
-- [merahki Durero](${B}/merahki-durero): learning portal to sell micro-credentials, courses and diploma programs, with each student's path and skills profile.
-- [merahki Forlí](${B}/merahki-forli): tracking of each student, from the first question to the credential.
+- [merahki Tiziano](${B}/merahki-tiziano): AI agent that answers people interested in an institution's academic offering on WhatsApp and on the website, recommends a program and takes them to enrollment.
+- [merahki Durero](${B}/merahki-durero): white-label online store to sell micro-credentials, courses and diploma programs, with online payment and immediate enrollment in the LMS.
+- [merahki Forlí](${B}/merahki-forli): tracking that spots every student who falls behind in time and tells the tutor whom to contact and why.
 - [merahki Vasari](${B}/merahki-vasari): artificial intelligence platform that turns an institution's documents into a competency-based online course, ready for its expert to review and publish in its LMS.
 - [merahki Mantegna](${B}/merahki-mantegna): virtual reality training platform with artificial intelligence for companies. Each person practices a situation from their job in a Meta Quest headset, talks with a character by voice and receives a result for each behavior in knowledge, skills and attitudes. The training team creates each scenario from the browser in five steps.
 - [Lifelong Learning (continuing education for universities)](${B}/lifelong-learning)
@@ -50,9 +50,9 @@ Key facts:
 - [Virtualización de cursos](${B}/es/virtualizacion-de-cursos)
 - [Catálogo de experiencias de aprendizaje de merahki.ai: copiloto estudiantil con IA, simuladores, 360°, realidad aumentada y diagnóstico de entrada, con demos](${B}/es/tipos-de-contenido-interactivo)
 - [Ecosistema de productos para instituciones educativas](${B}/es/ecosistema): el recorrido del estudiante en seis pasos, el producto que resuelve cada uno y cómo la institución crea sus cursos con merahki Vasari. Los demos usan datos de ejemplo y cada producto se implementa en tres meses.
-- [merahki Tiziano](${B}/es/merahki-tiziano): agente de inteligencia artificial que responde a las personas interesadas en la oferta académica de una institución.
-- [merahki Durero](${B}/es/merahki-durero): portal de aprendizaje para vender microcredenciales, cursos y diplomados, con la ruta y el perfil de habilidades de cada estudiante.
-- [merahki Forlí](${B}/es/merahki-forli): seguimiento de cada estudiante, desde su primera pregunta hasta su credencial.
+- [merahki Tiziano](${B}/es/merahki-tiziano): agente de inteligencia artificial que atiende por WhatsApp y en la web a las personas interesadas en la oferta académica de una institución, les recomienda un programa y las lleva a la inscripción.
+- [merahki Durero](${B}/es/merahki-durero): e-commerce de marca blanca para vender microcredenciales, cursos y diplomados, con pago en línea e inscripción inmediata en el LMS.
+- [merahki Forlí](${B}/es/merahki-forli): seguimiento que detecta a tiempo a cada estudiante que se atrasa y le dice al tutor a quién contactar y por qué.
 - [merahki Vasari](${B}/es/merahki-vasari): plataforma de inteligencia artificial que convierte los documentos de una institución en un curso virtual por competencias, listo para que su experto lo revise y lo publique en su LMS.
 - [merahki Mantegna](${B}/es/merahki-mantegna): plataforma de entrenamiento en realidad virtual con inteligencia artificial para empresas. Cada persona practica en un visor Meta Quest una situación de su trabajo, conversa por voz con un personaje y recibe un resultado por conducta en saber, hacer y ser. El equipo de formación crea cada escenario desde el navegador en cinco pasos.
 - [Lifelong Learning (educación continua para universidades)](${B}/es/lifelong-learning)

@@ -125,6 +125,22 @@
 .vt-nombre { display: flex; align-items: center; gap: 12px; color: var(--t1); }
 .vt-portada h1 { margin-top: 16px; max-width: var(--mp-ancho); color: var(--t1); }
 .vt-sub { margin-top: 24px; max-width: var(--mp-ancho-texto); color: var(--t2); }
+.vt-portada-puntos { display: none; }
+@media (min-width: 768px) {
+  .vt-portada-puntos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .vt-portada-puntos li { padding: 6px 14px; border-radius: var(--mp-radio-pildora); border: 1px solid var(--linea2); background: color-mix(in srgb, var(--mp-superficie) 70%, transparent); font-size: var(--mp-cuerpo-pequeno); line-height: 1.4; color: var(--t1); }
+}
+/* Celular: la foto baja de alto para que el título, el subtítulo y el botón de agendar entren en la primera pantalla (390 × 844). */
+@media (max-width: 767px) {
+  .vt-portada-medio { aspect-ratio: auto; height: 24svh; max-height: none; }
+  .vt-portada-txt { margin-top: -28px; padding-bottom: 56px; }
+  .vt-portada .vt-nombre { font-size: var(--mp-cuerpo); }
+  .vt-portada h1 { margin-top: 10px; }
+  .vt-portada .vt-sub { margin-top: 14px; font-size: var(--mp-cuerpo); line-height: 1.38; font-weight: 400; }
+  .vt-portada .vt-btns { margin-top: 20px; }
+  .vt-portada-medio .vt-pausa { bottom: auto; top: 14px; }
+}
+.vt-portada-pantalla { display: none; }
 .vt-pausa { position: absolute; z-index: 3; right: 14px; bottom: 14px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--linea2); background: color-mix(in srgb, var(--mp-superficie-2) 70%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); cursor: pointer; transition: background-color var(--mp-rapido) var(--curva); }
 .vt-pausa:hover { background: color-mix(in srgb, var(--mp-superficie-3) 85%, transparent); }
 .vt-pausa-ico { width: 14px; height: 14px; background: var(--t1); }
@@ -138,6 +154,23 @@
   .vt-pausa { right: 40px; bottom: 40px; }
   /* Video corrido a la derecha (Tiziano): el título no tapa a la persona y el borde izquierdo del video se funde con el negro. */
   .vt-corrida .vt-poster, .vt-corrida .vt-video { transform: translateX(var(--corrimiento)); -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 24%); mask-image: linear-gradient(to right, transparent 0%, #000 24%); }
+}
+@media (min-width: 1180px) {
+  /* Pantalla del producto en la portada: a la derecha del texto, sobre la foto. Empieza en 1180 px: con menos, el título queda angosto y se mete debajo del menú. El botón de pausa sube para no taparla. */
+  .con-pantalla .vt-portada-txt { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); align-items: end; column-gap: 56px; }
+  .con-pantalla .vt-portada-txt:has(.cel) { grid-template-columns: minmax(0, 1fr) min(270px, 27svh); }
+  .con-pantalla .vt-portada-pantalla { display: block; }
+  .vt-portada-pantalla .vt-pie { margin-top: 12px; text-align: center; }
+  .con-pantalla .vt-pausa { bottom: auto; top: 24px; }
+}
+
+/* Portátil de pantalla baja (1280 × 720, 1366 × 768): la portada entra completa, con el botón de agendar a la vista y por encima del selector de idioma. */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .vt-portada { min-height: 540px; }
+  .vt-portada h1, .vt-portada h1.vt-h1-largo { margin-top: 12px; font-size: 40px; line-height: 1.1; }
+  .vt-portada .vt-sub { margin-top: 16px; font-size: var(--mp-cuerpo); line-height: 1.4; }
+  .vt-portada .vt-btns { margin-top: 20px; }
+  .vt-portada-puntos { display: none; }
 }
 
 /* ── Secciones ───────────────────────────────────────────────────────────────────────────────────────── */
@@ -167,6 +200,9 @@
   .vt-dec li { grid-template-columns: 72px minmax(0, 1.05fr) minmax(0, 1fr); gap: 32px; padding: 44px 0; align-items: baseline; }
   .vt-dec-x { grid-column: 3; }
 }
+
+/* Remate del problema: dos oraciones, con el peso y el tamaño de un título de tarjeta grande. */
+.vt-remate { margin-top: 48px; max-width: var(--mp-ancho); font-size: var(--mp-antetitulo); line-height: 1.35; letter-spacing: var(--mp-antetitulo-tracking); font-weight: 600; color: var(--t1); }
 
 /* ── Antes y después ─────────────────────────────────────────────────────────────────────────────────── */
 .vt-ad { display: grid; gap: 12px; }
@@ -258,6 +294,17 @@
 .vt-revelar-cta .vt-pie { margin-top: 16px; }
 /* Demo sencillo (sexta vuelta): póster con el botón encima. Al hacer clic, el iframe ocupa el marco a escala (--escala la pone Movimiento.tsx). */
 .vt-probar { margin-top: 56px; }
+.vt-probar-pasos { display: grid; gap: 16px 28px; }
+.vt-probar-pasos li { display: flex; gap: 12px; align-items: flex-start; }
+.vt-probar-pasos b { font-weight: 600; color: var(--t1); }
+.vt-probar-n { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--chip); color: var(--t1); font-size: var(--mp-cuerpo-pequeno); font-weight: 600; font-variant-numeric: tabular-nums; }
+.vt-probar-pasos .solo-pc { display: none; }
+@media (min-width: 768px) {
+  .vt-probar-pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vt-probar-pasos .solo-pc { display: inline; }
+  .vt-probar-pasos .solo-cel { display: none; }
+}
+@media (min-width: 1100px) { .vt-probar-pasos.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .vt-probar-pasos.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .vt-probar-pasos.n5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .vt-probar-pc { display: none; }
 .vt-probar-cel .vt-celular { width: min(340px, 88vw); margin-inline: auto; }
 .vt-probar-cel .vt-cel-pantalla { aspect-ratio: 375 / 667; }
@@ -267,8 +314,10 @@
 .vt-probar-btn:active { transform: translate(-50%, -50%) scale(.98); }
 .vt-probar-marco iframe { position: absolute; z-index: 3; left: 0; top: 0; border: 0; background: #fff; transform: scale(var(--escala, 1)); transform-origin: 0 0; }
 .vt-probar-marco.activo::after, .vt-probar-marco.activo > img, .vt-probar-marco.activo .vt-probar-btn { display: none; }
-.vt-probar-pie { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; }
+.vt-probar-pie { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+.vt-probar-pie .vt-pie { margin-top: 0; }
 @media (min-width: 768px) {
+  .vt-probar-pie .vt-pie { margin-left: auto; }
   .vt-probar-pc { display: block; }
   .vt-probar-cel { display: none; }
   .vt-probar .vt-portatil { width: min(1060px, 100%, calc((100svh - var(--chrome) - 48px) * 1.5)); margin-inline: auto; }
@@ -379,6 +428,7 @@
 .vt-gal-item.cel .vt-gal-marco { aspect-ratio: 390 / 844; border-radius: 26px; }
 .vt-gal-marco img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .vt-gal-item figcaption { margin-top: 16px; max-width: 48ch; color: var(--t2); }
+.vt-gal-item .vt-enlace { margin-top: 6px; }
 .vt-gal-item figcaption b { font-weight: 600; color: var(--t1); }
 @media (min-width: 768px) {
   .vt-gal-item { width: auto; }
@@ -447,7 +497,8 @@
 @media (prefers-reduced-motion: reduce) {
   .vt *, .vt *::before, .vt *::after { animation: none !important; transition: none !important; }
   .vt-escena { height: auto !important; }
-  .vt-escena-fija { position: relative !important; height: auto !important; }
+  .vt-escena-fija { position: relative !important; top: 0 !important; height: auto !important; }
+  .vt-revelar-pie { margin-top: 56px !important; }
 }
 
 /* ── Portada con reproductor (merahki Mantegna, 24-dic-2026) ─────────────────────────────────────────────
@@ -461,8 +512,11 @@
 .vt-rep-sonido:hover { filter: brightness(1.1); }
 .vt-rep-ico { width: 12px; height: 14px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .vt-rep-medio .vt-pausa { right: 14px; bottom: 14px; }
+.vt-rep-fin { position: absolute; z-index: 4; inset: 0; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 12px; padding: 16px; background: rgba(0, 0, 0, .78); }
+.vt-rep-fin[hidden] { display: none; }
 .vt-rep-resto .vt-sub { margin-top: 0; }
-@media (min-width: 1100px) {
+@media (max-width: 767px) { .vt-portada.vt-portada-rep { padding-top: 20px; } .vt-rep-grid { gap: 20px; } }
+@media (min-width: 1024px) {
   .vt-portada.vt-portada-rep { padding: 56px 0 88px; }
   .vt-rep-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: "cab medio" "resto medio"; column-gap: 56px; row-gap: 24px; align-items: start; }
   .vt-rep-cab { grid-area: cab; } .vt-rep-resto { grid-area: resto; } .vt-rep-medio { grid-area: medio; align-self: center; }

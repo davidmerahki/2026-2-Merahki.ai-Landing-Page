@@ -10,26 +10,28 @@ import "./home-ecosistema.css";
 type Lang = "es" | "en";
 
 const ANCLA = '<section class="band alt light" id="alternativas">';
-const ORDEN: Producto[] = ["tiziano", "durero", "forli"];
+const ORDEN: Producto[] = ["tiziano", "durero", "forli", "vasari"];
 
-const T: Record<Lang, { kicker: string; titulo: string; lead: string; pasos: string; pie: string; cta: string; href: string }> = {
+const T: Record<Lang, { kicker: string; titulo: string; lead: string; pasos: string; pie: string; cta: string; href: string; demos: string }> = {
   es: {
     kicker: "Ecosistema de productos",
-    titulo: "Tres productos nuevos atienden, inscriben y acompañan a cada estudiante",
+    titulo: "Cuatro productos atienden, inscriben y acompañan a cada estudiante, y crean el curso con tus documentos",
     lead: "Cubren lo que pasa antes y después del curso. Se conectan con el LMS y el CRM que ya tienes, y puedes empezar por uno solo.",
     pasos: "El recorrido del estudiante en seis pasos",
     pie: "Pantallas con datos de ejemplo de una universidad ficticia.",
     cta: "Ver el ecosistema completo",
     href: "/es/ecosistema",
+    demos: "Ver los demos",
   },
   en: {
     kicker: "Product ecosystem",
-    titulo: "Three new products answer, enroll and support every student",
+    titulo: "Four products answer, enroll and support every student, and create the course from your documents",
     lead: "They cover what happens before and after the course. They connect with the LMS and the CRM you already have, and you can start with just one.",
     pasos: "The student's path in six steps",
     pie: "Screens in Spanish with sample data from a fictional university.",
     cta: "See the full ecosystem",
     href: "/ecosystem",
+    demos: "See the demos",
   },
 };
 
@@ -37,7 +39,7 @@ function seccion(lang: Lang): string {
   const t = T[lang];
   const tarjetas = ORDEN.map((k) => {
     const p = PRODUCTOS[lang][k];
-    return `<li class="ecop"><img src="${p.imagen.src}" alt="${p.imagen.alt}" width="1440" height="900" loading="lazy" decoding="async"><div class="ecop-t"><p class="ecop-q">${p.que}</p><h3>${p.nombre}</h3><p class="ecop-x">${p.texto}</p><a class="ecop-a" href="${p.href}" data-track="home_ecosistema_${k}">${p.enlace} <span aria-hidden="true">→</span></a></div></li>`;
+    return `<li class="ecop"><img src="${p.imagen.src}" alt="${p.imagen.alt}" width="960" height="600" loading="lazy" decoding="async"><div class="ecop-t"><p class="ecop-q"><b>${p.nombre}</b> · ${p.que}</p><h3>${p.promesa}</h3><p class="ecop-x">${p.texto}</p><a class="ecop-a" href="${p.href}" data-track="home_ecosistema_${k}">${p.enlace} <span aria-hidden="true">→</span></a></div></li>`;
   }).join("");
   const pasos = RUTA[lang].map((s, i) => `<li><b aria-hidden="true">${i + 1}</b><span class="ecor-t">${s.titulo}</span><span class="ecor-p">${s.piezas.map((x) => (x.nombre === "POK" ? POK_SVG : x.nombre)).join(" · ")}</span></li>`).join("");
   return `<section class="band eco" id="ecosistema">
@@ -51,7 +53,7 @@ function seccion(lang: Lang): string {
     <p class="eco-pie">${t.pie}</p>
     <h3 class="ecor-h">${t.pasos}</h3>
     <ol class="ecor">${pasos}</ol>
-    <p class="eco-cta"><a class="btn btn-p btn-lg" href="${t.href}" data-track="home_ecosistema_ver">${t.cta}</a></p>
+    <p class="eco-cta"><a class="btn btn-p btn-lg" href="${t.href}" data-track="home_ecosistema_ver">${t.cta}</a><a class="btn btn-g btn-lg" href="${t.href}#demos" data-track="home_ecosistema_demos">${t.demos}</a></p>
   </div>
 </section>
 

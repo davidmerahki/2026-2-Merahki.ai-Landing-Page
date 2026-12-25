@@ -17,7 +17,10 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
 
 type Aud = "universidades" | "empresas" | "gobiernos";
 const AUD_KEY = "merahki-audiencia";
+// merahki Mantegna es un producto para empresas: su página muestra ese menú, pero no cambia la audiencia guardada de la persona.
+const esMantegna = (p: string) => p === "/merahki-mantegna" || p === "/es/merahki-mantegna";
 const audFromPath = (p: string): Aud | null =>
+  esMantegna(p) ||
   p === "/es/empresas" || p.startsWith("/es/empresas/") || p === "/companies" || p.startsWith("/companies/")
     ? "empresas"
     : p === "/es/gobiernos" || p.startsWith("/es/gobiernos/") || p === "/governments" || p.startsWith("/governments/")
@@ -184,7 +187,7 @@ export default function Navbar() {
     const desdeRuta = audFromPath(pathname);
     if (desdeRuta) {
       setAud(desdeRuta);
-      try { localStorage.setItem(AUD_KEY, desdeRuta); } catch {}
+      if (!esMantegna(pathname)) try { localStorage.setItem(AUD_KEY, desdeRuta); } catch {}
       return;
     }
     try {

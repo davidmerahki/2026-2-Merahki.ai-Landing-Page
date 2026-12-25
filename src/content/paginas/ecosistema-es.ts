@@ -16,20 +16,22 @@ export const pagina: Pagina = {
   },
   hero: {
     kicker: "Ecosistema de productos",
-    titulo: "merahki.ai es el ecosistema de productos para instituciones educativas que quieren crear sus cursos y atender, formar y certificar a cada estudiante",
-    subtitulo: "merahki Tiziano responde, merahki Durero inscribe, merahki Forlí hace seguimiento y merahki Vasari crea el curso con tus documentos. Se conectan con tu LMS, tu CRM y las credenciales de POK, y puedes empezar por uno solo.",
-    puntos: ["Agente de inteligencia artificial", "Portal de aprendizaje y venta", "Seguimiento del estudiante", "Cursos a partir de tus documentos", "Credenciales verificables con POK"],
-    transicion: { texto: "Ver los cuatro productos", href: "#productos" },
+    titulo: "Atiende, inscribe, acompaña y certifica a cada estudiante, desde su primera pregunta hasta su credencial",
+    subtitulo: "merahki.ai es un ecosistema de cuatro productos para instituciones educativas. merahki Tiziano responde, merahki Durero inscribe, merahki Forlí hace seguimiento y merahki Vasari crea el curso con tus documentos. Se conectan con tu LMS y puedes empezar por uno solo.",
+    puntos: ["Agente de inteligencia artificial", "E-commerce de tu oferta académica", "Seguimiento del estudiante", "Cursos a partir de tus documentos", "Credenciales verificables con POK"],
+    transicion: { texto: "Ver los demos", href: "#demos" },
   },
   bloques: [
     {
       t: "problema",
       kicker: "El problema",
-      titulo: "Cada paso del estudiante queda en un sistema distinto",
+      titulo: "Cada paso del estudiante queda en un sistema distinto y nadie lo ve completo",
+      remate: "Tu equipo responde por los cupos, la permanencia y los ingresos, y arma a mano la historia de cada estudiante. Una persona que quiso estudiar no debería perderse porque nadie le contestó a tiempo.",
       items: [
-        { titulo: "La pregunta se queda en un chat", texto: "Quien preguntó por un programa no llega a un registro, y nadie le vuelve a escribir." },
-        { titulo: "La inscripción depende de alguien", texto: "El pago, el comprobante y la matrícula pasan por personas y correos distintos." },
-        { titulo: "El atraso se ve al final", texto: "Cuando el informe muestra quién no terminó, el curso ya cerró." },
+        { titulo: "La pregunta se queda en un chat", texto: "Quien preguntó por un programa a las nueve de la noche recibe respuesta al otro día, o no la recibe." },
+        { titulo: "La inscripción depende de correos", texto: "El pago, el comprobante y la matrícula pasan por personas distintas, y cada cupo toma días en confirmarse." },
+        { titulo: "El atraso se ve con el curso cerrado", texto: "El informe muestra quién no terminó cuando ya no hay tiempo de ayudarle." },
+        { titulo: "El curso nuevo tarda meses", texto: "Lo que debe enseñar ya está en los documentos de tus docentes, pero volverlo un curso virtual hace fila detrás de otros proyectos." },
       ],
     },
     {
@@ -37,7 +39,7 @@ export const pagina: Pagina = {
       id: "recorrido",
       kicker: "El recorrido completo",
       titulo: "Seis pasos llevan a una persona de su primera pregunta a su siguiente programa",
-      texto: "Cada paso tiene una pieza que lo resuelve. Las que están en el estudio y en la certificación ya existen, y los productos nuevos completan lo que pasa antes y después. Y con merahki Vasari tu institución crea sus cursos a partir de sus documentos.",
+      texto: "Cada paso tiene una pieza que lo resuelve.",
     },
     {
       t: "productos",
@@ -49,7 +51,7 @@ export const pagina: Pagina = {
     {
       t: "tabla",
       kicker: "Antes y después",
-      titulo: "Tu institución tiene la primera versión de sus cursos en horas y ve a cada estudiante desde la primera pregunta hasta la credencial",
+      titulo: "Tu institución ve a cada estudiante completo y tiene la primera versión de un curso en horas",
       cabecera: ["Hoy", "Con el ecosistema merahki.ai"],
       filas: [
         ["Un curso nuevo tarda meses en salir", "La primera versión sale en horas, a partir de tus documentos"],
@@ -64,7 +66,7 @@ export const pagina: Pagina = {
       t: "funciones",
       id: "estudio",
       kicker: "Estudiar y certificar",
-      titulo: "Cuatro piezas que ya existen cubren el curso y la credencial",
+      titulo: "merahki.ai también diseña el curso, pone la plataforma y certifica con POK",
       columnas: 4,
       items: [
         { titulo: "merahki model", texto: `Siete fases para planear, diseñar, producir y medir cada programa. <a ${A} href="/es/merahki-model">Ver las siete fases</a>.` },
@@ -76,12 +78,12 @@ export const pagina: Pagina = {
     {
       t: "pasos",
       id: "implementacion",
-      kicker: "Implementación en tres meses",
-      titulo: "Cada producto sale a producción en el tercer mes, después de una prueba piloto",
+      kicker: "El plan",
+      titulo: "Empiezas con una reunión de 30 minutos y el producto queda en producción en el tercer mes",
       items: [
-        { nivel: "Mes 1", titulo: "Levantamiento de procesos", texto: "Revisamos con tu equipo cómo se hace hoy ese paso del recorrido y dejamos listos los accesos a tus sistemas." },
-        { nivel: "Mes 2", titulo: "Primera versión con un grupo piloto", texto: "Un grupo de tu institución usa el producto con datos reales y ajustamos lo que encuentre." },
-        { nivel: "Mes 3", titulo: "Producción", texto: "El producto queda abierto para quienes lo necesitan. Tu equipo recibe la capacitación y comienza la suscripción mensual." },
+        { nivel: "Hoy", titulo: "Agenda una reunión de 30 minutos", texto: "Nos cuentas cómo llega, se inscribe y estudia hoy una persona en tu institución, y recorres los demos." },
+        { nivel: "Meses 1 y 2", titulo: "Prueba el producto con un grupo piloto", texto: "Revisamos tus procesos, conectamos tus sistemas y un grupo de tu institución usa la primera versión con datos reales." },
+        { nivel: "Mes 3", titulo: "Ábrelo a toda tu institución", texto: "El producto sale a producción, tu equipo recibe la capacitación y comienza la suscripción mensual." },
       ],
     },
     {
@@ -110,13 +112,14 @@ export const pagina: Pagina = {
         { q: "¿Qué hace POK en el ecosistema?", a: "Emite la credencial verificable cuando la persona aprueba. merahki.ai es la mesa global de servicios de POK." },
         { q: "¿Quién pone el contenido de los programas?", a: "Tu institución. Entrega el material y sus expertos lo validan. merahki.ai hace el diseño instruccional y la producción. Con merahki Vasari, tu propio equipo arma la primera versión del curso a partir de esos documentos." },
         { q: "¿Cuánto toma la implementación?", a: "Tres meses por producto, desde la fecha de inicio que acordamos en la propuesta. En el primero revisamos tus procesos y en el segundo un grupo piloto prueba la primera versión. En el tercero sale a producción." },
+        { q: "¿Hay un producto para empresas?", a: "Sí. merahki Mantegna es la plataforma de entrenamiento en realidad virtual con inteligencia artificial para equipos de empresas. Tiene su propia página en el menú Productos." },
         { q: "¿Cuánto cuesta?", a: "Cada producto es una suscripción mensual que empieza en el tercer mes, cuando sale a producción. Ese valor y el de la implementación van en la propuesta, y dependen de los productos y las integraciones." },
       ],
     },
   ],
   cierre: {
     kicker: "Primer paso",
-    titulo: "El primer paso es ver los demos en una reunión de 30 minutos",
+    titulo: "Agenda 30 minutos y recorre los demos con alguien de nuestro equipo",
     texto: "Nos cuentas cómo crean hoy sus cursos y cómo llega, se inscribe y estudia una persona en tu institución. Te enviamos una propuesta con alcance, cronograma y forma de pago.",
     confianza: [
       { title: "Reunión de 30 minutos", desc: "Recorres los demos con datos de ejemplo." },

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { medir as registrar } from "@/lib/medicion";
 
 // Movimiento de la versión oscura del ecosistema (14-dic-2026). Sin JavaScript la página se ve completa y quieta.
 // 1. Las piezas aparecen al llegar: suben 24 px en 600 ms, una tras otra, y las cifras cuentan hasta su valor.
@@ -10,6 +11,7 @@ import { useEffect } from "react";
 // 4. La subnavegación se vuelve translúcida al bajar y marca la sección en la que va la persona.
 // 5. El selector, el recorrido de Valeria y la galería.
 // 6. El demo sencillo: el iframe se carga solo cuando la persona hace clic en «Probar el demo aquí».
+//    Al abrirlo se registra demo_abierto y, cuando el demo avisa por dónde va la persona, demo_paso.
 // Con «reducir movimiento» del sistema nada se mueve solo: el video espera a que la persona lo reproduzca.
 
 function contar(el: HTMLElement) {
@@ -126,6 +128,7 @@ export default function Movimiento() {
       const caja = video.closest<HTMLElement>("[data-rep]");
       const sonido = caja?.querySelector<HTMLButtonElement>("[data-rep-btn]");
       if (caja && sonido) {
+        const producto = caja.dataset.producto ?? "";
         sonido.addEventListener("click", () => {
           pausadoPorPersona = true;
           video.dataset.sonido = "1";
@@ -136,6 +139,24 @@ export default function Movimiento() {
           video.currentTime = 0;
           sonido.hidden = true;
           boton.hidden = true;
+          video.play().catch(() => {});
+          video.focus();
+          registrar("video_sonido", { producto });
+        }, { signal });
+        // Al terminar, el reproductor ofrece agendar o ver el video otra vez. Solo se cuenta el primer final.
+        const fin = caja.querySelector<HTMLElement>("[data-rep-fin]");
+        let completo = false;
+        video.addEventListener("ended", () => {
+          if (!video.dataset.sonido) return;
+          video.controls = false;
+          if (fin) fin.hidden = false;
+          if (!completo) registrar("video_completo", { producto });
+          completo = true;
+        }, { signal });
+        fin?.querySelector("[data-rep-otra]")?.addEventListener("click", () => {
+          fin.hidden = true;
+          video.controls = true;
+          video.currentTime = 0;
           video.play().catch(() => {});
           video.focus();
         }, { signal });
@@ -248,6 +269,18 @@ export default function Movimiento() {
           marco.classList.add("activo");
           marco.append(f);
           f.focus();
+          const producto = caja.dataset.producto ?? "";
+          registrar("demo_abierto", { producto });
+          // El demo avisa en cada paso con { tipo: "demo_paso", paso: 1 }. Solo se atiende a este iframe y cada paso cuenta una vez.
+          const origen = new URL(f.src).origin;
+          const vistos = new Set<number>();
+          window.addEventListener("message", (m) => {
+            if (m.origin !== origen || m.source !== f.contentWindow || m.data?.tipo !== "demo_paso") return;
+            const n = Number(m.data.paso);
+            if (!Number.isInteger(n) || n < 1 || n > 20 || vistos.has(n)) return;
+            vistos.add(n);
+            registrar("demo_paso", { producto, paso: String(n) });
+          }, { signal });
         }, { signal });
       });
     });

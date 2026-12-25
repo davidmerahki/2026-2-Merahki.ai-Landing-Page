@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { Bloque, Imagen, Pagina } from "@/content/paginas/types";
 import type { Etapa, Icono, Plataforma, Seccion, Tesela, Vitrina as V } from "@/content/vitrina/types";
-import { DEMO_URL, MEETING, PRODUCTOS, RUTA, botonDemo, demoWeb, type Producto } from "@/content/ecosistema";
+import { MEETING, PRODUCTOS, RUTA, botonDemo, demoCompleto, demoWeb, type Producto } from "@/content/ecosistema";
 import { COMPARACION, FILAS } from "@/content/vitrina/comparacion";
 import { buildFaqJsonLd } from "@/lib/seo/metadata";
 import HubSpotForm from "@/components/HubSpotForm";
@@ -12,7 +12,7 @@ import Movimiento from "./Movimiento";
 import "./vitrina.css";
 
 // Versión oscura de la página del ecosistema y de las tres de producto (cuarta vuelta, David, 14-dic-2026):
-// negro de verdad, subnavegación fija con «Ver el demo», portada con video y botón de pausa, el demo que se revela en
+// negro de verdad, subnavegación fija con «Agendar reunión», portada con video y botón de pausa, el demo que se revela en
 // un portátil genérico al bajar, mosaico con las cifras del alcance, selector «¿Qué necesita tu institución?», el
 // recorrido de Valeria fijo en pantalla, galería de pantallas y comparación de los productos.
 // Los textos aprobados siguen en src/content/paginas/*.ts y lo nuevo en src/content/vitrina/*.ts.
@@ -25,18 +25,18 @@ const ORDEN: Producto[] = ["tiziano", "durero", "forli", "vasari"];
 
 const T = {
   es: {
-    agendar: "Agendar reunión de 30 minutos", agendarCorto: "Agendar reunión", pausar: "Pausar el video", reproducir: "Reproducir el video", secciones: "secciones de la página",
-    demo: "Ver el demo", demoReunion: "Ver el demo en una reunión de 30 minutos", anterior: "Pantalla anterior", siguiente: "Pantalla siguiente",
+    agendar: "Agendar reunión de 30 minutos", agendarCorto: "Agendar reunión", pausar: "Pausar el video", reproducir: "Reproducir el video", otraVez: "Ver el video otra vez", secciones: "secciones de la página",
+    anterior: "Pantalla anterior", siguiente: "Pantalla siguiente",
     aqui: "Estás viendo este producto", fuente: "Fuente", cotizar: "Solicitar cotización a la medida", fotos: "Fotos ilustrativas con personas ficticias.",
     hoy: "Hoy", ecosistema: "Ecosistema merahki.ai",
-    probar: "Probar el demo aquí", demoCompleto: "Ver el demo completo", marco: (n: string) => `Demo interactivo de ${n}, con datos de ejemplo`,
+    probarGuiado: "Probar el demo guiado", ejemplo: "Datos de ejemplo", probar: "Probar el demo aquí", demoCompleto: "Ver el demo completo", marco: (n: string) => `Demo interactivo de ${n}, con datos de ejemplo`,
   },
   en: {
-    agendar: "Book a 30-minute meeting", agendarCorto: "Book a meeting", pausar: "Pause the video", reproducir: "Play the video", secciones: "page sections",
-    demo: "See the demo", demoReunion: "See the demo in a 30-minute meeting", anterior: "Previous screen", siguiente: "Next screen",
+    agendar: "Book a 30-minute meeting", agendarCorto: "Book a meeting", pausar: "Pause the video", reproducir: "Play the video", otraVez: "Watch the video again", secciones: "page sections",
+    anterior: "Previous screen", siguiente: "Next screen",
     aqui: "You are viewing this product", fuente: "Source", cotizar: "Request a custom quote", fotos: "Illustrative photos of fictional people.",
     hoy: "Today", ecosistema: "merahki.ai ecosystem",
-    probar: "Try the demo here", demoCompleto: "See the full demo", marco: (n: string) => `Interactive ${n} demo with sample data (in Spanish)`,
+    probarGuiado: "Try the guided demo", ejemplo: "Sample data", probar: "Try the demo here", demoCompleto: "See the full demo", marco: (n: string) => `Interactive ${n} demo with sample data (in Spanish)`,
   },
 };
 
@@ -120,6 +120,7 @@ function Declaracion({ b }: { b: Extract<Bloque, { t: "problema" }> }) {
           </li>
         ))}
       </ol>
+      {b.remate && <Rt className="vt-remate" html={b.remate} rv />}
     </>
   );
 }
@@ -302,7 +303,7 @@ function Revelar({ s, fila, lang }: { s: Extract<Seccion, { t: "revelar" }>; fil
  */
 function Probar({ s, producto, propia, lang }: { s: Extract<Seccion, { t: "probar" }>; producto?: Producto; propia?: Plataforma; lang: Lang }) {
   const web = propia ? propia.url : producto ? demoWeb(producto) : null;
-  const completo = propia ? propia.url : producto ? DEMO_URL[producto] : null;
+  const completo = propia ? propia.url : producto ? demoCompleto(producto) : null;
   if (!web || !completo) return null;
   // Con plataforma propia los rótulos salen de la vitrina de la página, no de los del demo.
   const t = propia ? { probar: propia.probar, demoCompleto: propia.abrir } : T[lang];
@@ -311,7 +312,20 @@ function Probar({ s, producto, propia, lang }: { s: Extract<Seccion, { t: "proba
   return (
     <>
       <Cabeza kicker={s.kicker} titulo={s.titulo} texto={s.texto} />
-      <div className="vt-probar" data-probar={web} data-titulo={titulo} data-rv="">
+      {s.pasos && (
+        <ol className={`vt-probar-pasos n${s.pasos.length}`}>
+          {s.pasos.map((x, i) => (
+            <li key={x.titulo} data-rv="">
+              <span className="vt-probar-n" aria-hidden="true">{i + 1}</span>
+              <p className="vt-tx">
+                <b>{x.titulo}.</b>{" "}
+                {x.textoMovil ? <><span className="solo-pc">{x.texto}</span><span className="solo-cel">{x.textoMovil}</span></> : x.texto}
+              </p>
+            </li>
+          ))}
+        </ol>
+      )}
+      <div className="vt-probar" data-probar={web} data-producto={producto ?? "mantegna"} data-titulo={titulo} data-rv="">
         <div className="vt-probar-pc">
           <div className="vt-portatil">
             <div className="vt-tapa">
@@ -328,6 +342,7 @@ function Probar({ s, producto, propia, lang }: { s: Extract<Seccion, { t: "proba
         </div>
       </div>
       <div className="vt-probar-pie" data-rv="">
+        <a className="vt-btn vt-btn-1" href={MEETING} target="_blank" rel="noopener">{T[lang].agendar}</a>
         <a className="vt-enlace" href={completo} target="_blank" rel="noopener">{t.demoCompleto} <span aria-hidden="true">›</span></a>
         {s.pie && <p className="vt-pie">{s.pie}</p>}
       </div>
@@ -408,7 +423,7 @@ function Selector({ s, lang }: { s: Extract<Seccion, { t: "selector" }>; lang: L
                 </ul>
                 <p className="vt-sel-enlaces">
                   <a className="vt-enlace" href={f.href}>{f.enlace} <span aria-hidden="true">›</span></a>
-                  {DEMO_URL[o.producto] && <a className="vt-enlace" href={DEMO_URL[o.producto]!} target="_blank" rel="noopener">{T[lang].demoCompleto} <span aria-hidden="true">›</span></a>}
+                  {demoCompleto(o.producto) && <a className="vt-enlace" href={demoCompleto(o.producto)!} target="_blank" rel="noopener">{T[lang].demoCompleto} <span aria-hidden="true">›</span></a>}
                 </p>
               </div>
               <div className="vt-sel-medio"><Portatil img={o.pantalla} /></div>
@@ -438,13 +453,15 @@ function Historia({ s }: { s: Extract<Seccion, { t: "historia" }> }) {
               <p className="vt-hist-n"><span>{i + 1}</span>{e.paso}</p>
               <h3>{e.titulo}</h3>
               <Rt className="vt-tx" html={e.texto} />
-              <p className="vt-hist-piezas">
-                {e.piezas.map((z) => (
-                  <a key={z.nombre} href={z.href}>
-                    {z.nombre === "POK" ? <span className="vt-pok" role="img" aria-label="POK" dangerouslySetInnerHTML={{ __html: POK_SVG }} /> : z.nombre}
-                  </a>
-                ))}
-              </p>
+              {e.piezas.length > 0 && (
+                <p className="vt-hist-piezas">
+                  {e.piezas.map((z) => (
+                    <a key={z.nombre} href={z.href}>
+                      {z.nombre === "POK" ? <span className="vt-pok" role="img" aria-label="POK" dangerouslySetInnerHTML={{ __html: POK_SVG }} /> : z.nombre}
+                    </a>
+                  ))}
+                </p>
+              )}
               <div className="vt-hist-movil"><MedioEtapa m={e.medio} /></div>
             </li>
           ))}
@@ -474,6 +491,7 @@ function Galeria({ s, lang }: { s: Extract<Seccion, { t: "galeria" }>; lang: Lan
               <figure>
                 <div className="vt-gal-marco"><Img i={it.img} /></div>
                 <figcaption><b>{it.titulo}.</b> {it.texto}</figcaption>
+                {it.enlace && <a className="vt-enlace" href={it.enlace.href} {...(/^https?:/.test(it.enlace.href) ? { target: "_blank", rel: "noopener" } : {})}>{it.enlace.texto} <span aria-hidden="true">›</span></a>}
               </figure>
             </li>
           ))}
@@ -514,7 +532,7 @@ function Comparacion({ s, lang }: { s: Extract<Seccion, { t: "comparacion" }>; l
               </dl>
               <div className="vt-comp-pie">
                 {actual ? <p className="vt-comp-aqui">{T[lang].aqui}</p> : <a className="vt-enlace" href={f.href}>{f.enlace} <span aria-hidden="true">›</span></a>}
-                {DEMO_URL[k] && <a className="vt-enlace" href={DEMO_URL[k]!} target="_blank" rel="noopener">{T[lang].demoCompleto} <span aria-hidden="true">›</span></a>}
+                {demoCompleto(k) && <a className="vt-enlace" href={demoCompleto(k)!} target="_blank" rel="noopener">{T[lang].demoCompleto} <span aria-hidden="true">›</span></a>}
               </div>
             </article>
           );
@@ -592,8 +610,7 @@ export default function Vitrina({ p: original, v: base }: { p: Pagina; v: V }) {
   const t = T[lang];
   const faq = original.bloques.flatMap((b) => (b.t === "preguntas" ? b.items : []));
   const servicio = servicioJsonLd(original);
-  const demo = v.producto ? botonDemo(v.producto, lang) : null;
-  const pildora = demo ?? { texto: t.demoReunion, href: MEETING, publico: false };
+  const pantalla = v.portada.pantalla;
   // Las notas se pegan a la sección anterior: comparten fondo y van sin el espacio de arriba.
   let alterno = false;
   const fondos = v.orden.map((s) => {
@@ -615,9 +632,7 @@ export default function Vitrina({ p: original, v: base }: { p: Pagina; v: V }) {
           <ul className="vt-subnav-links">
             {v.subnav.map((l) => <li key={l.href}><a href={l.href}>{l.texto}</a></li>)}
           </ul>
-          {v.soloReunion
-            ? <a className="vt-pildora" href={MEETING} target="_blank" rel="noopener" aria-label={t.agendar}>{t.agendarCorto}</a>
-            : <a className="vt-pildora" href={pildora.href} target="_blank" rel="noopener" aria-label={pildora.publico ? t.demo : t.demoReunion}>{t.demo}</a>}
+          <a className="vt-pildora" href={MEETING} target="_blank" rel="noopener" aria-label={t.agendar}>{t.agendarCorto}</a>
         </div>
       </nav>
 
@@ -628,7 +643,7 @@ export default function Vitrina({ p: original, v: base }: { p: Pagina; v: V }) {
               <p className="vt-nombre"><span className="vt-punto" aria-hidden="true" />{p.hero.kicker}</p>
               <h1 id="vt-h1">{p.hero.titulo}</h1>
             </div>
-            <div className="vt-rep-medio" data-rep={v.portada.reproductor.completo}>
+            <div className="vt-rep-medio" data-rep={v.portada.reproductor.completo} data-producto={v.producto ?? "mantegna"}>
               <video className="vt-rep-video" muted loop playsInline preload="none" poster={v.portada.reproductor.poster} aria-label={v.portada.reproductor.descripcion} data-portada="">
                 <source src={v.portada.video} type="video/mp4" />
               </video>
@@ -639,17 +654,23 @@ export default function Vitrina({ p: original, v: base }: { p: Pagina; v: V }) {
                 data-txt-pausar={t.pausar} data-txt-reproducir={t.reproducir}>
                 <span className="vt-pausa-ico" aria-hidden="true" />
               </button>
+              {/* Aparece al terminar el video con sonido (Movimiento.tsx). */}
+              <div className="vt-rep-fin" data-rep-fin="" hidden>
+                <a className="vt-btn vt-btn-1" href={MEETING} target="_blank" rel="noopener">{t.agendar}</a>
+                <button type="button" className="vt-btn vt-btn-2" data-rep-otra="">{t.otraVez}</button>
+              </div>
             </div>
             <div className="vt-rep-resto">
               <Rt className="vt-sub" html={p.hero.subtitulo} />
               <div className="vt-btns" id="pp-cta">
                 <a className="vt-btn vt-btn-1" href={MEETING} target="_blank" rel="noopener">{t.agendar}</a>
+                {p.hero.transicion && <a className="vt-btn vt-btn-2" href={p.hero.transicion.href}>{p.hero.transicion.texto}</a>}
               </div>
             </div>
           </div>
         </section>
       ) : (
-        <section className="vt-portada" aria-labelledby="vt-h1">
+        <section className={pantalla ? "vt-portada con-pantalla" : "vt-portada"} aria-labelledby="vt-h1">
           <div className={v.portada.corrimiento ? "vt-portada-medio vt-corrida" : "vt-portada-medio"} style={{ "--enfoque": v.portada.enfoque ?? "50% 50%", ...(v.portada.corrimiento ? { "--corrimiento": v.portada.corrimiento } : {}) } as CSSProperties}>
             <picture>
               <source media="(max-width: 767px)" srcSet={v.portada.fotoMovil} />
@@ -665,18 +686,30 @@ export default function Vitrina({ p: original, v: base }: { p: Pagina; v: V }) {
             </button>
           </div>
           <div className="vt-wrap vt-portada-txt">
-            <p className="vt-nombre"><span className="vt-punto" aria-hidden="true" />{p.hero.kicker}</p>
-            {/* Los títulos de más de 135 caracteres pasan de «seccion» (56 px) a «bloque» (48 px) para quedar en cuatro líneas o menos. */}
-            <h1 id="vt-h1" className={p.hero.titulo.length > 135 ? "vt-h1-largo" : undefined}>{p.hero.titulo.split(/(e-commerce|micro-credentials)/).map((x, i) => (x === "e-commerce" || x === "micro-credentials" ? <span key={i} className="nw">{x}</span> : x))}</h1>
-            <Rt className="vt-sub" html={p.hero.subtitulo} />
-            <div className="vt-btns" id="pp-cta">
-              <a className="vt-btn vt-btn-1" href={MEETING} target="_blank" rel="noopener">{t.agendar}</a>
-              {p.hero.demo
-                ? <BotonDemo producto={p.hero.demo} lang={lang} />
-                : p.hero.transicion
-                ? <a className="vt-btn vt-btn-2" href={p.hero.transicion.href}>{p.hero.transicion.texto}</a>
-                : null}
+            <div className="vt-portada-col">
+              <p className="vt-nombre"><span className="vt-punto" aria-hidden="true" />{p.hero.kicker}</p>
+              {/* Los títulos de más de 135 caracteres pasan de «seccion» (56 px) a «bloque» (48 px) para quedar en cuatro líneas o menos. */}
+              <h1 id="vt-h1" className={p.hero.titulo.length > 135 ? "vt-h1-largo" : undefined}>{p.hero.titulo.split(/(e-commerce|micro-credentials)/).map((x, i) => (x === "e-commerce" || x === "micro-credentials" ? <span key={i} className="nw">{x}</span> : x))}</h1>
+              <Rt className="vt-sub" html={p.hero.subtitulo} />
+              {p.hero.puntos && <ul className="vt-portada-puntos">{p.hero.puntos.map((pt) => <Rt key={pt} as="li" html={pt} />)}</ul>}
+              <div className="vt-btns" id="pp-cta">
+                <a className="vt-btn vt-btn-1" href={MEETING} target="_blank" rel="noopener">{t.agendar}</a>
+                {/* Con demo guiado en la página, el segundo botón baja a él. Sin demo en línea, sigue el botón del archivo de contenido. */}
+                {probar && enLinea
+                  ? <a className="vt-btn vt-btn-2" href={`#${probar}`}>{t.probarGuiado}</a>
+                  : p.hero.demo
+                  ? <BotonDemo producto={p.hero.demo} lang={lang} />
+                  : p.hero.transicion
+                  ? <a className="vt-btn vt-btn-2" href={p.hero.transicion.href}>{p.hero.transicion.texto}</a>
+                  : null}
+              </div>
             </div>
+            {pantalla && (
+              <figure className={pantalla.celular ? "vt-portada-pantalla cel" : "vt-portada-pantalla"}>
+                {pantalla.celular ? <Celular img={pantalla} /> : <div className="vt-hist-pantalla"><Img i={pantalla} /></div>}
+                <figcaption className="vt-pie">{t.ejemplo}</figcaption>
+              </figure>
+            )}
           </div>
         </section>
       )}

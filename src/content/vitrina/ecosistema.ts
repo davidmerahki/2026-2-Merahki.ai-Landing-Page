@@ -1,4 +1,5 @@
 import type { Vitrina } from "./types";
+import { PRODUCTOS, demoCompleto, type Producto } from "../ecosistema";
 import { cambios, DEMO, FOTO, piezas, VIDEO } from "./util";
 import { pagina as tizEs } from "../paginas/merahki-tiziano-es";
 import { pagina as tizEn } from "../paginas/merahki-tiziano-en";
@@ -12,8 +13,16 @@ import { pagina as vasEn } from "../paginas/merahki-vasari-en";
 // Página del ecosistema en modo oscuro (14-dic-2026). Los textos aprobados siguen en src/content/paginas/ecosistema-*.ts.
 // El selector reemplaza las tarjetas de producto (#productos) y la historia de Valeria reemplaza el recorrido (#recorrido).
 // Valeria es una estudiante de ejemplo y las fotos son de personas ficticias: nunca clientes ni testimonios.
-// merahki Vasari (16-dic-2026) va antes de la pregunta: la universidad crea el curso y después empieza el recorrido de Valeria.
-// Por eso la historia tiene siete etapas. RUTA (src/content/ecosistema.ts) sigue con los seis pasos del estudiante.
+// Orden del 25-dic-2026: problema, selector, plan, historia, demos guiados y el detalle. La historia tiene los seis pasos de Valeria y, al
+// final, lo que hace la institución con merahki Vasari. RUTA (src/content/ecosistema.ts) sigue con los seis pasos del estudiante.
+
+/** Entregables de las fases del merahki model que muestran el curso y la credencial (los mismos videos del home). */
+const FASE = (lang: "es" | "en", n: number) => `/home-universidades/video/${lang === "es" ? "fases" : "fases-en"}/fase-${n}-poster.webp`;
+/** Botón de cada demo guiado. */
+const abrir = (lang: "es" | "en", p: Producto) => {
+  const nombre = PRODUCTOS[lang][p].nombre;
+  return { texto: lang === "es" ? `Abrir el demo de ${nombre}` : `Open the ${nombre} demo`, href: demoCompleto(p) ?? PRODUCTOS[lang][p].href };
+};
 
 const PORTADA = { video: VIDEO("eco"), foto: FOTO("eco-hero").src, fotoMovil: FOTO("eco-hero").movil, enfoque: "66% 45%" };
 
@@ -23,24 +32,25 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
     portada: { ...PORTADA, alt: "Una mujer escribe una pregunta en el celular, de noche, en la sala de su apartamento" },
     subnav: [
       { href: "#productos", texto: "Productos" },
+      { href: "#implementacion", texto: "El plan" },
       { href: "#recorrido", texto: "Recorrido" },
-      { href: "#implementacion", texto: "Implementación" },
+      { href: "#demos", texto: "Demos" },
       { href: "#preguntas", texto: "Preguntas" },
     ],
-    resaltar: ["merahki Tiziano responde, merahki Durero inscribe, merahki Forlí hace seguimiento y merahki Vasari crea el curso con tus documentos", "puedes empezar por uno solo", "cada uno tiene una pieza que lo resuelve"],
+    resaltar: ["merahki Tiziano responde, merahki Durero inscribe, merahki Forlí hace seguimiento y merahki Vasari crea el curso con tus documentos", "puedes empezar por uno solo"],
     orden: [
       { t: "bloque", tipo: "problema" },
       {
         t: "selector",
         id: "productos",
         kicker: "¿Qué necesita tu institución?",
-        titulo: "Cada producto de merahki.ai resuelve un problema distinto y puedes empezar por uno solo",
+        titulo: "Elige lo que necesita tu institución y mira el producto que lo resuelve",
         pie: "Datos de ejemplo de una universidad ficticia.",
         opciones: [
           {
             etiqueta: "No llenamos los cupos",
             producto: "tiziano",
-            titulo: "merahki Tiziano responde en el momento y le pasa a admisiones cada contacto con su resumen",
+            titulo: PRODUCTOS.es.tiziano.promesa,
             texto: "Atiende por WhatsApp y en la página web con la información oficial de cada programa, a cualquier hora.",
             pantalla: { src: DEMO("tiz-recomendacion"), alt: "Conversación de ejemplo en la que merahki Tiziano recomienda un curso, y al lado se ve qué documentos consultó" },
             cambios: cambios(tizEs, [0, 2, 3]),
@@ -48,15 +58,15 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
           {
             etiqueta: "Queremos vender en línea",
             producto: "durero",
-            titulo: "merahki Durero vende tu oferta académica en línea y la persona queda inscrita al pagar",
-            texto: "Un portal de aprendizaje con la marca de tu institución para microcredenciales, cursos y diplomados. El dinero llega a la cuenta de la institución.",
-            pantalla: { src: DEMO("dur-portada"), alt: "Portada de ejemplo del portal de aprendizaje, con el video de un curso y el botón para inscribirse" },
+            titulo: PRODUCTOS.es.durero.promesa,
+            texto: "Un e-commerce con la marca de tu institución para microcredenciales, cursos y diplomados. El dinero llega a la cuenta de la institución.",
+            pantalla: { src: DEMO("dur-portada"), alt: "Portada de ejemplo del e-commerce, con el video de un curso y el botón para inscribirse" },
             cambios: cambios(durEs, [0, 1, 3]),
           },
           {
             etiqueta: "Los estudiantes se retiran",
             producto: "forli",
-            titulo: "merahki Forlí le avisa a cada tutor quién se está atrasando, antes de que el curso cierre",
+            titulo: PRODUCTOS.es.forli.promesa,
             texto: "Reúne lo que pasa con cada estudiante en una ficha y prepara el mensaje que una persona del equipo aprueba.",
             pantalla: { src: DEMO("for-lista-del-dia"), alt: "Lista del día de un tutor de ejemplo con los estudiantes atrasados y la razón de cada alerta" },
             cambios: cambios(forEs, [1, 2, 3]),
@@ -64,20 +74,22 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
           {
             etiqueta: "Nuestros cursos tardan meses en salir",
             producto: "vasari",
-            titulo: "merahki Vasari convierte los documentos de tu institución en un curso virtual en cuestión de horas",
+            titulo: PRODUCTOS.es.vasari.promesa,
             texto: "Diseña el curso por competencias, cada lección dice de qué documento sale y tu experto lo aprueba antes de publicarlo en tu LMS.",
             pantalla: { src: DEMO("vas-curso-armado"), alt: "Lección de ejemplo de un curso de Power BI armado por merahki Vasari: cada parte dice de qué documento sale" },
             cambios: cambios(vasEs, [0, 1, 3]),
           },
         ],
       },
+      { t: "bloque", tipo: "pasos" },
+      { t: "bloque", tipo: "nota" },
       {
         t: "historia",
         id: "recorrido",
         kicker: "El recorrido completo",
-        titulo: "Siete pasos van de la primera pregunta de Valeria al siguiente curso de su ruta",
-        texto: "Valeria, la estudiante de ejemplo de los demos, recorre seis pasos, y cada uno tiene una pieza que lo resuelve. En el séptimo, la universidad crea con merahki Vasari el curso que sigue en su ruta.",
-        pie: "Valeria es una estudiante de ejemplo de una universidad ficticia. Fotos ilustrativas con personas ficticias.",
+        titulo: "Seis pasos llevan a Valeria de su primera pregunta a su siguiente curso",
+        texto: "Valeria es la estudiante de ejemplo de los demos. En cada paso ves qué le pasa a ella y qué ve tu equipo.",
+        pie: "Valeria es una estudiante de ejemplo de una universidad ficticia.",
         etapas: [
           {
             paso: "Pregunta",
@@ -98,7 +110,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
             piezas: piezas("es", 3),
             titulo: "Valeria estudia en el LMS un curso hecho con el material de la institución",
             texto: "merahki.ai diseña y produce el curso con el material que entrega tu institución. Puede ir en tu LMS o en el LMS merahki.ai.",
-            medio: { ...FOTO("for-estudia"), alt: "Una estudiante trabaja en el portátil al amanecer, en la mesa de la cocina", foto: true },
+            medio: { src: FASE("es", 3), alt: "Curso publicado en el LMS con la lección en video, una práctica de arrastrar y soltar y un escenario ramificado", foto: true },
           },
           {
             paso: "Termina",
@@ -112,7 +124,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
             piezas: piezas("es", 5),
             titulo: "POK emite la credencial verificable de Valeria cuando aprueba",
             texto: "La credencial dice qué competencia certifica, y cualquiera puede verificarla.",
-            medio: { ...FOTO("for-credencial"), alt: "Una mujer sonríe mientras mira una credencial en el celular", foto: true },
+            medio: { src: FASE("es", 5), alt: "Credencial verificable de ejemplo emitida con POK", foto: true },
           },
           {
             paso: "Vuelve",
@@ -122,50 +134,30 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
             medio: { src: DEMO("for-credencial-siguiente"), alt: "Pantalla de ejemplo con la credencial de Valeria y el siguiente programa de su ruta" },
           },
           {
-            paso: "Crea",
+            paso: "Y tu equipo crea el curso",
             piezas: [{ nombre: "merahki Vasari", href: "/es/merahki-vasari" }],
             titulo: "La universidad crea con merahki Vasari el curso de Power BI que sigue en la ruta de Valeria",
             texto: "merahki Vasari arma el curso por competencias con el programa, las presentaciones y la grabación de una clase, y su docente lo aprueba antes de publicarlo.",
-            medio: { ...FOTO("vas-docente"), alt: "Un profesor revisa un curso en el portátil con un lápiz en la mano", foto: true },
+            medio: { src: DEMO("vas-curso-armado"), alt: "Lección de ejemplo de un curso de Power BI armado por merahki Vasari: cada parte dice de qué documento sale" },
           },
         ],
       },
       {
         t: "galeria",
-        kicker: "Pantallas de los demos",
-        titulo: "Los cuatro demos usan la misma universidad de ejemplo, y tres de ellos siguen a la misma estudiante",
-        pie: "Datos de ejemplo de una universidad ficticia. El pago es simulado.",
+        id: "demos",
+        kicker: "Demos con recorrido guiado",
+        titulo: "Recorre los cuatro demos en el orden en que los vive un estudiante",
+        texto: "Los cuatro usan la misma universidad de ejemplo. Cada uno tiene un botón «Recorrido» que te lleva paso a paso, y puedes pausarlo para explorar por tu cuenta.",
+        pie: "Datos de ejemplo de una universidad ficticia. El pago y los envíos son simulados.",
         items: [
-          { img: { src: DEMO("tiz-panel"), alt: "Resumen de admisiones de ejemplo con conversaciones, personas atendidas y preguntas sin respuesta" }, titulo: "merahki Tiziano", texto: "El resumen de admisiones con lo que espera al equipo hoy." },
-          { img: { src: DEMO("tiz-cupos"), alt: "Conversación de ejemplo en la que una caja de compensación pide 40 cupos" }, titulo: "merahki Tiziano", texto: "Una caja de compensación pide 40 cupos y la solicitud llega completa." },
-          { img: { src: DEMO("dur-comparacion"), alt: "Comparación de ejemplo de las habilidades de la estudiante con la ocupación Asistenta estadística de la CUOC 2025" }, titulo: "merahki Durero", texto: "El perfil de la estudiante frente a una ocupación de la CUOC 2025." },
-          { img: { src: DEMO("dur-panel-ventas"), alt: "Panel de ventas de ejemplo con las ventas de los últimos 30 días, los inscritos y los pagos por conciliar" }, titulo: "merahki Durero", texto: "El panel de ventas con la conciliación para tesorería." },
-          { img: { src: DEMO("for-lista-del-dia"), alt: "Lista del día de un tutor de ejemplo con 120 inscritos y sus alertas" }, titulo: "merahki Forlí", texto: "La lista del día: a quién contactar primero y por qué." },
-          { img: { src: DEMO("for-informe-empresa"), alt: "Informe de ejemplo para una caja de compensación con el avance de sus 40 personas" }, titulo: "merahki Forlí", texto: "El informe para la empresa o la caja que pagó los cupos." },
-          { img: { src: DEMO("vas-documentos"), alt: "Los cinco documentos de ejemplo de una docente: el programa del curso, dos presentaciones, la grabación de una clase y un Excel de práctica" }, titulo: "merahki Vasari", texto: "Los documentos que sube la docente para crear su curso de Power BI." },
-          { img: { src: DEMO("vas-falta"), alt: "Lección de ejemplo con una pieza marcada como «Falta en tus documentos» y los botones para completarla o quitarla del curso" }, titulo: "merahki Vasari", texto: "Lo que no está en los documentos queda marcado para que la docente lo complete." },
+          { img: { src: DEMO("tiz-panel"), alt: "Resumen de admisiones de ejemplo con conversaciones, personas atendidas y preguntas sin respuesta" }, titulo: "1. merahki Tiziano", texto: "Escribe una pregunta como aspirante y mira la respuesta con la fuente de cada dato. Después abre el resumen que recibe admisiones.", enlace: abrir("es", "tiziano") },
+          { img: { src: DEMO("dur-panel-ventas"), alt: "Panel de ventas de ejemplo con las ventas de los últimos 30 días, los inscritos y los pagos por conciliar" }, titulo: "2. merahki Durero", texto: "Elige un curso, haz el pago simulado y entra al portal con la ruta de la estudiante.", enlace: abrir("es", "durero") },
+          { img: { src: DEMO("for-lista-del-dia"), alt: "Lista del día de un tutor de ejemplo con 120 inscritos y sus alertas" }, titulo: "3. merahki Forlí", texto: "Abre la lista del día del tutor, mira la razón de una alerta y aprueba el mensaje preparado.", enlace: abrir("es", "forli") },
+          { img: { src: DEMO("vas-documentos"), alt: "Los cinco documentos de ejemplo de una docente: el programa del curso, dos presentaciones, la grabación de una clase y un Excel de práctica" }, titulo: "4. merahki Vasari", texto: "Mira los documentos que sube la docente y la lección que sale de ellos, con la fuente de cada parte.", enlace: abrir("es", "vasari") },
         ],
       },
       { t: "bloque", tipo: "tabla" },
-      {
-        t: "mosaico",
-        kicker: "De un vistazo",
-        titulo: "Cada producto sale a producción en tres meses y se conecta con tus sistemas",
-        items: [
-          { t: "foto", grande: true, img: { ...FOTO("eco-equipo"), alt: "Una directora de educación continua revisa una pantalla con su equipo", enfoque: "50% 40%" }, titulo: "Tu equipo ve a cada estudiante", texto: "Desde la primera pregunta hasta la credencial, sin cruzar sistemas a mano." },
-          { t: "cifra", icono: "calendario", valor: "3 meses", texto: "por producto, desde el levantamiento de procesos hasta la producción" },
-          { t: "cifra", icono: "chat", valor: "3.000", texto: "conversaciones al mes con merahki Tiziano, incluidas en la suscripción" },
-          { t: "cifra", icono: "catalogo", valor: "150", texto: "programas de tu catálogo se cargan en la implementación" },
-          { t: "cifra", icono: "grupo", valor: "1.500", texto: "estudiantes en seguimiento con merahki Forlí, incluidos en la suscripción" },
-          { t: "texto", icono: "conexion", titulo: "Se conecta con tu LMS y tu CRM", texto: "No hace falta cambiar los sistemas que tu institución ya tiene." },
-          { t: "texto", icono: "cuenta", titulo: "El dinero llega a tu cuenta", texto: "merahki.ai no recibe ni retiene el pago de las ventas." },
-          { t: "texto", icono: "credencial", titulo: "Credenciales verificables con POK", texto: "POK emite la credencial cuando la persona aprueba." },
-          { t: "texto", icono: "escudo", titulo: "Una persona aprueba cada mensaje", texto: "Los mensajes de merahki Forlí salen cuando alguien de tu equipo los aprueba." },
-        ],
-      },
       { t: "bloque", tipo: "funciones" },
-      { t: "bloque", tipo: "pasos" },
-      { t: "bloque", tipo: "nota" },
       { t: "bloque", tipo: "cifras" },
       { t: "comparacion", id: "comparar", kicker: "Los cuatro productos", titulo: "Cada producto resuelve un paso distinto del recorrido y funciona desde el tercer mes" },
       { t: "bloque", tipo: "preguntas", id: "preguntas" },
@@ -176,24 +168,25 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
     portada: { ...PORTADA, alt: "A woman types a question on her phone at night in the living room of her apartment" },
     subnav: [
       { href: "#products", texto: "Products" },
+      { href: "#implementation", texto: "The plan" },
       { href: "#path", texto: "The path" },
-      { href: "#implementation", texto: "Implementation" },
+      { href: "#demos", texto: "Demos" },
       { href: "#questions", texto: "Questions" },
     ],
-    resaltar: ["merahki Tiziano answers, merahki Durero enrolls, merahki Forlí tracks progress and merahki Vasari creates the course from your documents", "you can start with just one", "each one has a piece that handles it"],
+    resaltar: ["merahki Tiziano answers, merahki Durero enrolls, merahki Forlí tracks progress and merahki Vasari creates the course from your documents", "you can start with one"],
     orden: [
       { t: "bloque", tipo: "problema" },
       {
         t: "selector",
         id: "products",
         kicker: "What does your institution need?",
-        titulo: "Each merahki.ai product solves a different problem and you can start with just one",
+        titulo: "Pick what your institution needs and see the product that solves it",
         pie: "Sample data from a fictional university. Screens in Spanish.",
         opciones: [
           {
             etiqueta: "We are not filling our seats",
             producto: "tiziano",
-            titulo: "merahki Tiziano answers right away and hands each contact to admissions with a summary",
+            titulo: PRODUCTOS.en.tiziano.promesa,
             texto: "It answers on WhatsApp and on your website with each program's official information, at any hour.",
             pantalla: { src: DEMO("tiz-recomendacion"), alt: "Sample conversation in which merahki Tiziano recommends a course, next to the documents it checked (screen in Spanish)" },
             cambios: cambios(tizEn, [0, 2, 3]),
@@ -201,15 +194,15 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
           {
             etiqueta: "We want to sell online",
             producto: "durero",
-            titulo: "merahki Durero sells your academic offering online and the person is enrolled when they pay",
-            texto: "A learning portal with your institution's brand for micro-credentials, courses and diploma programs. The money goes to the institution's account.",
-            pantalla: { src: DEMO("dur-portada"), alt: "Sample home page of the learning portal, with a course video and the enroll button (screen in Spanish)" },
+            titulo: PRODUCTOS.en.durero.promesa,
+            texto: "An online store under your institution's brand for micro-credentials, courses and diploma programs. The money goes to the institution's account.",
+            pantalla: { src: DEMO("dur-portada"), alt: "Sample home page of the online store, with a course video and the enroll button (screen in Spanish)" },
             cambios: cambios(durEn, [0, 1, 3]),
           },
           {
             etiqueta: "Our students drop out",
             producto: "forli",
-            titulo: "merahki Forlí tells each tutor who is falling behind, before the course closes",
+            titulo: PRODUCTOS.en.forli.promesa,
             texto: "It brings everything about each student into one record and drafts the message a person on the team approves.",
             pantalla: { src: DEMO("for-lista-del-dia"), alt: "A sample tutor's daily list with the students who are behind and the reason for each alert (screen in Spanish)" },
             cambios: cambios(forEn, [1, 2, 3]),
@@ -217,20 +210,22 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
           {
             etiqueta: "Our courses take months to launch",
             producto: "vasari",
-            titulo: "merahki Vasari turns your institution's documents into an online course in a matter of hours",
+            titulo: PRODUCTOS.en.vasari.promesa,
             texto: "It designs the course around competencies, each lesson shows which document it comes from and your expert approves it before it is published in your LMS.",
             pantalla: { src: DEMO("vas-curso-armado"), alt: "Sample lesson from a Power BI course built by merahki Vasari: each part shows the document it comes from (screen in Spanish)" },
             cambios: cambios(vasEn, [0, 1, 3]),
           },
         ],
       },
+      { t: "bloque", tipo: "pasos" },
+      { t: "bloque", tipo: "nota" },
       {
         t: "historia",
         id: "path",
         kicker: "The full path",
-        titulo: "Seven steps go from Valeria's first question to the next course in her path",
-        texto: "Valeria, the sample student in the demos, goes through six steps, and each one has a piece that handles it. In the seventh, the university creates the next course in her path with merahki Vasari.",
-        pie: "Valeria is a sample student at a fictional university. Illustrative photos of fictional people. Screens in Spanish.",
+        titulo: "Six steps take Valeria from her first question to her next course",
+        texto: "Valeria is the sample student in the demos. At each step you see what happens to her and what your team sees.",
+        pie: "Valeria is a sample student at a fictional university. Some screens are in Spanish.",
         etapas: [
           {
             paso: "Ask",
@@ -251,7 +246,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
             piezas: piezas("en", 3),
             titulo: "Valeria studies in the LMS a course built with the institution's material",
             texto: "merahki.ai designs and produces the course with the material your institution provides. It can run in your LMS or in the merahki.ai LMS.",
-            medio: { ...FOTO("for-estudia"), alt: "A student works on her laptop at dawn at the kitchen table", foto: true },
+            medio: { src: FASE("en", 3), alt: "Course published in the LMS with the video lesson, a drag-and-drop practice and a branching scenario", foto: true },
           },
           {
             paso: "Finish",
@@ -265,7 +260,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
             piezas: piezas("en", 5),
             titulo: "POK issues Valeria's verifiable credential when she passes",
             texto: "The credential states which competency it certifies, and anyone can verify it.",
-            medio: { ...FOTO("for-credencial"), alt: "A woman smiles as she looks at a credential on her phone", foto: true },
+            medio: { src: FASE("en", 5), alt: "Sample verifiable credential issued with POK", foto: true },
           },
           {
             paso: "Return",
@@ -275,50 +270,30 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
             medio: { src: DEMO("for-credencial-siguiente"), alt: "Sample screen with Valeria's credential and the next program in her path (screen in Spanish)" },
           },
           {
-            paso: "Create",
+            paso: "And your team creates the course",
             piezas: [{ nombre: "merahki Vasari", href: "/merahki-vasari" }],
             titulo: "The university creates the Power BI course, the next one in Valeria's path, with merahki Vasari",
             texto: "merahki Vasari builds the competency-based course from the syllabus, the slide decks and a class recording. The instructor approves it before it is published.",
-            medio: { ...FOTO("vas-docente"), alt: "A professor reviews a course on a laptop, pencil in hand", foto: true },
+            medio: { src: DEMO("vas-curso-armado"), alt: "Sample lesson from a Power BI course built by merahki Vasari: each part shows the document it comes from (screen in Spanish)" },
           },
         ],
       },
       {
         t: "galeria",
-        kicker: "Demo screens",
-        titulo: "The four demos use the same sample university, and three of them follow the same student",
-        pie: "Sample data from a fictional university. The payment is simulated. Screens in Spanish.",
+        id: "demos",
+        kicker: "Demos with a guided tour",
+        titulo: "Walk through the four demos in the order a student lives them",
+        texto: "All four use the same sample university. Each has a «Recorrido» (tour) button that takes you step by step, and you can pause it to explore on your own.",
+        pie: "Sample data from a fictional university. Payments and messages are simulated. Screens in Spanish.",
         items: [
-          { img: { src: DEMO("tiz-panel"), alt: "Sample admissions summary with conversations, people helped and unanswered questions" }, titulo: "merahki Tiziano", texto: "The admissions summary with what the team has to do today." },
-          { img: { src: DEMO("tiz-cupos"), alt: "Sample conversation in which a family compensation fund asks for 40 seats" }, titulo: "merahki Tiziano", texto: "A family compensation fund asks for 40 seats and the request arrives complete." },
-          { img: { src: DEMO("dur-comparacion"), alt: "Sample comparison of the student's skills with the Statistical assistant occupation in CUOC 2025" }, titulo: "merahki Durero", texto: "The student's profile against an occupation in CUOC 2025, Colombia's occupational classification." },
-          { img: { src: DEMO("dur-panel-ventas"), alt: "Sample sales dashboard with sales for the last 30 days, enrollments and payments to reconcile" }, titulo: "merahki Durero", texto: "The sales dashboard with the reconciliation for treasury." },
-          { img: { src: DEMO("for-lista-del-dia"), alt: "A sample tutor's daily list with 120 students and their alerts" }, titulo: "merahki Forlí", texto: "The daily list: who to contact first and why." },
-          { img: { src: DEMO("for-informe-empresa"), alt: "Sample report for a family compensation fund with the progress of its 40 people" }, titulo: "merahki Forlí", texto: "The report for the company or fund that paid for the seats." },
-          { img: { src: DEMO("vas-documentos"), alt: "An instructor's five sample documents: the course syllabus, two presentations, the recording of a class and a practice Excel file" }, titulo: "merahki Vasari", texto: "The documents the instructor uploads to create her Power BI course." },
-          { img: { src: DEMO("vas-falta"), alt: "Sample lesson with a piece flagged as «Missing from your documents» and the buttons to complete it or remove it from the course" }, titulo: "merahki Vasari", texto: "Whatever is not in the documents is flagged for the instructor to complete." },
+          { img: { src: DEMO("tiz-panel"), alt: "Sample admissions summary with conversations, people helped and unanswered questions" }, titulo: "1. merahki Tiziano", texto: "Type a question as an applicant and see the answer with the source of each fact. Then open the summary admissions receives.", enlace: abrir("en", "tiziano") },
+          { img: { src: DEMO("dur-panel-ventas"), alt: "Sample sales dashboard with sales for the last 30 days, enrollments and payments to reconcile" }, titulo: "2. merahki Durero", texto: "Choose a course, make the simulated payment and enter the portal with the student's path.", enlace: abrir("en", "durero") },
+          { img: { src: DEMO("for-lista-del-dia"), alt: "A sample tutor's daily list with 120 students and their alerts" }, titulo: "3. merahki Forlí", texto: "Open the tutor's daily list, see the reason for an alert and approve the drafted message.", enlace: abrir("en", "forli") },
+          { img: { src: DEMO("vas-documentos"), alt: "An instructor's five sample documents: the course syllabus, two presentations, the recording of a class and a practice Excel file" }, titulo: "4. merahki Vasari", texto: "See the documents the instructor uploads and the lesson built from them, with the source of each part.", enlace: abrir("en", "vasari") },
         ],
       },
       { t: "bloque", tipo: "tabla" },
-      {
-        t: "mosaico",
-        kicker: "At a glance",
-        titulo: "Each product goes into production in three months and connects with your systems",
-        items: [
-          { t: "foto", grande: true, img: { ...FOTO("eco-equipo"), alt: "A continuing education director reviews a screen with her team", enfoque: "50% 40%" }, titulo: "Your team sees every student", texto: "From the first question to the credential, without matching systems by hand." },
-          { t: "cifra", icono: "calendario", valor: "3 months", texto: "per product, from mapping your processes to production" },
-          { t: "cifra", icono: "chat", valor: "3,000", texto: "conversations a month with merahki Tiziano, included in the subscription" },
-          { t: "cifra", icono: "catalogo", valor: "150", texto: "programs from your catalog are loaded during implementation" },
-          { t: "cifra", icono: "grupo", valor: "1,500", texto: "students tracked with merahki Forlí, included in the subscription" },
-          { t: "texto", icono: "conexion", titulo: "It connects with your LMS and your CRM", texto: "Your institution does not need to replace the systems it already has." },
-          { t: "texto", icono: "cuenta", titulo: "The money goes to your account", texto: "merahki.ai does not receive or hold the payment for any sale." },
-          { t: "texto", icono: "credencial", titulo: "Verifiable credentials with POK", texto: "POK issues the credential when the person passes." },
-          { t: "texto", icono: "escudo", titulo: "A person approves every message", texto: "merahki Forlí's messages go out when someone on your team approves them." },
-        ],
-      },
       { t: "bloque", tipo: "funciones" },
-      { t: "bloque", tipo: "pasos" },
-      { t: "bloque", tipo: "nota" },
       { t: "bloque", tipo: "cifras" },
       { t: "comparacion", id: "compare", kicker: "The four products", titulo: "Each product handles a different step of the path and runs from the third month" },
       { t: "bloque", tipo: "preguntas", id: "questions" },
