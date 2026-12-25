@@ -33,6 +33,7 @@ Key facts:
 - [merahki Durero](${B}/merahki-durero): learning portal to sell micro-credentials, courses and diploma programs, with each student's path and skills profile.
 - [merahki Forlí](${B}/merahki-forli): tracking of each student, from the first question to the credential.
 - [merahki Vasari](${B}/merahki-vasari): artificial intelligence platform that turns an institution's documents into a competency-based online course, ready for its expert to review and publish in its LMS.
+- [merahki Mantegna](${B}/merahki-mantegna): virtual reality training platform with artificial intelligence for companies. Each person practices a situation from their job in a Meta Quest headset, talks with a character by voice and receives a result for each behavior in knowledge, skills and attitudes. The training team creates each scenario from the browser in five steps.
 - [Lifelong Learning (continuing education for universities)](${B}/lifelong-learning)
 - [Customer Education](${B}/customer-education)
 - [Training & Certification](${B}/training-certification)
@@ -53,6 +54,7 @@ Key facts:
 - [merahki Durero](${B}/es/merahki-durero): portal de aprendizaje para vender microcredenciales, cursos y diplomados, con la ruta y el perfil de habilidades de cada estudiante.
 - [merahki Forlí](${B}/es/merahki-forli): seguimiento de cada estudiante, desde su primera pregunta hasta su credencial.
 - [merahki Vasari](${B}/es/merahki-vasari): plataforma de inteligencia artificial que convierte los documentos de una institución en un curso virtual por competencias, listo para que su experto lo revise y lo publique en su LMS.
+- [merahki Mantegna](${B}/es/merahki-mantegna): plataforma de entrenamiento en realidad virtual con inteligencia artificial para empresas. Cada persona practica en un visor Meta Quest una situación de su trabajo, conversa por voz con un personaje y recibe un resultado por conducta en saber, hacer y ser. El equipo de formación crea cada escenario desde el navegador en cinco pasos.
 - [Lifelong Learning (educación continua para universidades)](${B}/es/lifelong-learning)
 - [Customer Education](${B}/es/customer-education)
 - [Formación y certificación](${B}/es/training-certification)

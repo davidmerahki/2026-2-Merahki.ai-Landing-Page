@@ -6,6 +6,7 @@ import { useEffect } from "react";
 // 1. Las piezas aparecen al llegar: suben 24 px en 600 ms, una tras otra, y las cifras cuentan hasta su valor.
 // 2. Las escenas reciben --p (de 0 a 1) según el scroll: el portátil se abre y la línea de los tres meses se llena.
 // 3. El video de la portada corre solo, sin sonido, con botón de pausa, y se detiene cuando sale de la pantalla.
+//    En la portada con reproductor (merahki Mantegna), un clic lo reinicia con sonido y controles.
 // 4. La subnavegación se vuelve translúcida al bajar y marca la sección en la que va la persona.
 // 5. El selector, el recorrido de Valeria y la galería.
 // 6. El demo sencillo: el iframe se carga solo cuando la persona hace clic en «Probar el demo aquí».
@@ -121,6 +122,24 @@ export default function Movimiento() {
         if (video.paused) { pausadoPorPersona = false; jugar(); }
         else { pausadoPorPersona = true; video.pause(); }
       }, { signal });
+      // Portada con reproductor: al hacer clic el video empieza de nuevo con sonido y controles, y deja de correr solo.
+      const caja = video.closest<HTMLElement>("[data-rep]");
+      const sonido = caja?.querySelector<HTMLButtonElement>("[data-rep-btn]");
+      if (caja && sonido) {
+        sonido.addEventListener("click", () => {
+          pausadoPorPersona = true;
+          video.dataset.sonido = "1";
+          video.loop = false;
+          video.muted = false;
+          video.controls = true;
+          video.src = caja.dataset.rep ?? video.currentSrc;
+          video.currentTime = 0;
+          sonido.hidden = true;
+          boton.hidden = true;
+          video.play().catch(() => {});
+          video.focus();
+        }, { signal });
+      }
       let enPantalla = false;
       const o = observar(([e]) => {
         enPantalla = e.isIntersecting;

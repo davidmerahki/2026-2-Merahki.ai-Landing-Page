@@ -46,29 +46,43 @@ export type Seccion =
   /** Un bloque del archivo de contenido de la página, pintado en oscuro. n = cuál, si hay varios del mismo tipo. */
   | { t: "bloque"; tipo: Bloque["t"]; n?: number; id?: string; iconos?: Icono[] }
   /** La pantalla del demo entra en un portátil que se abre con el scroll. Kicker, título, texto y puntos salen del bloque «fila». */
-  | { t: "revelar"; id?: string; pantalla: Imagen; celular?: Imagen; pie: string }
+  | { t: "revelar"; id?: string; n?: number; pantalla: Imagen; celular?: Imagen; pie?: string }
   | { t: "mosaico"; id?: string; kicker?: string; titulo: string; texto?: Html; pie?: string; items: Tesela[] }
   /** «¿Qué necesita tu institución?»: al escoger una opción cambian las tarjetas y aparece el producto que responde. */
   | { t: "selector"; id?: string; kicker: string; titulo: string; texto?: Html; pie?: string; opciones: Opcion[] }
   /** El recorrido de Valeria fijo en pantalla: las etapas bajan y la pantalla o la foto cambia. */
   | { t: "historia"; id?: string; kicker: string; titulo: string; texto?: Html; pie: string; etapas: Etapa[] }
-  | { t: "galeria"; id?: string; kicker: string; titulo: string; texto?: Html; pie: string; items: { img: Pantalla; titulo: string; texto: string }[] }
+  | { t: "galeria"; id?: string; kicker: string; titulo: string; texto?: Html; pie?: string; items: { img: Pantalla; titulo: string; texto: string }[] }
   /**
    * Demo sencillo en la página: la captura hace de póster en un portátil (o en un celular, en pantallas chicas) y el demo
    * en ?modo=web se carga en un iframe solo cuando la persona hace clic. Si el demo no está en línea (DEMO_URL en null),
    * la sección no se pinta y «El demo» de la subnavegación lleva a #demo.
    */
-  | { t: "probar"; id: string; kicker: string; titulo: string; texto?: Html; pie: string; pantalla: Imagen; celular: Imagen }
+  | { t: "probar"; id: string; kicker: string; titulo: string; texto?: Html; pie?: string; pantalla: Imagen; celular: Imagen }
   /** Los productos lado a lado (cuatro desde el 16-dic-2026). actual = el de la página. */
   | { t: "comparacion"; id?: string; kicker: string; titulo: string; texto?: Html; actual?: Producto };
+
+/**
+ * Portada con reproductor (merahki Mantegna, 24-dic-2026): el video del producto va en un marco 16:9 junto al título.
+ * Corre en silencio y en bucle (portada.video, sin pista de audio) y, cuando la persona hace clic, empieza de nuevo con
+ * sonido y controles (completo). Nada se descarga antes de que la página termine de cargar.
+ */
+export interface Reproductor { completo: string; poster: string; boton: string; descripcion: string }
+
+/** url = dirección de la plataforma en el navegador. Con null no se pinta la sección «probar». */
+export interface Plataforma { url: string | null; probar: string; abrir: string; marco: string }
 
 export interface Vitrina {
   /** Nombre en la subnavegación fija: «merahki Tiziano», «Ecosistema merahki.ai». */
   nombre: string;
   producto?: Producto;
   /** corrimiento: cuánto se corre el video a la derecha en computador (≥ 1024 px) para que el título no tape a la persona. */
-  portada: { video: string; foto: string; fotoMovil: string; alt: string; enfoque?: string; corrimiento?: string };
+  portada: { video: string; foto: string; fotoMovil: string; alt: string; enfoque?: string; corrimiento?: string; reproductor?: Reproductor };
   subnav: { href: string; texto: string }[];
+  /** Plataforma propia de la página, cuando el producto no está en src/content/ecosistema.ts (merahki Mantegna). */
+  plataforma?: Plataforma;
+  /** Un solo llamado a la acción: la píldora de la subnavegación lleva a agendar y el cierre va sin formulario. */
+  soloReunion?: boolean;
   /** Frases de las entradas (portada y secciones) que van en blanco sobre el gris, como pide la escala de los tokens. Solo marca: el texto no cambia. */
   resaltar?: string[];
   orden: Seccion[];

@@ -4,9 +4,10 @@
 // Pautas: grupos con título y paneles anchos de varias columnas (Nielsen Norman Group, mega menús),
 // todo visible sin desplazamiento interno, descripciones de una línea y menos opciones arriba.
 // «Productos» (14-dic-2026): el ecosistema, merahki Tiziano, merahki Durero, merahki Forlí y el LMS, que estaba en «Qué hacemos».
+// merahki Mantegna (24-dic-2026) va después de Vasari: es el producto para empresas, fuera del recorrido del estudiante.
 // merahki Vasari (16-dic-2026) va después de Forlí: desde el 17-dic-2026 el orden es el del recorrido de los demos (Tiziano, Durero, Forlí y Vasari).
 import {
-  Award, BadgeCheck, BookOpen, Briefcase, Building2, CalendarDays, Compass, FileText, GraduationCap, Handshake, Layers, LayoutGrid, Mail, MessagesSquare, MonitorPlay, Presentation, ShoppingBag, Sparkles, Stethoscope, Trophy, UserCheck, UserRound, Users, Workflow,
+  Award, BadgeCheck, BookOpen, Briefcase, Building2, CalendarDays, Compass, FileText, Glasses, GraduationCap, Handshake, Layers, LayoutGrid, Mail, MessagesSquare, MonitorPlay, Presentation, ShoppingBag, Sparkles, Stethoscope, Trophy, UserCheck, UserRound, Users, Workflow,
   type LucideIcon,
 } from "lucide-react";
 
@@ -47,6 +48,7 @@ export const NAV: Record<Lang, NavMenu[]> = {
           { label: "merahki Durero", desc: "Portal de aprendizaje para vender tu oferta", href: "/es/merahki-durero", icon: ShoppingBag },
           { label: "merahki Forlí", desc: "Seguimiento de cada estudiante", href: "/es/merahki-forli", icon: UserCheck },
           { label: "merahki Vasari", desc: "Cursos virtuales a partir de tus documentos", href: "/es/merahki-vasari", icon: FileText },
+          { label: "merahki Mantegna", desc: "Entrenamiento en realidad virtual con IA", href: "/es/merahki-mantegna", icon: Glasses },
           { label: "LMS merahki.ai", desc: "La plataforma donde aprenden tus participantes", href: "/es/lms", icon: Layers },
         ] },
       ],
@@ -122,6 +124,7 @@ export const NAV: Record<Lang, NavMenu[]> = {
           { label: "merahki Durero", desc: "Learning portal to sell your offering", href: "/merahki-durero", icon: ShoppingBag },
           { label: "merahki Forlí", desc: "Tracking for every student", href: "/merahki-forli", icon: UserCheck },
           { label: "merahki Vasari", desc: "Online courses built from your documents", href: "/merahki-vasari", icon: FileText },
+          { label: "merahki Mantegna", desc: "Virtual reality training with AI", href: "/merahki-mantegna", icon: Glasses },
           { label: "merahki.ai LMS", desc: "The platform where your participants learn", href: "/lms", icon: Layers },
         ] },
       ],

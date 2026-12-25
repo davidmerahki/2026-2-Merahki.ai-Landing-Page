@@ -449,3 +449,25 @@
   .vt-escena { height: auto !important; }
   .vt-escena-fija { position: relative !important; height: auto !important; }
 }
+
+/* ── Portada con reproductor (merahki Mantegna, 24-dic-2026) ─────────────────────────────────────────────
+   El video del producto va en un marco 16:9: en celular entre el título y el texto, en computador a la derecha. */
+.vt-portada.vt-portada-rep { display: block; height: auto; min-height: 0; max-height: none; padding: 32px 0 64px; }
+.vt-rep-grid { display: grid; gap: 28px; }
+.vt .vt-portada-rep h1 { margin-top: 14px; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.14; letter-spacing: -.012em; }
+.vt-rep-medio { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r); border: 1px solid var(--linea2); background: #000; box-shadow: 0 40px 100px -40px rgba(168, 85, 247, .45); }
+.vt-rep-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
+.vt-rep-sonido { position: absolute; z-index: 3; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 18px 8px 14px; border: 0; border-radius: var(--mp-radio-pildora); background: var(--mp-acento-fuerte); color: var(--mp-sobre-acento); font: inherit; font-weight: 600; cursor: pointer; transition: filter var(--mp-rapido) var(--curva); }
+.vt-rep-sonido:hover { filter: brightness(1.1); }
+.vt-rep-ico { width: 12px; height: 14px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.vt-rep-medio .vt-pausa { right: 14px; bottom: 14px; }
+.vt-rep-resto .vt-sub { margin-top: 0; }
+@media (min-width: 1100px) {
+  .vt-portada.vt-portada-rep { padding: 56px 0 88px; }
+  .vt-rep-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: "cab medio" "resto medio"; column-gap: 56px; row-gap: 24px; align-items: start; }
+  .vt-rep-cab { grid-area: cab; } .vt-rep-resto { grid-area: resto; } .vt-rep-medio { grid-area: medio; align-self: center; }
+}
+/* Cierre con un solo llamado a la acción (sin formulario). */
+@media (min-width: 1024px) { .vt-cierre-grid.solo { grid-template-columns: minmax(0, 1fr); max-width: 880px; } }
+/* Pasos de cuatro o cinco etapas. */
+@media (min-width: 900px) { .vt-pasos.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
