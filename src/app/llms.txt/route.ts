@@ -33,7 +33,7 @@ Key facts:
 - [merahki Durero](${B}/merahki-durero): white-label online store to sell micro-credentials, courses and diploma programs, with online payment and immediate enrollment in the LMS.
 - [merahki Forlí](${B}/merahki-forli): tracking that spots every student who falls behind in time and tells the tutor whom to contact and why.
 - [merahki Vasari](${B}/merahki-vasari): artificial intelligence platform that turns an institution's documents into a competency-based online course, ready for its expert to review and publish in its LMS.
-- [merahki Mantegna](${B}/merahki-mantegna): virtual reality training platform with artificial intelligence for companies. Each person practices a situation from their job in a Meta Quest headset, talks with a character by voice and receives a result for each behavior in knowledge, skills and attitudes. The training team creates each scenario from the browser in five steps.
+- [merahki Mantegna](${B}/merahki-mantegna): virtual reality training platform with artificial intelligence for companies. Each person practices a situation from their job in a Meta Quest headset, talks with a character by voice and receives a result for each behavior in knowledge, skills and attitudes. The training team creates each scenario from the browser in four steps.
 - [Lifelong Learning (continuing education for universities)](${B}/lifelong-learning)
 - [Customer Education](${B}/customer-education)
 - [Training & Certification](${B}/training-certification)
@@ -54,7 +54,7 @@ Key facts:
 - [merahki Durero](${B}/es/merahki-durero): e-commerce de marca blanca para vender microcredenciales, cursos y diplomados, con pago en línea e inscripción inmediata en el LMS.
 - [merahki Forlí](${B}/es/merahki-forli): seguimiento que detecta a tiempo a cada estudiante que se atrasa y le dice al tutor a quién contactar y por qué.
 - [merahki Vasari](${B}/es/merahki-vasari): plataforma de inteligencia artificial que convierte los documentos de una institución en un curso virtual por competencias, listo para que su experto lo revise y lo publique en su LMS.
-- [merahki Mantegna](${B}/es/merahki-mantegna): plataforma de entrenamiento en realidad virtual con inteligencia artificial para empresas. Cada persona practica en un visor Meta Quest una situación de su trabajo, conversa por voz con un personaje y recibe un resultado por conducta en saber, hacer y ser. El equipo de formación crea cada escenario desde el navegador en cinco pasos.
+- [merahki Mantegna](${B}/es/merahki-mantegna): plataforma de entrenamiento en realidad virtual con inteligencia artificial para empresas. Cada persona practica en un visor Meta Quest una situación de su trabajo, conversa por voz con un personaje y recibe un resultado por conducta en saber, hacer y ser. El equipo de formación crea cada escenario desde el navegador en cuatro pasos.
 - [Lifelong Learning (educación continua para universidades)](${B}/es/lifelong-learning)
 - [Customer Education](${B}/es/customer-education)
 - [Formación y certificación](${B}/es/training-certification)
