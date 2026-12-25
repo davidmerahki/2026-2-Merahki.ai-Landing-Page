@@ -2,6 +2,7 @@ import { buildFaqJsonLd, buildMetadata } from "@/lib/seo/metadata";
 import HomeUniversidades from "@/components/landing/universidades/HomeUniversidades";
 import { HOME_HTML_EN } from "@/components/landing/universidades/home-html-en";
 import { conEcosistema } from "@/components/landing/universidades/home-ecosistema";
+import { conMapa } from "@/components/landing/universidades/home-mapa";
 import { HOME_FAQ_EN } from "@/components/landing/universidades/home-faq-en";
 
 export const metadata = buildMetadata("home", "en");
@@ -15,7 +16,7 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqJsonLd(HOME_FAQ_EN)) }}
       />
-      <HomeUniversidades lang="en" html={conEcosistema(HOME_HTML_EN, "en")} />
+      <HomeUniversidades lang="en" html={conEcosistema(conMapa(HOME_HTML_EN, "en"), "en")} />
     </>
   );
 }

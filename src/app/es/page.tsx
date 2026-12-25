@@ -3,6 +3,7 @@ import HomeUniversidades from "@/components/landing/universidades/HomeUniversida
 import { HOME_FAQ } from "@/components/landing/universidades/home-faq";
 import { HOME_HTML } from "@/components/landing/universidades/home-html";
 import { conEcosistema } from "@/components/landing/universidades/home-ecosistema";
+import { conMapa } from "@/components/landing/universidades/home-mapa";
 
 export const metadata = buildMetadata("home", "es");
 
@@ -13,7 +14,7 @@ export default function HomePageES() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqJsonLd(HOME_FAQ)) }}
       />
-      <HomeUniversidades lang="es" html={conEcosistema(HOME_HTML, "es")} />
+      <HomeUniversidades lang="es" html={conEcosistema(conMapa(HOME_HTML, "es"), "es")} />
     </>
   );
 }
