@@ -44,7 +44,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
           {
             paso: "Inscripción", piezas: [{ nombre: "merahki Durero", href: "/es/merahki-durero" }],
             titulo: "Valeria autoriza sus datos y recibe el enlace para inscribirse",
-            texto: "Sin su permiso no se guarda nada. El enlace la lleva a la tienda de tu institución, en merahki Durero.",
+            texto: "Sin su permiso no se guarda nada. El enlace la lleva al e-commerce de tu institución, en merahki Durero.",
             medio: { src: DEMO("tiz-celular-datos"), celular: true, alt: "El agente pide en WhatsApp la autorización de datos antes de guardar el contacto" },
           },
           {
@@ -125,7 +125,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
           {
             paso: "Enrollment", piezas: [{ nombre: "merahki Durero", href: "/merahki-durero" }],
             titulo: "Valeria gives consent and receives the enrollment link",
-            texto: "Nothing is saved without her permission. The link takes her to your institution's store, on merahki Durero.",
+            texto: "Nothing is saved without her permission. The link takes her to your institution's online store, on merahki Durero.",
             medio: { src: DEMO("tiz-celular-datos"), celular: true, alt: "The agent asks on WhatsApp for data consent before saving the contact (screen in Spanish)" },
           },
           {
