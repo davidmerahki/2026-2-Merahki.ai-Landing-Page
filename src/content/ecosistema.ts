@@ -29,6 +29,16 @@ export function demoWeb(producto: Producto): string | null {
   return url ? `${url.replace(/\/$/, "")}/?modo=web` : null;
 }
 
+/** Demos comprobados que abren el recorrido desde el primer paso con ?recorrido=1. Un producto se agrega aquí después de probarlo. */
+const CON_RECORRIDO: Producto[] = ["tiziano"];
+
+/** Demo completo, el que se abre en otra pestaña. Donde se puede, empieza con el recorrido guiado. */
+export function demoCompleto(producto: Producto): string | null {
+  const url = DEMO_URL[producto];
+  if (!url) return null;
+  return CON_RECORRIDO.includes(producto) ? `${url.replace(/\/$/, "")}/?recorrido=1` : url;
+}
+
 export function botonDemo(producto: Producto, lang: Lang): { texto: string; href: string; publico: boolean } {
   const url = DEMO_URL[producto];
   if (url) return { texto: lang === "es" ? "Ver el demo" : "See the demo", href: url, publico: true };
@@ -37,6 +47,8 @@ export function botonDemo(producto: Producto, lang: Lang): { texto: string; href
 
 export interface FichaProducto {
   nombre: string;
+  /** Lo que logra la institución con el producto: el titular de la tarjeta. */
+  promesa: string;
   /** Qué es, en una línea. */
   que: string;
   /** Qué hace, para la tarjeta. */
@@ -54,32 +66,36 @@ export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
   es: {
     tiziano: {
       nombre: "merahki Tiziano",
-      que: "Agente de inteligencia artificial",
-      texto: "Responde por WhatsApp y en la web a cada persona interesada en tu oferta académica, con tu información oficial.",
+      promesa: "Atiende, responde y vende a cada persona interesada en tus programas, las 24 horas, los 7 días",
+      que: "Agente de inteligencia artificial para admisiones",
+      texto: "Contesta por WhatsApp y en la web con tu información oficial, recomienda un programa, envía el enlace de inscripción y le pasa cada contacto a admisiones.",
       href: "/es/merahki-tiziano",
       enlace: "Ver merahki Tiziano",
       imagen: { src: `${C}/demo/tiz-recomendacion-v8.webp`, alt: "Conversación en la que merahki Tiziano recomienda un curso con la información oficial del catálogo" },
     },
     durero: {
       nombre: "merahki Durero",
-      que: "Portal de aprendizaje y venta de tu oferta",
-      texto: "Vende en línea tus microcredenciales, cursos y diplomados. La persona paga, queda inscrita en el LMS y sigue su ruta en el portal.",
+      promesa: "Vende en línea tus cursos, diplomados y microcredenciales con la marca de tu institución",
+      que: "E-commerce de marca blanca para tu oferta académica",
+      texto: "La persona elige el programa, paga y queda inscrita en tu LMS. El dinero llega a la cuenta de tu institución.",
       href: "/es/merahki-durero",
       enlace: "Ver merahki Durero",
-      imagen: { src: `${C}/demo/dur-portada-v8.webp`, alt: "Portal de aprendizaje de una universidad de ejemplo con el curso destacado y el menú de Cursos, Mi ruta, Bienestar y Mi perfil" },
+      imagen: { src: `${C}/demo/dur-portada-v8.webp`, alt: "E-commerce de una universidad de ejemplo con el curso destacado y el menú de Cursos, Mi ruta, Bienestar y Mi perfil" },
     },
     forli: {
       nombre: "merahki Forlí",
+      promesa: "Detecta a tiempo a cada estudiante que se atrasa y ayúdale a terminar",
       que: "Seguimiento de cada estudiante",
-      texto: "Muestra quién avanza, quién se atrasa y quién termina, y prepara el mensaje que una persona del equipo aprueba.",
+      texto: "Le dice a cada tutor a quién contactar hoy y por qué, y prepara el mensaje que una persona del equipo aprueba.",
       href: "/es/merahki-forli",
       enlace: "Ver merahki Forlí",
       imagen: { src: `${C}/demo/for-lista-del-dia-v8.webp`, alt: "Lista del día de un tutor con los estudiantes que necesitan ayuda y la razón de cada alerta" },
     },
     vasari: {
       nombre: "merahki Vasari",
-      que: "Cursos a partir de tus documentos",
-      texto: "Convierte los documentos de tu institución en un curso virtual por competencias, listo para que tu experto lo revise y lo apruebe.",
+      promesa: "Convierte tus documentos en la primera versión de un curso virtual en cuestión de horas",
+      que: "Plataforma para crear cursos con tus documentos",
+      texto: "Sube tus documentos y recibe el curso por competencias, con la fuente de cada lección, listo para que tu experto lo revise y lo apruebe.",
       href: "/es/merahki-vasari",
       enlace: "Ver merahki Vasari",
       imagen: { src: `${C}/demo/vas-curso-armado.webp`, alt: "Lección de ejemplo armada por merahki Vasari, con la presentación y la lámina, o los minutos de la grabación, de donde sale cada parte" },
@@ -88,32 +104,36 @@ export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
   en: {
     tiziano: {
       nombre: "merahki Tiziano",
-      que: "Artificial intelligence agent",
-      texto: "It answers everyone interested in your academic offering on WhatsApp and on your website, using your official information.",
+      promesa: "Answer and sell to everyone interested in your programs, 24 hours a day, 7 days a week",
+      que: "AI agent for admissions",
+      texto: "It answers on WhatsApp and on your website with your official information, recommends a program, sends the enrollment link and hands each contact to admissions.",
       href: "/merahki-tiziano",
       enlace: "See merahki Tiziano",
       imagen: { src: `${C}/demo/tiz-recomendacion-v8.webp`, alt: "Conversation in which merahki Tiziano recommends a course with the official catalog information (screen in Spanish)" },
     },
     durero: {
       nombre: "merahki Durero",
-      que: "Learning portal and sales for your offering",
-      texto: "It sells your micro-credentials, courses and diploma programs online. The person pays, is enrolled in the LMS and follows their path in the portal.",
+      promesa: "Sell your courses, diploma programs and micro-credentials online under your institution's brand",
+      que: "White-label e-commerce for your academic offering",
+      texto: "The person chooses the program, pays and is enrolled in your LMS. The money goes to your institution's account.",
       href: "/merahki-durero",
       enlace: "See merahki Durero",
-      imagen: { src: `${C}/demo/dur-portada-v8.webp`, alt: "Learning portal of a sample university with the featured course and the Courses, My path, Wellbeing and My profile menu (screen in Spanish)" },
+      imagen: { src: `${C}/demo/dur-portada-v8.webp`, alt: "Online store of a sample university with the featured course and the Courses, My path, Wellbeing and My profile menu (screen in Spanish)" },
     },
     forli: {
       nombre: "merahki Forlí",
+      promesa: "Spot every student who falls behind in time and help them finish",
       que: "Tracking for every student",
-      texto: "It shows who is progressing, who is falling behind and who finishes, and drafts the message a person on the team approves.",
+      texto: "It tells each tutor whom to contact today and why, and drafts the message a person on the team approves.",
       href: "/merahki-forli",
       enlace: "See merahki Forlí",
       imagen: { src: `${C}/demo/for-lista-del-dia-v8.webp`, alt: "A tutor's daily list with the students who need help and the reason for each alert (screen in Spanish)" },
     },
     vasari: {
       nombre: "merahki Vasari",
-      que: "Courses from your documents",
-      texto: "It turns your institution's documents into a competency-based online course, ready for your expert to review and approve.",
+      promesa: "Turn your documents into the first version of an online course in a matter of hours",
+      que: "Platform for creating courses from your documents",
+      texto: "Upload your documents and get a competency-based course, with the source of each lesson, ready for your expert to review and approve.",
       href: "/merahki-vasari",
       enlace: "See merahki Vasari",
       imagen: { src: `${C}/demo/vas-curso-armado.webp`, alt: "Sample lesson built by merahki Vasari, with the presentation and slide, or the minutes of the recording, each part comes from (screen in Spanish)" },

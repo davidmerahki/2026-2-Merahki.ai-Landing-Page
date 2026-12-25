@@ -58,6 +58,9 @@
 @media (min-width: 768px) { .pp .cabeza { margin-bottom: 48px; } }
 .pp .cabeza.centro { text-align: center; }
 .pp .cabeza.centro .kicker { justify-content: center; }
+/* Remate del problema: dos oraciones destacadas debajo de las tarjetas. */
+.pp .remate { margin-top: 32px; max-width: 62ch; font-size: 21px; line-height: 1.45; font-weight: 600; color: var(--ink); text-wrap: pretty; }
+@media (min-width: 768px) { .pp .remate { margin-top: 44px; font-size: 24px; } }
 .pp .cabeza.centro .h2, .pp .cabeza.centro .lead { margin-inline: auto; }
 
 /* ── Botones ─────────────────────────────────────────────────────────── */
@@ -493,8 +496,9 @@
 .pp .prod > img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); background: var(--card2); }
 .pp .prod-txt { display: flex; flex: 1; flex-direction: column; padding: 22px 22px 14px; }
 @media (min-width: 768px) { .pp .prod-txt { padding: 26px 26px 16px; } }
-.pp .prod-que { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--acc); }
-.pp .prod h3 { margin-top: 8px; font-size: 23px; line-height: 1.2; font-weight: 700; color: var(--ink); }
+.pp .prod-que { font-size: 14px; line-height: 1.4; color: var(--acc); }
+.pp .prod-que b { font-weight: 700; }
+.pp .prod h3 { margin-top: 8px; font-size: 20px; line-height: 1.3; font-weight: 700; color: var(--ink); }
 .pp .prod .tx { margin-top: 8px; flex: 1; font-size: 16px; line-height: 1.6; color: var(--body); }
 .pp .prod .ir { margin-top: 12px; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--acc); text-decoration: none; }
 .pp .prod .ir:hover { text-decoration: underline; text-underline-offset: 3px; }

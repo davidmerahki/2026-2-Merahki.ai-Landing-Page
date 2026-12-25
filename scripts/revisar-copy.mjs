@@ -20,8 +20,8 @@ const L = await import(pathToFileURL(path.join(RAIZ, "src/components/producto/lo
 // Presupuestos. Medidos en palabras; el porqué de cada número está en el marco.
 const P = {
   h1: 20,          // ≤ 6 líneas a 28 px en un celular de 375 px, para que el botón quede en la primera pantalla
-  subtitulo: 32,   // dos frases que dicen qué hace o qué contiene
-  h2: 15,          // ≤ 4 líneas en celular; la conclusión de la sección dicha en llano
+  subtitulo: 40,   // qué es, cómo lo logra y una diferencia
+  h2: 17,          // ≤ 4 líneas en celular; la conclusión de la sección dicha en llano
   kicker: 6,
   tituloTarjeta: 8,
   textoTarjeta: 35,
@@ -54,7 +54,8 @@ const PROHIBIDO = [
   [/(\$\s?\d|\bCOP\s?\d|\bUSD\s?\d|\d\s?(millones|USD|COP)\b)/i, "cifra de precio: sin precios en el sitio"],
 ];
 
-const IMPERATIVO_GANCHO = /^(Atrae|Convierte|Deja|Escala|Lleva|Descubre|Transforma|Impulsa|Potencia|Aumenta|Multiplica|Acelera|Attract|Turn|Stop|Scale|Discover|Transform|Boost|Unlock|Accelerate)\b/;
+// «Convierte» y «Turn» salieron el 24-dic-2026: «Convierte tus documentos en un curso» describe lo que pasa, no es un gancho.
+const IMPERATIVO_GANCHO = /^(Atrae|Deja|Escala|Lleva|Descubre|Transforma|Impulsa|Potencia|Aumenta|Multiplica|Acelera|Attract|Stop|Scale|Discover|Transform|Boost|Unlock|Accelerate)\b/;
 
 // ---------- utilidades de texto ----------
 const limpiar = (h = "") => String(h).replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
@@ -117,7 +118,9 @@ function revisar(p) {
   // Hero (StoryBrand: cabecera que pasa la prueba de los cinco segundos)
   const h = p.hero;
   tope("H1", h.titulo, P.h1); reglas("H1", h.titulo);
-  if (!/\s(es|son|is|are)\s/i.test(h.titulo)) avisos.push("H1 sin el molde «[Nombre] es [qué es] para [quién]…» (regla 19): revisar que diga qué es");
+  // Desde el 24-dic-2026 (David) el título puede ser el resultado del cliente y la definición baja al subtítulo.
+  const DEFINE = /\s(es|son|is|are)\s/i;
+  if (!DEFINE.test(h.titulo) && !DEFINE.test(frases(h.subtitulo).slice(0, 2).join(" "))) avisos.push("Ni el H1 ni el comienzo del subtítulo dicen qué es («[Nombre] es [qué es]…», regla 19)");
   if (IMPERATIVO_GANCHO.test(h.titulo)) fallas.push("H1 empieza con imperativo de gancho (regla 19)");
   tope("Kicker del hero", h.kicker, P.kicker);
   texto("Subtítulo", h.subtitulo, P.subtitulo);
@@ -131,6 +134,7 @@ function revisar(p) {
     if (b.kicker) tope(`${n} · kicker`, b.kicker, P.kicker);
     if (b.titulo) { tope(`${n} · H2`, b.titulo, P.h2); reglas(`${n} · H2`, b.titulo); }
     if (b.texto) texto(`${n} · texto`, b.texto, P.parrafo);
+    if (b.remate) texto(`${n} · remate`, b.remate, P.parrafo);
     if (b.html) texto(`${n} · texto`, b.html, P.parrafo);
     if (b.puntos) b.puntos.forEach((x, j) => texto(`${n} · punto ${j + 1}`, x, P.punto * 2));
     if (b.items) b.items.forEach((it, j) => {

@@ -28,8 +28,9 @@ export interface Fondo { src: string; srcMovil?: string; alt: string; posicion?:
 export interface Informe { kicker: string; titulo: string; filas: { etiqueta: string; valor: number; texto: string }[]; pie: string }
 
 export type Bloque =
-  /** StoryBrand · el problema: lo que el comprador ya vive en su operación (externo, interno y de fondo). Va justo después del hero. */
-  | { t: "problema"; id?: string; kicker?: string; titulo: string; texto?: Html; items: { titulo: string; texto: Html; dato?: string; fuente?: string; href?: string }[] }
+  /** StoryBrand · el problema: lo que el comprador ya vive en su operación (externo, interno y de fondo). Va justo después del hero.
+   *  remate = dos oraciones destacadas debajo de las tarjetas: lo que eso le hace al responsable y por qué no debería ser así. */
+  | { t: "problema"; id?: string; kicker?: string; titulo: string; texto?: Html; remate?: Html; items: { titulo: string; texto: Html; dato?: string; fuente?: string; href?: string }[] }
   /** Para quién es: tarjetas con una línea que define cada audiencia. */
   | { t: "audiencias"; id?: string; kicker?: string; titulo: string; texto?: Html; items: { titulo: string; texto: Html }[] }
   /** Funciones o capacidades en tarjetas. */

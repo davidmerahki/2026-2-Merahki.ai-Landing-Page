@@ -37,7 +37,7 @@ function seccion(lang: Lang): string {
   const t = T[lang];
   const tarjetas = ORDEN.map((k) => {
     const p = PRODUCTOS[lang][k];
-    return `<li class="ecop"><img src="${p.imagen.src}" alt="${p.imagen.alt}" width="1440" height="900" loading="lazy" decoding="async"><div class="ecop-t"><p class="ecop-q">${p.que}</p><h3>${p.nombre}</h3><p class="ecop-x">${p.texto}</p><a class="ecop-a" href="${p.href}" data-track="home_ecosistema_${k}">${p.enlace} <span aria-hidden="true">→</span></a></div></li>`;
+    return `<li class="ecop"><img src="${p.imagen.src}" alt="${p.imagen.alt}" width="1440" height="900" loading="lazy" decoding="async"><div class="ecop-t"><p class="ecop-q"><b>${p.nombre}</b> · ${p.que}</p><h3>${p.promesa}</h3><p class="ecop-x">${p.texto}</p><a class="ecop-a" href="${p.href}" data-track="home_ecosistema_${k}">${p.enlace} <span aria-hidden="true">→</span></a></div></li>`;
   }).join("");
   const pasos = RUTA[lang].map((s, i) => `<li><b aria-hidden="true">${i + 1}</b><span class="ecor-t">${s.titulo}</span><span class="ecor-p">${s.piezas.map((x) => (x.nombre === "POK" ? POK_SVG : x.nombre)).join(" · ")}</span></li>`).join("");
   return `<section class="band eco" id="ecosistema">
