@@ -25,13 +25,14 @@ export default function DemoLms({ lang }: { lang: Lang }) {
   const t = TEXTOS[lang];
   const [rol, setRol] = useState<Rol>("estudiante");
   const [vistaEst, setVistaEst] = useState<"hoy" | "credenciales">("hoy");
-  const [vistaEq, setVistaEq] = useState<"personas" | "cursos">("personas");
+  const [vistaEq, setVistaEq] = useState<"personas" | "informe">("personas");
   const [enLeccion, setEnLeccion] = useState(false);
   const [respuesta, setRespuesta] = useState<number | null>(null);
   const [hechas, setHechas] = useState([false, false, false]);
   const [filtro, setFiltro] = useState<(typeof FILTROS)[number]>("todas");
   const [abierta, setAbierta] = useState<string | null>(null);
   const [escritas, setEscritas] = useState<string[]>([]);
+  const [borrador, setBorrador] = useState<string | null>(null);
   const [sugerir, setSugerir] = useState(true);
 
   const raiz = useRef<HTMLDivElement>(null);
@@ -75,12 +76,12 @@ export default function DemoLms({ lang }: { lang: Lang }) {
   };
   const responder = (i: number) => {
     setRespuesta(i);
-    if (i === 0) { avanzar("responder"); terminar(0); }
+    if (i === 0) { avanzar("responder"); terminar(0); foco.current = "[data-foco=resultado]"; }
   };
-  const abrir = (id: string) => { setAbierta(id); if (id === "andres") avanzar("persona"); foco.current = "[data-foco=ficha]"; };
+  const abrir = (id: string) => { setAbierta(id); setBorrador(null); if (id === "andres") avanzar("persona"); foco.current = "[data-foco=ficha]"; };
   const reiniciar = () => {
     setRol("estudiante"); setVistaEst("hoy"); setVistaEq("personas"); setEnLeccion(false); setRespuesta(null);
-    setHechas([false, false, false]); setFiltro("todas"); setAbierta(null); setEscritas([]); setSugerir(true);
+    setHechas([false, false, false]); setFiltro("todas"); setAbierta(null); setEscritas([]); setBorrador(null); setSugerir(true);
   };
 
   const pista = (p: Pista): ReactNode => sugerir && (
@@ -115,7 +116,7 @@ export default function DemoLms({ lang }: { lang: Lang }) {
         </div>
       </fieldset>
       {respuesta !== 0 && pista("responder")}
-      <p className={respuesta === 0 ? "lms-aviso bien" : "lms-aviso"} role="status">{respuesta === null ? "" : respuesta === 0 ? t.correcto : t.incorrecto}</p>
+      <p className={respuesta === 0 ? "lms-aviso bien" : "lms-aviso"} role="status" tabIndex={-1} data-foco="resultado">{respuesta === null ? "" : respuesta === 0 ? t.correcto : t.incorrecto}</p>
       {respuesta === 0 && (
         <div className="lms-acciones">
           <button type="button" className="lms-btn" onClick={() => { irA("equipo"); foco.current = "[data-foco=personas]"; }}>{t.irEquipo}</button>
@@ -150,7 +151,7 @@ export default function DemoLms({ lang }: { lang: Lang }) {
           {t.tareas.map((x, i) => (
             <li key={x.titulo} className={hechas[i] ? "hecha" : i === siguiente ? "actual" : undefined}>
               <span className="lms-circulo" aria-hidden="true">{hechas[i] ? <Icono d={ICONOS.aldia} /> : i + 1}</span>
-              <span><b>{x.titulo}</b><small>{hechas[i] ? t.hecha : x.detalle}</small></span>
+              <span><b>{x.titulo}</b><small>{hechas[i] ? x.lista : x.detalle}</small></span>
             </li>
           ))}
         </ol>
@@ -203,10 +204,10 @@ export default function DemoLms({ lang }: { lang: Lang }) {
         {e === "riesgo" && (
           <div className="lms-mensaje">
             <p className="lms-et">{t.mensaje}</p>
-            <blockquote>{t.textoMensaje(nombre, ESPERADAS - persona.lecciones)}</blockquote>
-            {!escrita && <button type="button" className="lms-btn" onClick={() => { avanzar("enviar"); setEscritas((l) => [...l, persona.id]); }}>{t.enviar}</button>}
+            <textarea aria-label={t.mensaje} rows={4} readOnly={escrita} value={borrador ?? t.textoMensaje(nombre, ESPERADAS - persona.lecciones)} onChange={(ev) => setBorrador(ev.target.value)} />
+            {!escrita && <button type="button" className="lms-btn" onClick={() => { avanzar("enviar"); setEscritas((l) => [...l, persona.id]); foco.current = "[data-foco=enviado]"; }}>{t.enviar}</button>}
             {!escrita && !escritas.length && pista("enviar")}
-            <p className={escrita ? "lms-aviso bien" : "lms-aviso"} role="status">{escrita && <><b>{t.enviado}.</b> {t.enviadoTexto}</>}</p>
+            <p className={escrita ? "lms-aviso bien" : "lms-aviso"} role="status" tabIndex={-1} data-foco="enviado">{escrita && <><b>{t.enviado}.</b> {t.enviadoTexto}</>}</p>
           </div>
         )}
       </>
@@ -242,22 +243,35 @@ export default function DemoLms({ lang }: { lang: Lang }) {
     </div>
   );
 
-  const cursos = (
-    <ul className="lms-cursos">
-      <li className="cab" aria-hidden="true">{t.cabCursos.map((c) => <span key={c}>{c}</span>)}<span /></li>
-      {([[t.curso, personas.length, cuenta("riesgo"), cuenta("certificado")], ...t.otros] as [string, number, number, number][]).map(([n, a, b, c], i) => (
-        <li key={n}>
-          <b>{n}</b>
-          {[a, b, c].map((v, k) => <span key={k}><small>{t.cabCursos[k + 1]}</small>{v}</span>)}
-          <span>{i === 0 && <button type="button" className="lms-btn suave" onClick={() => { setVistaEq("personas"); setAbierta(null); foco.current = "[data-foco=personas]"; }}>{t.verPersonas}</button>}</span>
-        </li>
-      ))}
-    </ul>
+  const enRiesgo = personas.filter((p) => estadoDe(p) === "riesgo");
+  const verInforme = () => { setVistaEq("informe"); setAbierta(null); foco.current = "[data-foco=informe]"; };
+  const informe = (
+    <div className="lms-informe">
+      <div>
+        <p className="lms-et">{t.curso} · {t.cohorte}</p>
+        <h3 tabIndex={-1} data-foco="informe">{t.informe.titulo}</h3>
+        <p className="lms-resumen">{t.informe.resumen(enRiesgo.length, escritas.length)}</p>
+        <dl>
+          {[personas.filter((p) => p.dias < 7).length, cuenta("aldia"), cuenta("riesgo"), cuenta("certificado")].map((n, i) => (
+            <div key={t.informe.filas[i]}><dt>{t.informe.filas[i]}</dt><dd>{t.informe.de(n, personas.length)}</dd></div>
+          ))}
+        </dl>
+      </div>
+      <div className="lms-informe-riesgo">
+        <h4>{t.informe.quienes}</h4>
+        <ul>
+          {enRiesgo.map((p) => (
+            <li key={p.id}><b>{p.nombre}</b><small>{escritas.includes(p.id) ? t.escrita : t.informe.sinEscribir}</small></li>
+          ))}
+        </ul>
+        <button type="button" className="lms-btn" onClick={() => { setVistaEq("personas"); setFiltro("riesgo"); foco.current = "[data-foco=personas]"; }}>{t.informe.ver}</button>
+      </div>
+    </div>
   );
 
   const pestanas = rol === "estudiante"
     ? (["hoy", "credenciales"] as const).map((v) => ({ v, on: vistaEst === v, ir: () => { setVistaEst(v); setEnLeccion(false); } }))
-    : (["personas", "cursos"] as const).map((v) => ({ v, on: vistaEq === v, ir: () => { setVistaEq(v); setAbierta(null); } }));
+    : (["personas", "informe"] as const).map((v) => ({ v, on: vistaEq === v, ir: () => { setVistaEq(v); setAbierta(null); } }));
 
   return (
     <div ref={raiz} className="lms" role="group" aria-label={t.marco} onClickCapture={() => registrar("demo_abierto")}>
@@ -274,9 +288,15 @@ export default function DemoLms({ lang }: { lang: Lang }) {
           </div>
         </div>
         <div className="lms-cuerpo">
-          {rol === "estudiante" ? (vistaEst === "credenciales" ? credenciales : enLeccion ? leccion : hoy) : vistaEq === "cursos" ? cursos : listaPersonas}
+          {rol === "estudiante" ? (vistaEst === "credenciales" ? credenciales : enLeccion ? leccion : hoy) : vistaEq === "informe" ? informe : listaPersonas}
         </div>
       </div>
+      {escritas.length > 0 && (
+        <div className="lms-fin">
+          <div><p><b>{t.fin.titulo}</b></p><p>{t.fin.texto}</p></div>
+          {vistaEq === "informe" && rol === "equipo" ? null : <button type="button" className="lms-btn" onClick={() => { setRol("equipo"); verInforme(); }}>{t.fin.informe}</button>}
+        </div>
+      )}
       <div className="lms-pie">
         <button type="button" onClick={() => setSugerir((s) => !s)}>{sugerir ? t.ocultar : t.mostrar}</button>
         <button type="button" onClick={reiniciar}>{t.reiniciar}</button>

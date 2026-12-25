@@ -66,7 +66,7 @@ export const pagina: Pagina = {
       texto: "Items marked “per project” are defined with you and written into the proposal.",
       columnas: 3,
       items: [
-        { titulo: "People who study", texto: "They find everything they need to finish in one place.", puntos: ["Video with questions, subtitles and transcripts", "Sessions on Google Meet, Zoom, Microsoft Teams or Webex", "A forum and comments in each unit", "Verifiable credential with POK on passing", "AI assistant and offline use (per project)"] },
+        { titulo: "People who study", texto: "They find everything they need to finish in one place.", puntos: ["Video with questions, subtitles and transcripts", "Sessions on Google Meet, Zoom, Microsoft Teams or Webex", "A forum and comments in each unit", "Path based on an entry assessment (per project)", "Verifiable credential with POK on passing", "AI assistant and offline use (per project)"] },
         { titulo: "People who manage", texto: "They know how each person is doing without building reports by hand.", puntos: ["Weekly report by person and cohort", "Reminders by email, and by WhatsApp (per project)", "Manual, bulk or automatic enrollment", "Administrator, operator and viewer roles", "Export to Excel or CSV"] },
         { titulo: "Your organization", texto: "It has its own campus, connected to what it already uses.", puntos: ["Your logo, your colors and your domain", `Courses produced with <a ${A} href="/merahki-learn">merahki learn</a>`, "SAML, OpenID, SCORM, xAPI and API (per project)", `Course sales with <a ${A} href="/merahki-durero">merahki Durero</a> (per project)`, `Daily list for each tutor with <a ${A} href="/merahki-forli">merahki Forlí</a>`] },
       ],

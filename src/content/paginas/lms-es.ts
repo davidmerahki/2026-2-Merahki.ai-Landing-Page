@@ -66,7 +66,7 @@ export const pagina: Pagina = {
       texto: "Lo marcado «por proyecto» se define contigo y queda escrito en la propuesta.",
       columnas: 3,
       items: [
-        { titulo: "Quien estudia", texto: "Encuentra en un solo lugar lo que necesita para terminar.", puntos: ["Video con preguntas, subtítulos y transcripción", "Sesiones en Google Meet, Zoom, Microsoft Teams o Webex", "Foro y comentarios en cada unidad", "Credencial verificable con POK al aprobar", "Asistente de IA y uso sin conexión (por proyecto)"] },
+        { titulo: "Quien estudia", texto: "Encuentra en un solo lugar lo que necesita para terminar.", puntos: ["Video con preguntas, subtítulos y transcripción", "Sesiones en Google Meet, Zoom, Microsoft Teams o Webex", "Foro y comentarios en cada unidad", "Ruta según una valoración de entrada (por proyecto)", "Credencial verificable con POK al aprobar", "Asistente de IA y uso sin conexión (por proyecto)"] },
         { titulo: "Quien administra", texto: "Sabe cómo va cada persona sin armar informes a mano.", puntos: ["Informe semanal por persona y cohorte", "Recordatorios por correo, y por WhatsApp (por proyecto)", "Inscripción manual, masiva o automática", "Roles de administrador, operador y lector", "Exportación a Excel o CSV"] },
         { titulo: "Tu organización", texto: "Tiene un campus propio, conectado con lo que ya usa.", puntos: ["Tu logo, tus colores y tu dominio", `Cursos producidos con <a ${A} href="/es/merahki-learn">merahki learn</a>`, "SAML, OpenID, SCORM, xAPI y API (por proyecto)", `Venta de cursos con <a ${A} href="/es/merahki-durero">merahki Durero</a> (por proyecto)`, `Lista diaria para cada tutor con <a ${A} href="/es/merahki-forli">merahki Forlí</a>`] },
       ],
