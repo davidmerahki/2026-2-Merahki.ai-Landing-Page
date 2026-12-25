@@ -19,8 +19,9 @@
 .mhu .ecor-t { font-size: 16px; font-weight: 700; color: var(--ink); }
 .mhu .ecor-p { font-size: 14px; line-height: 1.45; color: var(--body); }
 .mhu .ecor-p .pok-logo { height: 22px; width: auto; display: block; color: var(--ink); }
-.mhu .eco-cta { margin-top: 32px; }
-@media (min-width: 760px) { .mhu .ecops { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.mhu .eco-cta { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+@media (min-width: 760px) { .mhu .ecops { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .mhu .ecops { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (min-width: 760px) and (max-width: 1023px) { .mhu .ecop-t { padding: 18px 18px 10px; } .mhu .ecop h3 { font-size: 20px; } }
 @media (min-width: 1024px) {
   .mhu .ecor { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 20px; }

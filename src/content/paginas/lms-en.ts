@@ -21,21 +21,44 @@ export const pagina: Pagina = {
   },
   hero: {
     kicker: "merahki.ai LMS",
-    titulo: "The merahki.ai LMS is the platform where your participants learn and your team sees each week who is progressing",
-    subtitulo: "It serves universities, companies and public agencies, and our team runs it with you. It brings together courses, live sessions, per-person tracking and verifiable credentials with POK, under your brand.",
+    titulo: "Open your online campus under your brand and find out every week who is progressing",
+    subtitulo: "The merahki.ai LMS is the platform where your participants learn. It brings together courses, live sessions, per-person tracking and verifiable credentials with POK, and our team runs it with you. For universities, companies and public entities.",
     puntos: ["Weekly report per person", "Sessions on Meet, Zoom and Teams", "Verifiable credentials with POK", "Your brand and your domain"],
     medio: { tipo: "video", src: `${V}/fases-en/fase-3-720.mp4`, poster: `${V}/fases-en/fase-3-poster.webp`, alt: "Course published in the merahki.ai LMS with the expert's video lesson, a drag-and-drop practice and a branching scenario", pie: "Sample data." },
-    transicion: { texto: "See learning experiences with demos", href: "/interactive-content-types" },
+    transicion: { texto: "See what your team gets", href: "#recorrido" },
   },
   bloques: [
     {
       t: "problema",
       kicker: "The problem",
       titulo: "The platform says “completed,” but nobody knows who is falling behind",
+      remate: "Your team learns about the delay when nothing can be done. A platform should tell you in time who needs help.",
       items: [
         { titulo: "You find out too late", texto: "The report arrives after the course has closed, when there is no time left to bring anyone back." },
         { titulo: "Everyone gets the same course", texto: "Someone with ten years in the role takes the same onboarding as someone who started yesterday." },
         { titulo: "The certificate cannot be verified", texto: "It is a PDF anyone can edit. It does not say which competencies it certifies or what evidence backs it." },
+      ],
+    },
+    {
+      t: "recorrido",
+      id: "recorrido",
+      kicker: "What your team gets",
+      titulo: "Your team sees each person's progress, credential and competencies",
+      pie: "Sample data.",
+      items: [
+        { fase: "Every week", titulo: "The report shows who is taking part, who is progressing and who is falling behind", texto: "Whoever falls behind gets a reminder and your team knows who to call.", video: { src: "/home-universidades/video/fases-en/fase-4-720.mp4", poster: "/home-universidades/video/fases-en/fase-4-poster.webp", alt: "Phase 4 deliverable: the weekly cohort report, with active and at-risk learners, perceived usefulness and progress, plus the WhatsApp reminder sent to anyone falling behind. Sample data." } },
+        { fase: "On passing", titulo: "POK issues a verifiable credential for each pass", texto: "It states which competencies it certifies and anyone can check it with a link.", video: { src: "/home-universidades/video/fases-en/fase-5-720.mp4", poster: "/home-universidades/video/fases-en/fase-5-poster.webp", alt: "Phase 5 deliverable: the verifiable credential issued with POK, which certifies the syllabus learning outcomes and is shared and verified on LinkedIn. Sample data." } },
+        { fase: "Over time", titulo: "Credentials add up in each person's competency map", texto: "POK Skills Graphs shows what each one demonstrates today.", video: { src: "/home-universidades/video/fases-en/fase-6-720.mp4", poster: "/home-universidades/video/fases-en/fase-6-poster.webp", alt: "Phase 6 deliverable: each person's skills profile and, when agreed, the 60-day follow-up where their manager confirms the observable behaviors. Sample data." } },
+      ],
+    },
+    {
+      t: "pasos",
+      kicker: "The plan",
+      titulo: "Your campus is ready in about eight weeks, in three steps",
+      items: [
+        { titulo: "Book a 30-minute meeting", texto: "You tell us who you train and what you need to know each week. Then you get the proposal with scope and timeline." },
+        { titulo: "Approve your campus under your brand", texto: "We set up the campus and the courses with the material you provide." },
+        { titulo: "Get the report every week", texto: "You know who is progressing, who is falling behind and who finished." },
       ],
     },
     {
@@ -47,7 +70,6 @@ export const pagina: Pagina = {
         ["You learn who finished once the course has closed", "Every week a report shows who is taking part, who is progressing and who is falling behind"],
         ["Nobody writes to the people who fall behind", "People who fall behind get a reminder, and your team knows whom to call"],
         ["Everyone gets the same course", "An entry assessment assigns each person their courses (per project)"],
-        ["The certificate is a PDF", "POK issues a verifiable credential that states which competencies it certifies"],
       ],
     },
     {
@@ -59,17 +81,6 @@ export const pagina: Pagina = {
         { valor: "11 of 15", etiqueta: "public agencies that asked us for a proposal ask for the same", fuente: "Proposal requests received by merahki.ai" },
         { valor: "1,000", etiqueta: "participants with personalized tracking in a single course", fuente: "Novo Nordisk obesity course, 2026", href: "/case-studies/novo-nordisk-obesidad-y-hemofilia" },
         { valor: "1,100+", etiqueta: "organizations issue credentials with POK", fuente: "POK", href: "https://pok.tech" },
-      ],
-    },
-    {
-      t: "pasos",
-      kicker: "How we start",
-      titulo: "Your campus can be ready in about eight weeks, in four steps",
-      items: [
-        { titulo: "30-minute meeting", texto: "You tell us who you train and what you need to know each week." },
-        { titulo: "Written proposal", texto: "You receive the scope, the features and the timeline." },
-        { titulo: "Setup with your brand", texto: "We set up the campus and the courses with the material your organization provides." },
-        { titulo: "Delivery with a weekly report", texto: "Every week you know who is progressing, who is falling behind and who has finished." },
       ],
     },
     {
@@ -99,7 +110,7 @@ export const pagina: Pagina = {
       items: [
         { etiqueta: PP, titulo: "Participant assistant", texto: "It answers only from the course's validated content. When the topic calls for it, it refers the person to the help line your organization defines." },
         { etiqueta: "For the course creator", titulo: "merahki learn", texto: `<a ${A} href="/merahki-learn">merahki learn</a> designs and produces each course from your organization's material. A person approves each step.` },
-        { etiqueta: "For tracking", titulo: "Follow-up agent", texto: `It reads progress at each checkpoint and flags who is falling behind. A person on our team decides what to do with each alert. <a ${A} href="/merahki-forli">See merahki Forlí</a>.` },
+        { etiqueta: "For tracking", titulo: "Follow-up agent", texto: `It flags who is falling behind and a person on our team decides what to do. merahki Forlí gives each tutor a daily list, with the reason and the message to approve. <a ${A} href="/merahki-forli">See merahki Forlí</a>.` },
       ],
     },
     {
@@ -110,7 +121,7 @@ export const pagina: Pagina = {
       columnas: 4,
       items: [
         { titulo: "POK Skills Intelligence", texto: `POK issues the credentials and turns them into skills data about your team. <a ${A} href="/certification">See credentials with POK</a>.` },
-        { etiqueta: PP, titulo: "Course sales", texto: `If your program is sold, the campus charges per course, per bundle or by subscription. For a learning portal with your domain and sales to companies, <a ${A} href="/merahki-durero">see merahki Durero</a>.` },
+        { etiqueta: PP, titulo: "Course sales", texto: `If your program is sold, the campus charges per course, per bundle or by subscription. For an online store with your domain and sales to companies, <a ${A} href="/merahki-durero">see merahki Durero</a>.` },
         { etiqueta: PP, titulo: "Integrations", texto: "API and webhooks, Zapier and Make, single sign-on with SAML or OpenID, and SCORM and xAPI packages." },
         { etiqueta: PP, titulo: "Data for your analysis", texto: "You take the LMS data to your CRM, your HR system or your analytics tool." },
       ],

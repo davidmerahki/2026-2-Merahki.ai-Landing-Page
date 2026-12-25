@@ -44,8 +44,8 @@ export const NAV: Record<Lang, NavMenu[]> = {
       columns: [
         { title: "Para instituciones educativas", links: [
           { label: "Ecosistema de productos", desc: "El recorrido del estudiante y la creación del curso", href: "/es/ecosistema", icon: Workflow },
-          { label: "merahki Tiziano", desc: "Agente de IA que responde a cada interesado", href: "/es/merahki-tiziano", icon: MessagesSquare },
-          { label: "merahki Durero", desc: "Portal de aprendizaje para vender tu oferta", href: "/es/merahki-durero", icon: ShoppingBag },
+          { label: "merahki Tiziano", desc: "Agente de IA que atiende y vende a cada interesado", href: "/es/merahki-tiziano", icon: MessagesSquare },
+          { label: "merahki Durero", desc: "E-commerce para vender tu oferta académica", href: "/es/merahki-durero", icon: ShoppingBag },
           { label: "merahki Forlí", desc: "Seguimiento de cada estudiante", href: "/es/merahki-forli", icon: UserCheck },
           { label: "merahki Vasari", desc: "Cursos virtuales a partir de tus documentos", href: "/es/merahki-vasari", icon: FileText },
           { label: "merahki Mantegna", desc: "Entrenamiento en realidad virtual con IA", href: "/es/merahki-mantegna", icon: Glasses },
@@ -120,8 +120,8 @@ export const NAV: Record<Lang, NavMenu[]> = {
       columns: [
         { title: "For educational institutions", links: [
           { label: "Product ecosystem", desc: "The student's path and course creation", href: "/ecosystem", icon: Workflow },
-          { label: "merahki Tiziano", desc: "AI agent that answers interested people", href: "/merahki-tiziano", icon: MessagesSquare },
-          { label: "merahki Durero", desc: "Learning portal to sell your offering", href: "/merahki-durero", icon: ShoppingBag },
+          { label: "merahki Tiziano", desc: "AI agent that answers and sells to everyone interested", href: "/merahki-tiziano", icon: MessagesSquare },
+          { label: "merahki Durero", desc: "Online store to sell your academic offering", href: "/merahki-durero", icon: ShoppingBag },
           { label: "merahki Forlí", desc: "Tracking for every student", href: "/merahki-forli", icon: UserCheck },
           { label: "merahki Vasari", desc: "Online courses built from your documents", href: "/merahki-vasari", icon: FileText },
           { label: "merahki Mantegna", desc: "Virtual reality training with AI", href: "/merahki-mantegna", icon: Glasses },

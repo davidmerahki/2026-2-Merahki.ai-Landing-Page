@@ -58,7 +58,7 @@ export interface FichaProducto {
   imagen: { src: string; alt: string };
 }
 
-/** Las imágenes de los productos son las capturas -v8 de los demos (FutureNow University). Van con la ruta escrita porque importar DEMO
+/** Las imágenes son recortes de 960 × 600 (sufijo -recorte) de las capturas de los demos, para que se lean al tamaño de la tarjeta. Van con la ruta escrita porque importar DEMO
  * de vitrina/util.ts crearía una importación circular: si cambia la versión en ese archivo, cambia también aquí. */
 const C = "/paginas/ecosistema";
 
@@ -71,7 +71,7 @@ export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
       texto: "Contesta por WhatsApp y en la web con tu información oficial, recomienda un programa, envía el enlace de inscripción y le pasa cada contacto a admisiones.",
       href: "/es/merahki-tiziano",
       enlace: "Ver merahki Tiziano",
-      imagen: { src: `${C}/demo/tiz-recomendacion-v8.webp`, alt: "Conversación en la que merahki Tiziano recomienda un curso con la información oficial del catálogo" },
+      imagen: { src: `${C}/demo/tiz-recomendacion-recorte.webp`, alt: "Chat de ejemplo: la persona dice cuánto tiempo tiene y merahki Tiziano le recomienda por dónde empezar" },
     },
     durero: {
       nombre: "merahki Durero",
@@ -80,7 +80,7 @@ export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
       texto: "La persona elige el programa, paga y queda inscrita en tu LMS. El dinero llega a la cuenta de tu institución.",
       href: "/es/merahki-durero",
       enlace: "Ver merahki Durero",
-      imagen: { src: `${C}/demo/dur-portada-v8.webp`, alt: "E-commerce de una universidad de ejemplo con el curso destacado y el menú de Cursos, Mi ruta, Bienestar y Mi perfil" },
+      imagen: { src: `${C}/demo/dur-ficha-recorte.webp`, alt: "Página de un curso de ejemplo con el valor y el botón para inscribirse" },
     },
     forli: {
       nombre: "merahki Forlí",
@@ -89,7 +89,7 @@ export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
       texto: "Le dice a cada tutor a quién contactar hoy y por qué, y prepara el mensaje que una persona del equipo aprueba.",
       href: "/es/merahki-forli",
       enlace: "Ver merahki Forlí",
-      imagen: { src: `${C}/demo/for-lista-del-dia-v8.webp`, alt: "Lista del día de un tutor con los estudiantes que necesitan ayuda y la razón de cada alerta" },
+      imagen: { src: `${C}/demo/for-lista-del-dia-recorte.webp`, alt: "Lista del día de un tutor de ejemplo, con la razón de cada alerta y el botón para escribirle a cada persona" },
     },
     vasari: {
       nombre: "merahki Vasari",
@@ -98,7 +98,7 @@ export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
       texto: "Sube tus documentos y recibe el curso por competencias, con la fuente de cada lección, listo para que tu experto lo revise y lo apruebe.",
       href: "/es/merahki-vasari",
       enlace: "Ver merahki Vasari",
-      imagen: { src: `${C}/demo/vas-curso-armado.webp`, alt: "Lección de ejemplo armada por merahki Vasari, con la presentación y la lámina, o los minutos de la grabación, de donde sale cada parte" },
+      imagen: { src: `${C}/demo/vas-competencias-recorte.webp`, alt: "Módulos de un curso de ejemplo armado por merahki Vasari a partir de los documentos de una docente" },
     },
   },
   en: {
@@ -109,7 +109,7 @@ export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
       texto: "It answers on WhatsApp and on your website with your official information, recommends a program, sends the enrollment link and hands each contact to admissions.",
       href: "/merahki-tiziano",
       enlace: "See merahki Tiziano",
-      imagen: { src: `${C}/demo/tiz-recomendacion-v8.webp`, alt: "Conversation in which merahki Tiziano recommends a course with the official catalog information (screen in Spanish)" },
+      imagen: { src: `${C}/demo/tiz-recomendacion-recorte.webp`, alt: "Sample chat: the person says how much time they have and merahki Tiziano recommends where to start (screen in Spanish)" },
     },
     durero: {
       nombre: "merahki Durero",
@@ -118,7 +118,7 @@ export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
       texto: "The person chooses the program, pays and is enrolled in your LMS. The money goes to your institution's account.",
       href: "/merahki-durero",
       enlace: "See merahki Durero",
-      imagen: { src: `${C}/demo/dur-portada-v8.webp`, alt: "Online store of a sample university with the featured course and the Courses, My path, Wellbeing and My profile menu (screen in Spanish)" },
+      imagen: { src: `${C}/demo/dur-ficha-recorte.webp`, alt: "Sample course page with the price and the enroll button (screen in Spanish)" },
     },
     forli: {
       nombre: "merahki Forlí",
@@ -127,7 +127,7 @@ export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
       texto: "It tells each tutor whom to contact today and why, and drafts the message a person on the team approves.",
       href: "/merahki-forli",
       enlace: "See merahki Forlí",
-      imagen: { src: `${C}/demo/for-lista-del-dia-v8.webp`, alt: "A tutor's daily list with the students who need help and the reason for each alert (screen in Spanish)" },
+      imagen: { src: `${C}/demo/for-lista-del-dia-recorte.webp`, alt: "A sample tutor's daily list, with the reason for each alert and the button to write to each person (screen in Spanish)" },
     },
     vasari: {
       nombre: "merahki Vasari",
@@ -136,7 +136,7 @@ export const PRODUCTOS: Record<Lang, Record<Producto, FichaProducto>> = {
       texto: "Upload your documents and get a competency-based course, with the source of each lesson, ready for your expert to review and approve.",
       href: "/merahki-vasari",
       enlace: "See merahki Vasari",
-      imagen: { src: `${C}/demo/vas-curso-armado.webp`, alt: "Sample lesson built by merahki Vasari, with the presentation and slide, or the minutes of the recording, each part comes from (screen in Spanish)" },
+      imagen: { src: `${C}/demo/vas-competencias-recorte.webp`, alt: "Modules of a sample course built by merahki Vasari from an instructor's documents (screen in Spanish)" },
     },
   },
 };

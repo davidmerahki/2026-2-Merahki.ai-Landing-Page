@@ -492,7 +492,7 @@ function Contenido({ b, lang }: { b: Bloque; lang: Lang }) {
               return (
                 <li key={clave} className="prod">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={f.imagen.src} alt={f.imagen.alt} loading="lazy" width={1440} height={900} />
+                  <img src={f.imagen.src} alt={f.imagen.alt} loading="lazy" width={960} height={600} />
                   <div className="prod-txt">
                     <p className="prod-que"><b>{f.nombre}</b> · {f.que}</p>
                     <h3>{f.promesa}</h3>
