@@ -44,7 +44,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
           {
             paso: "Inscripción", piezas: [{ nombre: "merahki Durero", href: "/es/merahki-durero" }],
             titulo: "Valeria autoriza sus datos y recibe el enlace para inscribirse",
-            texto: "Sin su permiso no se guarda nada. El enlace la lleva a la tienda de tu institución, en merahki Durero.",
+            texto: "Sin su permiso no se guarda nada. El enlace la lleva al e-commerce de tu institución, en merahki Durero.",
             medio: { src: DEMO("tiz-celular-datos"), celular: true, alt: "El agente pide en WhatsApp la autorización de datos antes de guardar el contacto" },
           },
           {
@@ -57,17 +57,11 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
       },
       {
         t: "probar", id: "probar", kicker: "Demo guiado",
-        titulo: "El demo te lleva en cuatro pasos de la primera pregunta al contacto en admisiones",
-        texto: "Toca una pregunta o escribe la tuya, y mira lo que recibe tu equipo con cada mensaje. El demo completo, el que mostramos en las reuniones, se abre en otra pestaña.",
+        titulo: "Sigue a Valeria desde su primer mensaje hasta que la conversación llega a Admisiones",
+        texto: "Es el demo real, con un chat igual al de WhatsApp. Una burbuja te sugiere dónde hacer clic en cada uno de los siete momentos. Puedes cerrarla y recorrer el demo a tu manera.",
         pie: "Datos de ejemplo de una universidad ficticia.",
-        pasos: [
-          { titulo: "Pregunta", texto: "Toca una pregunta o escribe la tuya" },
-          { titulo: "Recomendación", texto: "El agente propone un programa y muestra la fuente" },
-          { titulo: "Una persona", texto: "Pide hablar con alguien y autoriza tus datos" },
-          { titulo: "Admisiones", texto: "Mira el contacto que recibe el equipo", textoMovil: "Toca la pestaña «Admisiones» para ver el contacto" },
-        ],
-        pantalla: { src: DEMO("tiz-web-paso1"), alt: "Paso 1 del demo de merahki Tiziano: el chat de una universidad de ejemplo y, al lado, lo que recibe admisiones" },
-        celular: { src: DEMO("tiz-celular-web-paso1"), alt: "Vista previa del demo de merahki Tiziano en el celular" },
+        pantalla: { src: DEMO("tiz-burbuja-pc"), alt: "Inicio del demo de merahki Tiziano: el chat de una universidad de ejemplo y una burbuja que señala el primer mensaje de Valeria" },
+        celular: { src: DEMO("tiz-burbuja-cel"), alt: "Inicio del demo de merahki Tiziano en el celular, con la burbuja que señala el primer mensaje" },
       },
       { t: "bloque", tipo: "tabla" },
       { t: "bloque", tipo: "funciones", iconos: ["chat", "fuente", "tienda", "persona"] },
@@ -125,7 +119,7 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
           {
             paso: "Enrollment", piezas: [{ nombre: "merahki Durero", href: "/merahki-durero" }],
             titulo: "Valeria gives consent and receives the enrollment link",
-            texto: "Nothing is saved without her permission. The link takes her to your institution's store, on merahki Durero.",
+            texto: "Nothing is saved without her permission. The link takes her to your institution's online store, on merahki Durero.",
             medio: { src: DEMO("tiz-celular-datos"), celular: true, alt: "The agent asks on WhatsApp for data consent before saving the contact (screen in Spanish)" },
           },
           {
@@ -138,17 +132,11 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
       },
       {
         t: "probar", id: "try", kicker: "Guided demo",
-        titulo: "The demo takes you in four steps from the first question to the admissions contact",
-        texto: "Tap a question or type your own, and see what your team receives with each message. The demo is in Spanish. The full demo, the one we show in meetings, opens in a new tab.",
+        titulo: "Follow Valeria from her first message until the conversation reaches Admissions",
+        texto: "This is the real demo, with a chat just like WhatsApp. A bubble suggests where to click at each of the seven moments. You can close it and explore the demo your own way. Outside the guided path, some screens are in Spanish.",
         pie: "Sample data from a fictional university.",
-        pasos: [
-          { titulo: "Question", texto: "Tap a question or type your own" },
-          { titulo: "Recommendation", texto: "The agent suggests a program and shows the source" },
-          { titulo: "A person", texto: "Ask to talk to someone and give consent" },
-          { titulo: "Admissions", texto: "See the contact the team receives", textoMovil: "Tap the \"Admisiones\" tab to see the contact" },
-        ],
-        pantalla: { src: DEMO("tiz-web-paso1"), alt: "Step 1 of the merahki Tiziano demo: a sample university's chat next to what admissions receives (screen in Spanish)" },
-        celular: { src: DEMO("tiz-celular-web-paso1"), alt: "Preview of the merahki Tiziano demo on a phone (in Spanish)" },
+        pantalla: { src: DEMO("tiz-burbuja-pc"), alt: "Start of the merahki Tiziano demo: a sample university's chat and a bubble pointing at Valeria's first message (screen in Spanish)" },
+        celular: { src: DEMO("tiz-burbuja-cel"), alt: "Start of the merahki Tiziano demo on a phone, with the bubble pointing at the first message (screen in Spanish)" },
       },
       { t: "bloque", tipo: "tabla" },
       { t: "bloque", tipo: "funciones", iconos: ["chat", "fuente", "tienda", "persona"] },

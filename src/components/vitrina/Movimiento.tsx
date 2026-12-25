@@ -271,7 +271,8 @@ export default function Movimiento() {
           f.focus();
           const producto = caja.dataset.producto ?? "";
           registrar("demo_abierto", { producto });
-          // El demo avisa en cada paso con { tipo: "demo_paso", paso: 1 }. Solo se atiende a este iframe y cada paso cuenta una vez.
+          // El demo avisa en cada burbuja con { tipo: "demo_paso", producto, paso, total }. Solo se atiende a este iframe y cada paso
+          // cuenta una vez. El producto se toma de la página, no del aviso: el demo de Tiziano puede decir «rembrandt» o «tiziano».
           const origen = new URL(f.src).origin;
           const vistos = new Set<number>();
           window.addEventListener("message", (m) => {

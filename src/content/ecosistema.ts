@@ -23,25 +23,21 @@ export const DEMO_URL: Record<Producto, string | null> = {
   forli: "https://merahki-forli.vercel.app",
 };
 
-/** Demo sencillo para la página de cada producto: el mismo demo en ?modo=web, dentro de un iframe (sexta vuelta). */
-export function demoWeb(producto: Producto): string | null {
+/** Demo sencillo para la página de cada producto: el mismo demo en ?modo=web, dentro de un iframe. En inglés, con lang=en. */
+export function demoWeb(producto: Producto, lang: Lang): string | null {
   const url = DEMO_URL[producto];
-  return url ? `${url.replace(/\/$/, "")}/?modo=web` : null;
+  return url ? `${url.replace(/\/$/, "")}/?modo=web${lang === "en" ? "&lang=en" : ""}` : null;
 }
 
-/** Demos comprobados que abren el recorrido desde el primer paso con ?recorrido=1. Un producto se agrega aquí después de probarlo. */
-const CON_RECORRIDO: Producto[] = ["tiziano"];
-
-/** Demo completo, el que se abre en otra pestaña. Donde se puede, empieza con el recorrido guiado. */
+/** Demo completo, el que se abre en otra pestaña. Empieza con el recorrido guiado y está en español. */
 export function demoCompleto(producto: Producto): string | null {
   const url = DEMO_URL[producto];
-  if (!url) return null;
-  return CON_RECORRIDO.includes(producto) ? `${url.replace(/\/$/, "")}/?recorrido=1` : url;
+  return url ? `${url.replace(/\/$/, "")}/?recorrido=1` : null;
 }
 
 export function botonDemo(producto: Producto, lang: Lang): { texto: string; href: string; publico: boolean } {
   const url = DEMO_URL[producto];
-  if (url) return { texto: lang === "es" ? "Ver el demo" : "See the demo", href: url, publico: true };
+  if (url) return { texto: lang === "es" ? "Ver el demo" : "See the demo (in Spanish)", href: url, publico: true };
   return { texto: lang === "es" ? "Ver el demo en una reunión" : "See the demo in a meeting", href: MEETING, publico: false };
 }
 

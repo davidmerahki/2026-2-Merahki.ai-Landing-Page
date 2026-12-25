@@ -88,7 +88,7 @@ export const pagina: Pagina = {
       id: "how-it-works",
       kicker: "How it works",
       titulo: "How merahki Forlí helps a student who is behind finish, in four steps",
-      texto: "These are the same four steps as the demo right below.",
+      texto: "The demo right below shows these four steps with Valeria, a sample student.",
       items: [
         { nivel: "Step 1", titulo: "The daily list", texto: "Each tutor opens their list and sees whom to contact first and why: no login, a missed assignment or a lower grade." },
         { nivel: "Step 2", titulo: "The record", texto: "A single screen brings together the person's history, from their first question to today." },

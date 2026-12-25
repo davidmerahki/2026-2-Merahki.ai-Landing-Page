@@ -2,7 +2,7 @@ import type { Vitrina } from "./types";
 import { DEMO, FOTO, VIDEO } from "./util";
 
 // merahki Forlí en modo oscuro (14-dic-2026). Los textos aprobados siguen en src/content/paginas/merahki-forli-*.ts.
-// Orden del 24-dic-2026: problema, cuatro pasos y demo guiado seguidos. Los pasos del texto son los mismos del demo (?modo=web).
+// Orden del 24-dic-2026: problema, cuatro pasos y demo guiado seguidos. Desde el 25-dic-2026 el demo guía con burbujas (diez momentos) y la página ya no lista sus pasos.
 // Cifras del mosaico: solo las del alcance (1.500 estudiantes en seguimiento, tres meses). La recomendación del
 // siguiente programa y los mensajes por WhatsApp se agregan después: el mosaico no los cuenta como incluidos.
 
@@ -26,11 +26,11 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
       { t: "bloque", tipo: "pasos", n: 0 },
       {
         t: "probar", id: "probar", kicker: "Demo guiado",
-        titulo: "Prueba aquí los cuatro pasos con Valeria, una estudiante de ejemplo",
-        texto: "Toca a Valeria en la lista, abre su ficha, aprueba el mensaje y mira cómo termina con su credencial. Toma menos de dos minutos. El demo completo, el que mostramos en las reuniones, se abre en otra pestaña.",
+        titulo: "Acompaña a Valeria, una estudiante de ejemplo, desde su primera semana hasta su credencial",
+        texto: "Es el demo real. Una burbuja te sugiere dónde hacer clic en cada uno de los diez momentos: el curso de Valeria, la alerta que recibe su tutora, el mensaje aprobado, la credencial y el informe para la empresa. Puedes cerrarla y recorrer el demo a tu manera.",
         pie: "Datos de ejemplo de una universidad ficticia.",
-        pantalla: { src: DEMO("for-guiado-paso-1"), alt: "Paso 1 del demo de merahki Forlí: la lista del día de una tutora, con tres personas y la razón de cada alerta" },
-        celular: { src: DEMO("for-guiado-celular-paso-1"), alt: "Paso 1 del demo de merahki Forlí en el celular: la lista del día de una tutora, con dos personas y la razón de cada alerta" },
+        pantalla: { src: DEMO("for-burbuja-pc"), alt: "Inicio del demo de merahki Forlí: el LMS de una estudiante de ejemplo y una burbuja que señala el botón «Continuar en la semana 1»" },
+        celular: { src: DEMO("for-burbuja-cel"), alt: "Inicio del demo de merahki Forlí en el celular, con la burbuja que señala el botón «Continuar en la semana 1»" },
       },
       { t: "bloque", tipo: "tabla" },
       {
@@ -88,11 +88,11 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
       { t: "bloque", tipo: "pasos", n: 0 },
       {
         t: "probar", id: "try", kicker: "Guided demo",
-        titulo: "Try the four steps here with Valeria, a sample student",
-        texto: "Tap Valeria on the list, open her record, approve the message and see how she finishes with her credential. It takes less than two minutes and is in Spanish. The full demo, the one we show in meetings, opens in another tab.",
+        titulo: "Follow Valeria, a sample student, from her first week to her credential",
+        texto: "This is the real demo. A bubble suggests where to click at each of the ten moments: Valeria's course, the alert her tutor receives, the approved message, the credential and the report for the company. You can close it and explore the demo your own way. Outside the guided path, some screens are in Spanish.",
         pie: "Sample data from a fictional university.",
-        pantalla: { src: DEMO("for-guiado-paso-1"), alt: "Step 1 of the merahki Forlí demo: a tutor's daily list with three people and the reason for each alert (screen in Spanish)" },
-        celular: { src: DEMO("for-guiado-celular-paso-1"), alt: "Step 1 of the merahki Forlí demo on a phone: a tutor's daily list with two people and the reason for each alert (screen in Spanish)" },
+        pantalla: { src: DEMO("for-burbuja-pc"), alt: "Start of the merahki Forlí demo: a sample student's LMS and a bubble pointing at the button that continues week 1 (screen in Spanish)" },
+        celular: { src: DEMO("for-burbuja-cel"), alt: "Start of the merahki Forlí demo on a phone, with the bubble pointing at the button that continues week 1 (screen in Spanish)" },
       },
       { t: "bloque", tipo: "tabla" },
       {

@@ -247,7 +247,7 @@
 .vt-ruta .vt-tx { margin-top: 6px; color: var(--t2); }
 .vt-ruta li.on h3 { color: var(--t1); }
 .vt-ruta-piezas, .vt-hist-piezas { margin-top: auto; padding-top: 16px; display: flex; flex-wrap: wrap; gap: 6px; }
-.vt-ruta-piezas a, .vt-hist-piezas a { display: inline-flex; align-items: center; min-height: 28px; padding: 4px 11px; border-radius: var(--mp-radio-pildora); background: var(--chip); color: var(--t1); text-decoration: none; transition: background-color var(--mp-rapido) var(--curva); }
+.vt-ruta-piezas a, .vt-hist-piezas a { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 13px; border-radius: var(--mp-radio-pildora); background: var(--chip); color: var(--t1); text-decoration: none; transition: background-color var(--mp-rapido) var(--curva); }
 .vt-hist-piezas a { background: var(--mp-superficie-2); }
 .vt-ruta-piezas a:hover, .vt-hist-piezas a:hover { background: var(--linea2); }
 .vt-pok { display: inline-flex; }

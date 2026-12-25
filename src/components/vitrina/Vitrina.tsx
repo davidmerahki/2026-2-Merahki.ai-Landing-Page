@@ -36,7 +36,7 @@ const T = {
     anterior: "Previous screen", siguiente: "Next screen",
     aqui: "You are viewing this product", fuente: "Source", cotizar: "Request a custom quote", fotos: "Illustrative photos of fictional people.",
     hoy: "Today", ecosistema: "merahki.ai ecosystem",
-    probarGuiado: "Try the guided demo", ejemplo: "Sample data", probar: "Try the demo here", demoCompleto: "See the full demo", marco: (n: string) => `Interactive ${n} demo with sample data (in Spanish)`,
+    probarGuiado: "Try the guided demo", ejemplo: "Sample data", probar: "Try the demo here", demoCompleto: "See the full demo (in Spanish)", marco: (n: string) => `Interactive ${n} demo with sample data`,
   },
 };
 
@@ -302,7 +302,7 @@ function Revelar({ s, fila, lang }: { s: Extract<Seccion, { t: "revelar" }>; fil
  * iframe, a su tamaño de diseño (1024 × 640 o 375 × 667) y escalado al marco. Nada se descarga hasta el clic.
  */
 function Probar({ s, producto, propia, lang }: { s: Extract<Seccion, { t: "probar" }>; producto?: Producto; propia?: Plataforma; lang: Lang }) {
-  const web = propia ? propia.url : producto ? demoWeb(producto) : null;
+  const web = propia ? propia.url : producto ? demoWeb(producto, lang) : null;
   const completo = propia ? propia.url : producto ? demoCompleto(producto) : null;
   if (!web || !completo) return null;
   // Con plataforma propia los rótulos salen de la vitrina de la página, no de los del demo.
@@ -596,7 +596,7 @@ export default function Vitrina({ p: original, v: base }: { p: Pagina; v: V }) {
     bloques: original.bloques.map((b) => (b.t !== "nota" && "texto" in b && typeof b.texto === "string" ? { ...b, texto: marcar(b.texto, r) } : b)) as Bloque[],
   };
   // Sin demo en línea (DEMO_URL en null) no se pinta el demo sencillo, y «El demo» de la subnavegación lleva al portátil (#demo).
-  const enLinea = base.plataforma ? !!base.plataforma.url : !!(base.producto && demoWeb(base.producto));
+  const enLinea = base.plataforma ? !!base.plataforma.url : !!(base.producto && demoWeb(base.producto, original.lang));
   const probar = base.orden.find((s) => s.t === "probar")?.id;
   const v: V = {
     ...base,
@@ -611,6 +611,14 @@ export default function Vitrina({ p: original, v: base }: { p: Pagina; v: V }) {
   const faq = original.bloques.flatMap((b) => (b.t === "preguntas" ? b.items : []));
   const servicio = servicioJsonLd(original);
   const pantalla = v.portada.pantalla;
+  // Con demo guiado en la página, el segundo botón de la portada baja a él. Sin demo en línea, sigue el botón del archivo de contenido.
+  const segundo = probar && base.producto && enLinea
+    ? <a className="vt-btn vt-btn-2" href={`#${probar}`}>{t.probarGuiado}</a>
+    : p.hero.demo
+    ? <BotonDemo producto={p.hero.demo} lang={lang} />
+    : p.hero.transicion
+    ? <a className="vt-btn vt-btn-2" href={p.hero.transicion.href}>{p.hero.transicion.texto}</a>
+    : null;
   // Las notas se pegan a la sección anterior: comparten fondo y van sin el espacio de arriba.
   let alterno = false;
   const fondos = v.orden.map((s) => {
@@ -647,9 +655,11 @@ export default function Vitrina({ p: original, v: base }: { p: Pagina; v: V }) {
               <video className="vt-rep-video" muted loop playsInline preload="none" poster={v.portada.reproductor.poster} aria-label={v.portada.reproductor.descripcion} data-portada="">
                 <source src={v.portada.video} type="video/mp4" />
               </video>
-              <button type="button" className="vt-rep-sonido" data-rep-btn="">
-                <span className="vt-rep-ico" aria-hidden="true" />{v.portada.reproductor.boton}
-              </button>
+              {v.portada.reproductor.completo && (
+                <button type="button" className="vt-rep-sonido" data-rep-btn="">
+                  <span className="vt-rep-ico" aria-hidden="true" />{v.portada.reproductor.boton}
+                </button>
+              )}
               <button type="button" className="vt-pausa" data-pausa="" data-estado="pausa" aria-label={t.reproducir} hidden
                 data-txt-pausar={t.pausar} data-txt-reproducir={t.reproducir}>
                 <span className="vt-pausa-ico" aria-hidden="true" />
@@ -664,7 +674,7 @@ export default function Vitrina({ p: original, v: base }: { p: Pagina; v: V }) {
               <Rt className="vt-sub" html={p.hero.subtitulo} />
               <div className="vt-btns" id="pp-cta">
                 <a className="vt-btn vt-btn-1" href={MEETING} target="_blank" rel="noopener">{t.agendar}</a>
-                {p.hero.transicion && <a className="vt-btn vt-btn-2" href={p.hero.transicion.href}>{p.hero.transicion.texto}</a>}
+                {segundo}
               </div>
             </div>
           </div>
@@ -694,14 +704,7 @@ export default function Vitrina({ p: original, v: base }: { p: Pagina; v: V }) {
               {p.hero.puntos && <ul className="vt-portada-puntos">{p.hero.puntos.map((pt) => <Rt key={pt} as="li" html={pt} />)}</ul>}
               <div className="vt-btns" id="pp-cta">
                 <a className="vt-btn vt-btn-1" href={MEETING} target="_blank" rel="noopener">{t.agendar}</a>
-                {/* Con demo guiado en la página, el segundo botón baja a él. Sin demo en línea, sigue el botón del archivo de contenido. */}
-                {probar && enLinea
-                  ? <a className="vt-btn vt-btn-2" href={`#${probar}`}>{t.probarGuiado}</a>
-                  : p.hero.demo
-                  ? <BotonDemo producto={p.hero.demo} lang={lang} />
-                  : p.hero.transicion
-                  ? <a className="vt-btn vt-btn-2" href={p.hero.transicion.href}>{p.hero.transicion.texto}</a>
-                  : null}
+                {segundo}
               </div>
             </div>
             {pantalla && (
