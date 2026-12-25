@@ -1,0 +1,175 @@
+/* Vista interactiva del LMS (DemoLms.tsx). Usa los colores de .pp y de .claro (product-page.css). Objetivos táctiles de 44 px. */
+.pp .lms { --riesgo: #B42318; --riesgo-f: #FEECEA; --bien: #146C43; --bien-f: #E6F6EC; --cert: #6D28D9; --cert-f: #F1ECFC; }
+:where(.pp .lms) button { font-family: inherit; color: inherit; cursor: pointer; }
+.pp .lms h3, .pp .lms h4 { color: var(--ink); letter-spacing: -0.01em; }
+.pp .lms [tabindex="-1"]:focus { outline: none; }
+
+.pp .lms-roles { display: flex; gap: 4px; width: fit-content; max-width: 100%; margin: 0 auto 20px; padding: 4px; border-radius: 14px; background: var(--card); border: 1px solid var(--line2); }
+.pp .lms-roles button { min-height: 44px; padding: 8px 18px; border: 0; border-radius: 10px; background: none; font-size: 16px; font-weight: 600; line-height: 1.2; color: var(--body); }
+.pp .lms-roles button[aria-pressed="true"] { background: #fff; color: #1A1424; }
+
+.pp .lms-ventana { overflow: hidden; border-radius: 20px; scroll-margin-top: 124px; background: #fff; color: var(--ink); border: 1px solid var(--line2); box-shadow: 0 30px 80px rgba(0, 0, 0, .45); }
+.pp .lms-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 16px; border-bottom: 1px solid var(--line); }
+.pp .lms-marca { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; white-space: nowrap; }
+.pp .lms-marca span { width: 24px; height: 24px; border-radius: 7px; background: var(--btn); }
+.pp .lms-tabs { display: flex; gap: 4px; }
+.pp .lms-tabs button { min-height: 44px; padding: 6px 12px; border: 0; border-bottom: 3px solid transparent; background: none; font-size: 15px; font-weight: 600; color: var(--mute); }
+.pp .lms-tabs button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--btn); }
+.pp .lms-cuerpo { padding: 20px 16px 24px; }
+@media (min-width: 768px) { .pp .lms-cab { padding: 8px 28px; } .pp .lms-cuerpo { padding: 32px 28px; min-height: 520px; } }
+
+.pp .lms-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 22px; border: 1px solid transparent; border-radius: 12px; background: var(--btn); font-size: 16px; font-weight: 600; line-height: 1.25; }
+.pp .lms button.lms-btn { color: #fff; white-space: nowrap; }
+.pp .lms-btn:hover { background: var(--btnh); }
+.pp .lms button.lms-btn.suave { background: #fff; color: var(--ink); border-color: var(--ghost); }
+.pp .lms button.lms-btn.suave:hover { border-color: var(--acc); }
+.pp .lms-et { font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--mute); }
+.pp .lms-volver { min-height: 44px; padding: 0; border: 0; background: none; font-size: 15px; font-weight: 600; }
+.pp .lms button.lms-volver { color: var(--acc); }
+
+/* Sugerencia: va debajo del botón que señala y nunca tapa el contenido. */
+.pp .lms-pista { position: relative; display: block; width: fit-content; max-width: 100%; margin-top: 12px; padding: 10px 16px; border-radius: 12px; background: #5B21B6; color: #fff; font-size: 15px; line-height: 1.4; }
+.pp .lms-pista::before { content: ""; position: absolute; left: 28px; top: -7px; width: 14px; height: 14px; transform: rotate(45deg); border-radius: 3px; background: inherit; }
+
+.pp .lms-estado { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px 4px 8px; border-radius: 999px; font-size: 13px; font-weight: 650; line-height: 1.3; white-space: nowrap; }
+.pp .lms-estado svg { flex: none; }
+.pp .lms-estado.riesgo { color: var(--riesgo); background: var(--riesgo-f); }
+.pp .lms-estado.aldia { color: var(--bien); background: var(--bien-f); }
+.pp .lms-estado.certificado { color: var(--cert); background: var(--cert-f); }
+.pp .lms-barra { position: relative; display: block; height: 8px; border-radius: 4px; background: #E9E4F2; }
+.pp .lms-barra i { display: block; height: 100%; width: calc(var(--v) * 100%); border-radius: inherit; background: var(--bien); transition: width .5s ease; }
+.pp .lms-barra i.riesgo { background: var(--riesgo); }
+.pp .lms-barra i.certificado { background: var(--cert); }
+.pp .lms-barra em { position: absolute; left: var(--m); top: -4px; bottom: -4px; width: 2px; background: var(--ink); }
+.pp .lms-pok { --lh: 24px; display: inline-flex; color: var(--ink); }
+.pp .lms-pok svg { display: block; height: var(--lh); width: auto; }
+.pp .lms-circulo { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-size: 14px; font-weight: 700; color: var(--mute); background: #F1EDF7; }
+.pp .lms-aviso { font-size: 15px; line-height: 1.5; color: var(--riesgo); }
+.pp .lms-aviso:not(:empty) { margin-top: 14px; }
+.pp .lms-aviso.bien { color: var(--bien); }
+
+/* Estudiante */
+.pp .lms-hoy { display: grid; gap: 20px; }
+.pp .lms-hola { font-size: 24px; font-weight: 700; line-height: 1.2; }
+.pp .lms-saludo { display: grid; gap: 12px; }
+.pp .lms-progreso { display: grid; gap: 10px; font-size: 15px; }
+.pp .lms-progreso p { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.pp .lms-sigue { padding: 22px 20px; border-radius: 16px; background: var(--cert-f); }
+.pp .lms-sigue h3 { margin-top: 6px; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.2; font-weight: 700; }
+.pp .lms-sigue h3 + p { margin-top: 6px; font-size: 16px; color: var(--body); }
+.pp .lms-sigue .lms-btn { margin-top: 18px; }
+.pp .lms-semana h4 { margin: 0; font-size: 17px; font-weight: 700; }
+.pp .lms-semana ol { margin-top: 6px; }
+.pp .lms-semana li { display: flex; align-items: center; gap: 14px; padding: 13px 0; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.35; }
+.pp .lms-semana li:first-child { border-top: 0; }
+.pp .lms-semana b { display: block; font-weight: 600; }
+.pp .lms-semana small { display: block; margin-top: 2px; font-size: 14px; color: var(--mute); }
+.pp .lms-semana .actual .lms-circulo { color: #fff; background: var(--btn); }
+.pp .lms-semana .hecha .lms-circulo { color: var(--bien); background: var(--bien-f); }
+@media (min-width: 768px) {
+  .pp .lms-saludo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; }
+  .pp .lms-hola { font-size: 28px; }
+}
+@media (min-width: 1024px) {
+  .pp .lms-hoy { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 28px 40px; }
+  .pp .lms-saludo { grid-column: 1 / -1; }
+  .pp .lms-sigue { padding: 32px; }
+}
+
+/* Lección */
+.pp .lms-leccion { max-width: 760px; margin-inline: auto; }
+.pp .lms-leccion h3 { margin: 4px 0 16px; font-size: 22px; line-height: 1.25; font-weight: 700; }
+.pp .lms-video { position: relative; display: grid; place-items: center; height: clamp(150px, 22vw, 210px); overflow: hidden; border-radius: 14px; background: #1D1232; color: #fff; }
+.pp .lms-hoja { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; opacity: .5; }
+.pp .lms-hoja i { background: #2C1E48; }
+.pp .lms-hoja i:nth-child(6n + 1), .pp .lms-hoja i:nth-child(-n + 6) { background: #46307A; }
+.pp .lms-video p { position: relative; display: flex; align-items: center; gap: 12px; margin: 0 16px; padding: 10px 16px; border-radius: 12px; background: rgba(10, 0, 16, .85); font-size: 15px; font-weight: 600; line-height: 1.35; }
+.pp .lms-pausa { flex: none; width: 12px; height: 14px; border-inline: 4px solid #fff; }
+.pp .lms-linea { position: absolute; inset: auto 0 0 0; height: 5px; background: rgba(255, 255, 255, .25); }
+.pp .lms-linea i { display: block; height: 100%; background: #C084FC; transition: width .5s ease; }
+.pp .lms-pregunta { margin: 20px 0 0; padding: 0; border: 0; min-width: 0; }
+.pp .lms-pregunta legend { padding: 0; font-size: 18px; font-weight: 650; line-height: 1.4; }
+.pp .lms-opciones { display: grid; gap: 10px; margin-top: 14px; }
+.pp .lms-opciones button { min-height: 48px; padding: 12px 16px; border: 1px solid var(--line2); border-radius: 12px; background: #fff; font-size: 16px; line-height: 1.35; text-align: left; }
+.pp .lms-opciones button:hover:not(:disabled) { border-color: var(--acc); background: var(--card2); }
+.pp .lms-opciones button:disabled { cursor: default; }
+.pp .lms-opciones button.bien { border-color: var(--bien); background: var(--bien-f); font-weight: 600; }
+.pp .lms-opciones button.mal { border-color: var(--riesgo); background: var(--riesgo-f); }
+.pp .lms-acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+@media (min-width: 768px) { .pp .lms-opciones { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Credenciales */
+.pp .lms-creds { display: grid; gap: 16px; align-items: start; }
+@media (min-width: 768px) { .pp .lms-creds { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); } }
+.pp .lms-cred { padding: 22px; border-radius: 16px; border: 1px solid var(--line2); font-size: 16px; line-height: 1.5; color: var(--body); }
+.pp .lms-cred h3 { font-size: 20px; line-height: 1.3; font-weight: 700; margin-bottom: 8px; }
+.pp .lms-cred-et { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 16px !important; }
+.pp .lms-cred ul { margin-top: 8px; padding-left: 20px; list-style: disc; }
+.pp .lms-cred li { padding-block: 3px; }
+.pp .lms-cred.pendiente { background: var(--card2); }
+.pp .lms-cred.pendiente .lms-barra { margin-top: 16px; }
+
+/* Equipo: lista y ficha. En celular la ficha reemplaza la lista. */
+.pp .lms-equipo { display: grid; gap: 24px; }
+.pp .lms-lista h3 { margin-top: 4px; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.2; font-weight: 700; }
+.pp .lms-filtros { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 10px; }
+.pp .lms-filtros button { min-height: 44px; padding: 6px 14px; border: 1px solid var(--line2); border-radius: 999px; background: #fff; font-size: 15px; font-weight: 600; }
+.pp .lms-filtros button span { margin-left: 2px; color: var(--mute); }
+.pp .lms-filtros button[aria-pressed="true"] { background: #1A1424; border-color: #1A1424; color: #fff; }
+.pp .lms-filtros button[aria-pressed="true"] span { color: #D5CAEB; }
+.pp .lms-personas li { border-top: 1px solid var(--line); }
+.pp .lms-personas li:first-child { border-top: 0; }
+.pp .lms-personas button { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 14px; width: 100%; min-height: 56px; padding: 12px 10px; border: 0; border-radius: 10px; background: none; text-align: left; font-size: 16px; line-height: 1.3; }
+.pp .lms-personas button:hover { background: var(--card2); }
+.pp .lms-personas button[aria-current] { background: var(--cert-f); }
+.pp .lms-nombre { font-weight: 600; }
+.pp .lms-nombre small { display: block; font-size: 13px; font-weight: 500; color: var(--mute); }
+.pp .lms-pct { font-size: 14px; font-variant-numeric: tabular-nums; color: var(--body); text-align: right; }
+.pp .lms-personas .lms-estado { grid-column: 2; grid-row: 1; }
+.pp .lms-personas .lms-pista { margin: 0 0 12px 10px; }
+.pp .lms-nota { margin-top: 10px !important; font-size: 14px; color: var(--mute); }
+.pp .lms-ficha { display: none; }
+.pp .lms-ficha-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 14px; }
+.pp .lms-ficha h3 { font-size: 21px; line-height: 1.25; font-weight: 700; }
+.pp .lms-senales { display: grid; gap: 10px; margin-top: 10px !important; }
+.pp .lms-senales li { display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 1.4; color: var(--body); }
+.pp .lms-senales b { color: var(--ink); font-weight: 650; }
+.pp .lms-senales .lms-circulo { color: var(--bien); background: var(--bien-f); }
+.pp .lms-senales .si .lms-circulo { color: var(--riesgo); background: var(--riesgo-f); }
+.pp .lms-veredicto { margin: 14px 0 0 !important; font-size: 15px; line-height: 1.5; color: var(--body); }
+.pp .lms-veredicto + .lms-pok { margin-top: 14px; }
+.pp .lms-mensaje { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line2); }
+.pp .lms-mensaje blockquote { margin: 8px 0 14px; padding: 14px 16px; border-radius: 12px; background: #fff; border: 1px solid var(--line2); font-size: 16px; line-height: 1.5; }
+.pp .lms-vacia { font-size: 16px; color: var(--mute); }
+@media (max-width: 1023px) {
+  .pp .lms-equipo.con-ficha .lms-lista { display: none; }
+  .pp .lms-equipo.con-ficha .lms-ficha { display: block; }
+}
+@media (min-width: 768px) {
+  .pp .lms-personas button { grid-template-columns: minmax(0, 1fr) minmax(110px, .9fr) 52px 122px; }
+  .pp .lms-personas .lms-estado { grid-column: 4; justify-self: start; }
+}
+@media (min-width: 1024px) {
+  .pp .lms-equipo { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .pp .lms-ficha { display: block; padding: 24px; border-radius: 16px; background: var(--card2); border: 1px solid var(--line); }
+  .pp .lms .solo-movil { display: none; }
+}
+
+/* Cursos */
+.pp .lms-cursos li { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: center; padding: 18px 0; border-top: 1px solid var(--line); font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pp .lms-cursos li b, .pp .lms-cursos li > span:last-child { grid-column: 1 / -1; font-weight: 650; }
+.pp .lms-cursos li > span:last-child:empty { display: none; }
+.pp .lms-cursos small { display: block; font-size: 13px; font-weight: 500; color: var(--mute); }
+.pp .lms-cursos .cab { display: none; }
+@media (min-width: 768px) {
+  .pp .lms-cursos li { grid-template-columns: minmax(0, 2.2fr) repeat(3, minmax(0, .7fr)) 170px; }
+  .pp .lms-cursos li b, .pp .lms-cursos li > span:last-child { grid-column: auto; }
+  .pp .lms-cursos li > span:last-child:empty { display: block; }
+  .pp .lms-cursos small { display: none; }
+  .pp .lms-cursos .cab { display: grid; padding: 0 0 12px; border-top: 0; font-size: 14px; color: var(--mute); }
+}
+
+.pp .lms-pie { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; margin-top: 14px; }
+.pp .lms-pie button { min-height: 44px; padding: 0 4px; border: 0; background: none; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; color: var(--body); }
+.pp .lms-pie button:hover { color: var(--ink); }
+.pp .lms-cierre { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 20px; text-align: center; }
