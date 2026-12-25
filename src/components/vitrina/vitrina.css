@@ -164,6 +164,15 @@
   .con-pantalla .vt-pausa { bottom: auto; top: 24px; }
 }
 
+/* Portátil de pantalla baja (1280 × 720, 1366 × 768): la portada entra completa, con el botón de agendar a la vista y por encima del selector de idioma. */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .vt-portada { min-height: 540px; }
+  .vt-portada h1, .vt-portada h1.vt-h1-largo { margin-top: 12px; font-size: 40px; line-height: 1.1; }
+  .vt-portada .vt-sub { margin-top: 16px; font-size: var(--mp-cuerpo); line-height: 1.4; }
+  .vt-portada .vt-btns { margin-top: 20px; }
+  .vt-portada-puntos { display: none; }
+}
+
 /* ── Secciones ───────────────────────────────────────────────────────────────────────────────────────── */
 .vt-sec { position: relative; padding-block: var(--mp-franja); background: var(--mp-fondo); scroll-margin-top: var(--chrome); }
 .vt-sec.pegada { padding-top: 0; }

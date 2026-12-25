@@ -24,7 +24,7 @@ export const pagina: Pagina = {
     subtitulo: "merahki learn is the service our team uses to design and produce your course. Fifteen AI agents prepare each deliverable from your material, and your sponsor, your expert and the issuing organization approve five deliverables before moving on.",
     puntos: ["15 specialized AI agents", "5 human approvals", "Every asset comes from your material", "One file per program"],
     medio: { tipo: "video", src: `${V}/fases-en/fase-2-720.mp4`, poster: `${V}/fases-en/fase-2-poster.webp`, alt: "A program syllabus with the competency, the know, do and be learning outcomes and a rubric for each module", pie: "Program design. Sample data." },
-    transicion: { texto: "See how each step is approved", href: "#revision-humana" },
+    transicion: { texto: "See how each step is approved", href: "#human-review" },
   },
   bloques: [
     {
