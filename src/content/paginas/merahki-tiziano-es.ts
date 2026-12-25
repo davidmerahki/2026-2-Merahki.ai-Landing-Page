@@ -22,7 +22,7 @@ export const pagina: Pagina = {
     titulo: "Atiende, responde y vende a cada persona interesada en tus programas, las 24 horas, los 7 días",
     subtitulo: "merahki Tiziano es un agente de inteligencia artificial que contesta por WhatsApp y en tu web con tu información oficial. Recomienda un programa, envía el enlace de inscripción y le pasa cada contacto a admisiones.",
     puntos: ["Responde a cualquier hora", "Usa solo información publicada", "Español e inglés", "Una persona revisa y toma el relevo"],
-    medio: { tipo: "imagen", src: "/paginas/ecosistema/demo/tiz-recomendacion-v8.webp", alt: "Conversación en la que merahki Tiziano recomienda empezar por Excel antes de Power BI con la información oficial del catálogo", pie: "Datos de ejemplo de una universidad ficticia." },
+    medio: { tipo: "imagen", src: "/paginas/ecosistema/demo/tiz-recomendacion-v11.webp", alt: "Conversación en la que merahki Tiziano recomienda empezar por Excel antes de Power BI con la información oficial del catálogo", pie: "Datos de ejemplo de una universidad ficticia." },
     demo: "tiziano",
   },
   bloques: [
@@ -61,7 +61,7 @@ export const pagina: Pagina = {
         "Cuando no sabe algo, lo dice y llama a una persona",
         "Admisiones ve las preguntas que quedaron sin respuesta",
       ],
-      medio: { tipo: "imagen", src: "/paginas/ecosistema/demo/tiz-panel-v8.webp", alt: "Panel de admisiones con las conversaciones del mes, las preguntas sin respuesta y los programas que la gente pide", pie: "Datos de ejemplo de una universidad ficticia." },
+      medio: { tipo: "imagen", src: "/paginas/ecosistema/demo/tiz-panel-v11.webp", alt: "Cifras de admisiones: conversaciones del mes, contactos con permiso, enlaces de inscripción y los programas que la gente pide", pie: "Datos de ejemplo de una universidad ficticia." },
       invertir: true,
       demo: "tiziano",
     },
@@ -119,7 +119,7 @@ export const pagina: Pagina = {
     {
       t: "productos",
       kicker: "El ecosistema",
-      titulo: "merahki Durero recibe a quien ya decidió y merahki Forlí lo acompaña hasta terminar",
+      titulo: "merahki Durero recibe a quien ya decidió y merahki Forlí muestra cómo va cada programa",
       productos: ["durero", "forli"],
     },
     {

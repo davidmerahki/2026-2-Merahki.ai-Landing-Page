@@ -72,8 +72,8 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
         titulo: "Cuando el agente no tiene el dato, lo dice y llama a una persona",
         pie: "Datos de ejemplo de una universidad ficticia.",
         items: [
-          { img: { src: DEMO("tiz-limites-web"), alt: "Chat de ejemplo en la página web: el agente explica que no hay becas publicadas y ofrece pasar la conversación a una asesora" }, titulo: "Lo que el agente no promete", texto: "Si preguntan por becas que no están publicadas, lo dice y ofrece pasar la conversación a una asesora." },
-          { img: { src: DEMO("tiz-queja-recorrido"), alt: "Una queja de ejemplo pasa a admisiones con prioridad y con el resumen del caso" }, titulo: "Una queja con prioridad", texto: "La queja pasa a admisiones marcada como prioridad y con el resumen del caso." },
+          { img: { src: DEMO("tiz-limites-web"), alt: "Conversación de ejemplo de la página web, vista por admisiones: el agente explica que no hay becas publicadas y ofrece pasar la conversación a una asesora" }, titulo: "Lo que el agente no promete", texto: "Si preguntan por becas que no están publicadas, lo dice y ofrece pasar la conversación a una asesora." },
+          { img: { src: DEMO("tiz-sin-respuesta"), alt: "Lista de ejemplo con las preguntas que el agente no contestó, para que admisiones escriba la respuesta" }, titulo: "Preguntas sin respuesta", texto: "Lo que el agente no supo contestar llega a admisiones, que escribe la respuesta oficial." },
           { img: { src: DEMO("tiz-cupos"), alt: "Conversación de ejemplo en la que una caja de compensación pide 40 cupos, con el resumen y el siguiente paso para admisiones" }, titulo: "Solicitud de 40 cupos", texto: "Una caja de compensación pide cupos y la solicitud llega completa, con su resumen y el siguiente paso." },
         ],
       },
@@ -147,8 +147,8 @@ export const vitrina: Record<"es" | "en", Vitrina> = {
         titulo: "When the agent does not have the fact, it says so and calls a person",
         pie: "Sample data from a fictional university. Screens in Spanish.",
         items: [
-          { img: { src: DEMO("tiz-limites-web"), alt: "Sample website chat: the agent explains there are no published scholarships and offers to pass the conversation to an advisor" }, titulo: "What the agent does not promise", texto: "When someone asks about scholarships that are not published, it says so and offers to pass the conversation to an advisor." },
-          { img: { src: DEMO("tiz-queja-recorrido"), alt: "A sample complaint goes to admissions as a priority, with a summary of the case" }, titulo: "A priority complaint", texto: "The complaint goes to admissions marked as a priority, with a summary of the case." },
+          { img: { src: DEMO("tiz-limites-web"), alt: "Sample website conversation, as admissions sees it: the agent explains there are no published scholarships and offers to pass the conversation to an advisor" }, titulo: "What the agent does not promise", texto: "When someone asks about scholarships that are not published, it says so and offers to pass the conversation to an advisor." },
+          { img: { src: DEMO("tiz-sin-respuesta"), alt: "Sample list of the questions the agent did not answer, for admissions to write the reply (screen in Spanish)" }, titulo: "Unanswered questions", texto: "What the agent could not answer goes to admissions, who write the official reply." },
           { img: { src: DEMO("tiz-cupos"), alt: "Sample conversation in which a family compensation fund asks for 40 seats, with the summary and next step for admissions" }, titulo: "A request for 40 seats", texto: "A family compensation fund asks for seats and the request arrives complete, with a summary and the next step." },
         ],
       },

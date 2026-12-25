@@ -11,12 +11,12 @@ export const pagina: Pagina = {
   altPath: "/es/ecosistema",
   seo: {
     title: "Product ecosystem for educational institutions | merahki.ai",
-    description: "merahki Tiziano answers, merahki Durero enrolls, merahki Forlí tracks progress and merahki Vasari creates the course from your documents. They connect with your LMS, your CRM and POK verifiable credentials.",
+    description: "merahki Tiziano answers, merahki Durero enrolls, merahki Forlí measures results and merahki Vasari creates the course from your documents. They connect with your LMS, your CRM and POK verifiable credentials.",
   },
   hero: {
     kicker: "Product ecosystem",
     titulo: "Answer, enroll, support and certify every student, from their first question to their credential",
-    subtitulo: "merahki.ai is an ecosystem of four products for educational institutions. merahki Tiziano answers, merahki Durero enrolls, merahki Forlí tracks progress and merahki Vasari creates the course from your documents. They connect with your LMS, and you can start with one.",
+    subtitulo: "merahki.ai is an ecosystem of four products for educational institutions. merahki Tiziano answers, merahki Durero enrolls, merahki Forlí measures results and merahki Vasari creates the course from your documents. They connect with your LMS, and you can start with one.",
     puntos: ["Artificial intelligence agent", "Online store for your academic offering", "Student tracking", "Courses from your documents", "Verifiable credentials with POK"],
     transicion: { texto: "See the demos", href: "#demos" },
   },
@@ -44,7 +44,7 @@ export const pagina: Pagina = {
       t: "productos",
       id: "products",
       kicker: "The four products",
-      titulo: "merahki Tiziano answers, merahki Durero sells, merahki Forlí tracks progress and merahki Vasari creates the course",
+      titulo: "merahki Tiziano answers, merahki Durero sells, merahki Forlí measures results and merahki Vasari creates the course",
       productos: ["tiziano", "durero", "forli", "vasari"],
     },
     {
