@@ -502,3 +502,6 @@
 .pp .prod .tx { margin-top: 8px; flex: 1; font-size: 16px; line-height: 1.6; color: var(--body); }
 .pp .prod .ir { margin-top: 12px; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--acc); text-decoration: none; }
 .pp .prod .ir:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Logo de POK escrito con {pok} en la primera columna de una tabla de detalle. */
+.pp .tabla th .pok-logo { display: inline-block; width: auto; height: 20px; vertical-align: -5px; margin-right: 2px; }

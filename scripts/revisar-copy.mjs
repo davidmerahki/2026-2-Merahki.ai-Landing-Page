@@ -164,6 +164,13 @@ function revisar(p) {
         texto(`${e} · texto`, it.texto, P.textoTarjeta);
       });
     });
+    // Fichas de producto escritas en la página (25-dic-2026).
+    (b.adicionales || []).forEach((f, j) => {
+      const e = `${n} · producto adicional ${j + 1}`;
+      tope(`${e} · promesa`, f.promesa, P.h2); reglas(`${e} · promesa`, f.promesa);
+      tope(`${e} · qué es`, f.que, P.punto); reglas(`${e} · qué es`, f.que);
+      texto(`${e} · texto`, f.texto, P.textoTarjeta);
+    });
     if (b.boton) { tope(`${n} · botón`, b.boton.texto, P.punto); reglas(`${n} · botón`, b.boton.texto); }
   });
 

@@ -2,7 +2,7 @@
 // por idioma que lee ProductPage. Los textos admiten HTML simple (<strong>, <a>, <em>).
 // Reglas de copy: ~/.claude/work/mapa-sitio/spec.md (regla 19, sin precios, sin competidores, cifras con fuente).
 
-import type { Producto } from "../ecosistema";
+import type { FichaProducto, Producto } from "../ecosistema";
 
 export type Lang = "es" | "en";
 export type Html = string;
@@ -56,8 +56,9 @@ export type Bloque =
   /** Recorrido del estudiante en seis pasos (14-dic-2026). Los pasos y sus piezas viven en src/content/ecosistema.ts.
    *  activos = pasos que resuelve el producto de la página. Sin activos sale el recorrido completo con todos los textos. */
   | { t: "ruta"; id?: string; kicker?: string; titulo: string; texto?: Html; activos?: number[] }
-  /** Tarjetas de los productos del ecosistema, con captura y enlace. Los textos viven en src/content/ecosistema.ts. */
-  | { t: "productos"; id?: string; kicker?: string; titulo: string; texto?: Html; productos: Producto[] }
+  /** Tarjetas de los productos del ecosistema, con captura y enlace. Los textos viven en src/content/ecosistema.ts.
+   *  adicionales = productos que no hacen parte del recorrido del estudiante (merahki Mantegna y el LMS), con su ficha en la página. */
+  | { t: "productos"; id?: string; kicker?: string; titulo: string; texto?: Html; productos: Producto[]; adicionales?: FichaProducto[] }
   /** Muro de logos en movimiento (solo organizaciones con logo verificado en logos.ts). */
   | { t: "muro"; id?: string; kicker?: string; titulo: string; texto?: Html; claves: string[] }
   /** Banda de enlace: título grande, texto corto y un botón (puede ir a otro sitio). */

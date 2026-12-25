@@ -322,8 +322,9 @@ function Contenido({ b, lang }: { b: Bloque; lang: Lang }) {
                   <tr key={i} role="row">
                     {f.map((c, j) => j === 0
                       ? <th key={j} scope="row" role="rowheader" className="rt" dangerouslySetInnerHTML={{ __html: conLogos(c) }} />
-                      : j === f.length - 1 && pz(i).length
-                        ? <td key={j} role="cell" data-label={b.cabecera[j]}><Rt as="span" html={c} /><Logos claves={pz(i)} alto={20} en="span" className="orgs-fila-tabla" /></td>
+                      // La marca {pok} de la primera columna ya es el logo: no se repite al final de la fila.
+                      : j === f.length - 1 && pz(i).some((x) => x !== "pok" || !f[0].includes("{pok}"))
+                        ? <td key={j} role="cell" data-label={b.cabecera[j]}><Rt as="span" html={c} /><Logos claves={pz(i).filter((x) => x !== "pok" || !f[0].includes("{pok}"))} alto={20} en="span" className="orgs-fila-tabla" /></td>
                         : <td key={j} role="cell" data-label={b.cabecera[j]} className="rt" dangerouslySetInnerHTML={{ __html: conLogos(c) }} />)}
                   </tr>
                 ))}
@@ -482,15 +483,15 @@ function Contenido({ b, lang }: { b: Bloque; lang: Lang }) {
         </>
       );
     }
-    case "productos":
+    case "productos": {
+      const fichas = [...b.productos.map((clave) => PRODUCTOS[lang][clave]), ...(b.adicionales ?? [])];
       return (
         <>
           <Cabeza kicker={b.kicker} titulo={b.titulo} texto={b.texto} logos={r.cabeza} />
-          <ul className={`grid ${cols(b.productos.length, 3)}`}>
-            {b.productos.map((clave) => {
-              const f = PRODUCTOS[lang][clave];
+          <ul className={`grid ${cols(fichas.length, 3)}`}>
+            {fichas.map((f) => {
               return (
-                <li key={clave} className="prod">
+                <li key={f.nombre} className="prod">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={f.imagen.src} alt={f.imagen.alt} loading="lazy" width={960} height={600} />
                   <div className="prod-txt">
@@ -505,6 +506,7 @@ function Contenido({ b, lang }: { b: Bloque; lang: Lang }) {
           </ul>
         </>
       );
+    }
     case "muro": {
       const claves = b.claves.length ? b.claves : MURO.map((o) => o.clave);
       const fila = (oculta: boolean) => (
