@@ -65,6 +65,9 @@ export type Bloque =
   | { t: "enlace"; id?: string; kicker?: string; titulo: string; texto?: Html; boton: { texto: string; href: string }; logos?: string[] }
   /** Vista interactiva del LMS (src/components/producto/DemoLms.tsx). Sus textos viven en src/content/lms-demo.ts. */
   | { t: "lms"; id?: string; kicker?: string; titulo: string; texto?: Html; pie?: string }
+  /** Cursos de muestra que se abren en el demo del LMS. pie = de dónde salen las personas, las voces y los casos.
+   *  Un curso sin href sale sin enlace: en inglés el demo todavía no abre un curso por su dirección. */
+  | { t: "cursos"; id?: string; kicker?: string; titulo: string; texto?: Html; pie?: string; boton: { texto: string; href: string }; items: { area: string; titulo: string; texto: string; duracion: string; imagen: Imagen; href?: string }[] }
   /** Preguntas frecuentes (también van al JSON-LD). Las respuestas en texto plano. */
   | { t: "preguntas"; id?: string; kicker?: string; titulo: string; items: { q: string; a: string }[] };
 

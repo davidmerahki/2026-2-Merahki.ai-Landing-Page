@@ -46,6 +46,22 @@ export const pagina: Pagina = {
       pie: "Sample view with fictional people and data.",
     },
     {
+      t: "cursos",
+      id: "courses",
+      kicker: "Sample courses",
+      titulo: "Open a course and take all of module 1",
+      texto: "There are five courses on different topics. Module 1 of each one has a video, an interactive video, an activity and an exercise.",
+      pie: "People and voices created with artificial intelligence. The cases are fictional. Videos have Spanish audio and English subtitles.",
+      boton: { texto: "See the courses in the LMS", href: "https://merahki-forli.vercel.app/aula?modo=web&lang=en" },
+      items: [
+        { area: "Cybersecurity", titulo: "Cybersecurity: spot digital fraud", texto: "Learn to spot a fake email before you touch the button.", duracion: "Module 1, 12 min", imagen: { src: "/lms/cursos/fraude-digital.webp", alt: "Woman looking at a message on her phone" } },
+        { area: "Wellbeing", titulo: "Wellbeing: sleep better", texto: "Join Sandra for a night and decide what she does to sleep again.", duracion: "Module 1, 11 min", imagen: { src: "/lms/cursos/dormir-mejor.webp", alt: "Woman awake in bed at night" } },
+        { area: "Analytics", titulo: "Strategy and data modeling", texto: "Go from a business question to the tables that answer it.", duracion: "Module 1, 12 min", imagen: { src: "/lms/cursos/estrategia-datos.webp", alt: "Instructor speaking to the camera" } },
+        { area: "Service", titulo: "Handling insurance incidents", texto: "Calm a customer who just crashed, locate her and record the case.", duracion: "Module 1, 9 min", imagen: { src: "/lms/cursos/incidentes-seguros.webp", alt: "Crashed car on a street with its driver standing nearby, in a simulation" } },
+        { area: "Productivity", titulo: "Excel basics from scratch", texto: "Write your first formulas in a sheet that really works.", duracion: "Module 1, 14 min", imagen: { src: "/lms/cursos/excel-basico.webp", alt: "Instructor speaking to the camera" } },
+      ],
+    },
+    {
       t: "funciones",
       id: "at-risk",
       kicker: "Who is at risk",

@@ -494,6 +494,7 @@
 /* Producto: captura arriba, qué es, nombre, qué hace y enlace. */
 .pp .prod { display: flex; flex-direction: column; overflow: hidden; background: var(--card); border: 1px solid var(--line2); border-radius: 20px; box-shadow: var(--shadow); }
 .pp .prod > img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); background: var(--card2); }
+.pp .prod.curso > img { aspect-ratio: 16 / 9; object-position: center; }
 .pp .prod-txt { display: flex; flex: 1; flex-direction: column; padding: 22px 22px 14px; }
 @media (min-width: 768px) { .pp .prod-txt { padding: 26px 26px 16px; } }
 .pp .prod-que { font-size: 14px; line-height: 1.4; color: var(--acc); }
