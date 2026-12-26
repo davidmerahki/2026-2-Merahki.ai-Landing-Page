@@ -88,8 +88,8 @@ Fuente: **Inter**. Tipografías fluidas con `clamp()` (ver `fontSize` en el conf
 - **`src/lib/medicion.ts`** decide qué herramientas hay y reparte cada evento con `medir("nombre")`.
   Vercel Analytics recibe todo, sin cookies. Google Analytics (`G-3VE9WT8K5G`), HubSpot, LinkedIn, Meta y Clarity
   solo cargan si la persona acepta el aviso de cookies.
-- **LinkedIn** va activo con el ID `10363730` en `src/lib/medicion.ts`. **Meta y Clarity** se activan con
-  `NEXT_PUBLIC_META_PIXEL_ID` y `NEXT_PUBLIC_CLARITY_ID` en Vercel. El aviso,
+- **LinkedIn** (`10363730`) y **Meta** (`1157834037038732`) van activos en `src/lib/medicion.ts`. Meta recibe solo páginas
+  vistas y conversiones. **Clarity** se activa con `NEXT_PUBLIC_CLARITY_ID` en Vercel. El aviso,
   la política (sección 15.1) y la versión del permiso cambian solos.
 - **Los clics a agendar, WhatsApp, correo y teléfono se cuentan solos** en todo el sitio
   (`src/components/consent/Medicion.tsx`): un botón nuevo no necesita código. La cotización enviada es `generate_lead` en GA4.
