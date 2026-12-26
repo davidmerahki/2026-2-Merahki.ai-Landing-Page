@@ -102,6 +102,8 @@ function cargarMeta() {
   fbq.version = "2.0";
   window.fbq = window._fbq = fbq;
   cargarScript("https://connect.facebook.net/en_US/fbevents.js");
+  // Sin recolección automática: Meta recibe solo páginas vistas y los eventos de EVENTOS_META, no textos de botones ni formularios.
+  fbq("set", "autoConfig", false, META_PIXEL_ID);
   fbq("init", META_PIXEL_ID);
   fbq("track", "PageView");
 }
