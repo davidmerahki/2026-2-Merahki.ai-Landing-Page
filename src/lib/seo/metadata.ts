@@ -26,7 +26,7 @@ type SeoEntry = {
 };
 
 const BASE_URL = "https://merahki.ai";
-const TWITTER_HANDLE = "@merahki_ai";
+const TWITTER_HANDLE = "@davidmerahki";
 
 export const seoEntries: Record<string, SeoEntry> = {
   home: {

@@ -252,7 +252,7 @@ function buildPersonJsonLd(locale: "es" | "en") {
         },
         url: pageUrl,
         email: "mailto:david@merahki.ai",
-        sameAs: [LINKEDIN_URL],
+        sameAs: [LINKEDIN_URL, "https://x.com/davidmerahki"],
         nationality: { "@type": "Country", name: "Colombia" },
         homeLocation: { "@type": "Place", name: "Bogotá, Colombia" },
         knowsLanguage: ["es", "en"],
