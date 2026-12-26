@@ -74,7 +74,7 @@ const organizationJsonLd = {
         url: "https://merahki.ai/david-gonzalez",
       },
       sameAs: [
-        "https://www.linkedin.com/company/merahki",
+        "https://www.linkedin.com/company/merahkiai",
         "https://twitter.com/merahki_ai",
       ],
       contactPoint: [
