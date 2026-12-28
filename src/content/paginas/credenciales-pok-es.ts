@@ -110,7 +110,7 @@ export const pagina: Pagina = {
       kicker: "Para quién",
       titulo: "Universidades, empresas y gobiernos certifican con POK, cada uno con su propio uso",
       items: [
-        { titulo: "Universidades", texto: `Microcredenciales apilables con la marca de la universidad, alineadas con el Marco Nacional de Cualificaciones cuando el programa lo pide. Más en ${enlace("/es/growth-for-universities", "microcredenciales")}.` },
+        { titulo: "Universidades", texto: `Microcredenciales apilables con la marca de la universidad, alineadas con el Marco Nacional de Cualificaciones cuando el programa lo pide. Más en ${enlace("/es/microcredenciales", "microcredenciales")}.` },
         { titulo: "Empresas", texto: `La certificación de tu equipo por las competencias de cada cargo, y la de tu producto para ${enlace("/es/customer-education", "tus clientes")} y ${enlace("/es/partner-academies", "tus aliados")}.` },
         { titulo: "Gobiernos", texto: `La certificación de servidores, beneficiarios y docentes, con el informe que pide el supervisor del contrato. Más en ${enlace("/es/gobiernos", "merahki.ai para gobiernos")}.` },
       ],

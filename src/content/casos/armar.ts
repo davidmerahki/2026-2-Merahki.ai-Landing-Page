@@ -21,7 +21,7 @@ export const SERVICIOS: Record<Servicio, Record<Lang, { nombre: string; href?: s
   "merahki-model": { es: { nombre: "merahki model", href: "/es/merahki-model" }, en: { nombre: "merahki model", href: "/merahki-model" } },
   "merahki-learn": { es: { nombre: "merahki learn", href: "/es/merahki-learn" }, en: { nombre: "merahki learn", href: "/merahki-learn" } },
   lms: { es: { nombre: "LMS merahki.ai", href: "/es/lms" }, en: { nombre: "merahki.ai LMS", href: "/lms" } },
-  microcredenciales: { es: { nombre: "Microcredenciales", href: "/es/growth-for-universities" }, en: { nombre: "Microcredentials", href: "/growth-for-universities" } },
+  microcredenciales: { es: { nombre: "Microcredenciales", href: "/es/microcredenciales" }, en: { nombre: "Microcredentials", href: "/micro-credentials" } },
   "credenciales-pok": { es: { nombre: "Credenciales con POK", href: "/es/certification" }, en: { nombre: "Credentials with POK", href: "/certification" } },
   "customer-education": { es: { nombre: "Customer Education", href: "/es/customer-education" }, en: { nombre: "Customer Education", href: "/customer-education" } },
   "partner-education": { es: { nombre: "Partner Education", href: "/es/partner-academies" }, en: { nombre: "Partner Education", href: "/partner-academies" } },

@@ -17,6 +17,7 @@ export const articulo: Articulo = {
   seoTitle: "Homologación de microcredenciales en créditos académicos",
   description: "Cómo se homologa una microcredencial en créditos en Colombia: la regla de 48 horas del Decreto 1330, los resultados de aprendizaje y el caso SantotoUP.",
   kicker: "Homologación",
+  tema: "microcredenciales",
   keywords: [
     "homologación de microcredenciales",
     "microcredenciales homologables",

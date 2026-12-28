@@ -15,6 +15,7 @@ export const articulo: Articulo = {
   seoTitle: "Micro-credentials vs. certificates: the key differences",
   description: "How micro-credentials differ from certificate programs, certifications, digital badges and degrees, with a comparison table and when to use each format.",
   kicker: "Micro-credentials",
+  tema: "microcredenciales",
   keywords: [
     "micro credentials vs certificates",
     "micro credential vs digital badge",

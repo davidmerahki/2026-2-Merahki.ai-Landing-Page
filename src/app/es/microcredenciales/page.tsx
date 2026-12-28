@@ -1,7 +1,7 @@
 import ProductPage, { paginaMetadata } from "@/components/producto/ProductPage";
-import { pagina } from "@/content/paginas/microcredentials-en";
+import { pagina } from "@/content/paginas/microcredenciales-es";
 
-// Micro-credentials for universities (6-dic-2026). Spanish twin: /es/growth-for-universities.
+// Microcredenciales para universidades (6-dic-2026). Gemela en inglés: /micro-credentials.
 export const metadata = paginaMetadata(pagina);
 
 export default function Page() {

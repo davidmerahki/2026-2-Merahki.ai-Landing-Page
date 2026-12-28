@@ -11,6 +11,7 @@ export const articulo: Articulo = {
   seoTitle: "Cómo dividir un diplomado en microcredenciales",
   description: "Qué es un diplomado según la norma colombiana, qué es una microcredencial según UNESCO, OCDE y la UE, y tres preguntas para dividir un diplomado en módulos.",
   kicker: "Microcredenciales y nuevos formatos",
+  tema: "microcredenciales",
   keywords: ["dividir un diplomado en microcredenciales", "qué es un diplomado en Colombia", "qué es una microcredencial", "microcredenciales apilables", "diplomado educación informal Decreto 1075"],
   published: "2026-11-26",
   readingMinutes: 9,

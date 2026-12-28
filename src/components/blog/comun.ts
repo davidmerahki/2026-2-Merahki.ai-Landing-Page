@@ -28,6 +28,14 @@ export const T = {
   },
 } as const;
 
+/** Páginas centrales por tema: cada artículo del tema las enlaza con el mismo texto, que es la búsqueda que la página quiere ganar. */
+export const TEMAS = {
+  microcredenciales: {
+    es: { href: "/es/microcredenciales", antes: "Este artículo hace parte de nuestra guía de", enlace: "microcredenciales para universidades", termino: "Microcredencial" },
+    en: { href: "/micro-credentials", antes: "This article is part of our guide to", enlace: "micro-credentials for universities", termino: "Micro-credential" },
+  },
+} as const;
+
 export const slugify = (s: string) =>
   s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
@@ -94,6 +102,7 @@ export function jsonLd(a: Articulo) {
         publisher: { "@id": `${BASE_URL}/#organization` },
         citation: a.sources.map((s) => ({ "@type": "CreativeWork", name: s.title, url: s.url, publisher: { "@type": "Organization", name: s.publisher } })),
         ...(a.adaptedFrom ? { isBasedOn: { "@type": "CreativeWork", name: a.adaptedFrom.title, url: a.adaptedFrom.url, publisher: { "@type": "Organization", name: a.adaptedFrom.publisher } } } : {}),
+        ...(a.tema ? { about: { "@type": "DefinedTerm", "@id": `${BASE_URL}${TEMAS[a.tema][a.lang].href}#termino`, name: TEMAS[a.tema][a.lang].termino }, isPartOf: { "@type": "WebPage", "@id": `${BASE_URL}${TEMAS[a.tema][a.lang].href}`, url: `${BASE_URL}${TEMAS[a.tema][a.lang].href}` } } : {}),
         ...(a.serie === "brujula" ? { isPartOf: { "@type": "CreativeWorkSeries", name: "Brújula Académica", inLanguage: "es" } } : {}),
       },
       {

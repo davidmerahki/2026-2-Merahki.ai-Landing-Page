@@ -15,6 +15,7 @@ export const articulo: Articulo = {
   description:
     "Las cifras del Micro-Credentials Impact Report 2026 de Coursera con su página, qué mide la encuesta y qué significan para universidades y empresas latinas.",
   kicker: "Estudios y datos",
+  tema: "microcredenciales",
   keywords: [
     "informe de microcredenciales Coursera 2026",
     "estadísticas de microcredenciales 2026",

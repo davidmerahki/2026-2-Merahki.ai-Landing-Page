@@ -109,7 +109,7 @@ export const pagina: Pagina = {
       kicker: "Who it is for",
       titulo: "Universities, companies and governments certify with POK, each for its own purpose",
       items: [
-        { titulo: "Universities", texto: `Stackable micro-credentials under the university's brand, aligned with the national qualifications framework when the program requires it. More on ${link("/growth-for-universities", "micro-credentials")}.` },
+        { titulo: "Universities", texto: `Stackable micro-credentials under the university's brand, aligned with the national qualifications framework when the program requires it. More on ${link("/micro-credentials", "micro-credentials")}.` },
         { titulo: "Companies", texto: `Certification of your team against the competencies of each role, and of your product for ${link("/customer-education", "your customers")} and ${link("/partner-academies", "your partners")}.` },
         { titulo: "Governments", texto: `Certification of public servants, beneficiaries and teachers, with the report the contract supervisor asks for. More on ${link("/governments", "merahki.ai for governments")}.` },
       ],

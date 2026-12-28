@@ -80,7 +80,9 @@ export interface Pagina {
   altPath: string;
   seo: { title: string; description: string };
   /** Datos estructurados schema.org/Service para las páginas de producto del ecosistema. Sin precios, clientes ni calificaciones. */
-  servicio?: { nombre: string; tipo: string; audiencia: string };
+  servicio?: { nombre: string; tipo: string; audiencia: string; /** true = la página no cuelga del ecosistema de productos: las migas van de Inicio a la página. */ fueraDelEcosistema?: boolean };
+  /** Concepto que la página define (schema.org/DefinedTerm). La definición es la misma frase que se lee en la página. */
+  termino?: { nombre: string; definicion: string };
   /** transicion = llamado de transición de StoryBrand (menos compromiso que agendar: ver demos, ver un caso).
    *  demo = en lugar de transicion, el botón «Ver el demo» del producto, con la dirección de src/content/ecosistema.ts. */
   hero: { kicker: string; titulo: string; subtitulo: Html; puntos?: Html[]; medio?: Medio; transicion?: { texto: string; href: string }; fondo?: Fondo; informe?: Informe; demo?: Producto };

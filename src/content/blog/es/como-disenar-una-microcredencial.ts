@@ -20,6 +20,7 @@ export const articulo: Articulo = {
   seoTitle: "Cómo diseñar una microcredencial: plantilla y ejemplo",
   description: "Plantilla para diseñar una microcredencial por competencias: ocupación CUOC, resultados de aprendizaje, evidencia, rúbrica, nivel MNC, horas y metadatos.",
   kicker: "Diseño de microcredenciales",
+  tema: "microcredenciales",
   keywords: [
     "diseño de microcredenciales",
     "cómo diseñar una microcredencial",

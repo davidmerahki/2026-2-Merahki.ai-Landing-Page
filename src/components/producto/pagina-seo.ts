@@ -33,6 +33,12 @@ export function paginaMetadata(p: Pagina): Metadata {
 export function servicioJsonLd(p: Pagina) {
   if (!p.servicio) return null;
   const url = `${BASE}${p.path}`;
+  const es = p.lang === "es";
+  const migas = [
+    { name: es ? "Inicio" : "Home", item: `${BASE}${es ? "/es" : "/"}` },
+    ...(p.servicio.fueraDelEcosistema ? [] : [{ name: es ? "Ecosistema" : "Ecosystem", item: `${BASE}${es ? "/es/ecosistema" : "/ecosystem"}` }]),
+    { name: p.servicio.nombre, item: url },
+  ];
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -45,15 +51,13 @@ export function servicioJsonLd(p: Pagina) {
         url,
         provider: { "@id": `${BASE}/#organization` },
         audience: { "@type": "Audience", audienceType: p.servicio.audiencia },
+        ...(p.termino ? { about: { "@id": `${url}#termino` } } : {}),
       },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: p.lang === "es" ? "Inicio" : "Home", item: `${BASE}${p.lang === "es" ? "/es" : "/"}` },
-          { "@type": "ListItem", position: 2, name: p.lang === "es" ? "Ecosistema" : "Ecosystem", item: `${BASE}${p.lang === "es" ? "/es/ecosistema" : "/ecosystem"}` },
-          { "@type": "ListItem", position: 3, name: p.servicio.nombre, item: url },
-        ],
-      },
+      { "@type": "BreadcrumbList", itemListElement: migas.map((m, i) => ({ "@type": "ListItem", position: i + 1, ...m })) },
+      // Término definido: le dice a buscadores y asistentes de IA qué concepto explica la página y con qué palabras.
+      ...(p.termino
+        ? [{ "@type": "DefinedTerm", "@id": `${url}#termino`, name: p.termino.nombre, description: p.termino.definicion, inLanguage: p.lang, url }]
+        : []),
     ],
   };
 }
