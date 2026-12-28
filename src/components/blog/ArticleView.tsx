@@ -30,7 +30,7 @@ export function articleMetadata(a: Articulo): Metadata {
       locale: a.lang === "es" ? "es_CO" : "en_US", publishedTime: a.published, modifiedTime: a.updated || a.published,
       authors: ["David González"], images: [{ url: image, width: 1200, height: 630, alt: a.title }],
     },
-    twitter: { card: "summary_large_image", title: a.title, description: a.description, images: [image], site: "@merahki_ai" },
+    twitter: { card: "summary_large_image", title: a.title, description: a.description, images: [image], site: "@davidmerahki" },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   };
 }

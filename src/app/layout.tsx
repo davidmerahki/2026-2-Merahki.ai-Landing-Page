@@ -41,8 +41,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "merahki.ai | Micro-credentials, course design and online programs",
     description: "Design, virtualize and measure verifiable micro-credentials under your brand. Turn continuing education into growth and recurring revenue.",
-    site: "@merahki_ai",
-    creator: "@merahki_ai",
+    site: "@davidmerahki",
+    creator: "@davidmerahki",
   },
 };
 
@@ -72,10 +72,10 @@ const organizationJsonLd = {
         "@id": "https://merahki.ai/david-gonzalez#person",
         name: "David González",
         url: "https://merahki.ai/david-gonzalez",
+        sameAs: ["https://x.com/davidmerahki"],
       },
       sameAs: [
         "https://www.linkedin.com/company/merahkiai",
-        "https://twitter.com/merahki_ai",
       ],
       contactPoint: [
         {

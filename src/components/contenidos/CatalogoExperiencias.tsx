@@ -192,7 +192,7 @@ export function catalogoMetadata(lang: Lang): Metadata {
       type: "website",
       images: [{ url: image, width: 1200, height: 630, alt: c.ogAlt }],
     },
-    twitter: { card: "summary_large_image", title: c.seoTitle, description: c.description, site: "@merahki_ai", creator: "@merahki_ai", images: [image] },
+    twitter: { card: "summary_large_image", title: c.seoTitle, description: c.description, site: "@davidmerahki", creator: "@davidmerahki", images: [image] },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   };
 }
