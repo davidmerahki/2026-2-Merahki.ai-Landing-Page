@@ -17,6 +17,7 @@ export const articulo: Articulo = {
   seoTitle: "How to design a micro-credential: template and example",
   description: "A field-by-field template to design a competency-based micro-credential: target job, learning outcomes, evidence, rubric, level, workload and metadata.",
   kicker: "Micro-credential design",
+  tema: "microcredenciales",
   keywords: [
     "how to design a micro-credential",
     "micro-credential template",

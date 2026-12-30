@@ -26,8 +26,11 @@ const nextConfig: NextConfig = {
     }));
     // La solución «Marketing Your Courses» se retiró el 24-nov-2026 (David). Su tráfico va a la solución más cercana.
     const retiradas = [
-      { source: "/marketing-your-courses", destination: "/growth-for-universities", permanent: true },
-      { source: "/es/marketing-your-courses", destination: "/es/growth-for-universities", permanent: true },
+      { source: "/marketing-your-courses", destination: "/micro-credentials", permanent: true },
+      { source: "/es/marketing-your-courses", destination: "/es/microcredenciales", permanent: true },
+      // La página de microcredenciales pasó a una dirección con la palabra que la gente busca (28-dic-2026): 301 desde la anterior.
+      { source: "/growth-for-universities", destination: "/micro-credentials", permanent: true },
+      { source: "/es/growth-for-universities", destination: "/es/microcredenciales", permanent: true },
       // «Continuing Education» pasó a llamarse «Lifelong Learning» (David, 24-nov-2026): nueva URL y 301 desde la anterior.
       { source: "/continuing-education", destination: "/lifelong-learning", permanent: true },
       { source: "/es/continuing-education", destination: "/es/lifelong-learning", permanent: true },

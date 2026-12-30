@@ -66,7 +66,7 @@ const organizationJsonLd = {
         height: 512,
       },
       description:
-        "Ecosistema end-to-end para diseñar, virtualizar, medir y emitir microcredenciales verificables bajo tu marca.",
+        "merahki.ai diseña, virtualiza y opera programas de formación y microcredenciales para universidades, empresas y entidades públicas de América Latina. Las credenciales verificables las emite POK.",
       founder: {
         "@type": "Person",
         "@id": "https://merahki.ai/david-gonzalez#person",

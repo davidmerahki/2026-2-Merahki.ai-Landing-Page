@@ -19,9 +19,10 @@ export const articulo: Articulo = {
   lang: "es",
   altSlug: "micro-credentials-what-they-are-how-to-design",
   title: "Microcredenciales para universidades y empresas: qué son, cómo se diseñan por competencias y cómo se emiten como credencial verificable",
-  seoTitle: "Microcredenciales: qué son y cómo se diseñan",
+  seoTitle: "Qué es una microcredencial y cómo se diseña",
   description: "Qué es una microcredencial, en qué se diferencia de un diplomado y cómo una universidad o empresa la diseña por competencias y la emite verificable.",
   kicker: "Microcredenciales",
+  tema: "microcredenciales",
   keywords: [
     "microcredenciales",
     "qué es una microcredencial",
@@ -32,6 +33,7 @@ export const articulo: Articulo = {
     "credenciales verificables",
   ],
   published: "2026-11-24",
+  updated: "2026-12-28",
   readingMinutes: 11,
   summary: [
     `Una <strong>microcredencial</strong> es el registro verificable de un aprendizaje corto y evaluado. Certifica una competencia concreta, demostrada con evidencia y calificada con criterios claros.`,
@@ -100,7 +102,7 @@ export const articulo: Articulo = {
     { t: "h2", text: "Quién puede emitir microcredenciales en Colombia", id: "quien-emite" },
     {
       t: "p",
-      html: `Las emiten universidades, instituciones de educación para el trabajo, empresas con academias corporativas, gremios y entidades públicas. La definición de UNESCO solo pide que la otorgue un proveedor confiable, sin restringir quién puede serlo, y en Colombia no encontramos una norma que limite quién las emite.`,
+      html: `Las emiten universidades, instituciones de educación para el trabajo, empresas con academias corporativas, gremios y entidades públicas. La definición de UNESCO solo pide que la otorgue un proveedor confiable, sin restringir quién puede serlo, y en Colombia no encontramos una norma que limite quién las emite. La única mención en un decreto nacional está en el Decreto 2244 de 2023, que permite tenerlas en cuenta al reconocer aprendizajes previos. El detalle por país está en <a href="/es/blog/microcredenciales-en-colombia-y-america-latina">microcredenciales en Colombia y América Latina</a>.`,
     },
     {
       t: "p",
@@ -269,6 +271,7 @@ export const articulo: Articulo = {
     { title: "Educación sin límites: lineamientos para programas de corta duración", publisher: "Universidad Autónoma de Bucaramanga", url: UNAB, date: "2025-05-23" },
   ],
   related: [
+    "microcredenciales-en-colombia-y-america-latina",
     "diferencia-microcredencial-diplomado-certificado",
     "como-disenar-una-microcredencial",
     "homologacion-de-microcredenciales-creditos-academicos",

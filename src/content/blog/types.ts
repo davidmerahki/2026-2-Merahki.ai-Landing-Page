@@ -62,6 +62,8 @@ export interface Articulo {
   related?: string[];
   /** Página de servicio (no artículo): ruta propia, JSON-LD Service, sin firma ni fecha. */
   servicio?: { path: string; altPath?: string; serviceType: string };
+  /** Tema con página central (28-dic-2026). El artículo enlaza esa página en su llamado final y la declara en sus datos estructurados. */
+  tema?: "microcredenciales";
   /** Serie con diseño propio. "brujula": Brújula Académica, el boletín de POK Colombia hecho con merahki.ai (fondo claro, morado POK). */
   serie?: "brujula";
 }

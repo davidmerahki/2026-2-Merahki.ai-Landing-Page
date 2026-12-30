@@ -14,9 +14,10 @@ export const articulo: Articulo = {
   lang: "en",
   altSlug: "microcredenciales-que-son-como-disenarlas",
   title: "Micro-credentials for universities, colleges and employers: what they are, how to design them around competencies, and how to issue them as verifiable credentials",
-  seoTitle: "Micro-credentials: what they are and how to design them",
+  seoTitle: "What is a micro-credential and how to design one",
   description: "What a micro-credential is, how it differs from a certificate or a badge, and how universities and employers design, assess and issue a verifiable one.",
   kicker: "Micro-credentials",
+  tema: "microcredenciales",
   keywords: [
     "micro credentials",
     "what are micro credentials",
@@ -27,6 +28,7 @@ export const articulo: Articulo = {
     "verifiable credentials",
   ],
   published: "2026-11-24",
+  updated: "2026-12-28",
   readingMinutes: 9,
   summary: [
     `A <strong>micro-credential</strong> is a verifiable record of a short, assessed learning experience. It certifies one specific competency, backed by evidence and graded against clear criteria.`,
@@ -97,7 +99,7 @@ export const articulo: Articulo = {
     { t: "h2", text: "Who can issue micro-credentials", id: "issuers" },
     {
       t: "p",
-      html: `Universities, community colleges, professional associations, employers with corporate academies and public workforce agencies all issue them. UNESCO's definition only asks for a trusted provider and does not restrict who that can be. The practical question is who will trust the credential. Three things carry more weight than the issuer's logo:`,
+      html: `Universities, community colleges, professional associations, employers with corporate academies and public workforce agencies all issue them. UNESCO's definition only asks for a trusted provider and does not restrict who that can be. Rules differ by country, and most of Latin America has none yet, as we explain in <a href="/blog/micro-credentials-in-latin-america-and-colombia">micro-credentials in Latin America and Colombia</a>. The practical question is who will trust the credential. Three things carry more weight than the issuer's logo:`,
     },
     {
       t: "ul",
@@ -249,6 +251,7 @@ export const articulo: Articulo = {
     { title: "Tasa de aceptación de credenciales digitales: qué esperar de tus egresados y cómo aumentarla", publisher: "POK", url: POK_ACCEPTANCE, date: "2026-10-20", note: "In Spanish. Data from three programs in Brazil." },
   ],
   related: [
+    "micro-credentials-in-latin-america-and-colombia",
     "micro-credentials-vs-certificates",
     "how-to-design-a-micro-credential",
     "verifiable-digital-credentials-education",

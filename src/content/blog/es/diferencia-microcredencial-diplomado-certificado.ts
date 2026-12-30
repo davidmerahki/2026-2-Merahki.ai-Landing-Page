@@ -17,6 +17,7 @@ export const articulo: Articulo = {
   seoTitle: "Diferencia entre microcredencial, diplomado y certificado",
   description: "Tabla que compara microcredencial, diplomado, certificado y curso: qué acredita cada uno, cómo se evalúa, si se verifica y cuándo conviene cada formato.",
   kicker: "Microcredenciales",
+  tema: "microcredenciales",
   keywords: [
     "diferencia entre microcredencial y diplomado",
     "microcredencial vs certificado",

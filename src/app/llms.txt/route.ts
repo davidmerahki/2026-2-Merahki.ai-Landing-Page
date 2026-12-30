@@ -10,6 +10,10 @@ export function GET() {
   const blog = (lang: "es" | "en") =>
     articulosDe(lang).map((a) => `- [${a.title}](${urlDe(a)}): ${a.description}`).join("\n");
 
+  // Artículos del tema de microcredenciales: van primero, junto a su página central.
+  const tema = (lang: "es" | "en") =>
+    articulosDe(lang).filter((a) => a.tema === "microcredenciales").map((a) => `- [${a.title}](${urlDe(a)}): ${a.description}`).join("\n");
+
   const body = `# merahki.ai
 
 > merahki.ai is a Colombian education company (Meraki Media S.A.S., Bogotá) that designs, builds online, runs and certifies training programs for universities, companies and public entities in Latin America. It designs by competencies (aligned with Colombia's National Qualifications Framework, MNC, and the CUOC occupational classification), designs micro-credentials, virtualizes courses with an AI-native production team, operates the LMS and issues verifiable digital credentials (Open Badges 3.0 / W3C Verifiable Credentials) with its partner POK. It measures results with the Kirkpatrick model (levels 1 to 4).
@@ -23,6 +27,14 @@ Key facts:
 - Credentials are issued with POK, used by more than 1,100 organizations.
 - Languages: Spanish (https://merahki.ai/es) and English (https://merahki.ai).
 - Contact: https://merahki.ai/es#cotizacion (custom quote form).
+
+## Micro-credentials (English)
+- [Micro-credentials for universities](${B}/micro-credentials): hub page. A micro-credential is a verifiable record of a short, assessed learning experience that certifies a specific competency. merahki.ai designs it by competencies and produces it with the university's expert, the university is the issuer and POK issues the verifiable credential (Open Badges 3.0).
+${tema("en")}
+
+## Microcredenciales (español)
+- [Microcredenciales para universidades](${B}/es/microcredenciales): página central. Una microcredencial es el registro verificable de un aprendizaje corto y evaluado que certifica una competencia concreta. merahki.ai la diseña por competencias y la produce con el experto de la universidad, la universidad es la emisora y POK emite la credencial verificable (Open Badges 3.0).
+${tema("es")}
 
 ## Main pages (English)
 - [Home](${B}/): what merahki.ai does for universities and companies, the merahki model in 7 phases, cases and FAQ.
@@ -40,7 +52,6 @@ Key facts:
 - [Certifications at scale](${B}/certification)
 - [Partner academies](${B}/partner-academies)
 - [Medical education](${B}/medical-education)
-- [Growth for universities](${B}/growth-for-universities)
 - [Methodology](${B}/methodology)
 - [Case study: Sanofi medical education](${B}/case-studies/sanofi-educacion-medica)
 - [David González, founder](${B}/david-gonzalez)

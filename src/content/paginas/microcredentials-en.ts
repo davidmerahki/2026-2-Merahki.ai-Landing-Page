@@ -1,10 +1,12 @@
 import type { Medio, Pagina } from "./types";
 
 // Micro-credentials for universities, in English (6-dic-2026, version 2 with the copy framework: StoryBrand for the page,
-// plain language for every sentence). Lives at /growth-for-universities. Twin of microcredenciales-es.ts, same structure
+// plain language for every sentence). Lives at /micro-credentials. Twin of microcredenciales-es.ts, same structure
 // and facts, written natively in US English. Facts come from the previous version (copy in
 // ~/.claude/work/mapa-sitio/antes-marco/). Credit recognition follows the Spanish blog guide (Decree 1330 of 2019), now in
 // the card and the FAQ. On 6-dic David asked to drop the case studies and to speak of local and international taxonomies (qualifications frameworks, occupation catalogs, ESCO, O*NET) instead of only the CUOC and the MNC.
+// 28-dic-2026: moves to /micro-credentials as the hub page for the topic. Adds the definition row, the index of blog
+// guides, a short title and the service and defined-term data.
 const V = "/home-universidades/video/fases-en";
 const a = (href: string, texto: string) => `<a class="underline underline-offset-2" href="${href}">${texto}</a>`;
 const fase = (n: number, alt: string, pie: string): Medio => ({ tipo: "video", src: `${V}/fase-${n}-720.mp4`, poster: `${V}/fase-${n}-poster.webp`, alt, pie });
@@ -12,12 +14,14 @@ const fase = (n: number, alt: string, pie: string): Medio => ({ tipo: "video", s
 export const pagina: Pagina = {
   clave: "microcredenciales",
   lang: "en",
-  path: "/growth-for-universities",
-  altPath: "/es/growth-for-universities",
+  path: "/micro-credentials",
+  altPath: "/es/microcredenciales",
   seo: {
-    title: "Micro-credentials for universities: competency-based design, stackable paths and POK credentials | merahki.ai",
-    description: "merahki.ai designs micro-credentials around local and international taxonomies, such as qualifications frameworks, occupation catalogs, ESCO and O*NET, in stackable paths under your university's brand.",
+    title: "Micro-credentials for universities | merahki.ai",
+    description: "merahki.ai designs competency-based micro-credentials, produces them with your expert, and POK issues them as verifiable credentials in stackable paths under your brand.",
   },
+  servicio: { nombre: "Micro-credentials for universities", tipo: "Micro-credential design and production", audiencia: "Universities and higher education institutions", fueraDelEcosistema: true },
+  termino: { nombre: "Micro-credential", definicion: "A micro-credential is a verifiable record of a short, assessed learning experience. It certifies a specific competency that the person demonstrated with evidence and that was graded against a rubric." },
   hero: {
     kicker: "Micro-credentials",
     titulo: "merahki.ai's micro-credentials service is for universities that want to certify competencies in stackable paths under their own brand",
@@ -39,6 +43,13 @@ export const pagina: Pagina = {
       ],
     },
     {
+      t: "fila",
+      id: "definition",
+      kicker: "Definition",
+      titulo: "A micro-credential is a verifiable record of a short, assessed learning experience",
+      texto: `It certifies a specific competency that the person demonstrated with evidence and that was graded against a rubric. It can stand alone or count toward a diploma program or a degree. ${a("/blog/micro-credentials-what-they-are-how-to-design", "What a micro-credential is and how to design one")}.`,
+    },
+    {
       t: "tabla",
       kicker: "Before and after",
       titulo: "With merahki.ai each micro-credential certifies a competency any employer can verify",
@@ -51,7 +62,6 @@ export const pagina: Pagina = {
         ["A PDF certificate can be edited and nobody verifies it", "POK issues the credential as Open Badges 3.0, and any employer can verify it in seconds"],
         ["Academic credit gets discussed once the course is built", "If your university decides to grant credit, the equivalence is designed before production"],
       ],
-      nota: `What a micro-credential is and the five decisions behind its design: ${a("/blog/micro-credentials-what-they-are-how-to-design", "our micro-credentials guide")}.`,
     },
     {
       t: "cifras",
@@ -110,6 +120,20 @@ export const pagina: Pagina = {
         "<strong>With human review:</strong> a merahki.ai designer and your expert review and approve each deliverable before moving on.",
       ],
       medio: fase(1, "A program's learning path plan, with the expected result and the timeline", "Phase 1 deliverable. Sample data."),
+    },
+    {
+      t: "funciones",
+      id: "guides",
+      kicker: "Guides",
+      titulo: "Five guides explain how micro-credentials are designed, compared and regulated",
+      columnas: 3,
+      items: [
+        { titulo: "What a micro-credential is", texto: `The UNESCO and European Union definitions, who can issue one and how it is designed. ${a("/blog/micro-credentials-what-they-are-how-to-design", "Read the guide")}.` },
+        { titulo: "How to design a micro-credential", texto: `A template with the five design decisions and a worked example. ${a("/blog/how-to-design-a-micro-credential", "See the template")}.` },
+        { titulo: "Micro-credentials vs. certificates", texto: `What each one certifies and when to use it. ${a("/blog/micro-credentials-vs-certificates", "See the differences")}.` },
+        { titulo: "Latin America and Colombia", texto: `Which rules exist and what the OEI and UNESCO IESALC studies found. ${a("/blog/micro-credentials-in-latin-america-and-colombia", "See the rules and the figures")}.` },
+        { titulo: "Coursera's 2026 report", texto: `What students and employers say about the value of a micro-credential. ${a("/blog/coursera-micro-credentials-impact-report-2026", "Read the summary")}.` },
+      ],
     },
     {
       t: "preguntas",

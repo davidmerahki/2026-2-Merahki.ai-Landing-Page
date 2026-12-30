@@ -15,6 +15,7 @@ export const articulo: Articulo = {
   description:
     "Key findings from Coursera's Micro-Credentials Impact Report 2026 with page references, what the survey measures, and what it means for Latin America.",
   kicker: "Research and data",
+  tema: "microcredenciales",
   keywords: [
     "Coursera micro-credentials report 2026",
     "Micro-Credentials Impact Report 2026",

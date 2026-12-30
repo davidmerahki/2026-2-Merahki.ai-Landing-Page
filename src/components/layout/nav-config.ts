@@ -28,7 +28,7 @@ export const NAV: Record<Lang, NavMenu[]> = {
       columns: [
         { title: "Para universidades", links: [
           { label: "Lifelong Learning", desc: "Educación continua que forma a empresas", href: "/es/lifelong-learning", icon: GraduationCap },
-          { label: "Microcredenciales", desc: "Rutas apilables con la marca de tu universidad", href: "/es/growth-for-universities", icon: Award },
+          { label: "Microcredenciales", desc: "Rutas apilables con la marca de tu universidad", href: "/es/microcredenciales", icon: Award },
           { label: "Educación médica", desc: "Formación clínica con evaluación y trazabilidad", href: "/es/medical-education", icon: Stethoscope },
         ] },
         { title: "Para empresas", links: [
@@ -104,7 +104,7 @@ export const NAV: Record<Lang, NavMenu[]> = {
       columns: [
         { title: "For universities", links: [
           { label: "Lifelong Learning", desc: "Continuing education that trains companies", href: "/lifelong-learning", icon: GraduationCap },
-          { label: "Micro-credentials", desc: "Stackable paths under your university brand", href: "/growth-for-universities", icon: Award },
+          { label: "Micro-credentials", desc: "Stackable paths under your university brand", href: "/micro-credentials", icon: Award },
           { label: "Medical education", desc: "Clinical training with assessment and traceability", href: "/medical-education", icon: Stethoscope },
         ] },
         { title: "For companies", links: [

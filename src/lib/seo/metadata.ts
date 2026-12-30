@@ -200,25 +200,6 @@ export const seoEntries: Record<string, SeoEntry> = {
       ogImageAlt: "merahki.ai — Educación continua y microcredenciales",
     },
   },
-  "growth-for-universities": {
-    slug: "growth-for-universities",
-    type: "solution",
-    audience: "University rectors and continuing education leaders",
-    en: {
-      title: "Micro-credentials for universities | merahki.ai",
-      description: "Branded micro-credentials for universities: stackable learning paths, verifiable credentials issued with POK and enrollment indicators.",
-      ogTitle: "Micro-credentials for universities",
-      ogDescription: "Branded micro-credentials for universities: stackable learning paths, verifiable credentials issued with POK and enrollment indicators.",
-      ogImageAlt: "merahki.ai — Growth and revenue for universities",
-    },
-    es: {
-      title: "Microcredenciales para universidades | merahki.ai",
-      description: "Microcredenciales con la marca de tu universidad: rutas apilables alineadas al MNC, credenciales verificables con POK e indicadores de matrícula.",
-      ogTitle: "Microcredenciales para universidades",
-      ogDescription: "Microcredenciales con la marca de tu universidad: rutas apilables alineadas al MNC, credenciales verificables con POK e indicadores de matrícula.",
-      ogImageAlt: "merahki.ai — Crecimiento e ingresos para universidades",
-    },
-  },
   "medical-education": {
     slug: "medical-education",
     type: "solution",

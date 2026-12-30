@@ -1,10 +1,12 @@
 import type { Medio, Pagina } from "./types";
 
 // Microcredenciales para universidades (6-dic-2026, versión 2 con el marco de copy: StoryBrand para la página y lenguaje
-// claro para cada frase). Vive en /es/growth-for-universities. Los hechos salen de la versión anterior (copia en
+// claro para cada frase). Vive en /es/microcredenciales. Los hechos salen de la versión anterior (copia en
 // ~/.claude/work/mapa-sitio/antes-marco/). Homologación: guía del blog (Decreto 1330 de 2019), ahora en la tarjeta y en
 // las preguntas. David pidió el 6-dic quitar los casos y hablar de taxonomías locales e internacionales (marcos de cualificaciones, catálogos de ocupaciones, ESCO, O*NET) en vez de solo CUOC y MNC. POK Skills Graphs pasó a la fila
 // de la credencial. El contenido lo entrega la universidad (regla 25).
+// 28-dic-2026: pasa a /es/microcredenciales y queda como página central del tema. Suma la definición en una fila,
+// el índice de guías del blog, un título corto y los datos de servicio y de término definido.
 // Marco: «Sitio merahki.ai - Marco de copy para páginas internas (2026-12-06)».
 const V = "/home-universidades/video/fases";
 const a = (href: string, texto: string) => `<a class="underline underline-offset-2" href="${href}">${texto}</a>`;
@@ -13,12 +15,14 @@ const fase = (n: number, alt: string, pie: string): Medio => ({ tipo: "video", s
 export const pagina: Pagina = {
   clave: "microcredenciales",
   lang: "es",
-  path: "/es/growth-for-universities",
-  altPath: "/growth-for-universities",
+  path: "/es/microcredenciales",
+  altPath: "/micro-credentials",
   seo: {
-    title: "Microcredenciales para universidades: diseño por competencias, rutas apilables y credenciales con POK | merahki.ai",
-    description: "merahki.ai diseña microcredenciales con taxonomías locales e internacionales, como marcos de cualificaciones, catálogos de ocupaciones, ESCO y O*NET, en rutas apilables con la marca de tu universidad.",
+    title: "Microcredenciales para universidades | merahki.ai",
+    description: "merahki.ai diseña microcredenciales por competencias, las produce con tu experto y POK las emite verificables, en rutas apilables con la marca de tu universidad.",
   },
+  servicio: { nombre: "Microcredenciales para universidades", tipo: "Diseño y producción de microcredenciales", audiencia: "Universidades e instituciones de educación superior", fueraDelEcosistema: true },
+  termino: { nombre: "Microcredencial", definicion: "Una microcredencial es el registro verificable de un aprendizaje corto y evaluado. Certifica una competencia concreta, que la persona demostró con una evidencia y que se calificó con una rúbrica." },
   hero: {
     kicker: "Microcredenciales",
     titulo: "Las microcredenciales de merahki.ai son rutas apilables para universidades que quieren certificar competencias con su propia marca",
@@ -40,6 +44,13 @@ export const pagina: Pagina = {
       ],
     },
     {
+      t: "fila",
+      id: "que-es",
+      kicker: "Definición",
+      titulo: "Una microcredencial es el registro verificable de un aprendizaje corto y evaluado",
+      texto: `Certifica una competencia concreta, que la persona demostró con una evidencia y que se calificó con una rúbrica. Puede valer sola o sumarse a un diplomado o a un título. ${a("/es/blog/microcredenciales-que-son-como-disenarlas", "Qué es una microcredencial y cómo se diseña")}.`,
+    },
+    {
       t: "tabla",
       kicker: "Antes y después",
       titulo: "Con merahki.ai cada microcredencial certifica una competencia que cualquier empleador verifica",
@@ -52,7 +63,6 @@ export const pagina: Pagina = {
         ["El certificado en PDF se edita y nadie lo verifica", "POK emite la credencial en Open Badges 3.0 y cualquier empleador la verifica en segundos"],
         ["La homologación se discute con el curso ya hecho", "Si tu universidad decide homologar, la equivalencia se diseña antes de producir"],
       ],
-      nota: `Qué es una microcredencial y cómo se diseña en cinco decisiones: ${a("/es/blog/microcredenciales-que-son-como-disenarlas", "guía de microcredenciales")}.`,
     },
     {
       t: "cifras",
@@ -111,6 +121,22 @@ export const pagina: Pagina = {
         "<strong>Con revisión humana:</strong> un diseñador de merahki.ai y tu experto revisan y aprueban cada entregable antes de seguir.",
       ],
       medio: fase(1, "Plan de la ruta de un programa, con el resultado esperado y el cronograma", "Entregable de la fase 1. Datos de ejemplo."),
+    },
+    {
+      t: "funciones",
+      id: "guias",
+      kicker: "Guías",
+      titulo: "Siete guías explican cómo se diseñan, se homologan y se regulan las microcredenciales",
+      columnas: 3,
+      items: [
+        { titulo: "Qué es una microcredencial", texto: `Las definiciones de UNESCO y la Unión Europea y quién puede emitirlas. ${a("/es/blog/microcredenciales-que-son-como-disenarlas", "Leer la guía")}.` },
+        { titulo: "Cómo diseñar una microcredencial", texto: `Las cinco decisiones del diseño y un ejemplo resuelto. ${a("/es/blog/como-disenar-una-microcredencial", "Ver la plantilla")}.` },
+        { titulo: "Microcredencial, diplomado o certificado", texto: `Qué acredita cada uno y cuándo conviene usarlo. ${a("/es/blog/diferencia-microcredencial-diplomado-certificado", "Ver las diferencias")}.` },
+        { titulo: "Homologación en créditos académicos", texto: `Cómo se reconoce una microcredencial dentro de un programa formal. ${a("/es/blog/homologacion-de-microcredenciales-creditos-academicos", "Leer la guía de homologación")}.` },
+        { titulo: "Colombia y América Latina", texto: `Qué normas existen y qué cifras dan los estudios de la OEI y UNESCO IESALC. ${a("/es/blog/microcredenciales-en-colombia-y-america-latina", "Ver la regulación y las cifras")}.` },
+        { titulo: "Dividir un diplomado en microcredenciales", texto: `Qué módulos se certifican por separado. ${a("/es/blog/tres-preguntas-para-dividir-un-diplomado-en-microcredenciales", "Leer las tres preguntas")}.` },
+        { titulo: "Informe de Coursera 2026", texto: `Lo que valoran estudiantes y empleadores. ${a("/es/blog/informe-microcredenciales-coursera-2026", "Leer el resumen")}.` },
+      ],
     },
     {
       t: "preguntas",
