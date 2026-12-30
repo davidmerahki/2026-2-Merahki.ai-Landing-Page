@@ -268,22 +268,6 @@ const TARJETAS: Record<string, Tarjeta[]> = {
       }
     },
     {
-      "cliente": "Query",
-      "contexto": "Software para pymes · 2025",
-      "texto": "7 videos de menos de un minuto que muestran cómo su plataforma de gestión reemplaza el Excel en una pyme.",
-      "href": "/es/case-studies/query-videos-de-producto",
-      "enlace": "Ver el caso completo",
-      "filtro": {
-        "sector": "empresas",
-        "audiencias": [
-          "clientes"
-        ],
-        "servicios": [
-          "customer-education"
-        ]
-      }
-    },
-    {
       "cliente": "Vásquez Kennedy",
       "contexto": "Empresas · 2024-2026",
       "texto": "+80 videos para siete cursos de desarrollo profesional, más las actividades interactivas y el demo de su plataforma Conekta.",
@@ -318,23 +302,6 @@ const TARJETAS: Record<string, Tarjeta[]> = {
           "customer-education",
           "partner-education",
           "formacion-equipo"
-        ]
-      }
-    },
-    {
-      "cliente": "TAO Química",
-      "contexto": "Industria de alimentos · 2023",
-      "texto": "Interactivo de 11 pantallas sobre la producción del queso y dos videos para los equipos de producción y calidad de sus clientes.",
-      "href": "/es/case-studies/tao-quimica-interactivo-procesos",
-      "enlace": "Ver el caso completo",
-      "filtro": {
-        "sector": "empresas",
-        "audiencias": [
-          "clientes"
-        ],
-        "servicios": [
-          "contenido-interactivo",
-          "customer-education"
         ]
       }
     }
@@ -374,7 +341,7 @@ const TARJETAS: Record<string, Tarjeta[]> = {
       }
     },
     {
-      "cliente": "Colombia Productiva",
+      "cliente": "iNNpulsa Colombia",
       "contexto": "Gobierno · 2024",
       "texto": "Virtualización de las unidades de ODS y economía circular de su curso de sostenibilidad, que sumó 27 ediciones y +1.200 inscritos en 2024.",
       "href": "/es/case-studies/colombia-productiva-sostenibilidad",
@@ -546,7 +513,7 @@ const FILTROS: OpcionesFiltro = {
     }
   ]
 };
-const CASOS_CON_PAGINA = 24;
+const CASOS_CON_PAGINA = 22;
 // </casos-generados>
 
 /** Primero los casos con página, del más reciente al más antiguo, y después los clientes que todavía no la tienen. */

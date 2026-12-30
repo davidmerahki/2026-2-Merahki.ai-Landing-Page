@@ -16,14 +16,12 @@ import { caso as novartisEspondiloartritis } from "./novartis-espondiloartritis"
 import { caso as novoNordiskObesidadYHemofilia } from "./novo-nordisk-obesidad-y-hemofilia";
 import { caso as operacionSonrisaCuentaConmigo } from "./operacion-sonrisa-cuenta-conmigo";
 import { caso as parqueAraucoInduccionSeguridad } from "./parque-arauco-induccion-seguridad";
-import { caso as queryVideosDeProducto } from "./query-videos-de-producto";
 import { caso as ramaJudicialInteligenciaArtificial } from "./rama-judicial-inteligencia-artificial";
 import { caso as sanofiEducacionMedica } from "./sanofi-educacion-medica";
 import { caso as secretariaCulturaBogotaCursosVirtuales } from "./secretaria-cultura-bogota-cursos-virtuales";
-import { caso as taoQuimicaInteractivoProcesos } from "./tao-quimica-interactivo-procesos";
 import { caso as undpIaYProcesosLegislativos } from "./undp-ia-y-procesos-legislativos";
 import { caso as uniandesEstrategiaYAnalisisDeDatos } from "./uniandes-estrategia-y-analisis-de-datos";
 import { caso as vasquezKennedySieteCursosVirtuales } from "./vasquez-kennedy-siete-cursos-virtuales";
 
 /** Todos los casos con página propia, del más reciente al más antiguo. */
-export const CASOS: CasoSpec[] = ([abacosFiducia360, afloraCicloDeGestionDeProyectos, agenciaAteneaTodosALaU, astrazenecaInsuficienciaCardiaca, bidPoliticasPublicasProductividad, camaraColomboJaponesaRutaAJapon, clinicaShaioIaProfesionalesSalud, colombiaProductivaSostenibilidad, colsubsidioUniandesGobiernoCorporativo, drcEmprendimientoYEmpleabilidad, hypnosVideoUsoCojin, merckHipotiroidismo360, novartisEspondiloartritis, novoNordiskObesidadYHemofilia, operacionSonrisaCuentaConmigo, parqueAraucoInduccionSeguridad, queryVideosDeProducto, ramaJudicialInteligenciaArtificial, sanofiEducacionMedica, secretariaCulturaBogotaCursosVirtuales, taoQuimicaInteractivoProcesos, undpIaYProcesosLegislativos, uniandesEstrategiaYAnalisisDeDatos, vasquezKennedySieteCursosVirtuales] as CasoSpec[]).sort((a, b) => b.anio - a.anio || a.cliente.localeCompare(b.cliente, "es"));
+export const CASOS: CasoSpec[] = ([abacosFiducia360, afloraCicloDeGestionDeProyectos, agenciaAteneaTodosALaU, astrazenecaInsuficienciaCardiaca, bidPoliticasPublicasProductividad, camaraColomboJaponesaRutaAJapon, clinicaShaioIaProfesionalesSalud, colombiaProductivaSostenibilidad, colsubsidioUniandesGobiernoCorporativo, drcEmprendimientoYEmpleabilidad, hypnosVideoUsoCojin, merckHipotiroidismo360, novartisEspondiloartritis, novoNordiskObesidadYHemofilia, operacionSonrisaCuentaConmigo, parqueAraucoInduccionSeguridad, ramaJudicialInteligenciaArtificial, sanofiEducacionMedica, secretariaCulturaBogotaCursosVirtuales, undpIaYProcesosLegislativos, uniandesEstrategiaYAnalisisDeDatos, vasquezKennedySieteCursosVirtuales] as CasoSpec[]).sort((a, b) => b.anio - a.anio || a.cliente.localeCompare(b.cliente, "es"));

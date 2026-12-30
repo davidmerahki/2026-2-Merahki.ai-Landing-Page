@@ -267,22 +267,6 @@ const TARJETAS: Record<string, Tarjeta[]> = {
       }
     },
     {
-      "cliente": "Query",
-      "contexto": "SME software · 2025",
-      "texto": "7 videos under one minute that show how its management platform replaces spreadsheets in an SME.",
-      "href": "/case-studies/query-videos-de-producto",
-      "enlace": "See the full case",
-      "filtro": {
-        "sector": "empresas",
-        "audiencias": [
-          "clientes"
-        ],
-        "servicios": [
-          "customer-education"
-        ]
-      }
-    },
-    {
       "cliente": "Vásquez Kennedy",
       "contexto": "Companies · 2024-2026",
       "texto": "80+ videos for seven professional development courses, plus the interactive activities and the demo of its Conekta platform.",
@@ -317,23 +301,6 @@ const TARJETAS: Record<string, Tarjeta[]> = {
           "customer-education",
           "partner-education",
           "formacion-equipo"
-        ]
-      }
-    },
-    {
-      "cliente": "TAO Química",
-      "contexto": "Food industry · 2023",
-      "texto": "11-screen interactive on cheese production and two videos for its customers' production and quality teams.",
-      "href": "/case-studies/tao-quimica-interactivo-procesos",
-      "enlace": "See the full case",
-      "filtro": {
-        "sector": "empresas",
-        "audiencias": [
-          "clientes"
-        ],
-        "servicios": [
-          "contenido-interactivo",
-          "customer-education"
         ]
       }
     }
@@ -373,7 +340,7 @@ const TARJETAS: Record<string, Tarjeta[]> = {
       }
     },
     {
-      "cliente": "Colombia Productiva",
+      "cliente": "iNNpulsa Colombia",
       "contexto": "Government · 2024",
       "texto": "Virtualization of the SDG and circular economy units of its sustainability course, which ran 27 editions with 1,200+ enrollees in 2024.",
       "href": "/case-studies/colombia-productiva-sostenibilidad",
@@ -545,7 +512,7 @@ const FILTROS: OpcionesFiltro = {
     }
   ]
 };
-const CASOS_CON_PAGINA = 24;
+const CASOS_CON_PAGINA = 22;
 // </casos-generados>
 
 /** Cases with a page first, newest to oldest, then the clients that do not have one yet. */

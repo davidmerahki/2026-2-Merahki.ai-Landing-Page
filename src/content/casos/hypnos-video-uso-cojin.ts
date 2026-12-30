@@ -101,6 +101,12 @@ export const caso: CasoSpec = {
       titulo: "Hypnos recibió en noviembre de 2023 su video tutorial en dos versiones",
       items: [
         {
+          valor: "+20",
+          etiqueta: "puntos en el NPS del producto",
+          fuente: "Conversación con el cliente",
+          nivel: "reaccion"
+        },
+        {
           valor: "2",
           etiqueta: "versiones del video: una de 3 minutos y otra de 1 minuto 22 segundos",
           fuente: "Carpeta de entregables del proyecto, noviembre de 2023",
@@ -139,7 +145,7 @@ export const caso: CasoSpec = {
       },
       {
         q: "¿Qué resultados tuvo el video de uso del cojín Hypnos?",
-        a: "Hypnos recibió en noviembre de 2023 un video en 2 versiones. Duran 3 minutos y 1 minuto 22 segundos, y muestran 6 situaciones de uso. merahki.ai no tiene en las fuentes del proyecto datos de uso ni de satisfacción."
+        a: "Hypnos recibió en noviembre de 2023 un video en 2 versiones. Duran 3 minutos y 1 minuto 22 segundos, y muestran 6 situaciones de uso. Según le contó Hypnos a merahki.ai, el NPS del producto subió 20 puntos."
       },
       {
         q: "¿Hace merahki.ai videos de uso para otros productos?",
@@ -148,7 +154,7 @@ export const caso: CasoSpec = {
     ],
     quienEs: "Hypnos es un cojín que mejora la experiencia posoperatoria de la cirugía de reemplazo de cadera. Es de HED, una empresa creativa especializada en proyectos de salud.",
     audiencia: "Clientes de Hypnos: personas en recuperación y sus cuidadores",
-    medicion: "El caso se midió por lo que se entregó: versiones del video y situaciones de uso. La medición llegó hasta el alcance. En las fuentes del proyecto no hay datos de uso del producto ni de satisfacción.",
+    medicion: "El caso se midió por lo que se entregó: versiones del video y situaciones de uso. La medición llegó hasta la reacción: el NPS del producto subió 20 puntos, según contó el cliente. No hay datos de uso del producto.",
     resumen: "Customer Education en video para el cojín Hypnos: 6 situaciones de uso para personas en recuperación y cuidadores, en dos versiones."
   },
   en: {
@@ -221,6 +227,12 @@ export const caso: CasoSpec = {
       titulo: "Hypnos received its tutorial video in two cuts in November 2023",
       items: [
         {
+          valor: "+20",
+          etiqueta: "points in the product's NPS",
+          fuente: "Conversation with the client",
+          nivel: "reaccion"
+        },
+        {
           valor: "2",
           etiqueta: "cuts of the video: one of 3 minutes and one of 1:22",
           fuente: "Project deliverables folder, November 2023",
@@ -259,7 +271,7 @@ export const caso: CasoSpec = {
       },
       {
         q: "What results did the Hypnos cushion how-to video achieve?",
-        a: "In November 2023 Hypnos received a video in 2 cuts. They run 3 minutes and 1 minute 22 seconds, and show 6 use situations. merahki.ai has no data on use or satisfaction in the project sources."
+        a: "In November 2023 Hypnos received a video in 2 cuts. They run 3 minutes and 1 minute 22 seconds, and show 6 use situations. Hypnos told merahki.ai that the product's NPS rose 20 points."
       },
       {
         q: "Does merahki.ai make how-to videos for other products?",
@@ -268,7 +280,7 @@ export const caso: CasoSpec = {
     ],
     quienEs: "Hypnos is a cushion that improves the post-operative experience of hip replacement surgery. It belongs to HED, a creative company specialized in health projects.",
     audiencia: "Hypnos customers: people in recovery and their caregivers",
-    medicion: "The case was measured by what was delivered: video cuts and use situations. Measurement reached the reach level. The project sources hold no data on product use or satisfaction.",
+    medicion: "The case was measured by what was delivered: video cuts and use situations. Measurement reached the reaction level: the product's NPS rose 20 points, as the client reported. There is no data on product use.",
     resumen: "Customer Education video for the Hypnos cushion: 6 use situations for people in recovery and caregivers, in two cuts."
   }
 };
