@@ -701,7 +701,7 @@ export default function ELGReport2026ES() {
             <p className="text-white/55 leading-relaxed max-w-2xl mx-auto mb-8">merahki.ai provee la infraestructura end-to-end para diseñar, producir, escalar y certificar programas de educación que impulsan resultados de negocio medibles — alineados al framework ELG.</p>
             <div className="flex flex-wrap gap-4 justify-center">
               <Link
-                href="https://meetings.hubspot.com/david5040?uuid=26d4db2a-ff58-48ff-be04-a74d169db651"
+                href="/es/agendar"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-semibold text-black bg-white hover:bg-white/90 transition-all text-sm"

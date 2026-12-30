@@ -11,6 +11,7 @@ import {
   Award, BadgeCheck, BookOpen, Briefcase, Building2, CalendarDays, Compass, FileText, Glasses, GraduationCap, Handshake, Layers, LayoutGrid, Mail, MessagesSquare, MonitorPlay, Presentation, ShoppingBag, Sparkles, Stethoscope, Trophy, UserCheck, UserRound, Users, Workflow,
   type LucideIcon,
 } from "lucide-react";
+import { AGENDAR } from "@/lib/agendar";
 
 export type Lang = "es" | "en";
 export interface NavLink { label: string; desc?: string; href: string; icon: LucideIcon; external?: boolean }
@@ -18,8 +19,6 @@ export interface NavColumn { title: string; links: NavLink[]; compact?: boolean 
 export interface NavFeatured { kicker: string; title: string; text: string; href: string; cta: string }
 export interface NavMenu { id: string; label: string; width: number; columns: NavColumn[]; featured?: NavFeatured; footer?: { text: string; href: string; cta: string } }
 
-const MEETING = "https://meetings.hubspot.com/david5040?uuid=26d4db2a-ff58-48ff-be04-a74d169db651";
-export const meetingHref = MEETING;
 
 export const NAV: Record<Lang, NavMenu[]> = {
   es: [
@@ -53,7 +52,7 @@ export const NAV: Record<Lang, NavMenu[]> = {
           { label: "merahki Mantegna", desc: "Entrenamiento en realidad virtual con IA", href: "/es/merahki-mantegna", icon: Glasses },
         ] },
       ],
-      featured: { kicker: "Los demos", title: "Los cuatro demos se recorren en una reunión de 30 minutos", text: "Muestran con datos de ejemplo el camino de una estudiante, de la pregunta a la credencial, y cómo se crea un curso.", href: MEETING, cta: "Agendar reunión" },
+      featured: { kicker: "Los demos", title: "Los cuatro demos se recorren en una reunión de 30 minutos", text: "Muestran con datos de ejemplo el camino de una estudiante, de la pregunta a la credencial, y cómo se crea un curso.", href: AGENDAR.es, cta: "Agendar reunión" },
     },
     {
       id: "que-hacemos", label: "Qué hacemos", width: 1020,
@@ -95,7 +94,7 @@ export const NAV: Record<Lang, NavMenu[]> = {
           { label: "Contacto", desc: "Solicita una cotización a la medida", href: "/es#cotizacion", icon: Mail },
         ] },
       ],
-      featured: { kicker: "Conversemos", title: "Agenda 30 minutos con nuestro equipo", text: "Cuéntanos qué programa quieres diseñar, virtualizar o certificar.", href: MEETING, cta: "Agendar reunión" },
+      featured: { kicker: "Conversemos", title: "Agenda 30 minutos con nuestro equipo", text: "Cuéntanos qué programa quieres diseñar, virtualizar o certificar.", href: AGENDAR.es, cta: "Agendar reunión" },
     },
   ],
   en: [
@@ -129,7 +128,7 @@ export const NAV: Record<Lang, NavMenu[]> = {
           { label: "merahki Mantegna", desc: "Virtual reality training with AI", href: "/merahki-mantegna", icon: Glasses },
         ] },
       ],
-      featured: { kicker: "The demos", title: "You can see the four demos in a 30-minute meeting", text: "With sample data, they show one student's path, from the question to the credential, and how a course is created.", href: MEETING, cta: "Book a meeting" },
+      featured: { kicker: "The demos", title: "You can see the four demos in a 30-minute meeting", text: "With sample data, they show one student's path, from the question to the credential, and how a course is created.", href: AGENDAR.en, cta: "Book a meeting" },
     },
     {
       id: "que-hacemos", label: "What we do", width: 1020,
@@ -171,7 +170,7 @@ export const NAV: Record<Lang, NavMenu[]> = {
           { label: "Contact", desc: "Request a custom quote", href: "/#cotizacion", icon: Mail },
         ] },
       ],
-      featured: { kicker: "Let's talk", title: "Book 30 minutes with our team", text: "Tell us which program you want to design, build online or certify.", href: MEETING, cta: "Book a meeting" },
+      featured: { kicker: "Let's talk", title: "Book 30 minutes with our team", text: "Tell us which program you want to design, build online or certify.", href: AGENDAR.en, cta: "Book a meeting" },
     },
   ],
 };

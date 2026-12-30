@@ -3,7 +3,7 @@
 import type { Articulo } from "@/content/blog/types";
 import { BASE_URL, urlDe } from "@/content/blog/registry";
 
-export const MEETING = "https://meetings.hubspot.com/david5040?uuid=26d4db2a-ff58-48ff-be04-a74d169db651";
+export { AGENDAR } from "@/lib/agendar";
 
 export const T = {
   es: {

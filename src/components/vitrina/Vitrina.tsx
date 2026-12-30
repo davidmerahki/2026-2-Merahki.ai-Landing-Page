@@ -1,7 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { Bloque, Imagen, Pagina } from "@/content/paginas/types";
 import type { Etapa, Icono, Plataforma, Seccion, Tesela, Vitrina as V } from "@/content/vitrina/types";
-import { MEETING, PRODUCTOS, RUTA, botonDemo, demoCompleto, demoWeb, type Producto } from "@/content/ecosistema";
+import { AGENDAR } from "@/lib/agendar";
+import { PRODUCTOS, RUTA, botonDemo, demoCompleto, demoWeb, type Producto } from "@/content/ecosistema";
 import { COMPARACION, FILAS } from "@/content/vitrina/comparacion";
 import { buildFaqJsonLd } from "@/lib/seo/metadata";
 import HubSpotForm from "@/components/HubSpotForm";
@@ -342,7 +343,7 @@ function Probar({ s, producto, propia, lang }: { s: Extract<Seccion, { t: "proba
         </div>
       </div>
       <div className="vt-probar-pie" data-rv="">
-        <a className="vt-btn vt-btn-1" href={MEETING} target="_blank" rel="noopener">{T[lang].agendar}</a>
+        <a className="vt-btn vt-btn-1" href={AGENDAR[lang]} target="_blank" rel="noopener">{T[lang].agendar}</a>
         <a className="vt-enlace" href={completo} target="_blank" rel="noopener">{t.demoCompleto} <span aria-hidden="true">›</span></a>
         {s.pie && <p className="vt-pie">{s.pie}</p>}
       </div>
@@ -640,7 +641,7 @@ export default function Vitrina({ p: original, v: base }: { p: Pagina; v: V }) {
           <ul className="vt-subnav-links">
             {v.subnav.map((l) => <li key={l.href}><a href={l.href}>{l.texto}</a></li>)}
           </ul>
-          <a className="vt-pildora" href={MEETING} target="_blank" rel="noopener" aria-label={t.agendar}>{t.agendarCorto}</a>
+          <a className="vt-pildora" href={AGENDAR[lang]} target="_blank" rel="noopener" aria-label={t.agendar}>{t.agendarCorto}</a>
         </div>
       </nav>
 
@@ -666,14 +667,14 @@ export default function Vitrina({ p: original, v: base }: { p: Pagina; v: V }) {
               </button>
               {/* Aparece al terminar el video con sonido (Movimiento.tsx). */}
               <div className="vt-rep-fin" data-rep-fin="" hidden>
-                <a className="vt-btn vt-btn-1" href={MEETING} target="_blank" rel="noopener">{t.agendar}</a>
+                <a className="vt-btn vt-btn-1" href={AGENDAR[lang]} target="_blank" rel="noopener">{t.agendar}</a>
                 <button type="button" className="vt-btn vt-btn-2" data-rep-otra="">{t.otraVez}</button>
               </div>
             </div>
             <div className="vt-rep-resto">
               <Rt className="vt-sub" html={p.hero.subtitulo} />
               <div className="vt-btns" id="pp-cta">
-                <a className="vt-btn vt-btn-1" href={MEETING} target="_blank" rel="noopener">{t.agendar}</a>
+                <a className="vt-btn vt-btn-1" href={AGENDAR[lang]} target="_blank" rel="noopener">{t.agendar}</a>
                 {segundo}
               </div>
             </div>
@@ -703,7 +704,7 @@ export default function Vitrina({ p: original, v: base }: { p: Pagina; v: V }) {
               <Rt className="vt-sub" html={p.hero.subtitulo} />
               {p.hero.puntos && <ul className="vt-portada-puntos">{p.hero.puntos.map((pt) => <Rt key={pt} as="li" html={pt} />)}</ul>}
               <div className="vt-btns" id="pp-cta">
-                <a className="vt-btn vt-btn-1" href={MEETING} target="_blank" rel="noopener">{t.agendar}</a>
+                <a className="vt-btn vt-btn-1" href={AGENDAR[lang]} target="_blank" rel="noopener">{t.agendar}</a>
                 {segundo}
               </div>
             </div>
@@ -742,7 +743,7 @@ export default function Vitrina({ p: original, v: base }: { p: Pagina; v: V }) {
               </ul>
             )}
             <div className="vt-btns">
-              <a className="vt-btn vt-btn-1" href={MEETING} target="_blank" rel="noopener">{t.agendar}</a>
+              <a className="vt-btn vt-btn-1" href={AGENDAR[lang]} target="_blank" rel="noopener">{t.agendar}</a>
             </div>
           </div>
           {!v.soloReunion && (

@@ -8,6 +8,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { Analytics } from "@vercel/analytics/react";
+import { AGENDAR } from "@/lib/agendar";
 import { EVENTO_DECISION, leerDecision, type Decision } from "@/lib/consentimiento";
 import {
   EVENTO_MEDIR,
@@ -18,16 +19,20 @@ import {
   sePuedeMedir,
 } from "@/lib/medicion";
 
+const RUTAS_AGENDA: string[] = Object.values(AGENDAR);
+
 function eventoDelEnlace(href: string): string | null {
   if (href.startsWith("mailto:")) return "correo_clic";
   if (href.startsWith("tel:")) return "telefono_clic";
   let host: string;
+  let ruta: string;
   try {
-    host = new URL(href).hostname;
+    ({ hostname: host, pathname: ruta } = new URL(href));
   } catch {
     return null;
   }
   if (host === "meetings.hubspot.com") return "agendar_clic";
+  if (host === window.location.hostname && RUTAS_AGENDA.includes(ruta)) return "agendar_clic";
   if (host === "wa.me" || host.endsWith("whatsapp.com")) return "whatsapp_clic";
   if (host.endsWith("hsforms.com")) return "formulario_externo_clic";
   return null;

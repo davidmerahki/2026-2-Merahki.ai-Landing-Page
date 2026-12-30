@@ -1,3 +1,4 @@
+import { AGENDAR } from "@/lib/agendar";
 import type { Lang } from "./paginas/types";
 
 // Ecosistema de productos de merahki.ai (David, 14-dic-2026): merahki Tiziano, merahki Durero y merahki Forlí.
@@ -8,7 +9,7 @@ import type { Lang } from "./paginas/types";
 
 export type Producto = "vasari" | "tiziano" | "durero" | "forli";
 
-/** Reunión de 30 minutos con merahki.ai (la misma del menú y de ProductPage). */
+/** Calendario de HubSpot. Solo lo usa la página de agenda (PaginaAgendar); los botones van a AGENDAR. */
 export const MEETING = "https://meetings.hubspot.com/david5040?uuid=26d4db2a-ff58-48ff-be04-a74d169db651";
 
 /**
@@ -38,7 +39,7 @@ export function demoCompleto(producto: Producto): string | null {
 export function botonDemo(producto: Producto, lang: Lang): { texto: string; href: string; publico: boolean } {
   const url = DEMO_URL[producto];
   if (url) return { texto: lang === "es" ? "Ver el demo" : "See the demo (in Spanish)", href: url, publico: true };
-  return { texto: lang === "es" ? "Ver el demo en una reunión" : "See the demo in a meeting", href: MEETING, publico: false };
+  return { texto: lang === "es" ? "Ver el demo en una reunión" : "See the demo in a meeting", href: AGENDAR[lang], publico: false };
 }
 
 export interface FichaProducto {

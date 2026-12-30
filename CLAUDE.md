@@ -94,7 +94,8 @@ Fuente: **Inter**. Tipografías fluidas con `clamp()` (ver `fontSize` en el conf
 - **Los clics a agendar, WhatsApp, correo y teléfono se cuentan solos** en todo el sitio
   (`src/components/consent/Medicion.tsx`): un botón nuevo no necesita código. La cotización enviada es `generate_lead` en GA4.
 - **Agenda:** en publicaciones y anuncios se comparte `/es/agendar` (o `/book-a-meeting`) con UTM, no el enlace de
-  HubSpot. La reserva se cuenta como `reunion_agendada`. Google Analytics recibe además `scroll_tramo` y `clic_boton`.
+  HubSpot. Los botones del sitio usan `AGENDAR` (`src/lib/agendar.ts`), nunca el enlace de HubSpot; la excepción es Careers.
+  La reserva se cuenta como `reunion_agendada`. Google Analytics recibe además `scroll_tramo` y `clic_boton`.
 - **Una herramienta nueva con cookies** exige actualizar el aviso, la política en ES y EN, y subir `VERSION_AVISO`.
 - **Solo mide `merahki.ai`.** Para probar en local: `NEXT_PUBLIC_MEDICION_PRUEBA=1`. El equipo se excluye
   abriendo una vez `https://merahki.ai/?equipo=si` en cada navegador (`?equipo=no` lo revierte).

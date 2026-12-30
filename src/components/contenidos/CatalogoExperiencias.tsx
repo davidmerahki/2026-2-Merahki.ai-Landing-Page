@@ -5,6 +5,7 @@ import GlowBackground from "@/components/ui/GlowBackground";
 import GaleriaExperiencias from "@/components/contenidos/GaleriaExperiencias";
 import MuroExperiencias from "@/components/contenidos/MuroExperiencias";
 import RielReferencias from "@/components/contenidos/RielReferencias";
+import { AGENDAR } from "@/lib/agendar";
 import { EXPERIENCIAS, ICAP, TOTAL_CON_DEMO, TOTAL_EXPERIENCIAS, type Lang, type Referencia } from "@/content/contenidos/experiencias";
 
 /**
@@ -14,7 +15,6 @@ import { EXPERIENCIAS, ICAP, TOTAL_CON_DEMO, TOTAL_EXPERIENCIAS, type Lang, type
  */
 
 const BASE = "https://merahki.ai";
-const MEETING = "https://meetings.hubspot.com/david5040?uuid=26d4db2a-ff58-48ff-be04-a74d169db651";
 export const RUTA = { es: "/es/tipos-de-contenido-interactivo", en: "/interactive-content-types" } as const;
 
 const N = TOTAL_EXPERIENCIAS;
@@ -418,7 +418,7 @@ export default function CatalogoExperiencias({ lang }: { lang: Lang }) {
             <a href={c.quoteHref} className={btnWhite}>
               {c.ctaQuote} <ArrowRight className="h-4 w-4" aria-hidden />
             </a>
-            <a href={MEETING} target="_blank" rel="noopener" className={btnLine}>
+            <a href={AGENDAR[lang]} target="_blank" rel="noopener" className={btnLine}>
               {c.ctaMeet}
             </a>
           </div>
