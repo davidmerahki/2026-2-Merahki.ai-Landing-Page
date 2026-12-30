@@ -11,6 +11,8 @@ const D1330 = "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i
 const ASCUN = "https://ascun.org.co/noticias-ascun/mas-de-370-participantes-debaten-el-futuro-de-las-microcredenciales-en-la-educacion-superior-colombiana-2/";
 const UDEM = "https://normasyreglamentos.udemedellin.edu.co/wp-content/uploads/2023/09/Acuerdo-6-del-15-de-marzo-de-2022-Microcredenciales.pdf";
 const UNAB = "https://unab.edu.co/wp-content/uploads/2025/06/LineamientosESL_Aprendizaje_LV_23mayo20251.pdf";
+// Ecuador (30-dic-2026): el reglamento del CES es posterior al mapeo de UNESCO IESALC. Leído en la copia que publicó Primicias.
+const CES_EC = "https://www.primicias.ec/uploads/files/2026/10/06/RPC-SE-14-No.038-2026-signed-signed.pdf";
 const POK_SANTOTO = "https://www.pok.tech/blog/es/posts/microcredenciales-homologables-universidad-santo-tomas-santotoup";
 
 export const articulo: Articulo = {
@@ -32,10 +34,11 @@ export const articulo: Articulo = {
     "microcredenciales Iberoamérica",
   ],
   published: "2026-12-28",
+  updated: "2026-12-30",
   readingMinutes: 9,
   summary: [
     `Colombia no tiene una norma que defina ni regule las microcredenciales. La única mención en un decreto nacional está en el <a href="${D2244}">Decreto 2244 de 2023</a>, que permite tenerlas en cuenta para reconocer aprendizajes previos.`,
-    `En América Latina y el Caribe solo Uruguay y Jamaica tienen una definición nacional. México las regula en un estado, Guanajuato, y Chile las estudia dentro de sus reformas, según el <a href="${IESALC}">mapeo de UNESCO IESALC (2025)</a>.`,
+    `En América Latina y el Caribe tienen norma nacional Uruguay, Jamaica y, desde septiembre de 2026, Ecuador. México las regula en un estado, Guanajuato, y Chile las estudia dentro de sus reformas. Los datos salen del <a href="${IESALC}">mapeo de UNESCO IESALC (2025)</a> y del <a href="${CES_EC}">reglamento del CES de Ecuador</a>.`,
     `En la encuesta de la <a href="${OEI_2026}">OEI de 2026</a>, 25 de 69 instituciones de 14 países dicen que en su país existe alguna regulación nacional. España y Portugal siguen la política europea, que sí tiene marcos específicos.`,
     `Las universidades avanzan sin esperar la norma: 34 instituciones de esa encuesta ya tienen normativa interna y 39 tienen microcredenciales nuevas en diseño.`,
     `Mientras llega la regulación, una universidad colombiana puede definir la microcredencial en una norma propia, diseñarla por competencias, fijar la regla de créditos y emitirla como credencial verificable.`,
@@ -43,7 +46,7 @@ export const articulo: Articulo = {
   body: [
     {
       t: "p",
-      html: `En Colombia no existe una norma nacional que defina qué es una <strong>microcredencial</strong>, quién puede emitirla ni cuánto vale. Cada institución decide con su autonomía. Lo mismo pasa en casi toda América Latina: los estudios más recientes de la OEI y de UNESCO IESALC muestran que las universidades de la región lanzan microcredenciales más rápido de lo que los gobiernos las regulan.`,
+      html: `En Colombia no existe una norma nacional que defina qué es una <strong>microcredencial</strong>, quién puede emitirla ni cuánto vale. Cada institución decide con su autonomía. Lo mismo pasa en buena parte de América Latina: los estudios más recientes de la OEI y de UNESCO IESALC muestran que las universidades de la región lanzan microcredenciales más rápido de lo que los gobiernos las regulan.`,
     },
     {
       t: "p",
@@ -76,15 +79,16 @@ export const articulo: Articulo = {
     { t: "h2", text: "Qué países de América Latina y el Caribe tienen regulación", id: "region" },
     {
       t: "p",
-      html: `Solo dos países de América Latina y el Caribe tienen una definición nacional de microcredencial: Uruguay y Jamaica. Los demás están en una etapa temprana. La tabla resume lo que encontró el mapeo de UNESCO IESALC, publicado en 2025 (pp. 9, 25 y 26). España va como referencia, porque es el país iberoamericano con más política pública sobre el tema.`,
+      html: `Tres países de América Latina y el Caribe tienen una norma nacional sobre microcredenciales: Uruguay, Jamaica y Ecuador. Los demás están en una etapa temprana. La tabla resume lo que encontró el mapeo de UNESCO IESALC, publicado en 2025 (pp. 9, 25 y 26), y suma el reglamento que Ecuador aprobó después. España va como referencia, porque es el país iberoamericano con más política pública sobre el tema.`,
     },
     {
       t: "table",
-      caption: "Estado de la regulación nacional de las microcredenciales. Fuentes: UNESCO IESALC (2025) y OEI (2024).",
+      caption: "Estado de la regulación nacional de las microcredenciales, a diciembre de 2026. Fuentes: UNESCO IESALC (2025), OEI (2024) y CES de Ecuador (2026).",
       head: ["País", "Estado de la regulación", "Detalle"],
       rows: [
         ["Uruguay", "Definición nacional", "Un decreto de finales de 2024 define las microcredenciales para reconocer formación de nivel universitario"],
         ["Jamaica", "Definición y estándares", "La comisión de educación terciaria publicó una definición y unos estándares y lineamientos en 2025"],
+        ["Ecuador", "Reglamento nacional", `El Consejo de Educación Superior aprobó el 24 de septiembre de 2026 un <a href="${CES_EC}">reglamento para la oferta, emisión y registro de microcredenciales</a>. Fija de 25 a 100 horas como referencia, un tope del 15 % de los créditos de un programa para reconocerlas y un registro público de la oferta`],
         ["Colombia", "Mención en un decreto", "El Decreto 2244 de 2023 permite tenerlas en cuenta en el reconocimiento de aprendizajes previos. No están en el MNC"],
         ["México", "Regulación en un estado", "No hay política nacional. La ley de educación superior de Guanajuato, de 2024, las define y las regula"],
         ["Chile", "En estudio", "Se consideran dentro de las reformas de 2024, sin integración formal"],
@@ -173,7 +177,7 @@ export const articulo: Articulo = {
     },
     {
       q: "¿Qué países de América Latina tienen una definición nacional de microcredencial?",
-      a: `Uruguay, con un decreto de finales de 2024, y Jamaica, con una definición y unos estándares de 2025. México las regula en el estado de Guanajuato desde 2024. Son datos del <a href="${IESALC}">mapeo de UNESCO IESALC de 2025</a>.`,
+      a: `Uruguay, con un decreto de finales de 2024, y Jamaica, con una definición y unos estándares de 2025, según el <a href="${IESALC}">mapeo de UNESCO IESALC de 2025</a>. Ecuador se sumó en septiembre de 2026 con un <a href="${CES_EC}">reglamento del Consejo de Educación Superior</a>. México las regula en el estado de Guanajuato desde 2024.`,
     },
     {
       q: "¿El CNA acredita las microcredenciales?",
@@ -193,6 +197,7 @@ export const articulo: Articulo = {
     { title: "Panorama de las microcredenciales en educación superior de Iberoamérica", publisher: "Organización de Estados Iberoamericanos (OEI)", url: OEI_2024, date: "2024-10", note: "28 instituciones de 9 países y 120 microcredenciales." },
     { title: "Mapeo de microcredenciales en América Latina y el Caribe: hacia un marco común (Documentos de trabajo, n.º 11)", publisher: "UNESCO IESALC", url: IESALC, date: "2025", note: "Copia del documento alojada por la UNAM." },
     { title: "Mapping micro-credentials in Latin America and the Caribbean: towards a common framework (ficha del documento)", publisher: "UNESCO", url: IESALC_FICHA, date: "2025" },
+    { title: "Reglamento para la oferta, emisión y registro de microcredenciales en el sistema de educación superior (RPC-SE-14-No.038-2026)", publisher: "Consejo de Educación Superior del Ecuador", url: CES_EC, date: "2026-09-24", note: "Copia del documento publicada por Primicias." },
     { title: "Decreto 2244 de 2023: Reconocimiento de Aprendizajes Previos en el Sistema Nacional de Cualificaciones", publisher: "Ministerio del Trabajo de Colombia", url: D2244, date: "2023-12-22", note: "Parágrafo 4 del artículo 2.2.6.11.2.7." },
     { title: "Decreto 1330 de 2019", publisher: "Ministerio de Educación Nacional de Colombia", url: D1330, date: "2019-07-25" },
     { title: "Participantes debaten el futuro de las microcredenciales en la educación superior colombiana", publisher: "ASCUN", url: ASCUN, date: "2026-05-08" },
