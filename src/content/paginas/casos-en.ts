@@ -267,6 +267,23 @@ const TARJETAS: Record<string, Tarjeta[]> = {
       }
     },
     {
+      "cliente": "PMI Bogotá",
+      "contexto": "Association · 2025-2026",
+      "texto": "A conference turned into an eight-week path, with 14 stations, four digital badges and 163 tickets sold.",
+      "href": "/case-studies/pmi-bogota-ruta-de-aprendizaje-congreso",
+      "enlace": "See the full case",
+      "filtro": {
+        "sector": "empresas",
+        "audiencias": [
+          "clientes"
+        ],
+        "servicios": [
+          "customer-education",
+          "credenciales-pok"
+        ]
+      }
+    },
+    {
       "cliente": "Vásquez Kennedy",
       "contexto": "Companies · 2024-2026",
       "texto": "80+ videos for seven professional development courses, plus the interactive activities and the demo of its Conekta platform.",
@@ -512,7 +529,7 @@ const FILTROS: OpcionesFiltro = {
     }
   ]
 };
-const CASOS_CON_PAGINA = 22;
+const CASOS_CON_PAGINA = 23;
 // </casos-generados>
 
 /** Cases with a page first, newest to oldest, then the clients that do not have one yet. */

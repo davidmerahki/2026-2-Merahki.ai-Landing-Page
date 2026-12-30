@@ -268,6 +268,23 @@ const TARJETAS: Record<string, Tarjeta[]> = {
       }
     },
     {
+      "cliente": "PMI Bogotá",
+      "contexto": "Gremio · 2025-2026",
+      "texto": "Un congreso convertido en ruta de ocho semanas, con 14 estaciones, cuatro insignias digitales y 163 boletas vendidas.",
+      "href": "/es/case-studies/pmi-bogota-ruta-de-aprendizaje-congreso",
+      "enlace": "Ver el caso completo",
+      "filtro": {
+        "sector": "empresas",
+        "audiencias": [
+          "clientes"
+        ],
+        "servicios": [
+          "customer-education",
+          "credenciales-pok"
+        ]
+      }
+    },
+    {
       "cliente": "Vásquez Kennedy",
       "contexto": "Empresas · 2024-2026",
       "texto": "+80 videos para siete cursos de desarrollo profesional, más las actividades interactivas y el demo de su plataforma Conekta.",
@@ -513,7 +530,7 @@ const FILTROS: OpcionesFiltro = {
     }
   ]
 };
-const CASOS_CON_PAGINA = 22;
+const CASOS_CON_PAGINA = 23;
 // </casos-generados>
 
 /** Primero los casos con página, del más reciente al más antiguo, y después los clientes que todavía no la tienen. */
