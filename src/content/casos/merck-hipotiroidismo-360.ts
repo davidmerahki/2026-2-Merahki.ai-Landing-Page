@@ -19,6 +19,7 @@ export const caso: CasoSpec = {
   audiencias: ["profesionales-salud"],
   publicado: "2026-12-06",
   actualizado: "2026-12-30",
+  fuenteQuienEs: "https://www.emdgroup.com/en/company.html",
   principal: {
     es: {
       valor: "749",
@@ -182,6 +183,7 @@ export const caso: CasoSpec = {
         a: "Con un certificado de participación que se emite con POK. Lo recibe quien apruebe las 8 evaluaciones del curso de Merck. merahki.ai montó la emisión, y el diseño del certificado espera la aprobación de Merck."
       }
     ],
+    quienEs: "Merck es una compañía global de ciencia y tecnología con negocios en ciencias de la vida, salud y electrónica.",
     audiencia: "Médicos generales, de familia, internistas, ginecólogos y endocrinólogos de Colombia, Perú y Ecuador",
     medicion: "El curso se mide por inscritos, ingresos al LMS merahki.ai y módulos aprobados. La medición llega hasta el aprendizaje, con corte al 6 de diciembre de 2026. La cohorte sigue abierta.",
     resumen: "Curso Hipotiroidismo 360°: 24 videos en 8 módulos en el LMS merahki.ai. 749 médicos de Colombia, Perú y Ecuador se inscribieron en tres semanas."
@@ -338,6 +340,7 @@ export const caso: CasoSpec = {
         a: "With a certificate of participation issued with POK. It goes to those who pass the 8 assessments of Merck's course. merahki.ai set up the issuing, and the certificate design is awaiting Merck's approval."
       }
     ],
+    quienEs: "Merck is a global science and technology company with businesses in life science, healthcare and electronics.",
     audiencia: "General practitioners, family physicians, internists, gynecologists and endocrinologists from Colombia, Peru and Ecuador",
     medicion: "The course is measured by registrations, entries to the merahki.ai LMS and modules passed. Measurement reaches the learning level, as of December 6, 2026. The cohort is still open.",
     resumen: "Hypothyroidism 360° course: 24 videos in 8 modules on the merahki.ai LMS. 749 physicians from Colombia, Peru and Ecuador registered in three weeks."

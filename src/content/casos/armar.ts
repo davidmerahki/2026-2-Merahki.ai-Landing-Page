@@ -88,7 +88,7 @@ export interface TextoCaso {
   /** Acciones: lo que hizo merahki.ai, en orden. */
   acciones: { titulo: string; items: { titulo: string; texto: Html }[] };
   /** Servicios y desarrollos de merahki.ai que se usaron, con el nombre de hoy. */
-  servicios: { titulo: string; items: { servicio: Servicio; titulo: string; texto: Html }[] };
+  servicios: { titulo: string; items: { servicio: Servicio; titulo: string; texto: Html; /** Rótulo propio en vez del nombre del servicio. */ etiqueta?: string }[] };
   /** Resultados, cada uno con su fuente. */
   resultados: { titulo: string; items: { valor: string; etiqueta: string; fuente: string; nivel?: Nivel }[] };
   /** Cinco preguntas fijas y una o dos propias. Cada respuesta tiene de 25 a 45 palabras y su primera frase responde sola. */
@@ -117,6 +117,8 @@ export interface CasoSpec {
   anio: number;
   servicioPrincipal: Servicio;
   fondo?: { src: string; srcMovil?: string; alt: Record<Lang, string> };
+  /** Nombre en la tarjeta de la página de Casos, cuando no es el del cliente («Colsubsidio con Uniandes»). */
+  tarjeta?: Record<Lang, string>;
   /** Cómo se nombra al cliente en los textos en inglés, cuando cambia («Judicial Branch», «UNDP»). */
   nombreEn?: string;
   /** El caso no formó a un grupo (videos o piezas de producto): no lleva la pregunta «¿A quién formó…?» ni esa fila de la ficha. */
@@ -132,6 +134,10 @@ export interface CasoSpec {
   principal?: Record<Lang, { valor: string; etiqueta: string }>;
   /** Productos y servicios de merahki.ai del catálogo del final del caso, en orden. */
   catalogo?: ClaveCatalogo[];
+  /** Rótulos propios de las secciones, cuando el caso no sigue los de la plantilla (Colsubsidio). */
+  rotulos?: Partial<Record<"situacion" | "acciones" | "servicios", Record<Lang, string>>>;
+  /** Cierre propio del caso. Sin él va el cierre común. */
+  cierre?: Record<Lang, Pagina["cierre"]>;
   es: TextoCaso;
   en: TextoCaso;
 }
@@ -179,15 +185,15 @@ export function armarCaso(c: CasoSpec, lang: Lang): Pagina {
   const otro: Lang = lang === "es" ? "en" : "es";
   const sp = SERVICIOS[c.servicioPrincipal][lang];
   const bloques: Bloque[] = [
-    { t: "problema", id: "situacion", kicker: t.situacion, titulo: x.situacion.titulo, texto: x.situacion.texto, items: x.situacion.obstaculos },
-    { t: "pasos", id: "acciones", kicker: t.acciones, titulo: x.acciones.titulo, items: x.acciones.items },
+    { t: "problema", id: "situacion", kicker: c.rotulos?.situacion?.[lang] ?? t.situacion, titulo: x.situacion.titulo, texto: x.situacion.texto, items: x.situacion.obstaculos },
+    { t: "pasos", id: "acciones", kicker: c.rotulos?.acciones?.[lang] ?? t.acciones, titulo: x.acciones.titulo, items: x.acciones.items },
     {
       t: "funciones",
       id: "servicios",
-      kicker: t.servicios,
+      kicker: c.rotulos?.servicios?.[lang] ?? t.servicios,
       titulo: x.servicios.titulo,
       columnas: x.servicios.items.length % 3 === 0 ? 3 : 2,
-      items: x.servicios.items.map((s) => ({ etiqueta: SERVICIOS[s.servicio][lang].nombre, titulo: s.titulo, texto: s.texto })),
+      items: x.servicios.items.map((s) => ({ etiqueta: s.etiqueta ?? SERVICIOS[s.servicio][lang].nombre, titulo: s.titulo, texto: s.texto })),
     },
     { t: "cifras", id: "resultados", kicker: t.resultados, titulo: x.resultados.titulo, items: x.resultados.items },
   ];
@@ -209,6 +215,6 @@ export function armarCaso(c: CasoSpec, lang: Lang): Pagina {
       informe: x.informe ? { kicker: t.resultados, ...x.informe } : undefined,
     },
     bloques,
-    cierre: t.cierre,
+    cierre: c.cierre?.[lang] ?? t.cierre,
   };
 }

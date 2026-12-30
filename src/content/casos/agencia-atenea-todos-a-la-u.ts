@@ -19,6 +19,7 @@ export const caso: CasoSpec = {
   audiencias: ["ciudadania", "estudiantes"],
   publicado: "2026-12-06",
   actualizado: "2026-12-30",
+  fuenteQuienEs: "https://agenciaatenea.gov.co/",
   principal: {
     es: {
       valor: "1.600",
@@ -164,6 +165,7 @@ export const caso: CasoSpec = {
         a: "Con un manual de estilo gráfico hecho para Todos a la U de la Agencia Atenea. Define paleta, tipografías, estilo de imágenes y elementos gráficos. merahki.ai lo aplicó a los videos, banners, instructivos e infografías."
       }
     ],
+    quienEs: "Atenea es la Agencia Distrital para la Educación Superior, la Ciencia y la Tecnología de Bogotá.",
     audiencia: "Personas de Bogotá becadas para estudiar programas de tecnología",
     medicion: "El caso se midió por lo que se produjo y por el tiempo de respuesta a los facilitadores. La medición llegó hasta el alcance. No hay datos de aprendizaje ni de empleo de los becarios.",
     resumen: "1.600 minutos de video para 11 programas en tres semanas de producción, con operación del LMS, tableros y seguimiento de estudiantes por WhatsApp."
@@ -302,6 +304,7 @@ export const caso: CasoSpec = {
         a: "With a graphic style guide made for Agencia Atenea's Todos a la U. It defines palette, typefaces, image style and graphic elements. merahki.ai applied it to the videos, banners, how-to guides and infographics."
       }
     ],
+    quienEs: "Atenea is Bogotá's District Agency for Higher Education, Science and Technology.",
     audiencia: "People in Bogotá with a scholarship to study technology programs",
     medicion: "The case was measured by what was produced and by response time to facilitators. Measurement reached the reach level. There is no data on scholars' learning or employment.",
     resumen: "1,600 minutes of video for 11 programs in three weeks of production, plus LMS operation, dashboards and student follow-up on WhatsApp."

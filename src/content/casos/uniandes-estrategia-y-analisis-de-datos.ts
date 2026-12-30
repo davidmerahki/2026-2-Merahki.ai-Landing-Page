@@ -20,6 +20,7 @@ export const caso: CasoSpec = {
   audiencias: ["equipo"],
   publicado: "2026-12-07",
   actualizado: "2026-12-30",
+  fuenteQuienEs: "https://uniandes.edu.co/en/university/about-us",
   principal: {
     es: {
       valor: "27",
@@ -156,6 +157,7 @@ export const caso: CasoSpec = {
         a: "Porque los datos tienen que responder a la estrategia. En la primera versión del curso de la Universidad de los Andes, el modelo estratégico llegaba después de SQL. merahki.ai y el profesor pusieron la estrategia en los módulos 1 a 3."
       }
     ],
+    quienEs: "La Universidad de los Andes es una institución de educación superior autónoma e innovadora.",
     audiencia: "Personal administrativo que maneja datos en bibliotecas, gestión educativa y desarrollo organizacional",
     medicion: "El curso se midió por horas, piezas producidas y respuestas a las actividades. La medición llegó hasta el alcance. No hay datos de aprendizaje ni de tableros en uso.",
     resumen: "Curso de estrategia y datos para el personal administrativo. Rediseño con el profesor, 12 videos y 6 módulos en el aula virtual, en 2026."
@@ -285,6 +287,7 @@ export const caso: CasoSpec = {
         a: "Because data has to answer to strategy. In the first version of Universidad de los Andes's course, the strategic model came after SQL. merahki.ai and the professor moved strategy to modules 1 to 3."
       }
     ],
+    quienEs: "Universidad de los Andes is an autonomous and innovative higher education institution.",
     audiencia: "Administrative staff who work with data in libraries, education management and organizational development",
     medicion: "The course was measured by hours, pieces produced and responses to activities. Measurement reached the reach level. There is no data on learning or on dashboards in use.",
     resumen: "Strategy and data course for administrative staff. Redesign with the professor, 12 videos and 6 modules in the virtual classroom, in 2026."

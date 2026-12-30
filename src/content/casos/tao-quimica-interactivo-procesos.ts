@@ -20,6 +20,7 @@ export const caso: CasoSpec = {
   audiencias: ["clientes"],
   publicado: "2026-12-06",
   actualizado: "2026-12-30",
+  fuenteQuienEs: "https://taoquimica.com/",
   principal: {
     es: {
       valor: "11",
@@ -146,6 +147,7 @@ export const caso: CasoSpec = {
         a: "Sí. merahki.ai parte de la información técnica que entrega la empresa, como hizo TAO Química. La convierte en recorridos interactivos y videos cortos para los clientes de la empresa."
       }
     ],
+    quienEs: "TAO Química es una empresa comprometida con el desarrollo tecnológico de la industria agroalimentaria.",
     medicion: "El caso se midió por lo que se entregó: pantallas, videos y procesos explicados. La medición llegó hasta el alcance. No hay datos de uso del interactivo ni de ventas.",
     resumen: "Interactivo de 11 pantallas sobre la producción del queso y dos videos para los equipos de producción y calidad de sus clientes."
   },
@@ -264,6 +266,7 @@ export const caso: CasoSpec = {
         a: "Yes. merahki.ai starts from the technical information the company provides, as TAO Química did. It turns it into interactive walk-throughs and short videos for the company's customers."
       }
     ],
+    quienEs: "TAO Química is a company committed to the technological development of the agri-food industry.",
     medicion: "The case was measured by what was delivered: screens, videos and processes explained. Measurement reached the reach level. There is no data on use of the interactive or on sales.",
     resumen: "11-screen interactive on cheese production and two videos for its customers' production and quality teams."
   }

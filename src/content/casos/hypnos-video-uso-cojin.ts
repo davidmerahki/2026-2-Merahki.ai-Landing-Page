@@ -19,6 +19,7 @@ export const caso: CasoSpec = {
   audiencias: ["clientes"],
   publicado: "2026-12-06",
   actualizado: "2026-12-30",
+  fuenteQuienEs: "https://hedexperience.com/",
   principal: {
     es: {
       valor: "6",
@@ -145,6 +146,7 @@ export const caso: CasoSpec = {
         a: "Sí. merahki.ai parte de la información que entrega la empresa, como hizo Hypnos, y produce tutoriales, videos cortos o cursos. Con ellos los clientes aprenden a usar el producto sin depender de una explicación en persona."
       }
     ],
+    quienEs: "Hypnos es un cojín que mejora la experiencia posoperatoria de la cirugía de reemplazo de cadera. Es de HED, una empresa creativa especializada en proyectos de salud.",
     audiencia: "Clientes de Hypnos: personas en recuperación y sus cuidadores",
     medicion: "El caso se midió por lo que se entregó: versiones del video y situaciones de uso. La medición llegó hasta el alcance. En las fuentes del proyecto no hay datos de uso del producto ni de satisfacción.",
     resumen: "Customer Education en video para el cojín Hypnos: 6 situaciones de uso para personas en recuperación y cuidadores, en dos versiones."
@@ -264,6 +266,7 @@ export const caso: CasoSpec = {
         a: "Yes. merahki.ai starts from the information the company provides, as Hypnos did, and produces tutorials, short videos or courses. With them customers learn to use the product without needing an in-person explanation."
       }
     ],
+    quienEs: "Hypnos is a cushion that improves the post-operative experience of hip replacement surgery. It belongs to HED, a creative company specialized in health projects.",
     audiencia: "Hypnos customers: people in recovery and their caregivers",
     medicion: "The case was measured by what was delivered: video cuts and use situations. Measurement reached the reach level. The project sources hold no data on product use or satisfaction.",
     resumen: "Customer Education video for the Hypnos cushion: 6 use situations for people in recovery and caregivers, in two cuts."

@@ -44,7 +44,9 @@ export type Bloque =
   /** Tabla comparativa o de detalle. */
   | { t: "tabla"; id?: string; kicker?: string; titulo: string; texto?: Html; cabecera: string[]; filas: Html[][]; nota?: Html }
   /** Casos públicos (solo los que ya están en el home). */
-  | { t: "casos"; id?: string; kicker?: string; titulo: string; texto?: Html; items: { cliente: string; contexto: string; texto: Html; href?: string; enlace?: string }[] }
+  | { t: "casos"; id?: string; kicker?: string; titulo: string; texto?: Html; items: { cliente: string; contexto: string; texto: Html; href?: string; enlace?: string; filtro?: FiltroTarjeta }[] }
+  /** Filtros de la página de Casos (30-dic-2026): sector, audiencia y servicio. Las tarjetas siguen todas en el HTML. */
+  | { t: "filtro"; id?: string; opciones: OpcionesFiltro }
   /** Recuadro de texto destacado. */
   | { t: "nota"; id?: string; titulo?: string; html: Html }
   /** Capacidades con foto: tarjetas con imagen arriba, número, título y una línea. */
@@ -89,3 +91,7 @@ export interface Pagina {
   bloques: Bloque[];
   cierre: { kicker: string; titulo: string; texto: string; confianza?: { title: string; desc: string }[] };
 }
+
+/** Con qué filtros aparece una tarjeta de caso. Una tarjeta sin página solo tiene sector. */
+export interface FiltroTarjeta { sector: string; audiencias?: string[]; servicios?: string[] }
+export type OpcionesFiltro = Record<"sector" | "audiencia" | "servicio", { clave: string; nombre: string }[]>;

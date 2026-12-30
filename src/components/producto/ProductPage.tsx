@@ -7,6 +7,7 @@ import HubSpotForm from "@/components/HubSpotForm";
 import Animar from "./Animar";
 import BarraAgendar from "./BarraAgendar";
 import DemoLms from "./DemoLms";
+import FiltroCasos from "./FiltroCasos";
 import { MURO, POK_SVG, chipConLogo, conLogos, factor, logoMuro, logosHero, org, repartir } from "./logos";
 import { paginaMetadata, servicioJsonLd } from "./pagina-seo";
 import "./product-page.css";
@@ -139,7 +140,7 @@ function tonos(bloques: Bloque[]): Tono[] {
   const out: Tono[] = [];
   let claro = false;
   bloques.forEach((b, i) => {
-    if (b.t === "nota" && i > 0) {
+    if ((b.t === "nota" || b.t === "filtro") && i > 0) {
       out.push({ claro: out[i - 1].claro, clase: "", pegada: true });
       return;
     }
@@ -342,7 +343,7 @@ function Contenido({ b, lang }: { b: Bloque; lang: Lang }) {
           <Cabeza kicker={b.kicker} titulo={b.titulo} texto={b.texto} logos={r.cabeza} />
           <ul className={`grid ${cols(b.items.length, 3)}`}>
             {b.items.map((it, i) => (
-              <li key={it.cliente + it.contexto} className="caso">
+              <li key={it.cliente + it.contexto} className="caso" data-sector={it.filtro?.sector} data-audiencias={it.filtro?.audiencias?.join(" ")} data-servicios={it.filtro?.servicios?.join(" ")}>
                 <Logos claves={pz(i)} alto={30} className="orgs-caso" />
                 <p className="ctx">{it.contexto}</p>
                 <h3>{it.cliente}</h3>
@@ -353,6 +354,8 @@ function Contenido({ b, lang }: { b: Bloque; lang: Lang }) {
           </ul>
         </>
       );
+    case "filtro":
+      return <FiltroCasos lang={lang} opciones={b.opciones} />;
     case "nota":
       return (
         <div className="nota">

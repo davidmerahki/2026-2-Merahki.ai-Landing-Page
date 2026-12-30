@@ -16,6 +16,7 @@ export const caso: CasoSpec = {
   audiencias: ["servidores-publicos"],
   publicado: "2026-12-06",
   actualizado: "2026-12-30",
+  fuenteQuienEs: "https://www.undp.org/about-us",
   principal: {
     es: {
       valor: "17",
@@ -152,6 +153,7 @@ export const caso: CasoSpec = {
         a: "Sí. merahki.ai graba al experto, edita los videos, diseña las piezas gráficas y monta el curso, como hizo con UNDP. El montaje se hace en la plataforma del cliente o en el LMS merahki.ai."
       }
     ],
+    quienEs: "El PNUD es la agencia líder de las Naciones Unidas en desarrollo internacional.",
     audiencia: "Legisladores, asesores y personal parlamentario de América Latina y el Caribe",
     medicion: "El caso se midió por lo que se produjo y por el tiempo de entrega. La medición llegó hasta el alcance. No hay datos de aprendizaje de los legisladores.",
     resumen: "Nueve videos grabados y editados y los banners del curso de inteligencia artificial para legisladores, montados antes de la primera clase."
@@ -281,6 +283,7 @@ export const caso: CasoSpec = {
         a: "Yes. merahki.ai films the expert, edits the videos, designs the graphics and sets up the course, as it did with UNDP. The setup is done on the client's platform or on the merahki.ai LMS."
       }
     ],
+    quienEs: "UNDP is the United Nations' lead agency on international development.",
     audiencia: "Legislators, advisors and parliamentary staff from Latin America and the Caribbean",
     medicion: "The case was measured by what was produced and by delivery time. Measurement reached the reach level. There is no data on the legislators' learning.",
     resumen: "Nine videos recorded and edited and the banners of the artificial intelligence course for legislators, ready before the first class."

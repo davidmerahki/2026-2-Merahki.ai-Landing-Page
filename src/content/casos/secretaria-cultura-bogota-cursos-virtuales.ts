@@ -22,6 +22,7 @@ export const caso: CasoSpec = {
   audiencias: ["ciudadania"],
   publicado: "2026-12-06",
   actualizado: "2026-12-30",
+  fuenteQuienEs: "https://www.culturarecreacionydeporte.gov.co/es/quienes-somos",
   principal: {
     es: {
       valor: "800",
@@ -158,6 +159,7 @@ export const caso: CasoSpec = {
         a: "Los profesionales de la Dirección de Personas Jurídicas de la Secretaría de Cultura de Bogotá. merahki.ai lo llevó a videos, podcasts, actividades gamificadas, cuestionarios y montaje en Moodle. El certificado exige aprobar todos los cuestionarios."
       }
     ],
+    quienEs: "La Secretaría de Cultura, Recreación y Deporte de Bogotá es un organismo del sector central del Distrito, con autonomía administrativa y financiera.",
     audiencia: "Artistas, gestores y agentes culturales de Bogotá",
     medicion: "Los cursos se midieron por estudiantes alcanzados y por piezas producidas. La medición llegó hasta el alcance. No hay datos de aprendizaje ni de planes de marketing terminados.",
     resumen: "Dos cursos virtuales para el sector cultural: marketing cultural, con 20 videos y un recorrido 360°, e información jurídica y contable para las ESAL."
@@ -287,6 +289,7 @@ export const caso: CasoSpec = {
         a: "The professionals of the Department of Culture's Legal Entities Office. merahki.ai turned it into videos, podcasts, gamified activities, quizzes and a Moodle setup. The certificate requires passing every quiz."
       }
     ],
+    quienEs: "Bogotá's Department of Culture, Recreation and Sport is a body of the city's central administration, with administrative and financial autonomy.",
     audiencia: "Artists, cultural managers and cultural agents in Bogotá",
     medicion: "The courses were measured by students reached and pieces produced. Measurement reached the reach level. There is no data on learning or on finished marketing plans.",
     resumen: "Two online courses for the cultural sector: cultural marketing, with 20 videos and a 360° tour, and legal and accounting information for nonprofits."

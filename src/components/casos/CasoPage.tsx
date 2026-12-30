@@ -51,10 +51,11 @@ export function fechaLarga(iso: string, lang: Lang) {
   return lang === "es" ? `${d} de ${MESES.es[m - 1]} de ${a}` : `${MESES.en[m - 1]} ${d}, ${a}`;
 }
 
-/** Dos casos relacionados: primero los del mismo sector y, entre ellos, los del mismo servicio principal. Después, por servicio. */
+/** Dos casos relacionados: primero los del mismo sector, después los del mismo servicio principal y, si faltan, los que formaron a la misma audiencia. */
 export function relacionados(c: CasoSpec, todos: CasoSpec[] = CASOS): CasoSpec[] {
   const otros = todos.filter((o) => o.slug !== c.slug);
-  const puntos = (o: CasoSpec) => (o.grupo === c.grupo ? 2 : 0) + (o.servicioPrincipal === c.servicioPrincipal ? 1 : 0);
+  const audiencia = (o: CasoSpec) => (o.audiencias ?? []).some((a) => (c.audiencias ?? []).includes(a));
+  const puntos = (o: CasoSpec) => (o.grupo === c.grupo ? 4 : 0) + (o.servicioPrincipal === c.servicioPrincipal ? 2 : 0) + (audiencia(o) ? 1 : 0);
   return otros.filter((o) => puntos(o) > 0).sort((a, b) => puntos(b) - puntos(a)).slice(0, 2);
 }
 
@@ -74,7 +75,7 @@ export default function CasoPage({ caso: c, lang }: { caso: CasoSpec; lang: Lang
   const ficha: { k: string; v: React.ReactNode }[] = [
     ...(x.quienEs ? [{ k: t.quien, v: x.quienEs }] : []),
     { k: t.sector, v: SECTORES[c.grupo][lang] },
-    ...(x.audiencia ? [{ k: t.formo, v: x.audiencia }] : []),
+    ...(x.audiencia && !c.sinPreguntaAudiencia ? [{ k: t.formo, v: x.audiencia }] : []),
     { k: t.servicio, v: sp.href ? <a href={sp.href}>{sp.nombre}</a> : sp.nombre },
     ...(periodo ? [{ k: t.anios, v: periodo }] : []),
   ];
@@ -149,7 +150,7 @@ export default function CasoPage({ caso: c, lang }: { caso: CasoSpec; lang: Lang
 
           <article className="caso-relato">
             <section id="situacion">
-              <p className="kicker">{t.situacion}</p>
+              <p className="kicker">{c.rotulos?.situacion?.[lang] ?? t.situacion}</p>
               <h2 className="h2">{x.situacion.titulo}</h2>
               {x.situacion.texto && <Rt className="lead" html={x.situacion.texto} />}
               <ul className="caso-obstaculos">
@@ -160,7 +161,7 @@ export default function CasoPage({ caso: c, lang }: { caso: CasoSpec; lang: Lang
             </section>
 
             <section id="acciones">
-              <p className="kicker">{t.acciones}</p>
+              <p className="kicker">{c.rotulos?.acciones?.[lang] ?? t.acciones}</p>
               <h2 className="h2">{x.acciones.titulo}</h2>
               <ol className="caso-linea">
                 {x.acciones.items.map((a, i) => (
@@ -170,14 +171,14 @@ export default function CasoPage({ caso: c, lang }: { caso: CasoSpec; lang: Lang
             </section>
 
             <section id="servicios">
-              <p className="kicker">{t.servicios}</p>
+              <p className="kicker">{c.rotulos?.servicios?.[lang] ?? t.servicios}</p>
               <h2 className="h2">{x.servicios.titulo}</h2>
               <ul className="caso-servicios">
                 {x.servicios.items.map((s) => {
                   const sv = SERVICIOS[s.servicio][lang];
                   return (
                     <li key={s.titulo}>
-                      <p className="etq">{sv.href ? <a href={sv.href}>{sv.nombre}</a> : sv.nombre}</p>
+                      <p className="etq">{s.etiqueta ?? (sv.href ? <a href={sv.href}>{sv.nombre}</a> : sv.nombre)}</p>
                       <h3>{s.titulo}</h3>
                       <Rt className="tx" html={s.texto} />
                     </li>

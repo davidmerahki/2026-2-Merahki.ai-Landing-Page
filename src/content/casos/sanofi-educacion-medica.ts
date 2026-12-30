@@ -22,6 +22,7 @@ export const caso: CasoSpec = {
   audiencias: ["profesionales-salud"],
   publicado: "2026-12-06",
   actualizado: "2026-12-30",
+  fuenteQuienEs: "https://www.sanofi.com/en/our-company",
   principal: {
     es: {
       valor: "96",
@@ -193,6 +194,7 @@ export const caso: CasoSpec = {
         a: "Con la asistencia registrada en el evento de Sanofi. Recibía el certificado quien estuvo en una charla del primer día, en la sesión de expertos y en una charla del segundo día. merahki.ai construyó esa validación."
       }
     ],
+    quienEs: "Sanofi es una compañía biofarmacéutica impulsada por la investigación y el desarrollo y por la inteligencia artificial.",
     audiencia: "Médicos generales y pediatras de atención primaria de Latinoamérica",
     medicion: "Los programas se midieron por inscritos y certificados. En microbiota la medición llegó hasta el aprendizaje, porque el certificado exigía aprobar una evaluación. El certificado del evento de 2024 mide asistencia.",
     resumen: "Programa de microbiota de 100 horas con 96 médicos certificados, curso de alergología de 12 conferencias y certificación de 214 invitados de un evento."
@@ -357,6 +359,7 @@ export const caso: CasoSpec = {
         a: "By the attendance recorded at Sanofi's event. The certificate went to those who attended a talk on day one, the expert session and a talk on day two. merahki.ai built that validation."
       }
     ],
+    quienEs: "Sanofi is an R&D driven, AI-powered biopharma company.",
     audiencia: "General practitioners and pediatricians in primary care across Latin America",
     medicion: "The programs were measured by enrollment and certificates. In microbiota, measurement reached the learning level, because the certificate required passing an assessment. The 2024 event certificate measures attendance.",
     resumen: "100-hour microbiota program with 96 certified physicians, a 12-lecture allergy course and certification for 214 guests at an event."

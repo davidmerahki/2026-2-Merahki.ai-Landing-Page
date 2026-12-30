@@ -21,6 +21,7 @@ export const caso: CasoSpec = {
   audiencias: ["servidores-publicos"],
   publicado: "2026-12-06",
   actualizado: "2026-12-30",
+  fuenteQuienEs: "https://www.iadb.org/es/quienes-somos/acerca-del-bid",
   principal: {
     es: {
       valor: "65",
@@ -153,6 +154,7 @@ export const caso: CasoSpec = {
         a: "Cinco módulos: políticas públicas para la productividad, tecnología e innovación, capital humano, la mirada subnacional e internacionalización productiva. En el curso del BID, merahki.ai produjo siete podcasts para capital humano y siete para la mirada subnacional."
       }
     ],
+    quienEs: "El BID es la principal fuente de financiamiento para el desarrollo social, económico e institucional de América Latina y el Caribe.",
     audiencia: "Funcionarios públicos nacionales y regionales, investigadores y actores de la productividad en Colombia",
     medicion: "El caso se midió por lo que se produjo: videos, podcasts e infografías. La medición llegó hasta el alcance. No hay datos de inscritos ni de aprendizaje.",
     resumen: "65 videos grabados en set, 26 podcasts y 12 infografías para su curso virtual de políticas públicas para la productividad de Colombia."
@@ -278,6 +280,7 @@ export const caso: CasoSpec = {
         a: "Five modules: public policy for productivity, technology and innovation, human capital, the subnational view and productive internationalization. In the IDB course, merahki.ai produced seven podcasts for human capital and seven for the subnational view."
       }
     ],
+    quienEs: "The IDB is the main source of financing for social, economic and institutional development in Latin America and the Caribbean.",
     audiencia: "National and regional public officials, researchers and productivity stakeholders in Colombia",
     medicion: "The case was measured by what was produced: videos, podcasts and infographics. Measurement reached the reach level. There is no data on enrollment or learning.",
     resumen: "65 videos filmed on set, 26 podcasts and 12 infographics for its online course on public policy for productivity in Colombia."

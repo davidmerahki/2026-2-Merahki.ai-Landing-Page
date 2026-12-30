@@ -1,11 +1,10 @@
-import ProductPage, { paginaMetadata } from "@/components/producto/ProductPage";
-import { armarCaso } from "@/content/casos/armar";
+import CasoPage from "@/components/casos/CasoPage";
+import { casoMetadata } from "@/components/casos/caso-seo";
 import { caso } from "@/content/casos/query-videos-de-producto";
 
 // Caso Query (creada por scripts/crear-rutas-casos.mjs). Contenido en src/content/casos/query-videos-de-producto.ts. Gemela: /case-studies/query-videos-de-producto.
-const pagina = armarCaso(caso, "es");
-export const metadata = paginaMetadata(pagina);
+export const metadata = casoMetadata(caso, "es");
 
 export default function Page() {
-  return <ProductPage p={pagina} />;
+  return <CasoPage caso={caso} lang="es" />;
 }

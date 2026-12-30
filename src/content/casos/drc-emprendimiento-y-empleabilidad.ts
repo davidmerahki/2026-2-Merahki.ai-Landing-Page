@@ -19,6 +19,7 @@ export const caso: CasoSpec = {
   audiencias: ["ciudadania"],
   publicado: "2026-12-06",
   actualizado: "2026-12-30",
+  fuenteQuienEs: "https://drc.ngo/about-us/",
   principal: {
     es: {
       valor: "+20",
@@ -154,6 +155,7 @@ export const caso: CasoSpec = {
         a: "Porque ver el error y el acierto en la misma situación deja claro qué cambiar. Los videos del DRC muestran una entrevista sin preparación y otra con preparación. merahki.ai también dramatizó un discurso de inversión bien y mal hecho."
       }
     ],
+    quienEs: "DRC, el Consejo Danés para Refugiados, es la ONG más grande de Dinamarca.",
     audiencia: "Personas migrantes, refugiadas y de comunidades de acogida en Colombia",
     medicion: "El caso se midió por lo que se produjo: videos, programas y módulos. La medición llegó hasta el alcance. No hay datos de participantes, de negocios creados ni de empleos.",
     resumen: "+20 videos grabados, animados y editados para sus programas de emprendimiento y empleabilidad para personas migrantes, refugiadas y de comunidades de acogida."
@@ -282,6 +284,7 @@ export const caso: CasoSpec = {
         a: "Because seeing the mistake and the right way in the same situation makes clear what to change. DRC's videos show one interview without preparation and one with it. merahki.ai also role-played a good and a poor investment pitch."
       }
     ],
+    quienEs: "DRC Danish Refugee Council is Denmark's largest NGO.",
     audiencia: "Migrants, refugees and host community members in Colombia",
     medicion: "The case was measured by what was produced: videos, programs and modules. Measurement reached the reach level. There is no data on participants, businesses created or jobs.",
     resumen: "20+ videos filmed, animated and edited for its entrepreneurship and employability programs for migrants, refugees and host communities."

@@ -21,6 +21,7 @@ export const caso: CasoSpec = {
   audiencias: ["profesionales-salud"],
   publicado: "2026-12-06",
   actualizado: "2026-12-30",
+  fuenteQuienEs: "https://www.astrazeneca.com/our-company.html",
   principal: {
     es: {
       valor: "23",
@@ -143,6 +144,7 @@ export const caso: CasoSpec = {
         a: "Sí. merahki.ai produce cursos de educación médica patrocinados por laboratorios, como el de AstraZeneca. El laboratorio entrega el contenido de sus especialistas y define sus reglas de cumplimiento para cada pieza."
       }
     ],
+    quienEs: "AstraZeneca es una compañía farmacéutica global, guiada por la ciencia y enfocada en los pacientes.",
     audiencia: "Profesionales de la salud",
     medicion: "El curso se midió por inscritos y por la nota de las evaluaciones. La medición llegó hasta el aprendizaje. No hay datos de cambios en la práctica clínica.",
     resumen: "Curso virtual de insuficiencia cardíaca con 23 conferencias de 20 especialistas de Colombia y Perú. 100 inscritos y nota promedio de 9,2 sobre 10."
@@ -258,6 +260,7 @@ export const caso: CasoSpec = {
         a: "Yes. merahki.ai produces medical education courses sponsored by pharmaceutical companies, like AstraZeneca's. The company provides its specialists' content and sets its compliance rules for every piece."
       }
     ],
+    quienEs: "AstraZeneca is a global, science-led, patient-focused pharmaceutical business.",
     audiencia: "Health professionals",
     medicion: "The course was measured by enrollment and by assessment grades. Measurement reached the learning level. There is no data on changes in clinical practice.",
     resumen: "Online heart failure course with 23 lectures by 20 specialists from Colombia and Peru. 100 enrollees and an average grade of 9.2 out of 10."

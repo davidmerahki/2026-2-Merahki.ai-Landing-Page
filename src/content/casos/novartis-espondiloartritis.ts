@@ -20,6 +20,7 @@ export const caso: CasoSpec = {
   audiencias: ["profesionales-salud"],
   publicado: "2026-12-06",
   actualizado: "2026-12-30",
+  fuenteQuienEs: "https://www.novartis.com/about",
   principal: {
     es: {
       valor: "4",
@@ -142,6 +143,7 @@ export const caso: CasoSpec = {
         a: "Con la leyenda y el código de aprobación de Novartis en cada sección. La leyenda indica que el material es para profesionales de la salud y no es promocional. merahki.ai montó el código, que es de septiembre de 2022."
       }
     ],
+    quienEs: "Novartis es una compañía de medicamentos innovadores.",
     audiencia: "Profesionales de atención primaria",
     medicion: "El caso se midió por lo que se produjo: módulos, conferencias y evaluaciones. La medición llegó hasta el alcance. No hay datos de inscritos ni de aprendizaje.",
     resumen: "Curso virtual de espondiloartritis para atención primaria: 4 módulos, 9 conferencias de especialistas, lecturas de apoyo y evaluaciones."
@@ -257,6 +259,7 @@ export const caso: CasoSpec = {
         a: "With Novartis's notice and approval code in every section. The notice states that the material is for health professionals and is not promotional. merahki.ai placed the code, which dates from September 2022."
       }
     ],
+    quienEs: "Novartis is an innovative medicines company.",
     audiencia: "Primary care professionals",
     medicion: "The case was measured by what was produced: modules, lectures and assessments. Measurement reached the reach level. There is no data on enrollment or learning.",
     resumen: "Online spondyloarthritis course for primary care: 4 modules, 9 specialist lectures, reading materials and assessments."

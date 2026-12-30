@@ -8,6 +8,7 @@ import { caso as bidPoliticasPublicasProductividad } from "./bid-politicas-publi
 import { caso as camaraColomboJaponesaRutaAJapon } from "./camara-colombo-japonesa-ruta-a-japon";
 import { caso as clinicaShaioIaProfesionalesSalud } from "./clinica-shaio-ia-profesionales-salud";
 import { caso as colombiaProductivaSostenibilidad } from "./colombia-productiva-sostenibilidad";
+import { caso as colsubsidioUniandesGobiernoCorporativo } from "./colsubsidio-uniandes-gobierno-corporativo";
 import { caso as drcEmprendimientoYEmpleabilidad } from "./drc-emprendimiento-y-empleabilidad";
 import { caso as hypnosVideoUsoCojin } from "./hypnos-video-uso-cojin";
 import { caso as merckHipotiroidismo360 } from "./merck-hipotiroidismo-360";
@@ -25,4 +26,4 @@ import { caso as uniandesEstrategiaYAnalisisDeDatos } from "./uniandes-estrategi
 import { caso as vasquezKennedySieteCursosVirtuales } from "./vasquez-kennedy-siete-cursos-virtuales";
 
 /** Todos los casos con página propia, del más reciente al más antiguo. */
-export const CASOS: CasoSpec[] = ([abacosFiducia360, afloraCicloDeGestionDeProyectos, agenciaAteneaTodosALaU, astrazenecaInsuficienciaCardiaca, bidPoliticasPublicasProductividad, camaraColomboJaponesaRutaAJapon, clinicaShaioIaProfesionalesSalud, colombiaProductivaSostenibilidad, drcEmprendimientoYEmpleabilidad, hypnosVideoUsoCojin, merckHipotiroidismo360, novartisEspondiloartritis, novoNordiskObesidadYHemofilia, operacionSonrisaCuentaConmigo, parqueAraucoInduccionSeguridad, queryVideosDeProducto, ramaJudicialInteligenciaArtificial, sanofiEducacionMedica, secretariaCulturaBogotaCursosVirtuales, taoQuimicaInteractivoProcesos, undpIaYProcesosLegislativos, uniandesEstrategiaYAnalisisDeDatos, vasquezKennedySieteCursosVirtuales] as CasoSpec[]).sort((a, b) => b.anio - a.anio || a.cliente.localeCompare(b.cliente, "es"));
+export const CASOS: CasoSpec[] = ([abacosFiducia360, afloraCicloDeGestionDeProyectos, agenciaAteneaTodosALaU, astrazenecaInsuficienciaCardiaca, bidPoliticasPublicasProductividad, camaraColomboJaponesaRutaAJapon, clinicaShaioIaProfesionalesSalud, colombiaProductivaSostenibilidad, colsubsidioUniandesGobiernoCorporativo, drcEmprendimientoYEmpleabilidad, hypnosVideoUsoCojin, merckHipotiroidismo360, novartisEspondiloartritis, novoNordiskObesidadYHemofilia, operacionSonrisaCuentaConmigo, parqueAraucoInduccionSeguridad, queryVideosDeProducto, ramaJudicialInteligenciaArtificial, sanofiEducacionMedica, secretariaCulturaBogotaCursosVirtuales, taoQuimicaInteractivoProcesos, undpIaYProcesosLegislativos, uniandesEstrategiaYAnalisisDeDatos, vasquezKennedySieteCursosVirtuales] as CasoSpec[]).sort((a, b) => b.anio - a.anio || a.cliente.localeCompare(b.cliente, "es"));

@@ -18,6 +18,7 @@ export const caso: CasoSpec = {
   audiencias: ["clientes", "aliados", "equipo"],
   publicado: "2026-12-06",
   actualizado: "2026-12-30",
+  fuenteQuienEs: "https://www.parauco.com/nosotros/",
   principal: {
     es: {
       valor: "21",
@@ -149,6 +150,7 @@ export const caso: CasoSpec = {
         a: "Sí. merahki.ai parte del guion y los procedimientos que entrega la empresa, como hizo Parque Arauco. Los convierte en video, curso virtual o contenido interactivo, según quién tiene que verlos."
       }
     ],
+    quienEs: "Parque Arauco es un desarrollador y operador de activos inmobiliarios multiformato con presencia en Chile, Perú y Colombia.",
     audiencia: "Locatarios, contratistas, colaboradores y visitantes de sus centros comerciales",
     medicion: "El caso se midió por lo que se entregó: duración del video y versiones revisadas. La medición llegó hasta el alcance. No hay datos de cuántas personas vieron la inducción ni de accidentes.",
     resumen: "Customer Education en video: 21 minutos de inducción en seguridad para locatarios, contratistas y colaboradores de sus seis centros comerciales."
@@ -273,6 +275,7 @@ export const caso: CasoSpec = {
         a: "Yes. merahki.ai starts from the script and procedures the company provides, as Parque Arauco did. It turns them into video, an online course or interactive content, depending on who needs to see them."
       }
     ],
+    quienEs: "Parque Arauco is a developer and operator of multi-format real estate assets in Chile, Peru and Colombia.",
     audiencia: "Tenants, contractors, employees and visitors at its shopping centers",
     medicion: "The case was measured by what was delivered: video length and versions reviewed. Measurement reached the reach level. There is no data on how many people watched the induction or on accidents.",
     resumen: "Customer Education on video: a 21-minute safety induction for tenants, contractors and employees of its six shopping centers."
