@@ -2,7 +2,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import ContactSection from "@/components/sections/ContactSection";
 import ArticleCards from "@/components/blog/ArticleCards";
 import BlogCard from "@/components/blog/BlogCard";
-import { MEETING } from "@/components/blog/comun";
+import { AGENDAR } from "@/components/blog/comun";
 import { articulosDe } from "@/content/blog/registry";
 
 export const metadata = buildMetadata("blog", "en");
@@ -50,7 +50,7 @@ export default function BlogPage() {
         <h1 className="bi-titulo">The merahki.ai blog publishes guides and studies for universities and companies that design, build online and certify training programs</h1>
         <p className="bi-entrada">Every article cites its sources and answers one concrete question about micro-credentials, competency-based design, online course building, impact measurement or verifiable credentials.</p>
         <div className="ab-cta-acciones">
-          <a href={MEETING} target="_blank" rel="noopener" className="mp-btn">Talk to an expert</a>
+          <a href={AGENDAR.en} target="_blank" rel="noopener" className="mp-btn">Talk to an expert</a>
         </div>
       </header>
 

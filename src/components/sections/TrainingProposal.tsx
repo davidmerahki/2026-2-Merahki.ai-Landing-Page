@@ -548,7 +548,7 @@ export default function TrainingProposal({ lang = "en" }: { lang?: Lang }) {
             </div>
             <div className="text-center pt-4">
               <Link
-                href="https://meetings.hubspot.com/david5040?uuid=26d4db2a-ff58-48ff-be04-a74d169db651"
+                href={es ? "/es/agendar" : "/book-a-meeting"}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-semibold text-black bg-white hover:bg-white/90 transition-all"

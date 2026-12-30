@@ -11,7 +11,8 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
-import { NAV, meetingHref, type NavColumn, type NavFeatured, type NavLink, type NavMenu } from "./nav-config";
+import { AGENDAR } from "@/lib/agendar";
+import { NAV, type NavColumn, type NavFeatured, type NavLink, type NavMenu } from "./nav-config";
 
 const isExternal = (href: string) => /^https?:\/\//.test(href);
 
@@ -306,7 +307,7 @@ export default function Navbar() {
 
         <div className="hidden lg:block">
           <Link
-            href={meetingHref}
+            href={AGENDAR[isEs ? "es" : "en"]}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-accent-purple px-5 py-2 text-sm font-semibold text-white transition-all hover:bg-accent-purple/85"
@@ -348,7 +349,7 @@ export default function Navbar() {
               <span className="text-white/50">{t.need}</span>
               <span className="flex items-center gap-5">
                 <a href={t.quoteHref} onClick={closeAll} className="font-semibold text-white/85 outline-none hover:text-white focus-visible:underline">{t.quote}</a>
-                <Link href={meetingHref} target="_blank" rel="noopener noreferrer" onClick={closeAll} className="inline-flex items-center gap-1 font-semibold text-[#C084FC] outline-none hover:text-white focus-visible:underline">
+                <Link href={AGENDAR[isEs ? "es" : "en"]} target="_blank" rel="noopener noreferrer" onClick={closeAll} className="inline-flex items-center gap-1 font-semibold text-[#C084FC] outline-none hover:text-white focus-visible:underline">
                   {t.cta} <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
                 </Link>
               </span>
@@ -385,7 +386,7 @@ export default function Navbar() {
             })}
           </div>
           <div className="space-y-2 border-t border-white/10 bg-black/60 px-5 pb-[max(env(safe-area-inset-bottom),16px)] pt-3">
-            <Link href={meetingHref} target="_blank" rel="noopener noreferrer" onClick={closeAll} className="flex w-full items-center justify-center gap-2 rounded-full bg-accent-purple px-4 py-3 text-sm font-semibold text-white">
+            <Link href={AGENDAR[isEs ? "es" : "en"]} target="_blank" rel="noopener noreferrer" onClick={closeAll} className="flex w-full items-center justify-center gap-2 rounded-full bg-accent-purple px-4 py-3 text-sm font-semibold text-white">
               {t.cta} <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
             <a href={t.quoteHref} onClick={closeAll} className="flex w-full items-center justify-center rounded-full border border-white/20 px-4 py-3 text-sm font-semibold text-white">

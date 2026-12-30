@@ -82,7 +82,7 @@ export default function MicrocredentialsReport() {
           <AnimatedSection delay={0.25}>
             <div className="flex flex-col sm:flex-row gap-4 mt-8">
               <Link
-                href="https://meetings.hubspot.com/david5040?uuid=26d4db2a-ff58-48ff-be04-a74d169db651" target="_blank" rel="noopener noreferrer"
+                href="/book-a-meeting" target="_blank" rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-black bg-white hover:bg-white/90 transition-all text-sm"
               >
                 Book a Demo <ArrowRight className="w-4 h-4" />

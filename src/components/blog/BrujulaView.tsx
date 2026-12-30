@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Articulo } from "@/content/blog/types";
 import { getArticulo, pathDe } from "@/content/blog/registry";
-import { MEETING, fecha, html, jsonLd } from "@/components/blog/comun";
+import { AGENDAR, fecha, html, jsonLd } from "@/components/blog/comun";
 import "./brujula.css";
 
 // Vista de los artículos de Brújula Académica (15-dic-2026): el boletín quincenal que merahki.ai y POK publican para
@@ -67,7 +67,7 @@ export default function BrujulaView({ a }: { a: Articulo }) {
           <p className="bj-cta-tx">Si su institución tiene un programa por diseñar o virtualizar, puede pedir una cotización o agendar una reunión de 30 minutos con el equipo.</p>
           <div className="bj-botones">
             <a href="/es#cotizacion" className="bj-btn bj-btn-1">Solicitar cotización a la medida</a>
-            <a href={MEETING} target="_blank" rel="noopener" className="bj-btn bj-btn-2">Agendar reunión de 30 minutos</a>
+            <a href={AGENDAR.es} target="_blank" rel="noopener" className="bj-btn bj-btn-2">Agendar reunión de 30 minutos</a>
             <a href={SUSCRIBIR_BRUJULA} target="_blank" rel="noopener" className="bj-btn bj-btn-2">Suscribirse a Brújula Académica</a>
           </div>
         </div>

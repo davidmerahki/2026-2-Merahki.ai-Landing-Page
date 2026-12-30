@@ -3,7 +3,7 @@ import ContactSection from "@/components/sections/ContactSection";
 import ArticleCards from "@/components/blog/ArticleCards";
 import BlogCard from "@/components/blog/BlogCard";
 import { BrujulaCard, SUSCRIBIR_BRUJULA } from "@/components/blog/BrujulaView";
-import { MEETING } from "@/components/blog/comun";
+import { AGENDAR } from "@/components/blog/comun";
 import { articulosDe } from "@/content/blog/registry";
 
 export const metadata = buildMetadata("blog", "es");
@@ -71,7 +71,7 @@ export default function BlogEsPage() {
         <h1 className="bi-titulo">El blog de merahki.ai publica guías y estudios para universidades y empresas que diseñan, virtualizan y certifican programas</h1>
         <p className="bi-entrada">Cada artículo cita sus fuentes y responde una pregunta concreta sobre microcredenciales, diseño por competencias, virtualización, medición del impacto o credenciales verificables.</p>
         <div className="ab-cta-acciones">
-          <a href={MEETING} target="_blank" rel="noopener" className="mp-btn">Hablar con un experto</a>
+          <a href={AGENDAR.es} target="_blank" rel="noopener" className="mp-btn">Hablar con un experto</a>
           <a href="#brujula-academica" className="mp-enlace">Ver Brújula Académica <span aria-hidden>›</span></a>
         </div>
       </header>

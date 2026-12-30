@@ -5,7 +5,8 @@
 // "Términos de servicio" vuelve cuando exista el texto aprobado por legal.
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { NAV, meetingHref, type NavLink } from "./nav-config";
+import { AGENDAR } from "@/lib/agendar";
+import { NAV, type NavLink } from "./nav-config";
 import { abrirAvisoCookies } from "@/lib/consentimiento";
 
 const COPY = {
@@ -64,7 +65,7 @@ export default function Footer() {
             <p className="text-white/50 text-sm leading-relaxed max-w-xs">{t.pitch}</p>
             <div className="flex flex-wrap gap-3">
               <a
-                href={meetingHref}
+                href={AGENDAR[lang]}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-block px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-black hover:bg-white/90 transition-all"

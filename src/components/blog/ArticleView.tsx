@@ -5,7 +5,7 @@ import BrujulaView from "@/components/blog/BrujulaView";
 import BlogCard from "@/components/blog/BlogCard";
 import type { Articulo, Bloque } from "@/content/blog/types";
 import { BASE_URL, alterno, getArticulo, pathDe, urlDe } from "@/content/blog/registry";
-import { MEETING, T, TEMAS, fecha, html, jsonLd, slugify } from "@/components/blog/comun";
+import { AGENDAR, T, TEMAS, fecha, html, jsonLd, slugify } from "@/components/blog/comun";
 import "./blog.css";
 
 // Plantilla de los artículos escritos como datos (src/content/blog). Desde el 15-dic-2026 usa los design tokens oscuros de
@@ -45,7 +45,7 @@ function Cta({ a, text }: { a: Articulo; text?: string }) {
       {tema && <p className="ab-cta-tx">{tema.antes} <a href={tema.href}>{tema.enlace}</a>.</p>}
       <div className="ab-cta-acciones">
         <a href={t.homeQuote} className="mp-btn">{t.ctaQuote}</a>
-        <a href={MEETING} target="_blank" rel="noopener" className="mp-enlace">{t.ctaMeet} <span aria-hidden>›</span></a>
+        <a href={AGENDAR[a.lang]} target="_blank" rel="noopener" className="mp-enlace">{t.ctaMeet} <span aria-hidden>›</span></a>
       </div>
     </aside>
   );

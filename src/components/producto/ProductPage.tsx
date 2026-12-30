@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Bloque, Informe, Medio, Pagina } from "@/content/paginas/types";
-import { MEETING, PRODUCTOS, RUTA, botonDemo, type Producto } from "@/content/ecosistema";
+import { AGENDAR } from "@/lib/agendar";
+import { PRODUCTOS, RUTA, botonDemo, type Producto } from "@/content/ecosistema";
 import { buildFaqJsonLd } from "@/lib/seo/metadata";
 import HubSpotForm from "@/components/HubSpotForm";
 import Animar from "./Animar";
@@ -571,7 +572,7 @@ function Contenido({ b, lang }: { b: Bloque; lang: Lang }) {
           <Cabeza kicker={b.kicker} titulo={b.titulo} texto={b.texto} centro />
           <DemoLms lang={lang} />
           <div className="lms-cierre">
-            <a className="btn btn-p" href={MEETING} target="_blank" rel="noopener">{T[lang].agendar}</a>
+            <a className="btn btn-p" href={AGENDAR[lang]} target="_blank" rel="noopener">{T[lang].agendar}</a>
             {b.pie && <p className="src">{b.pie}</p>}
           </div>
         </>
@@ -633,7 +634,7 @@ export default function ProductPage({ p }: { p: Pagina }) {
               </ul>
             )}
             <div className="btns" id="pp-cta">
-              <a className="btn btn-p" href={MEETING} target="_blank" rel="noopener">{t.agendar}</a>
+              <a className="btn btn-p" href={AGENDAR[p.lang]} target="_blank" rel="noopener">{t.agendar}</a>
               {p.hero.demo
                 ? <BotonDemo producto={p.hero.demo} lang={p.lang} />
                 : p.hero.transicion
@@ -676,7 +677,7 @@ export default function ProductPage({ p }: { p: Pagina }) {
               </ul>
             )}
             <div className="btns">
-              <a className="btn btn-p" href={MEETING} target="_blank" rel="noopener">{t.agendar}</a>
+              <a className="btn btn-p" href={AGENDAR[p.lang]} target="_blank" rel="noopener">{t.agendar}</a>
             </div>
           </div>
           <div className="formulario">
@@ -686,7 +687,7 @@ export default function ProductPage({ p }: { p: Pagina }) {
         </div>
       </section>
 
-      <BarraAgendar href={MEETING} texto={t.agendar} />
+      <BarraAgendar href={AGENDAR[p.lang]} texto={t.agendar} />
       <Animar />
     </div>
   );

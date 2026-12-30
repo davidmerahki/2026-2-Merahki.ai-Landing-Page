@@ -34,7 +34,7 @@ function UrgencyCTA() {
         La pregunta es si su institución va a liderar esa conversación o va a llegar tarde a ella.
       </p>
       <Link
-        href="https://meetings.hubspot.com/david5040?uuid=26d4db2a-ff58-48ff-be04-a74d169db651"
+        href="/es/agendar"
         target="_blank"
         rel="noopener noreferrer"
         className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-black bg-white hover:bg-white/90 transition-all text-sm"
@@ -79,7 +79,7 @@ function InlineCTA() {
         ))}
       </div>
       <Link
-        href="https://meetings.hubspot.com/david5040?uuid=26d4db2a-ff58-48ff-be04-a74d169db651"
+        href="/es/agendar"
         target="_blank"
         rel="noopener noreferrer"
         className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-black bg-white hover:bg-white/90 transition-all text-sm"

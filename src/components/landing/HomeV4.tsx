@@ -15,6 +15,7 @@ import {
   Blocks,
   FileCheck,
 } from "lucide-react";
+import { AGENDAR } from "@/lib/agendar";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import GlowBackground from "@/components/ui/GlowBackground";
 import Accordion from "@/components/ui/Accordion";
@@ -52,7 +53,7 @@ export default function HomeV4({ locale }: { locale: Locale }) {
   const t = homeCopy[locale];
   // El CTA de 30 min va directo al agendador de David; la sección #agenda (con el
   // formulario de HubSpot) sigue viva al fondo para quien llega scrolleando.
-  const meetingsHref = "https://meetings.hubspot.com/david5040?uuid=26d4db2a-ff58-48ff-be04-a74d169db651";
+  const meetingsHref = AGENDAR[locale];
 
   return (
     <div className="relative min-h-screen bg-void overflow-x-clip">

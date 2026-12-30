@@ -3,7 +3,8 @@
 // Reemplaza la sección «integracion» y conserva su id, porque la medición lo usa como ubicación de los clics.
 // Se lee en tres tiempos: lo que pone la universidad (primero el resultado), lo que pone merahki.ai y lo que vive el estudiante.
 // Cada producto comparte fila con el paso del estudiante que resuelve. Nombres y enlaces salen de src/content/ecosistema.ts.
-import { MEETING, PRODUCTOS } from "@/content/ecosistema";
+import { AGENDAR } from "@/lib/agendar";
+import { PRODUCTOS } from "@/content/ecosistema";
 import { POK_SVG } from "@/components/producto/logos";
 import "./home-mapa.css";
 
@@ -142,7 +143,7 @@ function seccion(lang: Lang): string {
     </div>
     <div class="mapa-r"><h3>${t.obtiene}</h3><ul>${resultados}</ul></div>
     <p class="orq-note">${t.nota}</p>
-    <p class="mapa-cta"><a class="btn btn-p btn-lg" href="${MEETING}" data-track="cta_agendar_home_mapa" target="_blank" rel="noopener">${t.cta}</a></p>
+    <p class="mapa-cta"><a class="btn btn-p btn-lg" href="${AGENDAR[lang]}" data-track="cta_agendar_home_mapa" target="_blank" rel="noopener">${t.cta}</a></p>
   </div>
 ${FIN}`;
 }
