@@ -59,12 +59,13 @@ export const NIVELES: Record<Nivel, Record<Lang, string>> = {
 };
 
 /** A quién formó el cliente: el filtro de audiencia de la página de Casos. */
-export type Audiencia = "clientes" | "aliados" | "equipo" | "profesionales-salud" | "estudiantes" | "ciudadania";
+export type Audiencia = "clientes" | "aliados" | "equipo" | "profesionales-salud" | "servidores-publicos" | "estudiantes" | "ciudadania";
 export const AUDIENCIAS: Record<Audiencia, Record<Lang, string>> = {
   clientes: { es: "Clientes", en: "Customers" },
   aliados: { es: "Aliados y distribuidores", en: "Partners and distributors" },
   equipo: { es: "Equipo interno", en: "Internal team" },
   "profesionales-salud": { es: "Profesionales de la salud", en: "Health professionals" },
+  "servidores-publicos": { es: "Servidores públicos", en: "Public servants" },
   estudiantes: { es: "Estudiantes", en: "Students" },
   ciudadania: { es: "Ciudadanía", en: "Citizens" },
 };
@@ -116,6 +117,10 @@ export interface CasoSpec {
   anio: number;
   servicioPrincipal: Servicio;
   fondo?: { src: string; srcMovil?: string; alt: Record<Lang, string> };
+  /** Cómo se nombra al cliente en los textos en inglés, cuando cambia («Judicial Branch», «UNDP»). */
+  nombreEn?: string;
+  /** El caso no formó a un grupo (videos o piezas de producto): no lleva la pregunta «¿A quién formó…?» ni esa fila de la ficha. */
+  sinPreguntaAudiencia?: boolean;
   /** Página nueva de caso (playbook del 30-dic-2026). Con `publicado`, el caso usa CasoPage. */
   audiencias?: Audiencia[];
   /** Fecha de publicación (primer commit del archivo) y de la última actualización, AAAA-MM-DD. */

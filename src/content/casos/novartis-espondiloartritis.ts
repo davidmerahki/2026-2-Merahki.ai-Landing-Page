@@ -6,6 +6,7 @@ import type { CasoSpec } from "./armar";
 // leyenda de material no promocional y código de aprobación de Novartis (14-sep-2022) en cada sección.
 // Se dejó fuera «+300 médicos formados»: solo aparece en la hoja «Cursos Virtualizados.xlsx» y no se encontró otra fuente.
 // Si David la confirma, va al H1, a los puntos y a resultados (ver «Dudas para David» en el archivo de fuentes).
+// 30-dic-2026, playbook de casos: ficha, nivel de cada resultado, línea de medición y las cinco preguntas fijas.
 export const caso: CasoSpec = {
   slug: "novartis-espondiloartritis",
   cliente: "Novartis",
@@ -16,6 +17,20 @@ export const caso: CasoSpec = {
   },
   anio: 2022,
   servicioPrincipal: "educacion-medica",
+  audiencias: ["profesionales-salud"],
+  publicado: "2026-12-06",
+  actualizado: "2026-12-30",
+  principal: {
+    es: {
+      valor: "4",
+      etiqueta: "módulos de espondiloartritis para atención primaria"
+    },
+    en: {
+      valor: "4",
+      etiqueta: "spondyloarthritis modules for primary care"
+    }
+  },
+  catalogo: ["virtualizacion", "lms", "tiziano", "forli"],
   es: {
     seo: {
       title: "Caso Novartis: curso virtual de espondiloartritis para atención primaria | merahki.ai",
@@ -26,7 +41,7 @@ export const caso: CasoSpec = {
     puntos: [
       "Curso patrocinado por Novartis de Colombia",
       "4 módulos y 9 conferencias de especialistas",
-      "Para profesionales de atención primaria"
+      "3 evaluaciones para profesionales de atención primaria"
     ],
     situacion: {
       titulo: "Novartis patrocinó un curso para detectar a tiempo la espondiloartritis en el dolor lumbar",
@@ -84,38 +99,51 @@ export const caso: CasoSpec = {
         {
           valor: "4",
           etiqueta: "módulos: epidemiología, manifestaciones clínicas, diagnóstico y tratamiento",
-          fuente: "Documento de montaje del curso, 2022"
+          fuente: "Documento de montaje del curso, 2022",
+          nivel: "alcance"
         },
         {
           valor: "9",
           etiqueta: "conferencias de especialistas",
-          fuente: "Documento de montaje del curso, 2022"
+          fuente: "Documento de montaje del curso, 2022",
+          nivel: "alcance"
         },
         {
           valor: "3",
           etiqueta: "evaluaciones de módulo",
-          fuente: "Documento de montaje del curso, 2022"
+          fuente: "Documento de montaje del curso, 2022",
+          nivel: "alcance"
         }
       ]
     },
     preguntas: [
       {
-        q: "¿Quién escribió el contenido del curso?",
-        a: "Los especialistas que dictaron las conferencias. merahki.ai grabó y editó los videos y montó el curso con sus lecturas de apoyo y evaluaciones."
+        q: "¿Con quién hizo Novartis su curso de espondiloartritis?",
+        a: "Novartis lo hizo con merahki.ai. merahki.ai grabó y editó las 9 conferencias y montó el curso en 4 módulos, con sus lecturas y evaluaciones. El contenido es de los especialistas que dictaron las conferencias."
       },
       {
-        q: "¿A quién está dirigido el curso?",
-        a: "A profesionales de atención primaria. El curso los prepara para sospechar la espondiloartritis en el paciente con dolor lumbar y evitar que el diagnóstico llegue tarde."
+        q: "¿Qué es el curso de espondiloartritis de Novartis?",
+        a: "Es un curso virtual patrocinado por Novartis de Colombia. Enseña a sospechar la espondiloartritis a tiempo en el paciente con dolor lumbar, en 4 módulos, de la epidemiología al tratamiento. merahki.ai lo produjo y lo montó."
       },
       {
-        q: "¿Cómo se cumplieron las reglas de Novartis?",
-        a: "Con la leyenda y el código de aprobación de Novartis en cada sección. La leyenda indica que el material es para profesionales de la salud y no es promocional. El código es de septiembre de 2022."
+        q: "¿A quién formó Novartis con su curso de espondiloartritis?",
+        a: "A profesionales de atención primaria. El curso de Novartis los prepara para sospechar la enfermedad en el paciente con dolor lumbar y evitar que el diagnóstico llegue tarde. merahki.ai lo montó con 3 evaluaciones de módulo."
       },
       {
-        q: "¿Pueden producir un curso así para otro laboratorio?",
-        a: "Sí. Producimos cursos de educación médica patrocinados por laboratorios, con el contenido de sus especialistas y las reglas de cumplimiento de cada compañía."
+        q: "¿Qué servicios de merahki.ai usó Novartis?",
+        a: "Novartis usó dos servicios de merahki.ai: educación médica continua y virtualización de cursos. Con ellos se produjeron las 9 conferencias y el video de bienvenida, y se montaron los 4 módulos con sus lecturas de apoyo."
+      },
+      {
+        q: "¿Qué resultados tuvo el curso de espondiloartritis de Novartis?",
+        a: "Novartis recibió un curso de 4 módulos, 9 conferencias y 3 evaluaciones, según el documento de montaje de 2022. merahki.ai no tiene datos de inscritos ni de aprendizaje de este curso."
+      },
+      {
+        q: "¿Cómo cumplió merahki.ai las reglas de Novartis?",
+        a: "Con la leyenda y el código de aprobación de Novartis en cada sección. La leyenda indica que el material es para profesionales de la salud y no es promocional. merahki.ai montó el código, que es de septiembre de 2022."
       }
     ],
+    audiencia: "Profesionales de atención primaria",
+    medicion: "El caso se midió por lo que se produjo: módulos, conferencias y evaluaciones. La medición llegó hasta el alcance. No hay datos de inscritos ni de aprendizaje.",
     resumen: "Curso virtual de espondiloartritis para atención primaria: 4 módulos, 9 conferencias de especialistas, lecturas de apoyo y evaluaciones."
   },
   en: {
@@ -128,7 +156,7 @@ export const caso: CasoSpec = {
     puntos: [
       "Course sponsored by Novartis Colombia",
       "4 modules and 9 specialist lectures",
-      "For primary care professionals"
+      "3 assessments for primary care professionals"
     ],
     situacion: {
       titulo: "Novartis sponsored a course to detect spondyloarthritis early in low back pain",
@@ -186,38 +214,51 @@ export const caso: CasoSpec = {
         {
           valor: "4",
           etiqueta: "modules: epidemiology, clinical features, diagnosis and treatment",
-          fuente: "Course build document, 2022"
+          fuente: "Course build document, 2022",
+          nivel: "alcance"
         },
         {
           valor: "9",
           etiqueta: "specialist lectures",
-          fuente: "Course build document, 2022"
+          fuente: "Course build document, 2022",
+          nivel: "alcance"
         },
         {
           valor: "3",
           etiqueta: "module assessments",
-          fuente: "Course build document, 2022"
+          fuente: "Course build document, 2022",
+          nivel: "alcance"
         }
       ]
     },
     preguntas: [
       {
-        q: "Who wrote the course content?",
-        a: "The specialists who gave the lectures. merahki.ai recorded and edited the videos and built the course with its reading materials and assessments."
+        q: "Who did Novartis build its spondyloarthritis course with?",
+        a: "Novartis built it with merahki.ai. merahki.ai recorded and edited the 9 lectures and set up the course in 4 modules, with readings and assessments. The content belongs to the specialists who gave the lectures."
       },
       {
-        q: "Who is the course for?",
-        a: "Primary care professionals. The course prepares them to suspect spondyloarthritis in patients with low back pain, so the diagnosis does not come late."
+        q: "What is Novartis's spondyloarthritis course?",
+        a: "It is an online course sponsored by Novartis Colombia. It teaches how to suspect spondyloarthritis early in patients with low back pain, in 4 modules, from epidemiology to treatment. merahki.ai produced it and set it up."
       },
       {
-        q: "How were Novartis's rules met?",
-        a: "With Novartis's notice and approval code in every section. The notice says the material is for health professionals and is non-promotional. The code is dated September 2022."
+        q: "Who did Novartis train with its spondyloarthritis course?",
+        a: "Primary care professionals. Novartis's course prepares them to suspect the disease in patients with low back pain and avoid a late diagnosis. merahki.ai set it up with 3 module assessments."
       },
       {
-        q: "Can you produce a course like this for another pharmaceutical company?",
-        a: "Yes. We produce continuing medical education courses sponsored by pharmaceutical companies, with their specialists' content and each company's compliance rules."
+        q: "Which merahki.ai services did Novartis use?",
+        a: "Novartis used two merahki.ai services: continuing medical education and course virtualization. Together they delivered the 9 lectures and the welcome video, and the 4 modules with their supporting readings."
+      },
+      {
+        q: "What results did Novartis's spondyloarthritis course achieve?",
+        a: "Novartis received a course with 4 modules, 9 lectures and 3 assessments, according to the 2022 setup document. merahki.ai has no enrollment or learning data for this course."
+      },
+      {
+        q: "How did merahki.ai meet Novartis's rules?",
+        a: "With Novartis's notice and approval code in every section. The notice states that the material is for health professionals and is not promotional. merahki.ai placed the code, which dates from September 2022."
       }
     ],
+    audiencia: "Primary care professionals",
+    medicion: "The case was measured by what was produced: modules, lectures and assessments. Measurement reached the reach level. There is no data on enrollment or learning.",
     resumen: "Online spondyloarthritis course for primary care: 4 modules, 9 specialist lectures, reading materials and assessments."
   }
 };

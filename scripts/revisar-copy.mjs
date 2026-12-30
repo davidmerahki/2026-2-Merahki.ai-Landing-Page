@@ -206,8 +206,8 @@ function revisar(p) {
 // Solo para los casos que ya usan la página nueva (tienen `publicado`). Cada regla que no se cumple es una falla.
 const ORDEN_NIVEL = ["alcance", "reaccion", "aprendizaje", "comportamiento", "negocio"];
 const FIJAS = {
-  es: [/^¿Con quién hizo /, /^¿Qué es /, /^¿A quién formó /, /^¿Qué servicios de merahki\.ai usó /, /^¿Qué resultados tuvo /],
-  en: [/^Who did .+ with\?$/, /^What is /, /^Who did .+ train /, /^Which merahki\.ai services did .+ use\?$/, /^What results did /],
+  es: [/^¿Con quién hizo /, /^¿Qué (es|son) /, /^¿A quién formó /, /^¿Qué servicios de merahki\.ai usó /, /^¿Qué resultados tuv(o|ieron) /],
+  en: [/^Who did .+ with\?$/, /^What (is|are) /, /^Who did .+ train /, /^Which merahki\.ai services did .+ use\?$/, /^What results did /],
 };
 const cifras = (o) => new Set((JSON.stringify(o).match(/\d[\d.,]*\d|\d/g) || []).map((n) => n.replace(/[.,]/g, "")));
 function revisarCaso(c, lang) {
@@ -215,11 +215,11 @@ function revisarCaso(c, lang) {
   const f = [];
   if (!/\d/.test(x.titulo)) f.push("Caso: el título no lleva ninguna cifra");
   if (!x.quienEs || !c.fuenteQuienEs) f.push("Caso: falta la frase «quién es» o la dirección del sitio oficial de donde sale");
-  if (!x.audiencia || !c.audiencias?.length) f.push("Caso: falta a quién formó (texto de la ficha o audiencias del filtro)");
+  if ((!x.audiencia && !c.sinPreguntaAudiencia) || !c.audiencias?.length) f.push("Caso: falta a quién formó (texto de la ficha o audiencias del filtro)");
   if (!x.medicion) f.push("Caso: falta la línea de medición");
   if (!/^\d{4}-\d{2}-\d{2}$/.test(c.publicado) || (c.actualizado && c.actualizado < c.publicado)) f.push("Caso: fechas de publicación y actualización mal escritas");
   if (!c.principal?.[lang]?.valor) f.push("Caso: falta la cifra principal de la imagen para compartir");
-  else if (!x.titulo.includes(c.principal[lang].valor)) f.push(`Caso: la cifra principal (${c.principal[lang].valor}) no es la del título`);
+  else if (!x.titulo.includes(c.principal[lang].valor.replace(/^\+|\+$/g, ""))) f.push(`Caso: la cifra principal (${c.principal[lang].valor}) no es la del título`);
   if (!existsSync(path.join(RAIZ, "public/og/casos", `${c.slug}-${lang}.png`))) f.push("Caso: falta la imagen para compartir (node scripts/crear-og-casos.mjs)");
   if (!c.catalogo?.length) f.push("Caso: falta el catálogo de productos y servicios del final");
   const niveles = x.resultados.items.map((r) => ORDEN_NIVEL.indexOf(r.nivel));
@@ -228,14 +228,15 @@ function revisarCaso(c, lang) {
     if (!/\d/.test(r.valor) || !r.fuente) f.push(`Caso: el resultado «${r.valor}» no tiene número o fuente`);
     if (i > 0 && niveles[i] > niveles[i - 1]) f.push(`Caso: los resultados no van del nivel más alto al más bajo («${r.valor}»)`);
   });
-  FIJAS[lang].forEach((re, i) => { if (!x.preguntas.some((p) => re.test(p.q))) f.push(`Caso: falta la pregunta fija ${i + 1} (${re.source})`); });
+  FIJAS[lang].forEach((re, i) => { if (!(i === 2 && c.sinPreguntaAudiencia) && !x.preguntas.some((p) => re.test(p.q))) f.push(`Caso: falta la pregunta fija ${i + 1} (${re.source})`); });
   const propias = x.preguntas.filter((p) => !FIJAS[lang].some((re) => re.test(p.q))).length;
   if (propias < 1 || propias > 2) f.push(`Caso: lleva ${propias} preguntas propias; van una o dos`);
   for (const p of x.preguntas) {
     const n = palabras(p.a);
     if (n < 25 || n > 45) f.push(`Caso: la respuesta a «${p.q}» tiene ${n} palabras; van de 25 a 45`);
     if (palabras(frases(p.a)[0]) > 20) f.push(`Caso: la primera frase de la respuesta a «${p.q}» pasa de 20 palabras`);
-    if (!p.a.includes(c.cliente) || !/merahki\.ai/.test(p.a)) f.push(`Caso: la respuesta a «${p.q}» no nombra a ${c.cliente} y a merahki.ai`);
+    const nombre = (lang === "en" && c.nombreEn) || c.cliente;
+    if (!p.a.includes(nombre) || !/merahki\.ai/.test(p.a)) f.push(`Caso: la respuesta a «${p.q}» no nombra a ${nombre} y a merahki.ai`);
   }
   if (x.frase && (palabras(x.frase.texto) > 30 || !x.frase.cargo)) f.push("Caso: la frase del cliente pasa de 30 palabras o no tiene cargo");
   if (x.imagen && !existsSync(path.join(RAIZ, "public", x.imagen.src))) f.push("Caso: la imagen no está en public/");
