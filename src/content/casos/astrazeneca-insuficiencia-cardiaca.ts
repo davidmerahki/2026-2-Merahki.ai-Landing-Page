@@ -7,6 +7,7 @@ import type { CasoSpec } from "./armar";
 // promedio de 9,2 sobre 10 en las 651 evaluaciones calificadas.
 // Año: la hoja dice 2022 y el historial de proyectos dice 2021. Se dejó 2022 (ver «Dudas para David»).
 // Sin la universidad, sin la institución aliada que coordinó el curso y sin nombres de conferencistas ni participantes.
+// 30-dic-2026, playbook de casos: ficha, nivel de cada resultado, línea de medición y las cinco preguntas fijas.
 export const caso: CasoSpec = {
   slug: "astrazeneca-insuficiencia-cardiaca",
   cliente: "AstraZeneca",
@@ -17,6 +18,21 @@ export const caso: CasoSpec = {
   },
   anio: 2022,
   servicioPrincipal: "educacion-medica",
+  audiencias: ["profesionales-salud"],
+  publicado: "2026-12-06",
+  actualizado: "2026-12-30",
+  fuenteQuienEs: "https://www.astrazeneca.com/our-company.html",
+  principal: {
+    es: {
+      valor: "23",
+      etiqueta: "conferencias de insuficiencia cardíaca"
+    },
+    en: {
+      valor: "23",
+      etiqueta: "heart failure lectures"
+    }
+  },
+  catalogo: ["virtualizacion", "lms", "tiziano", "forli"],
   es: {
     seo: {
       title: "Caso AstraZeneca: curso virtual de insuficiencia cardíaca con 23 conferencias | merahki.ai",
@@ -83,40 +99,54 @@ export const caso: CasoSpec = {
       titulo: "100 participantes se inscribieron y la nota promedio en las evaluaciones fue 9,2 sobre 10",
       items: [
         {
-          valor: "100",
-          etiqueta: "participantes inscritos en el aula virtual del curso",
-          fuente: "Reporte de calificaciones del curso, enero de 2023"
-        },
-        {
           valor: "9,2",
           etiqueta: "de nota promedio sobre 10 en las 651 evaluaciones presentadas",
-          fuente: "Reporte de calificaciones del curso, enero de 2023"
+          fuente: "Reporte de calificaciones del curso, enero de 2023",
+          nivel: "aprendizaje"
+        },
+        {
+          valor: "100",
+          etiqueta: "participantes inscritos en el aula virtual del curso",
+          fuente: "Reporte de calificaciones del curso, enero de 2023",
+          nivel: "alcance"
         },
         {
           valor: "23",
           etiqueta: "conferencias de 20 especialistas de Colombia y Perú",
-          fuente: "Documento de montaje del curso"
+          fuente: "Documento de montaje del curso",
+          nivel: "alcance"
         }
       ]
     },
     preguntas: [
       {
-        q: "¿Quién escribió el contenido del curso?",
-        a: "Los 20 especialistas que dictaron las conferencias, de Colombia y Perú. merahki.ai grabó, editó y montó el curso."
+        q: "¿Con quién hizo AstraZeneca su curso de insuficiencia cardíaca?",
+        a: "AstraZeneca lo hizo con merahki.ai. merahki.ai grabó y editó las 23 conferencias, montó el curso en 2 módulos y entregó el reporte de notas. El contenido es de los 20 especialistas que dictaron las conferencias."
       },
       {
-        q: "¿Qué cubre el curso?",
-        a: "Manejo clínico de la insuficiencia cardíaca en 17 conferencias y organización de unidades de falla cardíaca en 6. Incluye dispositivos, cardio-oncología, trasplante, comorbilidades, rehabilitación y cuidados paliativos."
+        q: "¿Qué es el curso de insuficiencia cardíaca de AstraZeneca?",
+        a: "Es un curso virtual de actualización para profesionales de la salud, con el apoyo de AstraZeneca Perú. Tiene 23 conferencias en 2 módulos, de la fisiopatología a los cuidados paliativos. merahki.ai lo produjo y lo montó."
       },
       {
-        q: "¿Cómo se calculó la nota promedio?",
-        a: "Con el reporte de calificaciones del aula virtual de enero de 2023. Es el promedio de las 651 evaluaciones presentadas, cada una calificada sobre 10."
+        q: "¿A quién formó AstraZeneca con su curso de insuficiencia cardíaca?",
+        a: "A profesionales de la salud. El curso de AstraZeneca tuvo 100 participantes inscritos en el aula virtual, que presentaron 651 evaluaciones. merahki.ai entregó el reporte con la nota de cada una."
       },
       {
-        q: "¿Pueden producir un curso así para otro laboratorio?",
-        a: "Sí. Producimos cursos de educación médica patrocinados por laboratorios, con el contenido de sus especialistas y las reglas de cumplimiento de cada compañía."
+        q: "¿Qué servicios de merahki.ai usó AstraZeneca?",
+        a: "AstraZeneca usó dos servicios de merahki.ai: educación médica continua y virtualización de cursos. Con ellos se grabaron, editaron y montaron las 23 conferencias de los 20 especialistas, con sus evaluaciones y sus recursos gráficos."
+      },
+      {
+        q: "¿Qué resultados tuvo el curso de insuficiencia cardíaca de AstraZeneca?",
+        a: "Tuvo 100 participantes inscritos y una nota promedio de 9,2 sobre 10. La nota sale de las 651 evaluaciones presentadas, según el reporte de enero de 2023. merahki.ai produjo las 23 conferencias del curso de AstraZeneca."
+      },
+      {
+        q: "¿Puede merahki.ai producir un curso así para otro laboratorio?",
+        a: "Sí. merahki.ai produce cursos de educación médica patrocinados por laboratorios, como el de AstraZeneca. El laboratorio entrega el contenido de sus especialistas y define sus reglas de cumplimiento para cada pieza."
       }
     ],
+    quienEs: "AstraZeneca es una compañía farmacéutica global, guiada por la ciencia y enfocada en los pacientes.",
+    audiencia: "Profesionales de la salud",
+    medicion: "El curso se midió por inscritos y por la nota de las evaluaciones. La medición llegó hasta el aprendizaje. No hay datos de cambios en la práctica clínica.",
     resumen: "Curso virtual de insuficiencia cardíaca con 23 conferencias de 20 especialistas de Colombia y Perú. 100 inscritos y nota promedio de 9,2 sobre 10."
   },
   en: {
@@ -185,40 +215,54 @@ export const caso: CasoSpec = {
       titulo: "100 participants enrolled and the average assessment grade was 9.2 out of 10",
       items: [
         {
-          valor: "100",
-          etiqueta: "participants enrolled in the course's online classroom",
-          fuente: "Course grade report, January 2023"
-        },
-        {
           valor: "9.2",
           etiqueta: "average grade out of 10 across the 651 assessments submitted",
-          fuente: "Course grade report, January 2023"
+          fuente: "Course grade report, January 2023",
+          nivel: "aprendizaje"
+        },
+        {
+          valor: "100",
+          etiqueta: "participants enrolled in the course's online classroom",
+          fuente: "Course grade report, January 2023",
+          nivel: "alcance"
         },
         {
           valor: "23",
           etiqueta: "lectures by 20 specialists from Colombia and Peru",
-          fuente: "Course build document"
+          fuente: "Course build document",
+          nivel: "alcance"
         }
       ]
     },
     preguntas: [
       {
-        q: "Who wrote the course content?",
-        a: "The 20 specialists who gave the lectures, from Colombia and Peru. merahki.ai recorded, edited and built the course."
+        q: "Who did AstraZeneca build its heart failure course with?",
+        a: "AstraZeneca built it with merahki.ai. merahki.ai recorded and edited the 23 lectures, set up the course in 2 modules and delivered the grade report. The content belongs to the 20 specialists who gave the lectures."
       },
       {
-        q: "What does the course cover?",
-        a: "Clinical management of heart failure in 17 lectures and organization of heart failure units in 6. It includes devices, cardio-oncology, transplant, comorbidities, rehabilitation and palliative care."
+        q: "What is AstraZeneca's heart failure course?",
+        a: "It is an online update course for health professionals, supported by AstraZeneca Peru. It has 23 lectures in 2 modules, from pathophysiology to palliative care. merahki.ai produced it and set it up."
       },
       {
-        q: "How was the average grade calculated?",
-        a: "From the online classroom grade report of January 2023. It is the average of the 651 assessments submitted, each graded out of 10."
+        q: "Who did AstraZeneca train with its heart failure course?",
+        a: "Health professionals. AstraZeneca's course had 100 participants enrolled in the online classroom, who submitted 651 assessments. merahki.ai delivered the report with the grade of each one."
       },
       {
-        q: "Can you produce a course like this for another pharmaceutical company?",
-        a: "Yes. We produce continuing medical education courses sponsored by pharmaceutical companies, with their specialists' content and each company's compliance rules."
+        q: "Which merahki.ai services did AstraZeneca use?",
+        a: "AstraZeneca used two merahki.ai services: continuing medical education and course virtualization. Together they covered recording, editing and setting up the 23 lectures by the 20 specialists, with their assessments and graphics."
+      },
+      {
+        q: "What results did AstraZeneca's heart failure course achieve?",
+        a: "It had 100 participants enrolled and an average grade of 9.2 out of 10. The grade comes from the 651 assessments submitted, according to the January 2023 report. merahki.ai produced the 23 lectures of AstraZeneca's course."
+      },
+      {
+        q: "Can merahki.ai produce a course like this for another pharmaceutical company?",
+        a: "Yes. merahki.ai produces medical education courses sponsored by pharmaceutical companies, like AstraZeneca's. The company provides its specialists' content and sets its compliance rules for every piece."
       }
     ],
+    quienEs: "AstraZeneca is a global, science-led, patient-focused pharmaceutical business.",
+    audiencia: "Health professionals",
+    medicion: "The course was measured by enrollment and by assessment grades. Measurement reached the learning level. There is no data on changes in clinical practice.",
     resumen: "Online heart failure course with 23 lectures by 20 specialists from Colombia and Peru. 100 enrollees and an average grade of 9.2 out of 10."
   }
 };

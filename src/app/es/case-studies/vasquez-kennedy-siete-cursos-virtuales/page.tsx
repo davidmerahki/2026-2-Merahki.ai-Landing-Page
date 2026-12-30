@@ -1,11 +1,10 @@
-import ProductPage, { paginaMetadata } from "@/components/producto/ProductPage";
-import { armarCaso } from "@/content/casos/armar";
+import CasoPage from "@/components/casos/CasoPage";
+import { casoMetadata } from "@/components/casos/caso-seo";
 import { caso } from "@/content/casos/vasquez-kennedy-siete-cursos-virtuales";
 
 // Caso Vásquez Kennedy (creada por scripts/crear-rutas-casos.mjs). Contenido en src/content/casos/vasquez-kennedy-siete-cursos-virtuales.ts. Gemela: /case-studies/vasquez-kennedy-siete-cursos-virtuales.
-const pagina = armarCaso(caso, "es");
-export const metadata = paginaMetadata(pagina);
+export const metadata = casoMetadata(caso, "es");
 
 export default function Page() {
-  return <ProductPage p={pagina} />;
+  return <CasoPage caso={caso} lang="es" />;
 }

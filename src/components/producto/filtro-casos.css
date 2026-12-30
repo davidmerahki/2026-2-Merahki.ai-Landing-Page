@@ -1,0 +1,13 @@
+/* Filtros de la página de Casos (30-dic-2026). Bajo .pp, con las variables de la banda donde queda. */
+.pp .filtro { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; box-shadow: var(--shadow); }
+@media (min-width: 768px) { .pp .filtro { padding: 24px 28px; } }
+.pp .filtro[hidden], .pp li.caso[hidden], .pp section.banda[hidden] { display: none; }
+.pp .filtro-t { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--kick); }
+.pp .filtro-campos { margin-top: 14px; display: grid; gap: 12px; }
+@media (min-width: 768px) { .pp .filtro-campos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+.pp .filtro label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: var(--body); }
+.pp .filtro select { width: 100%; min-height: 48px; padding: 10px 40px 10px 14px; border-radius: 12px; border: 1px solid var(--line2); background-color: var(--bg2); color: var(--ink); font: inherit; font-size: 16px; font-weight: 500; appearance: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 20px) 21px, calc(100% - 14px) 21px; background-size: 6px 6px; background-repeat: no-repeat; }
+.pp .filtro-pie { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.pp .filtro-pie p { font-size: 15px; color: var(--body); }
+.pp .filtro-pie button { min-height: 44px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--ghost); background: transparent; color: var(--ink); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.pp .filtro-pie button:hover { border-color: var(--acc); }

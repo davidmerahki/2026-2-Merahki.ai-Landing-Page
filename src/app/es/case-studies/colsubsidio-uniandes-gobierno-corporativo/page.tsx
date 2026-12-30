@@ -1,9 +1,10 @@
-import ProductPage, { paginaMetadata } from "@/components/producto/ProductPage";
-import { pagina } from "@/content/paginas/caso-colsubsidio-es";
+import CasoPage from "@/components/casos/CasoPage";
+import { casoMetadata } from "@/components/casos/caso-seo";
+import { caso } from "@/content/casos/colsubsidio-uniandes-gobierno-corporativo";
 
-// Caso Colsubsidio con Uniandes (6-dic-2026): herramientas del Programa de Gobierno Corporativo. Gemela en inglés: /case-studies/colsubsidio-uniandes-gobierno-corporativo.
-export const metadata = paginaMetadata(pagina);
+// Caso Colsubsidio (creada por scripts/crear-rutas-casos.mjs). Contenido en src/content/casos/colsubsidio-uniandes-gobierno-corporativo.ts. Gemela: /case-studies/colsubsidio-uniandes-gobierno-corporativo.
+export const metadata = casoMetadata(caso, "es");
 
 export default function Page() {
-  return <ProductPage p={pagina} />;
+  return <CasoPage caso={caso} lang="es" />;
 }

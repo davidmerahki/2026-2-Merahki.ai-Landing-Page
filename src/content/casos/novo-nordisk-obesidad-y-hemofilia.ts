@@ -6,6 +6,8 @@ import type { CasoSpec } from "./armar";
 // 5» (17-sep-2026): 3.277 inscritos, 2.743 ingresaron, 1.627 certificados. Reemplaza los 768 de la hoja (eran solo las
 // cohortes 1 a 3) y los «1.000 participantes» del sitio (era el alcance contratado para 2026, no el resultado).
 // Sin el nombre de la universidad ni de su plataforma, sin conferencistas, contactos ni precios.
+// 30-dic-2026, playbook de casos: ficha, nivel de cada resultado, línea de medición y las cinco preguntas fijas.
+// El certificado exigía aprobar una evaluación (David, 30-dic), por eso los certificados son nivel de aprendizaje.
 export const caso: CasoSpec = {
   slug: "novo-nordisk-obesidad-y-hemofilia",
   cliente: "Novo Nordisk",
@@ -16,6 +18,15 @@ export const caso: CasoSpec = {
   },
   anio: 2023,
   servicioPrincipal: "educacion-medica",
+  audiencias: ["profesionales-salud"],
+  publicado: "2026-12-06",
+  actualizado: "2026-12-30",
+  fuenteQuienEs: "https://www.novonordisk.com/news-and-media/novo-nordisk-in-brief.html",
+  principal: {
+    es: { valor: "1.627", etiqueta: "médicos certificados en obesidad" },
+    en: { valor: "1,627", etiqueta: "physicians certified in obesity" }
+  },
+  catalogo: ["virtualizacion", "lms", "tiziano", "forli"],
   es: {
     seo: {
       title: "Caso Novo Nordisk: curso de obesidad con 1.627 médicos certificados y curso de hemofilia | merahki.ai",
@@ -118,43 +129,62 @@ export const caso: CasoSpec = {
         {
           valor: "1.627",
           etiqueta: "médicos certificados en las cinco cohortes del curso de obesidad",
-          fuente: "Informe de cierre consolidado del curso, septiembre de 2026"
-        },
-        {
-          valor: "3.277",
-          etiqueta: "médicos inscritos entre 2024 y 2026",
-          fuente: "Informe de cierre consolidado del curso, septiembre de 2026"
-        },
-        {
-          valor: "67,6 %",
-          etiqueta: "de finalización en la segunda cohorte con recordatorios, frente a 41 % en la primera",
-          fuente: "Informe de cierre consolidado del curso, septiembre de 2026"
+          fuente: "Informe de cierre consolidado del curso, septiembre de 2026",
+          nivel: "aprendizaje"
         },
         {
           valor: "93 %",
           etiqueta: "de promotores en la encuesta de cierre de la cohorte 2025-2 (102 respuestas)",
-          fuente: "Informe de cierre de año del curso, 2025"
+          fuente: "Informe de cierre de año del curso, 2025",
+          nivel: "reaccion"
+        },
+        {
+          valor: "3.277",
+          etiqueta: "médicos inscritos entre 2024 y 2026",
+          fuente: "Informe de cierre consolidado del curso, septiembre de 2026",
+          nivel: "alcance"
+        },
+        {
+          valor: "67,6 %",
+          etiqueta: "de finalización en la segunda cohorte con recordatorios, frente a 41 % en la primera",
+          fuente: "Informe de cierre consolidado del curso, septiembre de 2026",
+          nivel: "alcance"
         }
       ]
     },
     preguntas: [
       {
-        q: "¿Quién escribió el contenido de los cursos?",
-        a: "Los especialistas que dictaron cada conferencia. merahki.ai hizo el diseño instruccional, rediseñó las presentaciones, produjo los videos y operó las cohortes. Las conferencias nuevas de 2026 pasaron por la revisión del departamento médico de Novo Nordisk."
+        q: "¿Con quién hizo Novo Nordisk su curso de obesidad para médicos?",
+        a: "Novo Nordisk lo hizo con merahki.ai. Entre 2023 y 2026, merahki.ai hizo el diseño instruccional, produjo las 48 conferencias y acompañó las cinco cohortes. El contenido es de los especialistas que dictaron cada conferencia."
       },
       {
-        q: "¿Cuántos médicos se certificaron en cada cohorte?",
-        a: "En total, 1.627 de los 2.743 médicos que entraron al curso. Por cohorte fueron 160, 355, 253, 272 y 587, de la primera a la quinta. La quinta, de 2026, fue la más grande."
+        q: "¿Qué es el curso de obesidad de Novo Nordisk?",
+        a: "Es un curso virtual de 40 horas para médicos, patrocinado por Novo Nordisk. Tiene 48 conferencias de especialistas y se dictó en cinco cohortes entre 2024 y 2026. merahki.ai lo diseñó, lo produjo y acompañó a los inscritos."
       },
       {
-        q: "¿Qué hizo subir la finalización?",
-        a: "Los recordatorios periódicos. Según el informe de cierre, la finalización pasó de 41 % en la primera cohorte a 67,6 % en la segunda. El equipo de merahki.ai también resolvió dudas de acceso y envió informes de avance."
+        q: "¿A quién formó Novo Nordisk con sus cursos de obesidad y hemofilia?",
+        a: "A médicos y a equipos de salud de EPS e IPS de Colombia. El curso de obesidad de Novo Nordisk tuvo 3.277 médicos inscritos. El de hemofilia es para personal médico y no médico. Desde 2025, merahki.ai validó que cada inscrito fuera médico."
       },
       {
-        q: "¿Pueden operar un curso así para otro laboratorio?",
-        a: "Sí. Diseñamos, producimos y operamos cursos de educación médica patrocinados por laboratorios, con el contenido de sus especialistas y la revisión médica de cada compañía."
+        q: "¿Qué servicios de merahki.ai usó Novo Nordisk?",
+        a: "Novo Nordisk usó tres servicios de merahki.ai: educación médica continua, virtualización de cursos y Customer Education. Con ellos se produjeron 48 conferencias y 29 videos, y se acompañó a los médicos de cinco cohortes hasta el certificado."
+      },
+      {
+        q: "¿Qué resultados tuvo el curso de obesidad de Novo Nordisk?",
+        a: "Certificó a 1.627 de los 2.743 médicos que entraron al curso entre 2024 y 2026. Por cohorte fueron 160, 355, 253, 272 y 587. Con los recordatorios de merahki.ai, la finalización de Novo Nordisk pasó de 41 % a 67,6 %."
+      },
+      {
+        q: "¿Quién escribió el contenido de los cursos de Novo Nordisk?",
+        a: "Los especialistas que dictaron cada conferencia. merahki.ai hizo el diseño instruccional, rediseñó las presentaciones y produjo los videos. Las conferencias nuevas de 2026 pasaron por la revisión del departamento médico de Novo Nordisk."
+      },
+      {
+        q: "¿Puede merahki.ai operar un curso así para otro laboratorio?",
+        a: "Sí. merahki.ai diseña, produce y opera cursos de educación médica patrocinados por laboratorios, como el de Novo Nordisk. El laboratorio entrega el contenido de sus especialistas y hace la revisión médica de cada pieza."
       }
     ],
+    quienEs: "Novo Nordisk es una compañía global de salud con sede en Dinamarca.",
+    audiencia: "Médicos, y personal médico y no médico de EPS e IPS de Colombia",
+    medicion: "El curso de obesidad se midió por inscritos, finalización, certificados y recomendación. La medición llegó hasta el aprendizaje, porque el certificado exigía aprobar una evaluación. No hay datos de cambios en la práctica clínica.",
     resumen: "Curso de obesidad de 48 conferencias que certificó a 1.627 médicos en cinco cohortes, y curso de hemofilia de 29 videos."
   },
   en: {
@@ -259,43 +289,62 @@ export const caso: CasoSpec = {
         {
           valor: "1,627",
           etiqueta: "physicians certified across the five cohorts of the obesity course",
-          fuente: "Consolidated course closing report, September 2026"
-        },
-        {
-          valor: "3,277",
-          etiqueta: "physicians enrolled from 2024 to 2026",
-          fuente: "Consolidated course closing report, September 2026"
-        },
-        {
-          valor: "67.6%",
-          etiqueta: "completion in the second cohort with regular reminders, up from 41% in the first",
-          fuente: "Consolidated course closing report, September 2026"
+          fuente: "Consolidated course closing report, September 2026",
+          nivel: "aprendizaje"
         },
         {
           valor: "93%",
           etiqueta: "promoters in the 2025-2 cohort closing survey (102 responses)",
-          fuente: "Course year-end report, 2025"
+          fuente: "Course year-end report, 2025",
+          nivel: "reaccion"
+        },
+        {
+          valor: "3,277",
+          etiqueta: "physicians enrolled from 2024 to 2026",
+          fuente: "Consolidated course closing report, September 2026",
+          nivel: "alcance"
+        },
+        {
+          valor: "67.6%",
+          etiqueta: "completion in the second cohort with regular reminders, up from 41% in the first",
+          fuente: "Consolidated course closing report, September 2026",
+          nivel: "alcance"
         }
       ]
     },
     preguntas: [
       {
-        q: "Who wrote the course content?",
-        a: "The specialists who gave each lecture. merahki.ai did the instructional design, redesigned the slides, produced the videos and ran the cohorts. The new 2026 lectures went through Novo Nordisk's medical department review."
+        q: "Who did Novo Nordisk build its obesity course for physicians with?",
+        a: "Novo Nordisk built it with merahki.ai. From 2023 to 2026, merahki.ai did the instructional design, produced the 48 lectures and supported the five cohorts. The content belongs to the specialists who gave each lecture."
       },
       {
-        q: "How many physicians were certified in each cohort?",
-        a: "In total, 1,627 of the 2,743 physicians who started the course. By cohort it was 160, 355, 253, 272 and 587, from first to fifth. The fifth, in 2026, was the largest."
+        q: "What is Novo Nordisk's obesity course?",
+        a: "It is a 40-hour online course for physicians, sponsored by Novo Nordisk. It has 48 lectures by specialists and ran in five cohorts from 2024 to 2026. merahki.ai designed it, produced it and supported the enrollees."
       },
       {
-        q: "What raised the completion rate?",
-        a: "Regular reminders. According to the closing report, completion went from 41% in the first cohort to 67.6% in the second. The merahki.ai team also solved access issues and sent progress reports."
+        q: "Who did Novo Nordisk train with its obesity and hemophilia courses?",
+        a: "Physicians and health teams at Colombian insurers and providers. Novo Nordisk's obesity course had 3,277 physicians enrolled. The hemophilia course is for clinical and non-clinical staff. From 2025, merahki.ai verified that every enrollee was a physician."
       },
       {
-        q: "Can you run a course like this for another pharmaceutical company?",
-        a: "Yes. We design, produce and run continuing medical education courses sponsored by pharmaceutical companies, with their specialists' content and each company's medical review."
+        q: "Which merahki.ai services did Novo Nordisk use?",
+        a: "Novo Nordisk used three merahki.ai services: continuing medical education, course virtualization and Customer Education. Together they delivered 48 lectures and 29 videos, and supported physicians in five cohorts all the way to the certificate."
+      },
+      {
+        q: "What results did Novo Nordisk's obesity course achieve?",
+        a: "It certified 1,627 of the 2,743 physicians who started the course from 2024 to 2026. By cohort it was 160, 355, 253, 272 and 587. With merahki.ai's reminders, Novo Nordisk's completion rate went from 41% to 67.6%."
+      },
+      {
+        q: "Who wrote the content of Novo Nordisk's courses?",
+        a: "The specialists who gave each lecture. merahki.ai did the instructional design, redesigned the slides and produced the videos. The new 2026 lectures went through the review of Novo Nordisk's medical department."
+      },
+      {
+        q: "Can merahki.ai run a course like this for another pharmaceutical company?",
+        a: "Yes. merahki.ai designs, produces and runs medical education courses sponsored by pharmaceutical companies, like Novo Nordisk's. The company provides its specialists' content and does the medical review of every piece."
       }
     ],
+    quienEs: "Novo Nordisk is a global healthcare company headquartered in Denmark.",
+    audiencia: "Physicians, and clinical and non-clinical staff at Colombian insurers and providers",
+    medicion: "The obesity course was measured by enrollment, completion, certificates and recommendation. Measurement reached the learning level, because the certificate required passing an assessment. There is no data on changes in clinical practice.",
     resumen: "48-lecture obesity course that certified 1,627 physicians across five cohorts, and a 29-video hemophilia course."
   }
 };

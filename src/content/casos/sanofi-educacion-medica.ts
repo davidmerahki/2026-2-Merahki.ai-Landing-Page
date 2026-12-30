@@ -8,6 +8,7 @@ import type { CasoSpec } from "./armar";
 // adherencia, ROI 8.17x y «+200 alergólogos» (los 206 inscritos del curso de alergología eran médicos generales y
 // pediatras, y son inscritos, no certificados). Sin nombres de la universidad, la sociedad científica, la agencia del
 // evento ni de participantes. La cifra de 8 países sale del video de cierre (transcripción del caso viejo).
+// 30-dic-2026, playbook de casos: ficha, nivel de cada resultado, línea de medición y las cinco preguntas fijas.
 export const caso: CasoSpec = {
   slug: "sanofi-educacion-medica",
   cliente: "Sanofi",
@@ -18,6 +19,21 @@ export const caso: CasoSpec = {
   },
   anio: 2022,
   servicioPrincipal: "educacion-medica",
+  audiencias: ["profesionales-salud"],
+  publicado: "2026-12-06",
+  actualizado: "2026-12-30",
+  fuenteQuienEs: "https://www.sanofi.com/en/our-company",
+  principal: {
+    es: {
+      valor: "96",
+      etiqueta: "médicos certificados en microbiota, de 8 países"
+    },
+    en: {
+      valor: "96",
+      etiqueta: "physicians certified in microbiota, from 8 countries"
+    }
+  },
+  catalogo: ["virtualizacion", "lms", "tiziano", "forli"],
   es: {
     seo: {
       title: "Caso Sanofi: programas de educación médica para médicos de 8 países | merahki.ai",
@@ -125,43 +141,62 @@ export const caso: CasoSpec = {
         {
           valor: "96",
           etiqueta: "médicos certificados en el programa de microbiota de 100 horas",
-          fuente: "Registro de proyectos de merahki.ai, 2022"
+          fuente: "Registro de proyectos de merahki.ai, 2022",
+          nivel: "aprendizaje"
         },
         {
           valor: "8",
           etiqueta: "países con médicos certificados en el programa de microbiota",
-          fuente: "Video de cierre del programa, Sanofi, 2022"
+          fuente: "Video de cierre del programa, Sanofi, 2022",
+          nivel: "alcance"
         },
         {
           valor: "206",
           etiqueta: "inscritos en el curso de alergología, la mayoría médicos generales y pediatras",
-          fuente: "Formulario de inscripción del curso, 2024"
+          fuente: "Formulario de inscripción del curso, 2024",
+          nivel: "alcance"
         },
         {
           valor: "87 %",
           etiqueta: "de los invitados del evento de 2024 recibieron su certificado (214 de 246)",
-          fuente: "Informe de asistencia y certificación del evento, abril de 2024"
+          fuente: "Informe de asistencia y certificación del evento, abril de 2024",
+          nivel: "alcance"
         }
       ]
     },
     preguntas: [
       {
-        q: "¿Quién escribió el contenido de los cursos?",
-        a: "Los especialistas que dictaron cada conferencia. merahki.ai hizo el diseño instruccional, las plantillas, la grabación, la edición y el montaje, y ajustó cada video con la revisión médica de Sanofi."
+        q: "¿Con quién hizo Sanofi su programa de microbiota?",
+        a: "Sanofi lo hizo con merahki.ai. merahki.ai grabó y editó las 17 conferencias, diseñó los recursos gráficos y montó los 10 módulos. El contenido es de los especialistas que dictaron cada conferencia."
       },
       {
-        q: "¿Cómo se manejó la revisión médica de Sanofi?",
+        q: "¿Qué es el programa de microbiota de Sanofi?",
+        a: "Es un programa virtual de 100 horas para médicos, patrocinado por Sanofi. Tiene 17 conferencias de especialistas de varios países en 10 módulos. merahki.ai lo produjo y después lo convirtió en 15 reels."
+      },
+      {
+        q: "¿A quién formó Sanofi con sus programas de microbiota y alergología?",
+        a: "A médicos de atención primaria de Latinoamérica, sobre todo médicos generales y pediatras. El programa de microbiota de Sanofi certificó a médicos de 8 países. merahki.ai también produjo el curso de alergología, con 206 inscritos."
+      },
+      {
+        q: "¿Qué servicios de merahki.ai usó Sanofi?",
+        a: "Sanofi usó cuatro servicios de merahki.ai: educación médica continua, virtualización de cursos, Customer Education y desarrollo a la medida. Con ellos se produjeron 29 conferencias, 15 reels y un módulo web de certificación."
+      },
+      {
+        q: "¿Qué resultados tuvo el programa de microbiota de Sanofi?",
+        a: "Certificó a 96 médicos de 8 países. Además, el curso de alergología de Sanofi tuvo 206 inscritos. En el evento de 2024, el módulo de merahki.ai certificó a 214 de 246 invitados, el 87 %."
+      },
+      {
+        q: "¿Cómo manejó merahki.ai la revisión médica de Sanofi?",
         a: "Cada presentación pasó por la revisión de Sanofi antes de publicarse. merahki.ai incorporó las referencias, la diapositiva de conflictos de interés, el código de aprobación y un glosario de siglas. Cada video tuvo hasta cuatro versiones."
       },
       {
-        q: "¿Cómo decidía el módulo a quién certificar?",
-        a: "Con la asistencia registrada en el evento. Recibía el certificado quien estuvo en una charla del primer día, en la sesión de expertos y en una charla del segundo día. Conferencistas y embajadores se certificaban siempre."
-      },
-      {
-        q: "¿Pueden producir un programa así para otro laboratorio?",
-        a: "Sí. Diseñamos, producimos y operamos programas de educación médica patrocinados por laboratorios, con el contenido de sus especialistas y las reglas de cumplimiento de cada compañía."
+        q: "¿Cómo decidía el módulo a quién certificar en el evento de Sanofi?",
+        a: "Con la asistencia registrada en el evento de Sanofi. Recibía el certificado quien estuvo en una charla del primer día, en la sesión de expertos y en una charla del segundo día. merahki.ai construyó esa validación."
       }
     ],
+    quienEs: "Sanofi es una compañía biofarmacéutica impulsada por la investigación y el desarrollo y por la inteligencia artificial.",
+    audiencia: "Médicos generales y pediatras de atención primaria de Latinoamérica",
+    medicion: "Los programas se midieron por inscritos y certificados. En microbiota la medición llegó hasta el aprendizaje, porque el certificado exigía aprobar una evaluación. El certificado del evento de 2024 mide asistencia.",
     resumen: "Programa de microbiota de 100 horas con 96 médicos certificados, curso de alergología de 12 conferencias y certificación de 214 invitados de un evento."
   },
   en: {
@@ -271,43 +306,62 @@ export const caso: CasoSpec = {
         {
           valor: "96",
           etiqueta: "physicians certified in the 100-hour microbiota program",
-          fuente: "merahki.ai project records, 2022"
+          fuente: "merahki.ai project records, 2022",
+          nivel: "aprendizaje"
         },
         {
           valor: "8",
           etiqueta: "countries with physicians certified in the microbiota program",
-          fuente: "Program closing video, Sanofi, 2022"
+          fuente: "Program closing video, Sanofi, 2022",
+          nivel: "alcance"
         },
         {
           valor: "206",
           etiqueta: "people enrolled in the allergy course, most of them general practitioners and pediatricians",
-          fuente: "Course enrollment form, 2024"
+          fuente: "Course enrollment form, 2024",
+          nivel: "alcance"
         },
         {
           valor: "87%",
           etiqueta: "of the 2024 event guests received their certificate (214 of 246)",
-          fuente: "Event attendance and certification report, April 2024"
+          fuente: "Event attendance and certification report, April 2024",
+          nivel: "alcance"
         }
       ]
     },
     preguntas: [
       {
-        q: "Who wrote the course content?",
-        a: "The specialists who gave each lecture. merahki.ai did the instructional design, templates, recording, editing and setup, and adjusted every video after Sanofi's medical review."
+        q: "Who did Sanofi build its microbiota program with?",
+        a: "Sanofi built it with merahki.ai. merahki.ai recorded and edited the 17 lectures, designed the graphics and set up the 10 modules. The content belongs to the specialists who gave each lecture."
       },
       {
-        q: "How was Sanofi's medical review handled?",
-        a: "Every presentation went through Sanofi's review before publication. merahki.ai added the references, the conflict-of-interest slide, the approval code and an acronym glossary. Each video went through up to four versions."
+        q: "What is Sanofi's microbiota program?",
+        a: "It is a 100-hour online program for physicians, sponsored by Sanofi. It has 17 lectures by specialists from several countries in 10 modules. merahki.ai produced it and later turned it into 15 reels."
       },
       {
-        q: "How did the module decide who got a certificate?",
-        a: "With the attendance recorded at the event. Guests who attended a talk on day one, the expert session and a talk on day two received it. Speakers and ambassadors were always certified."
+        q: "Who did Sanofi train with its microbiota and allergy programs?",
+        a: "Primary care physicians across Latin America, mostly general practitioners and pediatricians. Sanofi's microbiota program certified physicians from 8 countries. merahki.ai also produced the allergy course, with 206 people enrolled."
       },
       {
-        q: "Can you produce a program like this for another pharmaceutical company?",
-        a: "Yes. We design, produce and run sponsored medical education programs, with the content of the company's specialists and its own compliance rules."
+        q: "Which merahki.ai services did Sanofi use?",
+        a: "Sanofi used four merahki.ai services: continuing medical education, course virtualization, Customer Education and custom development. Together they delivered 29 lectures, 15 reels and a web certification module."
+      },
+      {
+        q: "What results did Sanofi's microbiota program achieve?",
+        a: "It certified 96 physicians from 8 countries. In addition, Sanofi's allergy course had 206 people enrolled. At the 2024 event, merahki.ai's module certified 214 of 246 guests, or 87%."
+      },
+      {
+        q: "How did merahki.ai handle Sanofi's medical review?",
+        a: "Every presentation went through Sanofi's review before publication. merahki.ai added the references, the conflict-of-interest slide, the approval code and a glossary of abbreviations. Each video had up to four versions."
+      },
+      {
+        q: "How did the module decide who to certify at Sanofi's event?",
+        a: "By the attendance recorded at Sanofi's event. The certificate went to those who attended a talk on day one, the expert session and a talk on day two. merahki.ai built that validation."
       }
     ],
+    quienEs: "Sanofi is an R&D driven, AI-powered biopharma company.",
+    audiencia: "General practitioners and pediatricians in primary care across Latin America",
+    medicion: "The programs were measured by enrollment and certificates. In microbiota, measurement reached the learning level, because the certificate required passing an assessment. The 2024 event certificate measures attendance.",
     resumen: "100-hour microbiota program with 96 certified physicians, a 12-lecture allergy course and certification for 214 guests at an event."
   }
 };

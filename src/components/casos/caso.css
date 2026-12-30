@@ -1,0 +1,117 @@
+/* Página de caso de cliente (30-dic-2026). Se suma a product-page.css: usa sus variables, botones, chips, preguntas y
+   cierre. Todo vive bajo .pp.caso para no tocar las páginas de producto. Contraste AA y objetivos táctiles de 44 px. */
+
+/* ── Portada ─────────────────────────────────────────────────────────── */
+.pp.caso .caso-portada { padding-top: 104px; padding-bottom: 56px; }
+@media (min-width: 768px) { .pp.caso .caso-portada { padding-top: 128px; padding-bottom: 80px; } }
+.pp.caso .migas ol { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 14px; color: var(--mute); }
+.pp.caso .migas li + li::before { content: "/"; margin-right: 8px; color: var(--line2); }
+.pp.caso .migas a { color: var(--body); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; padding-block: 12px; }
+.pp.caso .migas a:hover { color: var(--ink); text-decoration-color: currentColor; }
+.pp.caso .migas [aria-current] { color: var(--ink); }
+.pp.caso .hero-texto { margin-top: 28px; max-width: 860px; }
+.pp.caso .caso-logo { margin-bottom: 22px; }
+.pp.caso .caso-logo img { max-width: 200px; opacity: 1; }
+.pp.caso .caso-fechas { margin-top: 22px; font-size: 14px; line-height: 1.5; color: var(--mute); }
+@media (max-width: 767px) { .pp.caso .caso-fechas { order: 5; } }
+
+/* Resultados en la portada: valor, qué mide, nivel y fuente. */
+.pp.caso .caso-resultados { margin-top: 40px; scroll-margin-top: 96px; }
+@media (min-width: 768px) { .pp.caso .caso-resultados { margin-top: 56px; } }
+.pp.caso .caso-cifras { display: grid; gap: 12px; }
+@media (min-width: 640px) { .pp.caso .caso-cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+@media (min-width: 1024px) {
+  .pp.caso .caso-cifras.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pp.caso .caso-cifras.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.pp.caso .caso-cifra { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 22px; border-radius: var(--r); background: linear-gradient(180deg, rgba(32, 19, 56, .82), rgba(16, 9, 30, .9)); border: 1px solid rgba(192, 132, 252, .3); }
+.pp.caso .caso-cifra b { font-size: clamp(36px, 3.4vw, 48px); line-height: 1; font-weight: 800; letter-spacing: -0.03em; color: var(--num); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pp.caso .caso-cifra .et { font-size: 16px; line-height: 1.4; color: var(--ink); }
+.pp.caso .caso-cifra .nivel { margin-top: auto; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #E9D5FF; background: rgba(192, 132, 252, .16); border: 1px solid rgba(192, 132, 252, .35); border-radius: 999px; padding: 4px 10px; }
+.pp.caso .caso-cifra .src { margin: 0; }
+
+/* ── Cuerpo: relato a dos tercios y ficha al lado ────────────────────── */
+.pp.caso .caso-cuerpo { padding-block: 48px 64px; }
+@media (min-width: 1024px) { .pp.caso .caso-cuerpo { padding-block: 88px 104px; } }
+.pp.caso .caso-grid { display: grid; gap: 40px; }
+@media (min-width: 1024px) {
+  .pp.caso .caso-grid { grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); gap: 64px; align-items: start; }
+  .pp.caso .caso-relato { grid-column: 1; grid-row: 1; }
+  .pp.caso .caso-ficha { grid-column: 2; grid-row: 1; position: sticky; top: 104px; }
+}
+
+.pp.caso .caso-ficha { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; box-shadow: var(--shadow); }
+.pp.caso .caso-ficha-logo { margin-bottom: 18px; }
+.pp.caso .caso-ficha-logo img { max-width: 180px; opacity: 1; }
+.pp.caso .caso-ficha h2 { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--kick); }
+.pp.caso .caso-ficha dl { margin: 14px 0 0; display: grid; }
+.pp.caso .caso-ficha dl > div { padding-block: 12px; border-top: 1px solid var(--line); }
+.pp.caso .caso-ficha dt { font-size: 13px; font-weight: 600; color: var(--mute); }
+.pp.caso .caso-ficha dd { margin: 2px 0 0; font-size: 16px; line-height: 1.5; color: var(--ink); }
+.pp.caso .caso-ficha dd a { color: var(--acc); text-decoration: underline; text-underline-offset: 3px; }
+.pp.caso .caso-ficha .btn { margin-top: 12px; width: 100%; }
+
+.pp.caso .caso-relato { display: grid; gap: 56px; min-width: 0; }
+@media (min-width: 1024px) { .pp.caso .caso-relato { gap: 72px; } }
+.pp.caso .caso-relato > section { scroll-margin-top: 96px; }
+.pp.caso .caso-relato .h2 { font-size: clamp(22px, 2.4vw, 32px); max-width: 28ch; }
+.pp.caso .caso-relato .lead { font-size: 18px; max-width: 64ch; }
+.pp.caso .caso-relato h3 { font-size: 18px; line-height: 1.3; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+.pp.caso .caso-relato .tx { margin-top: 6px; font-size: 16px; line-height: 1.6; color: var(--body); max-width: 64ch; }
+
+.pp.caso .caso-obstaculos { margin-top: 28px; display: grid; gap: 12px; }
+.pp.caso .caso-obstaculos li { padding: 20px 22px; background: var(--card); border: 1px solid var(--line); border-left: 3px solid #A855F7; border-radius: 14px; box-shadow: var(--shadow); }
+
+.pp.caso .caso-linea { margin-top: 28px; display: grid; }
+.pp.caso .caso-linea li { position: relative; padding: 0 0 28px 56px; }
+.pp.caso .caso-linea li:last-child { padding-bottom: 0; }
+.pp.caso .caso-linea .n { position: absolute; left: 0; top: 0; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; font-size: 15px; font-weight: 800; color: #fff; background: linear-gradient(135deg, #7C3AED, #A21CAF); }
+.pp.caso .caso-linea li::before { content: ""; position: absolute; left: 19px; top: 46px; bottom: 6px; width: 2px; border-radius: 1px; background: var(--line2); }
+.pp.caso .caso-linea li:last-child::before { display: none; }
+.pp.caso .caso-linea h3 { padding-top: 8px; }
+
+.pp.caso .caso-servicios { margin-top: 28px; display: grid; gap: 12px; }
+.pp.caso .caso-servicios li { padding: 20px 22px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+.pp.caso .caso-servicios .etq { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--kick); margin-bottom: 6px; }
+.pp.caso .caso-servicios .etq a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+.pp.caso .caso-medicion { margin-top: 18px; font-size: 17px; line-height: 1.6; color: var(--body); max-width: 64ch; }
+.pp.caso .caso-medicion b { color: var(--ink); font-weight: 650; }
+.pp.caso .caso-barras { margin: 28px 0 0; padding: 22px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); }
+.pp.caso .caso-barras figcaption { font-size: 16px; font-weight: 650; color: var(--ink); }
+.pp.caso .caso-barras ul { margin-top: 16px; display: grid; gap: 16px; }
+.pp.caso .caso-barras li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: baseline; }
+.pp.caso .caso-barras .et { font-size: 15px; line-height: 1.4; color: var(--body); }
+.pp.caso .caso-barras b { font-size: 18px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pp.caso .caso-barras .barra { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: var(--pill); overflow: hidden; }
+.pp.caso .caso-barras .barra i { display: block; height: 100%; width: calc(var(--v) * 100%); border-radius: inherit; background: linear-gradient(90deg, #7C3AED, #DB2777); }
+.pp.caso .caso-barras .src { margin-top: 16px; }
+
+.pp.caso .caso-frase { margin: 0; padding: 28px; border-radius: var(--r); background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.pp.caso .caso-frase blockquote { margin: 0; }
+.pp.caso .caso-frase p { font-size: 22px; line-height: 1.4; font-weight: 600; color: var(--ink); }
+.pp.caso .caso-frase figcaption { margin-top: 14px; font-size: 15px; color: var(--mute); }
+.pp.caso .caso-imagen { margin: 0; }
+.pp.caso .caso-imagen img { display: block; width: 100%; height: auto; border-radius: var(--r); border: 1px solid var(--line); }
+.pp.caso .caso-imagen figcaption { margin-top: 10px; font-size: 14px; color: var(--mute); }
+
+/* ── Catálogo de productos y servicios ───────────────────────────────── */
+.pp.caso .caso-catalogo { display: grid; gap: 14px; }
+@media (min-width: 640px) { .pp.caso .caso-catalogo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+@media (min-width: 1024px) {
+  .pp.caso .caso-catalogo.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pp.caso .caso-catalogo.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.pp.caso .caso-catalogo a, .pp.caso .caso-relacionados a { display: flex; flex-direction: column; height: 100%; padding: 24px; border-radius: var(--r); background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
+.pp.caso .caso-catalogo a:hover, .pp.caso .caso-relacionados a:hover { border-color: var(--acc); }
+@media (prefers-reduced-motion: no-preference) { .pp.caso .caso-catalogo a:hover, .pp.caso .caso-relacionados a:hover { transform: translateY(-2px); } }
+.pp.caso .caso-catalogo .tipo { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--kick); }
+.pp.caso .caso-catalogo h3, .pp.caso .caso-relacionados h3 { margin-top: 8px; font-size: 20px; line-height: 1.25; font-weight: 700; color: var(--ink); }
+.pp.caso .caso-catalogo p, .pp.caso .caso-relacionados p { margin-top: 8px; font-size: 16px; line-height: 1.55; color: var(--body); }
+.pp.caso .ir { margin-top: auto; padding-top: 18px; font-size: 15px; font-weight: 600; color: var(--acc); }
+
+/* ── Casos relacionados ──────────────────────────────────────────────── */
+.pp.caso .caso-relacionados { display: grid; gap: 16px; }
+@media (min-width: 768px) { .pp.caso .caso-relacionados { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pp.caso .caso-rel-logo { min-height: 40px; margin-bottom: 14px; }
+.pp.caso .caso-relacionados .ctx { font-size: 13px; font-weight: 600; color: var(--mute); }

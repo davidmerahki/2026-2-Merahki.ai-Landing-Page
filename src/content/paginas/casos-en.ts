@@ -1,4 +1,4 @@
-import type { Pagina } from "./types";
+import type { FiltroTarjeta, OpcionesFiltro, Pagina } from "./types";
 
 // Case studies (Dec 6, 2026, version 3). English twin of casos-es.ts: index of merahki.ai's client cases, by sector.
 // David, Dec 6: follow the Colsubsidio case for every other project and name only the end client, never Universidad de
@@ -7,59 +7,153 @@ import type { Pagina } from "./types";
 // clients that were already on this page and do not have their own case yet. Colsubsidio keeps «with Uniandes», as David
 // approved for that case.
 const A = 'class="underline underline-offset-2"';
-const COLSUBSIDIO = "/case-studies/colsubsidio-uniandes-gobierno-corporativo";
 
+type Tarjeta = { cliente: string; contexto: string; texto: string; href?: string; enlace?: string; filtro?: FiltroTarjeta };
 // <casos-generados> Lo escribe scripts/crear-rutas-casos.mjs desde src/content/casos: no editar a mano.
-const TARJETAS: Record<string, { cliente: string; contexto: string; texto: string; href: string; enlace: string }[]> = {
+const TARJETAS: Record<string, Tarjeta[]> = {
   "salud": [
     {
       "cliente": "Clínica Shaio",
       "contexto": "Health · 2026",
       "texto": "Virtual classroom for the course on digital technologies and AI: 7 units and two groups with 16 hours of sessions each, in 2026.",
       "href": "/case-studies/clinica-shaio-ia-profesionales-salud",
-      "enlace": "See the full case"
+      "enlace": "See the full case",
+      "filtro": {
+        "sector": "salud",
+        "audiencias": [
+          "profesionales-salud",
+          "equipo"
+        ],
+        "servicios": [
+          "educacion-medica",
+          "formacion-equipo",
+          "virtualizacion"
+        ]
+      }
     },
     {
       "cliente": "Merck",
       "contexto": "Health · 2026",
       "texto": "Hypothyroidism 360° course: 24 videos in 8 modules on the merahki.ai LMS. 749 physicians from Colombia, Peru and Ecuador registered in three weeks.",
       "href": "/case-studies/merck-hipotiroidismo-360",
-      "enlace": "See the full case"
+      "enlace": "See the full case",
+      "filtro": {
+        "sector": "salud",
+        "audiencias": [
+          "profesionales-salud"
+        ],
+        "servicios": [
+          "educacion-medica",
+          "virtualizacion",
+          "lms",
+          "credenciales-pok"
+        ]
+      }
     },
     {
       "cliente": "Hypnos",
       "contexto": "Health · 2023",
-      "texto": "Video that teaches how to use the cushion, alone or with a caregiver: six use situations, testimonials and two cuts.",
+      "texto": "Customer Education video for the Hypnos cushion: 6 use situations for people in recovery and caregivers, in two cuts.",
       "href": "/case-studies/hypnos-video-uso-cojin",
-      "enlace": "See the full case"
+      "enlace": "See the full case",
+      "filtro": {
+        "sector": "salud",
+        "audiencias": [
+          "clientes"
+        ],
+        "servicios": [
+          "customer-education"
+        ]
+      }
     },
     {
       "cliente": "Novo Nordisk",
       "contexto": "Health · 2023-2026",
       "texto": "48-lecture obesity course that certified 1,627 physicians across five cohorts, and a 29-video hemophilia course.",
       "href": "/case-studies/novo-nordisk-obesidad-y-hemofilia",
-      "enlace": "See the full case"
+      "enlace": "See the full case",
+      "filtro": {
+        "sector": "salud",
+        "audiencias": [
+          "profesionales-salud"
+        ],
+        "servicios": [
+          "educacion-medica",
+          "virtualizacion",
+          "customer-education"
+        ]
+      }
     },
     {
       "cliente": "AstraZeneca",
       "contexto": "Health · 2022",
       "texto": "Online heart failure course with 23 lectures by 20 specialists from Colombia and Peru. 100 enrollees and an average grade of 9.2 out of 10.",
       "href": "/case-studies/astrazeneca-insuficiencia-cardiaca",
-      "enlace": "See the full case"
+      "enlace": "See the full case",
+      "filtro": {
+        "sector": "salud",
+        "audiencias": [
+          "profesionales-salud"
+        ],
+        "servicios": [
+          "educacion-medica",
+          "virtualizacion"
+        ]
+      }
     },
     {
       "cliente": "Novartis",
       "contexto": "Health · 2022",
       "texto": "Online spondyloarthritis course for primary care: 4 modules, 9 specialist lectures, reading materials and assessments.",
       "href": "/case-studies/novartis-espondiloartritis",
-      "enlace": "See the full case"
+      "enlace": "See the full case",
+      "filtro": {
+        "sector": "salud",
+        "audiencias": [
+          "profesionales-salud"
+        ],
+        "servicios": [
+          "educacion-medica",
+          "virtualizacion"
+        ]
+      }
     },
     {
       "cliente": "Sanofi",
       "contexto": "Health · 2022-2024",
       "texto": "100-hour microbiota program with 96 certified physicians, a 12-lecture allergy course and certification for 214 guests at an event.",
       "href": "/case-studies/sanofi-educacion-medica",
-      "enlace": "See the full case"
+      "enlace": "See the full case",
+      "filtro": {
+        "sector": "salud",
+        "audiencias": [
+          "profesionales-salud"
+        ],
+        "servicios": [
+          "educacion-medica",
+          "virtualizacion",
+          "customer-education",
+          "desarrollo"
+        ]
+      }
+    }
+  ],
+  "cajas": [
+    {
+      "cliente": "Colsubsidio with Uniandes",
+      "contexto": "Family compensation fund · 2026",
+      "texto": "Maturity assessment, logs and reports for 85 member SMEs. The team finds information in 90% less time, and Colsubsidio repurchased the program for three more cohorts.",
+      "href": "/case-studies/colsubsidio-uniandes-gobierno-corporativo",
+      "enlace": "See the full case",
+      "filtro": {
+        "sector": "cajas",
+        "audiencias": [
+          "clientes"
+        ],
+        "servicios": [
+          "desarrollo"
+        ]
+      }
     }
   ],
   "fundaciones": [
@@ -68,28 +162,70 @@ const TARJETAS: Record<string, { cliente: string; contexto: string; texto: strin
       "contexto": "Foundations · 2026",
       "texto": "Real estate trust program for judges and magistrates: five live sessions with ten experts, 28 certificates and a 74-page guide.",
       "href": "/case-studies/abacos-fiducia-360",
-      "enlace": "See the full case"
+      "enlace": "See the full case",
+      "filtro": {
+        "sector": "fundaciones",
+        "audiencias": [
+          "servidores-publicos"
+        ],
+        "servicios": [
+          "virtualizacion",
+          "lms"
+        ]
+      }
     },
     {
       "cliente": "Operación Sonrisa",
       "contexto": "Foundations · 2025-2026",
       "texto": "Cuenta Conmigo online program on the merahki.ai LMS: five modules and 100+ participants, 31 of whom have completed all five.",
       "href": "/case-studies/operacion-sonrisa-cuenta-conmigo",
-      "enlace": "See the full case"
+      "enlace": "See the full case",
+      "filtro": {
+        "sector": "fundaciones",
+        "audiencias": [
+          "profesionales-salud",
+          "aliados"
+        ],
+        "servicios": [
+          "lms",
+          "virtualizacion",
+          "contenido-interactivo",
+          "credenciales-pok"
+        ]
+      }
     },
     {
       "cliente": "Aflora",
       "contexto": "Foundations · 2023",
       "texto": "Online course “Project Management Cycle” for social organizations: 18 videos, 3 podcasts, infographics and interactive readings.",
       "href": "/case-studies/aflora-ciclo-de-gestion-de-proyectos",
-      "enlace": "See the full case"
+      "enlace": "See the full case",
+      "filtro": {
+        "sector": "fundaciones",
+        "audiencias": [
+          "clientes"
+        ],
+        "servicios": [
+          "virtualizacion",
+          "contenido-interactivo"
+        ]
+      }
     },
     {
       "cliente": "DRC",
       "contexto": "Foundations · 2023",
       "texto": "20+ videos filmed, animated and edited for its entrepreneurship and employability programs for migrants, refugees and host communities.",
       "href": "/case-studies/drc-emprendimiento-y-empleabilidad",
-      "enlace": "See the full case"
+      "enlace": "See the full case",
+      "filtro": {
+        "sector": "fundaciones",
+        "audiencias": [
+          "ciudadania"
+        ],
+        "servicios": [
+          "virtualizacion"
+        ]
+      }
     }
   ],
   "universidades": [
@@ -98,7 +234,17 @@ const TARJETAS: Record<string, { cliente: string; contexto: string; texto: strin
       "contexto": "Universities · 2026",
       "texto": "Strategy and data course for administrative staff. Redesign with the professor, 12 videos and 6 modules in the virtual classroom, in 2026.",
       "href": "/case-studies/uniandes-estrategia-y-analisis-de-datos",
-      "enlace": "See the full case"
+      "enlace": "See the full case",
+      "filtro": {
+        "sector": "universidades",
+        "audiencias": [
+          "equipo"
+        ],
+        "servicios": [
+          "virtualizacion",
+          "formacion-equipo"
+        ]
+      }
     }
   ],
   "empresas": [
@@ -107,35 +253,56 @@ const TARJETAS: Record<string, { cliente: string; contexto: string; texto: strin
       "contexto": "Chamber of commerce · 2025-2026",
       "texto": "20-hour online course in 5 modules on Japanese culture and business, after setting up its SME platform in 2025.",
       "href": "/case-studies/camara-colombo-japonesa-ruta-a-japon",
-      "enlace": "See the full case"
-    },
-    {
-      "cliente": "Query",
-      "contexto": "SME software · 2025",
-      "texto": "7 videos under one minute that show how its management platform replaces spreadsheets in an SME.",
-      "href": "/case-studies/query-videos-de-producto",
-      "enlace": "See the full case"
+      "enlace": "See the full case",
+      "filtro": {
+        "sector": "empresas",
+        "audiencias": [
+          "clientes"
+        ],
+        "servicios": [
+          "virtualizacion",
+          "lms",
+          "contenido-interactivo"
+        ]
+      }
     },
     {
       "cliente": "Vásquez Kennedy",
       "contexto": "Companies · 2024-2026",
       "texto": "80+ videos for seven professional development courses, plus the interactive activities and the demo of its Conekta platform.",
       "href": "/case-studies/vasquez-kennedy-siete-cursos-virtuales",
-      "enlace": "See the full case"
+      "enlace": "See the full case",
+      "filtro": {
+        "sector": "empresas",
+        "audiencias": [
+          "clientes"
+        ],
+        "servicios": [
+          "virtualizacion",
+          "contenido-interactivo",
+          "desarrollo"
+        ]
+      }
     },
     {
       "cliente": "Parque Arauco",
       "contexto": "Shopping centers · 2023-2024",
-      "texto": "21-minute occupational health and safety induction video for employees, contractors and tenants of its six shopping centers.",
+      "texto": "Customer Education on video: a 21-minute safety induction for tenants, contractors and employees of its six shopping centers.",
       "href": "/case-studies/parque-arauco-induccion-seguridad",
-      "enlace": "See the full case"
-    },
-    {
-      "cliente": "TAO Química",
-      "contexto": "Food industry · 2023",
-      "texto": "11-screen interactive on cheese production and two videos for its customers' production and quality teams.",
-      "href": "/case-studies/tao-quimica-interactivo-procesos",
-      "enlace": "See the full case"
+      "enlace": "See the full case",
+      "filtro": {
+        "sector": "empresas",
+        "audiencias": [
+          "clientes",
+          "aliados",
+          "equipo"
+        ],
+        "servicios": [
+          "customer-education",
+          "partner-education",
+          "formacion-equipo"
+        ]
+      }
     }
   ],
   "gobierno": [
@@ -144,53 +311,214 @@ const TARJETAS: Record<string, { cliente: string; contexto: string; texto: strin
       "contexto": "International development · 2025",
       "texto": "Nine videos recorded and edited and the banners of the artificial intelligence course for legislators, ready before the first class.",
       "href": "/case-studies/undp-ia-y-procesos-legislativos",
-      "enlace": "See the full case"
+      "enlace": "See the full case",
+      "filtro": {
+        "sector": "gobierno",
+        "audiencias": [
+          "servidores-publicos"
+        ],
+        "servicios": [
+          "virtualizacion"
+        ]
+      }
     },
     {
       "cliente": "BID",
       "contexto": "Government · 2024-2026",
       "texto": "65 videos filmed on set, 26 podcasts and 12 infographics for its online course on public policy for productivity in Colombia.",
       "href": "/case-studies/bid-politicas-publicas-productividad",
-      "enlace": "See the full case"
+      "enlace": "See the full case",
+      "filtro": {
+        "sector": "gobierno",
+        "audiencias": [
+          "servidores-publicos"
+        ],
+        "servicios": [
+          "virtualizacion",
+          "contenido-interactivo"
+        ]
+      }
     },
     {
-      "cliente": "Colombia Productiva",
+      "cliente": "iNNpulsa Colombia",
       "contexto": "Government · 2024",
       "texto": "Virtualization of the SDG and circular economy units of its sustainability course, which ran 27 editions with 1,200+ enrollees in 2024.",
       "href": "/case-studies/colombia-productiva-sostenibilidad",
-      "enlace": "See the full case"
+      "enlace": "See the full case",
+      "filtro": {
+        "sector": "gobierno",
+        "audiencias": [
+          "clientes"
+        ],
+        "servicios": [
+          "virtualizacion",
+          "contenido-interactivo"
+        ]
+      }
     },
     {
       "cliente": "Rama Judicial",
       "contexto": "Government · 2024",
       "texto": "Videos and design pieces for the AI course of the Judicial School. 1,400 judicial employees enrolled and 1,227 certified.",
       "href": "/case-studies/rama-judicial-inteligencia-artificial",
-      "enlace": "See the full case"
+      "enlace": "See the full case",
+      "filtro": {
+        "sector": "gobierno",
+        "audiencias": [
+          "equipo",
+          "servidores-publicos"
+        ],
+        "servicios": [
+          "virtualizacion",
+          "contenido-interactivo"
+        ]
+      }
     },
     {
       "cliente": "Secretaría de Cultura de Bogotá",
       "contexto": "Government · 2024-2026",
       "texto": "Two online courses for the cultural sector: cultural marketing, with 20 videos and a 360° tour, and legal and accounting information for nonprofits.",
       "href": "/case-studies/secretaria-cultura-bogota-cursos-virtuales",
-      "enlace": "See the full case"
+      "enlace": "See the full case",
+      "filtro": {
+        "sector": "gobierno",
+        "audiencias": [
+          "ciudadania"
+        ],
+        "servicios": [
+          "virtualizacion",
+          "contenido-interactivo"
+        ]
+      }
     },
     {
       "cliente": "Agencia Atenea",
       "contexto": "Government · 2023",
       "texto": "1,600 minutes of video for 11 programs in three weeks of production, plus LMS operation, dashboards and student follow-up on WhatsApp.",
       "href": "/case-studies/agencia-atenea-todos-a-la-u",
-      "enlace": "See the full case"
+      "enlace": "See the full case",
+      "filtro": {
+        "sector": "gobierno",
+        "audiencias": [
+          "ciudadania",
+          "estudiantes"
+        ],
+        "servicios": [
+          "virtualizacion",
+          "lifelong-learning",
+          "desarrollo"
+        ]
+      }
     }
   ]
 };
-const CASOS_CON_PAGINA = 23;
+const FILTROS: OpcionesFiltro = {
+  "sector": [
+    {
+      "clave": "salud",
+      "nombre": "Health"
+    },
+    {
+      "clave": "gobierno",
+      "nombre": "Government"
+    },
+    {
+      "clave": "cajas",
+      "nombre": "Family compensation funds"
+    },
+    {
+      "clave": "empresas",
+      "nombre": "Companies"
+    },
+    {
+      "clave": "fundaciones",
+      "nombre": "Foundations and development organizations"
+    },
+    {
+      "clave": "universidades",
+      "nombre": "Universities"
+    }
+  ],
+  "audiencia": [
+    {
+      "clave": "clientes",
+      "nombre": "Customers"
+    },
+    {
+      "clave": "aliados",
+      "nombre": "Partners and distributors"
+    },
+    {
+      "clave": "equipo",
+      "nombre": "Internal team"
+    },
+    {
+      "clave": "profesionales-salud",
+      "nombre": "Health professionals"
+    },
+    {
+      "clave": "servidores-publicos",
+      "nombre": "Public servants"
+    },
+    {
+      "clave": "estudiantes",
+      "nombre": "Students"
+    },
+    {
+      "clave": "ciudadania",
+      "nombre": "Citizens"
+    }
+  ],
+  "servicio": [
+    {
+      "clave": "virtualizacion",
+      "nombre": "Course virtualization"
+    },
+    {
+      "clave": "lms",
+      "nombre": "merahki.ai LMS"
+    },
+    {
+      "clave": "credenciales-pok",
+      "nombre": "Credentials with POK"
+    },
+    {
+      "clave": "customer-education",
+      "nombre": "Customer Education"
+    },
+    {
+      "clave": "partner-education",
+      "nombre": "Partner Education"
+    },
+    {
+      "clave": "formacion-equipo",
+      "nombre": "Team training"
+    },
+    {
+      "clave": "lifelong-learning",
+      "nombre": "Lifelong Learning"
+    },
+    {
+      "clave": "educacion-medica",
+      "nombre": "Continuing medical education"
+    },
+    {
+      "clave": "contenido-interactivo",
+      "nombre": "Interactive content"
+    },
+    {
+      "clave": "desarrollo",
+      "nombre": "Custom development"
+    }
+  ]
+};
+const CASOS_CON_PAGINA = 22;
 // </casos-generados>
 
-type Tarjeta = { cliente: string; contexto: string; texto: string; href?: string; enlace?: string };
 /** Cases with a page first, newest to oldest, then the clients that do not have one yet. */
 const grupo = (g: string, sinPagina: Tarjeta[] = []): Tarjeta[] => {
   const con = TARJETAS[g] ?? [];
-  return [...con, ...sinPagina.filter((t) => !con.some((c) => c.cliente === t.cliente))];
+  return [...con, ...sinPagina.filter((t) => !con.some((c) => c.cliente === t.cliente)).map((t) => ({ ...t, filtro: { sector: g } }))];
 };
 
 export const pagina: Pagina = {
@@ -205,7 +533,7 @@ export const pagina: Pagina = {
   hero: {
     kicker: "Case studies",
     titulo: "merahki.ai's case studies are health, government and business programs for organizations that want examples from their sector",
-    subtitulo: `These are the cases we can share publicly, grouped by sector. The ${CASOS_CON_PAGINA + 1} with their own page cover the situation, what we did, the services and the results.`,
+    subtitulo: `These are the cases we can share publicly, grouped by sector. The ${CASOS_CON_PAGINA} with their own page cover the situation, what we did, the services and the results.`,
     puntos: ["38 organizations in 8 countries", "20,000+ hours since 2018", "Health, government, compensation funds, foundations, universities and companies"],
     transicion: { texto: "See the health cases", href: "#health" },
   },
@@ -220,6 +548,7 @@ export const pagina: Pagina = {
         { titulo: "You have to defend the decision", texto: "Your manager, your committee or your supervisor will ask who else has built a program like this." },
       ],
     },
+    { t: "filtro", id: "filtros", opciones: FILTROS },
     {
       t: "casos",
       id: "health",
@@ -234,9 +563,7 @@ export const pagina: Pagina = {
       id: "compensation-funds",
       kicker: "Family compensation funds",
       titulo: "With Colsubsidio and Uniandes we built the tools of a corporate governance program for SMEs",
-      items: [
-        { cliente: "Colsubsidio with Uniandes", contexto: "Family compensation fund · 2026", texto: "Maturity assessment, logs and reports for 85 member SMEs. The team finds information in 90% less time, and Colsubsidio repurchased the program for three more cohorts.", href: COLSUBSIDIO, enlace: "See the full case" },
-      ],
+      items: grupo("cajas"),
     },
     {
       t: "casos",
