@@ -10,6 +10,8 @@ const D2244 = "https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.p
 const D1330 = "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=98270";
 const ASCUN = "https://ascun.org.co/noticias-ascun/mas-de-370-participantes-debaten-el-futuro-de-las-microcredenciales-en-la-educacion-superior-colombiana-2/";
 const UDEM = "https://normasyreglamentos.udemedellin.edu.co/wp-content/uploads/2023/09/Acuerdo-6-del-15-de-marzo-de-2022-Microcredenciales.pdf";
+// Ecuador (30-dic-2026): the CES regulation came after the UNESCO IESALC mapping. Read in the copy published by Primicias.
+const CES_EC = "https://www.primicias.ec/uploads/files/2026/10/06/RPC-SE-14-No.038-2026-signed-signed.pdf";
 const POK_SANTOTO = "https://www.pok.tech/blog/es/posts/microcredenciales-homologables-universidad-santo-tomas-santotoup";
 
 export const articulo: Articulo = {
@@ -30,10 +32,11 @@ export const articulo: Articulo = {
     "UNESCO IESALC micro-credentials",
   ],
   published: "2026-12-28",
+  updated: "2026-12-30",
   readingMinutes: 9,
   summary: [
     `Colombia has no rule that defines or regulates micro-credentials. The only mention in a national decree is in <a href="${D2244}">Decree 2244 of 2023</a>, which lets institutions consider them when recognizing prior learning.`,
-    `In Latin America and the Caribbean, only Uruguay and Jamaica have a national definition. Mexico regulates them in one state, Guanajuato, and Chile is studying them within its reforms, according to the <a href="${IESALC}">UNESCO IESALC mapping (2025)</a>.`,
+    `In Latin America and the Caribbean, Uruguay, Jamaica and, since September 2026, Ecuador have a national rule. Mexico regulates them in one state, Guanajuato, and Chile is studying them within its reforms. The data comes from the <a href="${IESALC}">UNESCO IESALC mapping (2025)</a> and the <a href="${CES_EC}">regulation by Ecuador's Higher Education Council</a>.`,
     `In the <a href="${OEI_2026}">2026 OEI survey</a>, 25 of 69 institutions in 14 countries say their country has some form of national regulation. Spain and Portugal follow European policy, which does have specific frameworks.`,
     `Universities are moving ahead without waiting: 34 institutions in that survey already have internal rules and 39 have new micro-credentials in design.`,
     `While regulation arrives, a university can define the micro-credential in its own policy, design it by competencies, set the credit rule and issue it as a verifiable credential.`,
@@ -41,7 +44,7 @@ export const articulo: Articulo = {
   body: [
     {
       t: "p",
-      html: `Colombia has no national rule that defines what a <strong>micro-credential</strong> is, who can issue one or how much it is worth. Each institution decides under its own autonomy. The same is true across most of Latin America: the latest studies by the OEI and UNESCO IESALC show that universities in the region launch micro-credentials faster than governments regulate them.`,
+      html: `Colombia has no national rule that defines what a <strong>micro-credential</strong> is, who can issue one or how much it is worth. Each institution decides under its own autonomy. The same is true across much of Latin America: the latest studies by the OEI and UNESCO IESALC show that universities in the region launch micro-credentials faster than governments regulate them.`,
     },
     {
       t: "p",
@@ -74,15 +77,16 @@ export const articulo: Articulo = {
     { t: "h2", text: "Which countries in Latin America and the Caribbean have regulation", id: "region" },
     {
       t: "p",
-      html: `Only two countries in Latin America and the Caribbean have a national definition of a micro-credential: Uruguay and Jamaica. The rest are at an early stage. The table sums up what the UNESCO IESALC mapping found, published in 2025 (pp. 9, 25 and 26 of the Spanish edition). Spain is included as a reference, because it is the Ibero-American country with the most public policy on the topic.`,
+      html: `Three countries in Latin America and the Caribbean have a national rule on micro-credentials: Uruguay, Jamaica and Ecuador. The rest are at an early stage. The table sums up what the UNESCO IESALC mapping found, published in 2025 (pp. 9, 25 and 26 of the Spanish edition), and adds the regulation Ecuador approved afterward. Spain is included as a reference, because it is the Ibero-American country with the most public policy on the topic.`,
     },
     {
       t: "table",
-      caption: "State of national regulation of micro-credentials. Sources: UNESCO IESALC (2025) and OEI (2024).",
+      caption: "State of national regulation of micro-credentials, as of December 2026. Sources: UNESCO IESALC (2025), OEI (2024) and Ecuador's CES (2026).",
       head: ["Country", "State of regulation", "Detail"],
       rows: [
         ["Uruguay", "National definition", "A decree from late 2024 defines micro-credentials for recognizing university-level training"],
         ["Jamaica", "Definition and standards", "The tertiary education commission published a definition and a set of standards and guidelines in 2025"],
+        ["Ecuador", "National regulation", `The Higher Education Council approved a <a href="${CES_EC}">regulation for offering, issuing and registering micro-credentials</a> on September 24, 2026. It sets 25 to 100 hours as a reference, a cap of 15% of a program's credits for recognizing them and a public registry of the offering`],
         ["Colombia", "Mention in a decree", "Decree 2244 of 2023 lets institutions consider them in the recognition of prior learning. They are not in the qualifications framework"],
         ["Mexico", "Regulation in one state", "There is no national policy. Guanajuato's 2024 higher education law defines and regulates them"],
         ["Chile", "Under study", "They are being considered within the 2024 reforms, without formal integration"],
@@ -171,7 +175,7 @@ export const articulo: Articulo = {
     },
     {
       q: "Which Latin American countries have a national definition of a micro-credential?",
-      a: `Uruguay, with a decree from late 2024, and Jamaica, with a definition and standards from 2025. Mexico has regulated them in the state of Guanajuato since 2024. The data comes from the <a href="${IESALC}">2025 UNESCO IESALC mapping</a>.`,
+      a: `Uruguay, with a decree from late 2024, and Jamaica, with a definition and standards from 2025, according to the <a href="${IESALC}">2025 UNESCO IESALC mapping</a>. Ecuador joined in September 2026 with a <a href="${CES_EC}">regulation by its Higher Education Council</a>. Mexico has regulated them in the state of Guanajuato since 2024.`,
     },
     {
       q: "Can a Colombian university issue micro-credentials without a national rule?",
@@ -187,6 +191,7 @@ export const articulo: Articulo = {
     { title: "Panorama de las microcredenciales en educación superior de Iberoamérica", publisher: "Organization of Ibero-American States (OEI)", url: OEI_2024, date: "2024-10", note: "28 institutions in 9 countries and 120 micro-credentials. In Spanish." },
     { title: "Mapping micro-credentials in Latin America and the Caribbean: towards a common framework (Working papers, no. 11)", publisher: "UNESCO IESALC", url: IESALC, date: "2025" },
     { title: "Mapeo de microcredenciales en América Latina y el Caribe: hacia un marco común (Spanish edition)", publisher: "UNESCO IESALC", url: IESALC_ES, date: "2025", note: "Copy hosted by UNAM. Page numbers in this article refer to this edition." },
+    { title: "Reglamento para la oferta, emisión y registro de microcredenciales en el sistema de educación superior (RPC-SE-14-No.038-2026)", publisher: "Higher Education Council of Ecuador (CES)", url: CES_EC, date: "2026-09-24", note: "Copy of the document published by Primicias. In Spanish." },
     { title: "Decree 2244 of 2023: Recognition of Prior Learning within the National Qualifications System", publisher: "Ministry of Labor of Colombia", url: D2244, date: "2023-12-22", note: "Paragraph 4 of article 2.2.6.11.2.7. In Spanish." },
     { title: "Decree 1330 of 2019", publisher: "Ministry of National Education of Colombia", url: D1330, date: "2019-07-25" },
     { title: "Participants debate the future of micro-credentials in Colombian higher education", publisher: "ASCUN", url: ASCUN, date: "2026-05-08", note: "In Spanish." },
