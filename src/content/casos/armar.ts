@@ -32,8 +32,45 @@ export const SERVICIOS: Record<Servicio, Record<Lang, { nombre: string; href?: s
   desarrollo: { es: { nombre: "Desarrollo a la medida" }, en: { nombre: "Custom development" } },
 };
 
-/** Grupo del caso en la página de Casos. */
+/** Grupo del caso en la página de Casos. Es también el sector de la ficha y del filtro. */
 export type Grupo = "salud" | "gobierno" | "cajas" | "empresas" | "fundaciones" | "universidades";
+
+export const SECTORES: Record<Grupo, Record<Lang, string>> = {
+  salud: { es: "Salud", en: "Health" },
+  gobierno: { es: "Gobierno", en: "Government" },
+  cajas: { es: "Cajas de compensación", en: "Family compensation funds" },
+  empresas: { es: "Empresas", en: "Companies" },
+  fundaciones: { es: "Fundaciones y cooperación", en: "Foundations and development organizations" },
+  universidades: { es: "Universidades", en: "Universities" },
+};
+
+/**
+ * Nivel de cada resultado (playbook de casos, 30-dic-2026), del más bajo al más alto. Ante la duda va el más bajo.
+ * Los resultados de un caso se muestran del nivel más alto al más bajo.
+ */
+export type Nivel = "alcance" | "reaccion" | "aprendizaje" | "comportamiento" | "negocio";
+export const ORDEN_NIVEL: Nivel[] = ["alcance", "reaccion", "aprendizaje", "comportamiento", "negocio"];
+export const NIVELES: Record<Nivel, Record<Lang, string>> = {
+  alcance: { es: "Alcance", en: "Reach" },
+  reaccion: { es: "Reacción", en: "Reaction" },
+  aprendizaje: { es: "Aprendizaje", en: "Learning" },
+  comportamiento: { es: "Comportamiento", en: "Behavior" },
+  negocio: { es: "Resultado de negocio", en: "Business result" },
+};
+
+/** A quién formó el cliente: el filtro de audiencia de la página de Casos. */
+export type Audiencia = "clientes" | "aliados" | "equipo" | "profesionales-salud" | "estudiantes" | "ciudadania";
+export const AUDIENCIAS: Record<Audiencia, Record<Lang, string>> = {
+  clientes: { es: "Clientes", en: "Customers" },
+  aliados: { es: "Aliados y distribuidores", en: "Partners and distributors" },
+  equipo: { es: "Equipo interno", en: "Internal team" },
+  "profesionales-salud": { es: "Profesionales de la salud", en: "Health professionals" },
+  estudiantes: { es: "Estudiantes", en: "Students" },
+  ciudadania: { es: "Ciudadanía", en: "Citizens" },
+};
+
+/** Tarjetas del catálogo del final del caso: productos y servicios de merahki.ai (src/content/casos/catalogo.ts). */
+export type ClaveCatalogo = Servicio | "tiziano" | "durero" | "forli" | "vasari";
 
 export interface TextoCaso {
   seo: { title: string; description: string };
@@ -52,8 +89,19 @@ export interface TextoCaso {
   /** Servicios y desarrollos de merahki.ai que se usaron, con el nombre de hoy. */
   servicios: { titulo: string; items: { servicio: Servicio; titulo: string; texto: Html }[] };
   /** Resultados, cada uno con su fuente. */
-  resultados: { titulo: string; items: { valor: string; etiqueta: string; fuente: string }[] };
+  resultados: { titulo: string; items: { valor: string; etiqueta: string; fuente: string; nivel?: Nivel }[] };
+  /** Cinco preguntas fijas y una o dos propias. Cada respuesta tiene de 25 a 45 palabras y su primera frase responde sola. */
   preguntas: { q: string; a: string }[];
+  /** Ficha: quién es el cliente, en una frase tomada de su sitio oficial (la dirección va en `fuenteQuienEs`). */
+  quienEs?: string;
+  /** Ficha: a quién formó, con las palabras del caso. */
+  audiencia?: string;
+  /** Línea de medición: qué se midió y hasta qué nivel llegó la medición. */
+  medicion?: string;
+  /** Frase del cliente, máximo 30 palabras, firmada solo con cargo y organización. Nunca se escribe una: llega del cliente. */
+  frase?: { texto: string; cargo: string };
+  /** Imagen real de lo que recibió el cliente en este proyecto. Sin imagen real, el campo queda vacío. */
+  imagen?: { src: string; alt: string; ancho: number; alto: number; pie?: string };
   /** Línea de la tarjeta en la página de Casos (máximo 35 palabras). */
   resumen: string;
 }
@@ -68,6 +116,17 @@ export interface CasoSpec {
   anio: number;
   servicioPrincipal: Servicio;
   fondo?: { src: string; srcMovil?: string; alt: Record<Lang, string> };
+  /** Página nueva de caso (playbook del 30-dic-2026). Con `publicado`, el caso usa CasoPage. */
+  audiencias?: Audiencia[];
+  /** Fecha de publicación (primer commit del archivo) y de la última actualización, AAAA-MM-DD. */
+  publicado?: string;
+  actualizado?: string;
+  /** Página del sitio oficial del cliente de donde sale la frase «quién es». */
+  fuenteQuienEs?: string;
+  /** Cifra principal, la del título: sale en la imagen para compartir. */
+  principal?: Record<Lang, { valor: string; etiqueta: string }>;
+  /** Productos y servicios de merahki.ai del catálogo del final del caso, en orden. */
+  catalogo?: ClaveCatalogo[];
   es: TextoCaso;
   en: TextoCaso;
 }

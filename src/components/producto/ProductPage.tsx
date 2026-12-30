@@ -25,7 +25,7 @@ const T = {
 type Lang = "es" | "en";
 
 /** Texto con HTML simple del archivo de contenido (<strong>, <a>, <em>). */
-function Rt({ html, className, as: Tag = "p" }: { html: string; className?: string; as?: "p" | "span" | "li" | "div" }) {
+export function Rt({ html, className, as: Tag = "p" }: { html: string; className?: string; as?: "p" | "span" | "li" | "div" }) {
   return <Tag className={className ? `rt ${className}` : "rt"} dangerouslySetInnerHTML={{ __html: conLogos(html) }} />;
 }
 
@@ -33,7 +33,7 @@ function Rt({ html, className, as: Tag = "p" }: { html: string; className?: stri
  * Logos de las organizaciones que nombra una pieza (regla de David, 6-dic-2026). Siluetas que el CSS pinta del color
  * de la banda. `alto` es el alto base en px; cada logo lo ajusta con su proporción para que todos pesen lo mismo.
  */
-function Logos({ claves, alto = 24, en = "ul", className }: { claves: string[]; alto?: number; en?: "ul" | "span"; className?: string }) {
+export function Logos({ claves, alto = 24, en = "ul", className }: { claves: string[]; alto?: number; en?: "ul" | "span"; className?: string }) {
   if (!claves.length) return null;
   const piezas = claves.map((c) => {
     const o = org(c);
@@ -59,7 +59,7 @@ function Cabeza({ kicker, titulo, texto, centro, logos = [] }: { kicker?: string
   );
 }
 
-function Fuente({ lang, fuente, href }: { lang: Lang; fuente: string; href?: string }) {
+export function Fuente({ lang, fuente, href }: { lang: Lang; fuente: string; href?: string }) {
   return (
     <p className="src">
       {T[lang].fuente}: {href ? <a href={href} target="_blank" rel="noopener">{fuente}</a> : fuente}

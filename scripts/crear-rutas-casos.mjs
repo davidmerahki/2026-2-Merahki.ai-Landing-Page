@@ -15,7 +15,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIR = path.join(RAIZ, "src/content/casos");
-const NO_SON_CASOS = new Set(["armar.ts", "index.ts"]);
+const NO_SON_CASOS = new Set(["armar.ts", "index.ts", "catalogo.ts"]);
 
 const archivos = readdirSync(DIR).filter((f) => f.endsWith(".ts") && !NO_SON_CASOS.has(f)).sort();
 const casos = archivos.map((f) => {
