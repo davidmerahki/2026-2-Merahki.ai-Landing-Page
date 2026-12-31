@@ -165,7 +165,7 @@ export const pagina: Pagina = {
         { q: "¿Tengo que contratar todo el ecosistema?", a: "No. Puedes empezar por un servicio o por un solo producto y sumar los demás después. La propuesta dice qué incluye y qué queda por fuera." },
         { q: "¿Quién emite las credenciales?", a: "POK. merahki.ai define qué certifica cada credencial y con qué evidencia, y POK la emite con la marca de tu organización." },
         { q: "¿Quién pone el contenido de los programas?", a: "Tu institución. Entrega el material y sus expertos lo validan. merahki.ai hace el diseño instruccional, lo adapta, lo produce y lo opera." },
-        { q: "¿En qué países trabajan?", a: "merahki.ai tiene sede en Bogotá y sus programas han llegado a participantes de 8 países de Latinoamérica. POK opera en 19 países." },
+        { q: "¿En qué países trabajan?", a: "merahki.ai tiene sede en Bogotá y ha producido programas en 7 países de Latinoamérica. POK opera en 19 países." },
         { q: "¿Cuánto cuesta trabajar con merahki.ai?", a: "Depende del alcance. El valor va en la propuesta y no hay precio de lista." },
       ],
     },

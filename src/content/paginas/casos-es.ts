@@ -566,7 +566,7 @@ export const pagina: Pagina = {
         { valor: "+20.000", etiqueta: "horas de contenido producidas", fuente: "Proyectos de merahki.ai, 2018 a 2026" },
         { valor: "38", etiqueta: "organizaciones atendidas", fuente: "Proyectos de merahki.ai, 2018 a 2026" },
         { valor: "6", etiqueta: "sectores: salud, gobierno, cajas de compensación, empresas, fundaciones y universidades", fuente: "Casos publicados en esta página" },
-        { valor: "8", etiqueta: "países con programas producidos", fuente: "Proyectos de merahki.ai, 2018 a 2026" },
+        { valor: "7", etiqueta: "países con programas producidos", fuente: "Proyectos de merahki.ai, 2018 a 2026" },
       ],
     },
     {

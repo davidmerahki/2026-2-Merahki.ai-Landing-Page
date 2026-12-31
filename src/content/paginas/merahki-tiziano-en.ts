@@ -111,7 +111,7 @@ export const pagina: Pagina = {
       titulo: "The team behind merahki Tiziano has designed and run training since 2018",
       items: [
         { valor: "20,000+", etiqueta: "hours of training produced by merahki.ai", fuente: "merahki.ai projects, 2018 to 2026" },
-        { valor: "38", etiqueta: "organizations in 8 countries have worked with merahki.ai", fuente: "merahki.ai case studies", href: "/case-studies" },
+        { valor: "38", etiqueta: "organizations in 7 countries have worked with merahki.ai", fuente: "merahki.ai case studies", href: "/case-studies" },
         { valor: "1,100+", etiqueta: "organizations issue their credentials with POK", fuente: "POK", href: "https://pok.tech" },
       ],
     },

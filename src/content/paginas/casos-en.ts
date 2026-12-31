@@ -565,7 +565,7 @@ export const pagina: Pagina = {
         { valor: "20,000+", etiqueta: "hours of content produced", fuente: "merahki.ai projects, 2018 to 2026" },
         { valor: "38", etiqueta: "organizations served", fuente: "merahki.ai projects, 2018 to 2026" },
         { valor: "6", etiqueta: "sectors: health, government, family compensation funds, companies, foundations and universities", fuente: "Case studies published on this page" },
-        { valor: "8", etiqueta: "countries with programs produced", fuente: "merahki.ai projects, 2018 to 2026" },
+        { valor: "7", etiqueta: "countries with programs produced", fuente: "merahki.ai projects, 2018 to 2026" },
       ],
     },
     {
