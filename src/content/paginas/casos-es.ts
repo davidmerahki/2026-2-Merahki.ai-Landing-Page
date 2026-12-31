@@ -270,7 +270,7 @@ const TARJETAS: Record<string, Tarjeta[]> = {
     {
       "cliente": "PMI Bogotá",
       "contexto": "Gremio · 2024-2026",
-      "texto": "Estrategia de tres años para el congreso anual, con marca, venta digital y una ruta de aprendizaje. Generó más de 190.000 dólares en ventas.",
+      "texto": "Tres años de diseño, operación y lanzamiento de vehículos de monetización: congreso, rutas de aprendizaje, membresías, merchandising y demo days. Más de 190.000 dólares en ventas.",
       "href": "/es/case-studies/pmi-bogota-ruta-de-aprendizaje-congreso",
       "enlace": "Ver el caso completo",
       "filtro": {

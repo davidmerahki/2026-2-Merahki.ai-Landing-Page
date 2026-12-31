@@ -29,6 +29,13 @@
 .pp.caso .caso-cifra .et { font-size: 16px; line-height: 1.4; color: var(--ink); }
 .pp.caso .caso-cifra .nivel { margin-top: auto; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #E9D5FF; background: rgba(192, 132, 252, .16); border: 1px solid rgba(192, 132, 252, .35); border-radius: 999px; padding: 4px 10px; }
 .pp.caso .caso-cifra .src { margin: 0; }
+.pp.caso .caso-cifra .compara { font-size: 16px; line-height: 1.4; color: var(--body); }
+
+/* Burbujas: de qué se compone una cifra, qué indicadores se querían mover o qué se lanzó cada año. */
+.pp.caso .burbujas { display: flex; flex-wrap: wrap; gap: 8px; }
+.pp.caso .burbujas li { padding: 5px 12px; border-radius: 999px; font-size: 14px; line-height: 1.4; font-weight: 600; color: var(--kick); background: var(--pill); border: 1px solid var(--line); }
+.pp.caso .caso-cifra .burbujas { margin-top: 4px; }
+.pp.caso .caso-cifra .burbujas li { color: #E9D5FF; background: rgba(192, 132, 252, .16); border-color: rgba(192, 132, 252, .35); }
 
 /* ── Cuerpo: relato a dos tercios y ficha al lado ────────────────────── */
 .pp.caso .caso-cuerpo { padding-block: 48px 64px; }
@@ -62,6 +69,13 @@
 .pp.caso .caso-obstaculos { margin-top: 28px; display: grid; gap: 12px; }
 .pp.caso .caso-obstaculos li { padding: 20px 22px; background: var(--card); border: 1px solid var(--line); border-left: 3px solid #A855F7; border-radius: 14px; box-shadow: var(--shadow); }
 
+.pp.caso .caso-indicadores { margin-top: 22px; }
+.pp.caso .caso-indicadores > p { margin-bottom: 10px; font-size: 16px; font-weight: 650; color: var(--ink); }
+.pp.caso .caso-obstaculos .reto { margin-top: 14px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--kick); }
+.pp.caso .caso-obstaculos .retos { margin-top: 6px; display: grid; gap: 4px; }
+.pp.caso .caso-obstaculos .retos li { position: relative; padding: 0 0 0 18px; background: none; border: 0; border-radius: 0; box-shadow: none; font-size: 16px; line-height: 1.5; color: var(--body); }
+.pp.caso .caso-obstaculos .retos li::before { content: ""; position: absolute; left: 2px; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: #A855F7; }
+
 .pp.caso .caso-linea { margin-top: 28px; display: grid; }
 .pp.caso .caso-linea li { position: relative; padding: 0 0 28px 56px; }
 .pp.caso .caso-linea li:last-child { padding-bottom: 0; }
@@ -69,6 +83,10 @@
 .pp.caso .caso-linea li::before { content: ""; position: absolute; left: 19px; top: 46px; bottom: 6px; width: 2px; border-radius: 1px; background: var(--line2); }
 .pp.caso .caso-linea li:last-child::before { display: none; }
 .pp.caso .caso-linea h3 { padding-top: 8px; }
+.pp.caso .caso-linea .n.anio { font-size: 12px; font-variant-numeric: tabular-nums; }
+.pp.caso .caso-linea .burbujas { margin-top: 12px; }
+.pp.caso .caso-linea .burbujas li { position: static; padding: 5px 12px; }
+.pp.caso .caso-linea .burbujas li::before { content: none; }
 
 .pp.caso .caso-servicios { margin-top: 28px; display: grid; gap: 12px; }
 .pp.caso .caso-servicios li { padding: 20px 22px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
