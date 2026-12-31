@@ -211,14 +211,22 @@ const FIJAS = {
   es: [/^¿Con quién hizo /, /^¿Qué (es|son) /, /^¿A quién formó /, /^¿Qué servicios de merahki\.ai usó /, /^¿Qué resultados tuv(o|ieron) /],
   en: [/^Who did .+ with\?$/, /^What (is|are) /, /^Who did .+ train /, /^Which merahki\.ai services did .+ use\?$/, /^What results did /],
 };
+// Un caso que presenta el programa (`enfoque: "programa"`, 31-dic-2026) cambia la pregunta de resultados por la del diseño.
+const FIJAS_PROGRAMA = {
+  es: [...FIJAS.es.slice(0, 4), /^¿Cómo está diseñado /],
+  en: [...FIJAS.en.slice(0, 4), /^How is .+ designed\?$/],
+};
 const cifras = (o) => new Set((JSON.stringify(o).match(/\d[\d.,]*\d|\d/g) || []).map((n) => n.replace(/[.,]/g, "")));
 function revisarCaso(c, lang) {
   const x = c[lang];
   const f = [];
+  const dePrograma = c.enfoque === "programa";
+  const fijas = (dePrograma ? FIJAS_PROGRAMA : FIJAS)[lang];
+  if (dePrograma && !(x.programa?.objetivos.length >= 4 && x.programa.ruta.items.length >= 3 && x.programa.diseno.length >= 3)) f.push("Caso: presenta el programa y le faltan objetivos (4 o más), ruta (3 o más) o diseño instruccional (3 o más)");
   if (!/\d/.test(x.titulo)) f.push("Caso: el título no lleva ninguna cifra");
   if (!x.quienEs || !c.fuenteQuienEs) f.push("Caso: falta la frase «quién es» o la dirección del sitio oficial de donde sale");
   if ((!x.audiencia && !c.sinPreguntaAudiencia) || !c.audiencias?.length) f.push("Caso: falta a quién formó (texto de la ficha o audiencias del filtro)");
-  if (!x.medicion) f.push("Caso: falta la línea de medición");
+  if (!x.medicion && !dePrograma) f.push("Caso: falta la línea de medición");
   if (!/^\d{4}-\d{2}-\d{2}$/.test(c.publicado) || (c.actualizado && c.actualizado < c.publicado)) f.push("Caso: fechas de publicación y actualización mal escritas");
   if (!c.principal?.[lang]?.valor) f.push("Caso: falta la cifra principal de la imagen para compartir");
   else if (!x.titulo.includes(c.principal[lang].valor.replace(/^\+|\+$/g, ""))) f.push(`Caso: la cifra principal (${c.principal[lang].valor}) no es la del título`);
@@ -228,10 +236,10 @@ function revisarCaso(c, lang) {
   x.resultados.items.forEach((r, i) => {
     if (niveles[i] < 0) f.push(`Caso: el resultado «${r.valor}» no tiene nivel`);
     if (!/\d/.test(r.valor) || !r.fuente) f.push(`Caso: el resultado «${r.valor}» no tiene número o fuente`);
-    if (i > 0 && niveles[i] > niveles[i - 1]) f.push(`Caso: los resultados no van del nivel más alto al más bajo («${r.valor}»)`);
+    if (!dePrograma && i > 0 && niveles[i] > niveles[i - 1]) f.push(`Caso: los resultados no van del nivel más alto al más bajo («${r.valor}»)`);
   });
-  FIJAS[lang].forEach((re, i) => { if (!(i === 2 && c.sinPreguntaAudiencia) && !x.preguntas.some((p) => re.test(p.q))) f.push(`Caso: falta la pregunta fija ${i + 1} (${re.source})`); });
-  const propias = x.preguntas.filter((p) => !FIJAS[lang].some((re) => re.test(p.q))).length;
+  fijas.forEach((re, i) => { if (!(i === 2 && c.sinPreguntaAudiencia) && !x.preguntas.some((p) => re.test(p.q))) f.push(`Caso: falta la pregunta fija ${i + 1} (${re.source})`); });
+  const propias = x.preguntas.filter((p) => !fijas.some((re) => re.test(p.q))).length;
   if (propias < 1 || propias > 2) f.push(`Caso: lleva ${propias} preguntas propias; van una o dos`);
   for (const p of x.preguntas) {
     const n = palabras(p.a);

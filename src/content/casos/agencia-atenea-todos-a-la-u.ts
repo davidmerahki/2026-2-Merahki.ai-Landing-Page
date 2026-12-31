@@ -6,6 +6,7 @@ import type { CasoSpec } from "./armar";
 // institución que dictó los programas, de su aula virtual ni montos. La operación va como Lifelong Learning y no como
 // «LMS merahki.ai», porque los programas corrieron en el aula de la institución.
 // 30-dic-2026, playbook de casos: ficha, nivel de cada resultado, línea de medición y las cinco preguntas fijas.
+// 30-dic-2026: suma las rutas completas (18 programas y sus horas). El video se cuenta para 11 programas.
 export const caso: CasoSpec = {
   slug: "agencia-atenea-todos-a-la-u",
   cliente: "Agencia Atenea",
@@ -18,7 +19,7 @@ export const caso: CasoSpec = {
   servicioPrincipal: "virtualizacion",
   audiencias: ["ciudadania", "estudiantes"],
   publicado: "2026-12-06",
-  actualizado: "2026-12-30",
+  actualizado: "2026-12-31",
   fuenteQuienEs: "https://agenciaatenea.gov.co/",
   principal: {
     es: {
@@ -37,10 +38,10 @@ export const caso: CasoSpec = {
       description: "merahki.ai produjo 1.600 minutos de video para 11 programas de Todos a la U en tres semanas de producción, y operó el LMS, los tableros y el seguimiento por WhatsApp."
     },
     titulo: "merahki.ai produjo 1.600 minutos de video para 11 programas de Todos a la U en tres semanas de producción",
-    subtitulo: "merahki.ai actualizó en simultáneo 11 programas de distintas facultades. También operó la plataforma LMS, los tableros de seguimiento y los mensajes automáticos de WhatsApp para los estudiantes.",
+    subtitulo: "El proyecto suma 18 programas de tecnología, liderazgo y habilidades laborales. merahki.ai también operó la plataforma LMS, los tableros y los mensajes de WhatsApp para los estudiantes.",
     puntos: [
       "Agencia Atenea · Todos a la U, Bogotá, 2023",
-      "11 programas de distintas facultades en simultáneo",
+      "18 programas de tecnología, liderazgo y habilidades laborales",
       "1.600 minutos de video en 3 semanas de producción"
     ],
     situacion: {
@@ -69,6 +70,14 @@ export const caso: CasoSpec = {
           texto: "Trabajamos al mismo tiempo con cada facultad y sus facilitadores, a partir del syllabus de cada programa. Un solo manual de estilo gráfico les dio la misma imagen."
         },
         {
+          titulo: "5 rutas de tecnología en 2 niveles",
+          texto: "Nube, software, ciberseguridad, datos y marketing digital, en nivel básico e intermedio. Son 10 programas de 220 horas: 132 en vivo y 88 a cualquier hora."
+        },
+        {
+          titulo: "Liderazgo y 7 habilidades laborales",
+          texto: "Un programa de liderazgo de 36 horas y 7 de 20 horas: trabajo en equipo, agilidad, estrategia, resiliencia, creatividad, manejo de conflictos y comunicación."
+        },
+        {
           titulo: "1.600 minutos de video",
           texto: "Grabamos con set, iluminación y teleprompter, y editamos los videos con la marca de Todos a la U. La producción tomó tres semanas."
         },
@@ -87,7 +96,7 @@ export const caso: CasoSpec = {
       ]
     },
     servicios: {
-      titulo: "merahki.ai trabajó en Todos a la U con tres servicios",
+      titulo: "merahki.ai trabajó en los 18 programas de Todos a la U con tres servicios",
       items: [
         {
           servicio: "virtualizacion",
@@ -116,9 +125,15 @@ export const caso: CasoSpec = {
           nivel: "alcance"
         },
         {
-          valor: "11",
-          etiqueta: "programas de tecnología y liderazgo, en nivel básico e intermedio",
-          fuente: "Informe de recursos de merahki.ai, agosto de 2023",
+          valor: "18",
+          etiqueta: "programas: 10 de tecnología, 1 de liderazgo y 7 de habilidades laborales",
+          fuente: "Aulas virtuales de los programas, 2023",
+          nivel: "alcance"
+        },
+        {
+          valor: "2.376 h",
+          etiqueta: "de formación al sumar las horas de los 18 programas",
+          fuente: "Aulas virtuales de los programas, 2023",
           nivel: "alcance"
         },
         {
@@ -142,7 +157,7 @@ export const caso: CasoSpec = {
       },
       {
         q: "¿Qué es Todos a la U de la Agencia Atenea?",
-        a: "Es la iniciativa de becas de la Agencia Atenea para que personas de Bogotá estudien gratis programas de tecnología. La primera convocatoria otorgó 7.996 becas. merahki.ai produjo y operó 11 de esos programas."
+        a: "Es la iniciativa de becas de la Agencia Atenea para que personas de Bogotá estudien gratis programas de tecnología. La primera convocatoria otorgó 7.996 becas. merahki.ai trabajó en 18 de esos programas."
       },
       {
         q: "¿A quién formó la Agencia Atenea con Todos a la U?",
@@ -161,14 +176,14 @@ export const caso: CasoSpec = {
         a: "Los facilitadores de cada programa, a partir de su syllabus. En Todos a la U de la Agencia Atenea, merahki.ai grabó, editó, diseñó los recursos gráficos y montó el material en el aula virtual."
       },
       {
-        q: "¿Cómo mantuvo merahki.ai una sola imagen en 11 programas?",
-        a: "Con un manual de estilo gráfico hecho para Todos a la U de la Agencia Atenea. Define paleta, tipografías, estilo de imágenes y elementos gráficos. merahki.ai lo aplicó a los videos, banners, instructivos e infografías."
+        q: "¿Qué rutas de formación tiene Todos a la U?",
+        a: "Cinco rutas de tecnología: nube, software, ciberseguridad, datos y marketing digital, en nivel básico e intermedio. En la Agencia Atenea, merahki.ai trabajó en esos 10 programas, en uno de liderazgo y en 7 de habilidades laborales."
       }
     ],
     quienEs: "Atenea es la Agencia Distrital para la Educación Superior, la Ciencia y la Tecnología de Bogotá.",
     audiencia: "Personas de Bogotá becadas para estudiar programas de tecnología",
     medicion: "El caso se midió por lo que se produjo y por el tiempo de respuesta a los facilitadores. La medición llegó hasta el alcance. No hay datos de aprendizaje ni de empleo de los becarios.",
-    resumen: "1.600 minutos de video para 11 programas en tres semanas de producción, con operación del LMS, tableros y seguimiento de estudiantes por WhatsApp."
+    resumen: "18 programas de tecnología, liderazgo y habilidades laborales. 1.600 minutos de video para 11 de ellos en tres semanas, con operación del LMS y seguimiento por WhatsApp."
   },
   en: {
     seo: {
@@ -176,10 +191,10 @@ export const caso: CasoSpec = {
       description: "merahki.ai produced 1,600 minutes of video for 11 Todos a la U programs in three weeks of production, and ran the LMS, the dashboards and the WhatsApp follow-up."
     },
     titulo: "merahki.ai produced 1,600 minutes of video for 11 Todos a la U programs in three weeks of production",
-    subtitulo: "merahki.ai updated 11 programs from different schools at the same time. It also ran the LMS, the tracking dashboards and the automated WhatsApp messages for students.",
+    subtitulo: "The project covers 18 programs in technology, leadership and work skills. merahki.ai also ran the LMS, the dashboards and the WhatsApp messages for students.",
     puntos: [
       "Agencia Atenea · Todos a la U, Bogotá, 2023",
-      "11 programs from different schools at the same time",
+      "18 programs in technology, leadership and work skills",
       "1,600 minutes of video in 3 weeks of production"
     ],
     situacion: {
@@ -208,6 +223,14 @@ export const caso: CasoSpec = {
           texto: "We worked with every school and its facilitators in parallel, based on each program's syllabus. A single graphic style guide gave all of them the same look."
         },
         {
+          titulo: "5 technology paths at 2 levels",
+          texto: "Cloud, software, cybersecurity, data and digital marketing, at basic and intermediate levels. They are 10 programs of 220 hours: 132 live and 88 at any time."
+        },
+        {
+          titulo: "Leadership and 7 work skills",
+          texto: "One 36-hour leadership program and 7 programs of 20 hours: teamwork, agility, strategy, resilience, creativity, conflict management and communication."
+        },
+        {
           titulo: "1,600 minutes of video",
           texto: "We recorded with a full set, lighting and teleprompter, and edited the videos with the Todos a la U branding. Production took three weeks."
         },
@@ -226,7 +249,7 @@ export const caso: CasoSpec = {
       ]
     },
     servicios: {
-      titulo: "merahki.ai worked on Todos a la U with three services",
+      titulo: "merahki.ai worked on the 18 Todos a la U programs with three services",
       items: [
         {
           servicio: "virtualizacion",
@@ -255,9 +278,15 @@ export const caso: CasoSpec = {
           nivel: "alcance"
         },
         {
-          valor: "11",
-          etiqueta: "technology and leadership programs, at basic and intermediate levels",
-          fuente: "merahki.ai resources report, August 2023",
+          valor: "18",
+          etiqueta: "programs: 10 in technology, 1 in leadership and 7 in work skills",
+          fuente: "Virtual classrooms of the programs, 2023",
+          nivel: "alcance"
+        },
+        {
+          valor: "2,376 h",
+          etiqueta: "of training when adding the hours of the 18 programs",
+          fuente: "Virtual classrooms of the programs, 2023",
           nivel: "alcance"
         },
         {
@@ -281,7 +310,7 @@ export const caso: CasoSpec = {
       },
       {
         q: "What is Agencia Atenea's Todos a la U?",
-        a: "It is Agencia Atenea's scholarship initiative for people in Bogotá to study technology programs for free. The first call awarded 7,996 scholarships. merahki.ai produced and ran 11 of those programs."
+        a: "It is Agencia Atenea's scholarship initiative for people in Bogotá to study technology programs for free. The first call awarded 7,996 scholarships. merahki.ai worked on 18 of those programs."
       },
       {
         q: "Who did Agencia Atenea train with Todos a la U?",
@@ -300,13 +329,13 @@ export const caso: CasoSpec = {
         a: "The facilitators of each program, based on its syllabus. In Agencia Atenea's Todos a la U, merahki.ai recorded, edited, designed the graphics and set up the material in the virtual classroom."
       },
       {
-        q: "How did merahki.ai keep one look across 11 programs?",
-        a: "With a graphic style guide made for Agencia Atenea's Todos a la U. It defines palette, typefaces, image style and graphic elements. merahki.ai applied it to the videos, banners, how-to guides and infographics."
+        q: "What training paths does Todos a la U offer?",
+        a: "Five technology paths: cloud, software, cybersecurity, data and digital marketing, at basic and intermediate levels. For Agencia Atenea, merahki.ai worked on those 10 programs, one in leadership and 7 in work skills."
       }
     ],
     quienEs: "Atenea is Bogotá's District Agency for Higher Education, Science and Technology.",
     audiencia: "People in Bogotá with a scholarship to study technology programs",
     medicion: "The case was measured by what was produced and by response time to facilitators. Measurement reached the reach level. There is no data on scholars' learning or employment.",
-    resumen: "1,600 minutes of video for 11 programs in three weeks of production, plus LMS operation, dashboards and student follow-up on WhatsApp."
+    resumen: "18 programs in technology, leadership and work skills. 1,600 minutes of video for 11 of them in three weeks, plus LMS operation and student follow-up on WhatsApp."
   }
 };
