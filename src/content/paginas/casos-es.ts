@@ -684,7 +684,7 @@ export const pagina: Pagina = {
         { valor: "+7.000", etiqueta: "profesionales formados en salud, gobierno, cultura y empresa", fuente: "Suma de participantes de 11 programas, 2022 a 2026, sin eventos" },
         { valor: "+3.400", etiqueta: "profesionales de la salud formados", fuente: "Suma de participantes de 5 programas de salud, 2022 a 2026, sin eventos" },
         { valor: "+20.000", etiqueta: "horas de contenido producidas", fuente: "Proyectos de merahki.ai, 2018 a 2026" },
-        { valor: "38", etiqueta: "organizaciones atendidas", fuente: "Proyectos de merahki.ai, 2018 a 2026" },
+        { valor: "40", etiqueta: "organizaciones atendidas", fuente: "Proyectos de merahki.ai, 2018 a 2026" },
         { valor: "6", etiqueta: "sectores: salud, gobierno, cajas de compensación, empresas, fundaciones y universidades", fuente: "Casos publicados en esta página" },
         { valor: "7", etiqueta: "países con programas producidos", fuente: "Proyectos de merahki.ai, 2018 a 2026" },
       ],
@@ -763,7 +763,7 @@ export const pagina: Pagina = {
       kicker: "Preguntas",
       titulo: "Estas son las preguntas que más nos hacen sobre los casos de merahki.ai",
       items: [
-        { q: "¿Estos son todos los casos de merahki.ai?", a: "No. 38 organizaciones han trabajado con merahki.ai. Aquí están los casos que podemos contar en público." },
+        { q: "¿Estos son todos los casos de merahki.ai?", a: "No. 40 organizaciones han trabajado con merahki.ai. Aquí están los casos que podemos contar en público." },
         { q: "¿Qué cuenta cada caso?", a: "La situación del cliente, lo que hicimos, los servicios de merahki.ai y los resultados, cada uno con su fuente." },
         { q: "¿Qué quiere decir «con Uniandes»?", a: "Que el programa se hizo en alianza con la Universidad de los Andes, como el de Colsubsidio." },
         { q: "¿Trabajan solo en salud?", a: "No. Hay casos en salud, gobierno y cooperación, cajas de compensación, fundaciones, universidades y empresas." },

@@ -99,7 +99,7 @@ export const pagina: Pagina = {
       items: [
         { valor: "+20.000", etiqueta: "horas de formación producidas por merahki.ai", fuente: "Proyectos de merahki.ai, 2018 a 2026" },
         { valor: "7", etiqueta: "fases del merahki model, de la planeación a la medición", fuente: "merahki model", href: "/es/merahki-model" },
-        { valor: "38", etiqueta: "organizaciones de 7 países han trabajado con merahki.ai", fuente: "Casos de merahki.ai", href: "/es/case-studies" },
+        { valor: "40", etiqueta: "organizaciones de 7 países han trabajado con merahki.ai", fuente: "Casos de merahki.ai", href: "/es/case-studies" },
       ],
     },
     {
