@@ -269,8 +269,8 @@ const TARJETAS: Record<string, Tarjeta[]> = {
     },
     {
       "cliente": "PMI Bogotá",
-      "contexto": "Gremio · 2025-2026",
-      "texto": "Un congreso convertido en ruta de ocho semanas, con 14 estaciones, cuatro insignias digitales y 163 boletas vendidas.",
+      "contexto": "Gremio · 2024-2026",
+      "texto": "Estrategia de tres años para el congreso anual, con marca, venta digital y una ruta de aprendizaje. Generó más de 190.000 dólares en ventas.",
       "href": "/es/case-studies/pmi-bogota-ruta-de-aprendizaje-congreso",
       "enlace": "Ver el caso completo",
       "filtro": {
