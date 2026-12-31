@@ -275,7 +275,7 @@ function Contenido({ b, lang }: { b: Bloque; lang: Lang }) {
       return (
         <>
           <Cabeza kicker={b.kicker} titulo={b.titulo} logos={r.cabeza} />
-          <ul className={`cifras n${Math.min(4, b.items.length)}`}>
+          <ul className={`cifras n${b.items.length === 6 ? 3 : Math.min(4, b.items.length)}`}>
             {b.items.map((it, i) => (
               <li key={it.etiqueta} className="cifra">
                 <b>{it.valor}</b>

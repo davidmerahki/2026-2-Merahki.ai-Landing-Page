@@ -186,7 +186,9 @@ function revisar(p) {
   if (media > P.fraseMedia) fallas.push(`Frase media de ${media.toFixed(1)} palabras (máx. ${P.fraseMedia})`);
 
   // Estructura StoryBrand: hero → problema → (valor, guía, plan, detalle) → objeciones → llamado
-  if (tipos[0] !== "problema") fallas.push("StoryBrand: el primer bloque después del hero debe ser el problema (tipo «problema»)");
+  // Casos abre con las cifras de merahki.ai y el problema va enseguida.
+  const primero = p.clave === "casos" && tipos[0] === "cifras" ? tipos[1] : tipos[0];
+  if (primero !== "problema") fallas.push("StoryBrand: el primer bloque después del hero debe ser el problema (tipo «problema»)");
   if (!tipos.includes("pasos") && !tipos.includes("recorrido")) fallas.push("StoryBrand: falta el plan (bloque «pasos» de 3 o 4 pasos, o el recorrido de las fases)");
   else { const plan = p.bloques.find((b) => b.t === "pasos" || b.t === "recorrido"); if (plan.items.length > 7) avisos.push(`El plan tiene ${plan.items.length} pasos: StoryBrand pide 3 o 4 (las fases del modelo son la excepción)`); }
   if (!tipos.some((t) => t === "cifras" || t === "casos")) fallas.push("StoryBrand: falta la guía con autoridad (cifras con fuente o casos)");
