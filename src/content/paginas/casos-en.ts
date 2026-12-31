@@ -269,7 +269,7 @@ const TARJETAS: Record<string, Tarjeta[]> = {
     {
       "cliente": "PMI Bogotá",
       "contexto": "Association · 2024-2026",
-      "texto": "A three-year strategy for the annual conference, with branding, digital sales and a learning path. It generated more than 190,000 dollars in sales.",
+      "texto": "Three years designing, running and launching monetization vehicles: conference, learning paths, memberships, merchandising and demo days. More than 190,000 dollars in sales.",
       "href": "/case-studies/pmi-bogota-ruta-de-aprendizaje-congreso",
       "enlace": "See the full case",
       "filtro": {

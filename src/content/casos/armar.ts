@@ -84,13 +84,13 @@ export interface TextoCaso {
   /** Tarjeta del hero con barras (valor 0 a 100). Solo cifras verificadas. */
   informe?: { titulo: string; filas: { etiqueta: string; valor: number; texto: string }[]; pie: string };
   /** Situación (lo que el cliente quería lograr) y obstáculos (lo que lo hacía difícil). */
-  situacion: { titulo: string; texto?: Html; obstaculos: { titulo: string; texto: Html }[] };
+  situacion: { titulo: string; texto?: Html; /** Indicadores que el cliente quería mover, como burbujas. */ indicadores?: { titulo: string; items: string[] }; obstaculos: { titulo: string; texto: Html; /** Lo que ese obstáculo le exigía al proyecto. */ puntos?: string[] }[] };
   /** Acciones: lo que hizo merahki.ai, en orden. */
-  acciones: { titulo: string; items: { titulo: string; texto: Html }[] };
+  acciones: { titulo: string; items: { titulo: string; texto: Html; /** Año, en vez del número del paso. */ anio?: string; /** Lo que se lanzó, como burbujas. */ burbujas?: string[] }[] };
   /** Servicios y desarrollos de merahki.ai que se usaron, con el nombre de hoy. */
   servicios: { titulo: string; items: { servicio: Servicio; titulo: string; texto: Html; /** Rótulo propio en vez del nombre del servicio. */ etiqueta?: string }[] };
   /** Resultados, cada uno con su fuente. */
-  resultados: { titulo: string; items: { valor: string; etiqueta: string; fuente: string; nivel?: Nivel }[] };
+  resultados: { titulo: string; items: { valor: string; etiqueta: string; /** Segunda línea, para comparar. */ nota?: string; /** De qué se compone la cifra. */ burbujas?: string[]; fuente: string; nivel?: Nivel }[] };
   /** Cinco preguntas fijas y una o dos propias. Cada respuesta tiene de 25 a 45 palabras y su primera frase responde sola. */
   preguntas: { q: string; a: string }[];
   /** Ficha: quién es el cliente, en una frase tomada de su sitio oficial (la dirección va en `fuenteQuienEs`). */
@@ -134,6 +134,8 @@ export interface CasoSpec {
   principal?: Record<Lang, { valor: string; etiqueta: string }>;
   /** Productos y servicios de merahki.ai del catálogo del final del caso, en orden. */
   catalogo?: ClaveCatalogo[];
+  /** Las tarjetas de resultados van sin fuente ni nivel (David, 31-dic-2026). La fuente se sigue escribiendo aquí. */
+  sinFuentes?: boolean;
   /** Rótulos propios de las secciones, cuando el caso no sigue los de la plantilla (Colsubsidio). */
   rotulos?: Partial<Record<"situacion" | "acciones" | "servicios", Record<Lang, string>>>;
   /** Cierre propio del caso. Sin él va el cierre común. */
