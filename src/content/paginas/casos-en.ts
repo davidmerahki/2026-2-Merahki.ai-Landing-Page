@@ -268,8 +268,8 @@ const TARJETAS: Record<string, Tarjeta[]> = {
     },
     {
       "cliente": "PMI Bogotá",
-      "contexto": "Association · 2025-2026",
-      "texto": "A conference turned into an eight-week path, with 14 stations, four digital badges and 163 tickets sold.",
+      "contexto": "Association · 2024-2026",
+      "texto": "A three-year strategy for the annual conference, with branding, digital sales and a learning path. It generated more than 190,000 dollars in sales.",
       "href": "/case-studies/pmi-bogota-ruta-de-aprendizaje-congreso",
       "enlace": "See the full case",
       "filtro": {
