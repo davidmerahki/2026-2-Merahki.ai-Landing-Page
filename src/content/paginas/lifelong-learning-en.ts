@@ -60,7 +60,7 @@ export const pagina: Pagina = {
         { valor: "13 of 20", etiqueta: "companies that asked us for a proposal want to know who is progressing", fuente: "Proposal requests received by merahki.ai" },
         { valor: "11 of 15", etiqueta: "public agencies that asked us for a proposal ask for the same", fuente: "Proposal requests received by merahki.ai" },
         { valor: "20,000+", etiqueta: "hours of online training produced since 2018", fuente: "merahki.ai" },
-        { valor: "38", etiqueta: "organizations in 7 countries have worked with merahki.ai and POK", fuente: "merahki.ai and POK" },
+        { valor: "40", etiqueta: "organizations in 7 countries have worked with merahki.ai and POK", fuente: "merahki.ai and POK" },
       ],
     },
     {

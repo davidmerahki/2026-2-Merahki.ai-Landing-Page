@@ -61,7 +61,7 @@ export const pagina: Pagina = {
         { valor: "13 de 20", etiqueta: "empresas que nos pidieron propuesta quieren saber quién avanza", fuente: "Solicitudes de propuesta recibidas por merahki.ai" },
         { valor: "11 de 15", etiqueta: "entidades públicas que nos pidieron propuesta piden lo mismo", fuente: "Solicitudes de propuesta recibidas por merahki.ai" },
         { valor: "+20.000", etiqueta: "horas de formación virtualizadas desde 2018", fuente: "merahki.ai" },
-        { valor: "38", etiqueta: "organizaciones en 7 países han trabajado con merahki.ai y POK", fuente: "merahki.ai y POK" },
+        { valor: "40", etiqueta: "organizaciones en 7 países han trabajado con merahki.ai y POK", fuente: "merahki.ai y POK" },
       ],
     },
     {

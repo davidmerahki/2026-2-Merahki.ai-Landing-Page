@@ -112,7 +112,7 @@ export const pagina: Pagina = {
       titulo: "Detrás de merahki Tiziano está el equipo que diseña y opera formación desde 2018",
       items: [
         { valor: "+20.000", etiqueta: "horas de formación producidas por merahki.ai", fuente: "Proyectos de merahki.ai, 2018 a 2026" },
-        { valor: "38", etiqueta: "organizaciones de 7 países han trabajado con merahki.ai", fuente: "Casos de merahki.ai", href: "/es/case-studies" },
+        { valor: "40", etiqueta: "organizaciones de 7 países han trabajado con merahki.ai", fuente: "Casos de merahki.ai", href: "/es/case-studies" },
         { valor: "+1.100", etiqueta: "organizaciones emiten sus credenciales con POK", fuente: "POK", href: "https://pok.tech" },
       ],
     },

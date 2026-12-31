@@ -683,7 +683,7 @@ export const pagina: Pagina = {
         { valor: "7,000+", etiqueta: "professionals trained in health, government, culture and business", fuente: "Sum of participants in 11 programs, 2022 to 2026, events not included" },
         { valor: "3,400+", etiqueta: "healthcare professionals trained", fuente: "Sum of participants in 5 health programs, 2022 to 2026, events not included" },
         { valor: "20,000+", etiqueta: "hours of content produced", fuente: "merahki.ai projects, 2018 to 2026" },
-        { valor: "38", etiqueta: "organizations served", fuente: "merahki.ai projects, 2018 to 2026" },
+        { valor: "40", etiqueta: "organizations served", fuente: "merahki.ai projects, 2018 to 2026" },
         { valor: "6", etiqueta: "sectors: health, government, family compensation funds, companies, foundations and universities", fuente: "Case studies published on this page" },
         { valor: "7", etiqueta: "countries with programs produced", fuente: "merahki.ai projects, 2018 to 2026" },
       ],
@@ -762,7 +762,7 @@ export const pagina: Pagina = {
       kicker: "Questions",
       titulo: "These are the questions we hear most about merahki.ai's case studies",
       items: [
-        { q: "Are these all of merahki.ai's cases?", a: "No. 38 organizations have worked with merahki.ai. Here are the cases we can share publicly." },
+        { q: "Are these all of merahki.ai's cases?", a: "No. 40 organizations have worked with merahki.ai. Here are the cases we can share publicly." },
         { q: "What does each case cover?", a: "The client's situation, what we did, the merahki.ai services and the results, each with its source." },
         { q: "What does “with Uniandes” mean?", a: "That the program was built in partnership with Universidad de los Andes, as in the Colsubsidio case." },
         { q: "Do you only work in health?", a: "No. There are cases in health, government and development, family compensation funds, foundations, universities and companies." },
