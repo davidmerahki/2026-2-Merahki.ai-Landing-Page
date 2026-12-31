@@ -159,7 +159,7 @@ export const pagina: Pagina = {
         { q: "Do I have to contract the whole ecosystem?", a: "No. You can start with one service or one product and add the others later. The proposal states what is included and what is not." },
         { q: "Who issues the credentials?", a: "POK does. merahki.ai defines what each credential certifies and with what evidence, and POK issues it under your organization's brand." },
         { q: "Who provides the program content?", a: "Your institution. It provides the material and its experts validate it. merahki.ai does the instructional design, adapts it, produces it and runs it." },
-        { q: "Which countries do you work in?", a: "merahki.ai is based in Bogotá and its programs have reached participants in 8 Latin American countries. POK operates in 19 countries." },
+        { q: "Which countries do you work in?", a: "merahki.ai is based in Bogotá and has produced programs in 7 Latin American countries. POK operates in 19 countries." },
         { q: "How much does it cost to work with merahki.ai?", a: "It depends on the scope. The price goes in the proposal and there is no list price." },
       ],
     },

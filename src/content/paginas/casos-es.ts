@@ -552,10 +552,23 @@ export const pagina: Pagina = {
     kicker: "Casos",
     titulo: "Los casos de merahki.ai son programas de salud, gobierno y empresa para organizaciones que quieren ver ejemplos de su sector",
     subtitulo: `Aquí están los casos que podemos contar en público, agrupados por sector. Los ${CASOS_CON_PAGINA} que tienen página cuentan la situación, lo que hicimos, los servicios y los resultados.`,
-    puntos: ["38 organizaciones en 8 países", "+20.000 horas desde 2018", "Salud, gobierno, cajas, fundaciones, universidades y empresas"],
     transicion: { texto: "Ver los casos de salud", href: "#salud" },
   },
   bloques: [
+    {
+      t: "cifras",
+      id: "cifras",
+      kicker: "merahki.ai en cifras",
+      titulo: "Más de 7.000 profesionales se han formado en programas que hicimos con nuestros clientes",
+      items: [
+        { valor: "+7.000", etiqueta: "profesionales formados en salud, gobierno, cultura y empresa", fuente: "Suma de participantes de 11 programas, 2022 a 2026, sin eventos" },
+        { valor: "+3.400", etiqueta: "profesionales de la salud formados", fuente: "Suma de participantes de 5 programas de salud, 2022 a 2026, sin eventos" },
+        { valor: "+20.000", etiqueta: "horas de contenido producidas", fuente: "Proyectos de merahki.ai, 2018 a 2026" },
+        { valor: "38", etiqueta: "organizaciones atendidas", fuente: "Proyectos de merahki.ai, 2018 a 2026" },
+        { valor: "6", etiqueta: "sectores: salud, gobierno, cajas de compensación, empresas, fundaciones y universidades", fuente: "Casos publicados en esta página" },
+        { valor: "7", etiqueta: "países con programas producidos", fuente: "Proyectos de merahki.ai, 2018 a 2026" },
+      ],
+    },
     {
       t: "problema",
       kicker: "La duda",
@@ -614,17 +627,6 @@ export const pagina: Pagina = {
       items: grupo("empresas", [
         { cliente: "PMI Bogotá", contexto: "Gremio · 2024-2026", texto: "Congreso y contenidos." },
       ]),
-    },
-    {
-      t: "cifras",
-      kicker: "Cifras",
-      titulo: "Llevamos más de 20.000 horas de formación producidas en 8 países desde 2018",
-      items: [
-        { valor: "38", etiqueta: "organizaciones de salud, gobierno, educación y empresa", fuente: "Proyectos de merahki.ai, 2018 a 2026" },
-        { valor: "+20.000", etiqueta: "horas de formación producidas en 8 países desde 2018", fuente: "Proyectos de merahki.ai, 2018 a 2026" },
-        { valor: "1.627", etiqueta: "médicos certificados en el curso de obesidad de Novo Nordisk", fuente: "Informe de cierre de las cohortes 2024 a 2026" },
-        { valor: "+1.100", etiqueta: "organizaciones emiten credenciales con POK", fuente: "POK", href: "https://pok.tech" },
-      ],
     },
     {
       t: "pasos",

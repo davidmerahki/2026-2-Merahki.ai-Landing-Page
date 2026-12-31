@@ -551,10 +551,23 @@ export const pagina: Pagina = {
     kicker: "Case studies",
     titulo: "merahki.ai's case studies are health, government and business programs for organizations that want examples from their sector",
     subtitulo: `These are the cases we can share publicly, grouped by sector. The ${CASOS_CON_PAGINA} with their own page cover the situation, what we did, the services and the results.`,
-    puntos: ["38 organizations in 8 countries", "20,000+ hours since 2018", "Health, government, compensation funds, foundations, universities and companies"],
     transicion: { texto: "See the health cases", href: "#health" },
   },
   bloques: [
+    {
+      t: "cifras",
+      id: "figures",
+      kicker: "merahki.ai in figures",
+      titulo: "More than 7,000 professionals have trained in programs we built with our clients",
+      items: [
+        { valor: "7,000+", etiqueta: "professionals trained in health, government, culture and business", fuente: "Sum of participants in 11 programs, 2022 to 2026, events not included" },
+        { valor: "3,400+", etiqueta: "healthcare professionals trained", fuente: "Sum of participants in 5 health programs, 2022 to 2026, events not included" },
+        { valor: "20,000+", etiqueta: "hours of content produced", fuente: "merahki.ai projects, 2018 to 2026" },
+        { valor: "38", etiqueta: "organizations served", fuente: "merahki.ai projects, 2018 to 2026" },
+        { valor: "6", etiqueta: "sectors: health, government, family compensation funds, companies, foundations and universities", fuente: "Case studies published on this page" },
+        { valor: "7", etiqueta: "countries with programs produced", fuente: "merahki.ai projects, 2018 to 2026" },
+      ],
+    },
     {
       t: "problema",
       kicker: "The question",
@@ -613,17 +626,6 @@ export const pagina: Pagina = {
       items: grupo("empresas", [
         { cliente: "PMI Bogotá", contexto: "Association · 2024-2026", texto: "Conference and content." },
       ]),
-    },
-    {
-      t: "cifras",
-      kicker: "Figures",
-      titulo: "We have produced more than 20,000 hours of training in 8 countries since 2018",
-      items: [
-        { valor: "38", etiqueta: "organizations in health, government, education and business", fuente: "merahki.ai projects, 2018 to 2026" },
-        { valor: "20,000+", etiqueta: "hours of training produced in 8 countries since 2018", fuente: "merahki.ai projects, 2018 to 2026" },
-        { valor: "1,627", etiqueta: "physicians certified in Novo Nordisk's obesity course", fuente: "Closing report for the 2024 to 2026 cohorts" },
-        { valor: "1,100+", etiqueta: "organizations issue credentials with POK", fuente: "POK", href: "https://pok.tech" },
-      ],
     },
     {
       t: "pasos",

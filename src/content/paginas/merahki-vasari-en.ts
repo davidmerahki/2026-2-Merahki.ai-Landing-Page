@@ -95,7 +95,7 @@ export const pagina: Pagina = {
       items: [
         { valor: "20,000+", etiqueta: "hours of training produced by merahki.ai", fuente: "merahki.ai projects, 2018 to 2026" },
         { valor: "7", etiqueta: "phases of the merahki model, from planning to measurement", fuente: "merahki model", href: "/merahki-model" },
-        { valor: "38", etiqueta: "organizations in 8 countries have worked with merahki.ai", fuente: "merahki.ai case studies", href: "/case-studies" },
+        { valor: "38", etiqueta: "organizations in 7 countries have worked with merahki.ai", fuente: "merahki.ai case studies", href: "/case-studies" },
       ],
     },
     {
