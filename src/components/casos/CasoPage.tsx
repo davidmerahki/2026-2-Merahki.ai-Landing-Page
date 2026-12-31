@@ -23,7 +23,7 @@ const T = {
     agendar: "Agendar reunión de 30 minutos", cotizar: "Solicitar cotización a la medida", verResultados: "Ver los resultados",
     caso: "Caso", migas: "Ruta de la página", publicado: "Publicado el", actualizado: "Actualizado el",
     resultados: "Resultados", nivel: "Nivel", situacion: "La situación", acciones: "Lo que hicimos", servicios: "Servicios de merahki.ai",
-    medicion: "Cómo se midió", ficha: "Ficha del cliente", quien: "Quién es", sector: "Sector", formo: "A quién formó",
+    reto: "El desafío", medicion: "Cómo se midió", ficha: "Ficha del cliente", quien: "Quién es", sector: "Sector", formo: "A quién formó",
     servicio: "Servicio principal", anios: "Años", fraseDe: "Frase del cliente", recibio: "Lo que recibió el cliente",
     preguntas: "Preguntas", preguntasTitulo: "Estas son las preguntas que más nos hacen sobre este caso",
     catalogo: "Productos y servicios", catalogoTitulo: "Productos y servicios de merahki.ai para un programa como este", ver: "Ver",
@@ -33,7 +33,7 @@ const T = {
     agendar: "Book a 30-minute meeting", cotizar: "Request a custom quote", verResultados: "See the results",
     caso: "Case", migas: "Breadcrumb", publicado: "Published on", actualizado: "Updated on",
     resultados: "Results", nivel: "Level", situacion: "The situation", acciones: "What we did", servicios: "merahki.ai services",
-    medicion: "How it was measured", ficha: "Client profile", quien: "Who they are", sector: "Sector", formo: "Who they trained",
+    reto: "The challenge", medicion: "How it was measured", ficha: "Client profile", quien: "Who they are", sector: "Sector", formo: "Who they trained",
     servicio: "Main service", anios: "Years", fraseDe: "From the client", recibio: "What the client received",
     preguntas: "Questions", preguntasTitulo: "These are the questions we hear most about this case",
     catalogo: "Products and services", catalogoTitulo: "merahki.ai products and services for a program like this one", ver: "See",
@@ -60,6 +60,11 @@ export function relacionados(c: CasoSpec, todos: CasoSpec[] = CASOS): CasoSpec[]
 }
 
 const anios = (contexto: string) => contexto.split("·")[1]?.trim();
+
+/** Lista corta en burbujas: vehículos, indicadores o lo que se lanzó cada año. */
+function Burbujas({ items }: { items: string[] }) {
+  return <ul className="burbujas">{items.map((b) => <li key={b}>{b}</li>)}</ul>;
+}
 
 export default function CasoPage({ caso: c, lang }: { caso: CasoSpec; lang: Lang }) {
   const x = c[lang];
@@ -126,8 +131,10 @@ export default function CasoPage({ caso: c, lang }: { caso: CasoSpec; lang: Lang
                 <li key={r.etiqueta} className="caso-cifra">
                   <b>{r.valor}</b>
                   <span className="et">{r.etiqueta}</span>
-                  {r.nivel && <span className="nivel"><span className="sr">{t.nivel}: </span>{NIVELES[r.nivel][lang]}</span>}
-                  <Fuente lang={lang} fuente={r.fuente} />
+                  {r.nota && <span className="compara">{r.nota}</span>}
+                  {r.burbujas && <Burbujas items={r.burbujas} />}
+                  {!c.sinFuentes && r.nivel && <span className="nivel"><span className="sr">{t.nivel}: </span>{NIVELES[r.nivel][lang]}</span>}
+                  {!c.sinFuentes && <Fuente lang={lang} fuente={r.fuente} />}
                 </li>
               ))}
             </ul>
@@ -153,9 +160,24 @@ export default function CasoPage({ caso: c, lang }: { caso: CasoSpec; lang: Lang
               <p className="kicker">{c.rotulos?.situacion?.[lang] ?? t.situacion}</p>
               <h2 className="h2">{x.situacion.titulo}</h2>
               {x.situacion.texto && <Rt className="lead" html={x.situacion.texto} />}
+              {x.situacion.indicadores && (
+                <div className="caso-indicadores">
+                  <p>{x.situacion.indicadores.titulo}</p>
+                  <Burbujas items={x.situacion.indicadores.items} />
+                </div>
+              )}
               <ul className="caso-obstaculos">
                 {x.situacion.obstaculos.map((o) => (
-                  <li key={o.titulo}><h3>{o.titulo}</h3><Rt className="tx" html={o.texto} /></li>
+                  <li key={o.titulo}>
+                    <h3>{o.titulo}</h3>
+                    <Rt className="tx" html={o.texto} />
+                    {o.puntos && (
+                      <>
+                        <p className="reto">{t.reto}</p>
+                        <ul className="retos">{o.puntos.map((r) => <li key={r}>{r}</li>)}</ul>
+                      </>
+                    )}
+                  </li>
                 ))}
               </ul>
             </section>
@@ -165,7 +187,12 @@ export default function CasoPage({ caso: c, lang }: { caso: CasoSpec; lang: Lang
               <h2 className="h2">{x.acciones.titulo}</h2>
               <ol className="caso-linea">
                 {x.acciones.items.map((a, i) => (
-                  <li key={a.titulo}><span className="n" aria-hidden="true">{i + 1}</span><h3>{a.titulo}</h3><Rt className="tx" html={a.texto} /></li>
+                  <li key={a.titulo}>
+                    {a.anio ? <span className="n anio">{a.anio}</span> : <span className="n" aria-hidden="true">{i + 1}</span>}
+                    <h3>{a.titulo}</h3>
+                    <Rt className="tx" html={a.texto} />
+                    {a.burbujas && <Burbujas items={a.burbujas} />}
+                  </li>
                 ))}
               </ol>
             </section>
