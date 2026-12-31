@@ -23,6 +23,7 @@ const T = {
     agendar: "Agendar reunión de 30 minutos", cotizar: "Solicitar cotización a la medida", verResultados: "Ver los resultados",
     caso: "Caso", migas: "Ruta de la página", publicado: "Publicado el", actualizado: "Actualizado el",
     resultados: "Resultados", nivel: "Nivel", situacion: "La situación", acciones: "Lo que hicimos", servicios: "Servicios de merahki.ai",
+    verPrograma: "Ver el programa", programa: "El programa", enCifras: "El programa en cifras", objetivos: "Objetivos de aprendizaje", diseno: "Diseño instruccional",
     reto: "El desafío", medicion: "Cómo se midió", ficha: "Ficha del cliente", quien: "Quién es", sector: "Sector", formo: "A quién formó",
     servicio: "Servicio principal", anios: "Años", fraseDe: "Frase del cliente", recibio: "Lo que recibió el cliente",
     preguntas: "Preguntas", preguntasTitulo: "Estas son las preguntas que más nos hacen sobre este caso",
@@ -33,6 +34,7 @@ const T = {
     agendar: "Book a 30-minute meeting", cotizar: "Request a custom quote", verResultados: "See the results",
     caso: "Case", migas: "Breadcrumb", publicado: "Published on", actualizado: "Updated on",
     resultados: "Results", nivel: "Level", situacion: "The situation", acciones: "What we did", servicios: "merahki.ai services",
+    verPrograma: "See the program", programa: "The program", enCifras: "The program in numbers", objetivos: "Learning objectives", diseno: "Instructional design",
     reto: "The challenge", medicion: "How it was measured", ficha: "Client profile", quien: "Who they are", sector: "Sector", formo: "Who they trained",
     servicio: "Main service", anios: "Years", fraseDe: "From the client", recibio: "What the client received",
     preguntas: "Questions", preguntasTitulo: "These are the questions we hear most about this case",
@@ -73,7 +75,11 @@ export default function CasoPage({ caso: c, lang }: { caso: CasoSpec; lang: Lang
   const migas = migasCaso(c, lang);
   const logo = detectar(c.cliente).slice(0, 1);
   const sp = SERVICIOS[c.servicioPrincipal][lang];
-  const resultados = [...x.resultados.items].sort((a, b) => ORDEN_NIVEL.indexOf(b.nivel ?? "alcance") - ORDEN_NIVEL.indexOf(a.nivel ?? "alcance"));
+  // Un caso que presenta el programa muestra sus cifras en el orden escrito, y la sección de resultados solo si los midió.
+  const dePrograma = c.enfoque === "programa";
+  const resultados = dePrograma
+    ? x.resultados.items
+    : [...x.resultados.items].sort((a, b) => ORDEN_NIVEL.indexOf(b.nivel ?? "alcance") - ORDEN_NIVEL.indexOf(a.nivel ?? "alcance"));
   const catalogo = tarjetasCatalogo(c.catalogo ?? [], lang);
   const otros = relacionados(c);
   const periodo = anios(c.contexto[lang]);
@@ -112,7 +118,7 @@ export default function CasoPage({ caso: c, lang }: { caso: CasoSpec; lang: Lang
             </ul>
             <div className="btns" id="pp-cta">
               <a className="btn btn-p" href={AGENDAR[lang]} target="_blank" rel="noopener">{t.agendar}</a>
-              <a className="btn btn-g" href="#resultados">{t.verResultados}</a>
+              <a className="btn btn-g" href={dePrograma ? "#programa" : "#resultados"}>{dePrograma ? t.verPrograma : t.verResultados}</a>
             </div>
             {c.publicado && (
               <p className="caso-fechas">
@@ -125,7 +131,7 @@ export default function CasoPage({ caso: c, lang }: { caso: CasoSpec; lang: Lang
           </div>
 
           <div id="resultados" className="caso-resultados">
-            <h2 className="sr">{t.resultados}</h2>
+            <h2 className="sr">{dePrograma ? t.enCifras : t.resultados}</h2>
             <ul className={`caso-cifras n${Math.min(4, resultados.length)}`}>
               {resultados.map((r) => (
                 <li key={r.etiqueta} className="caso-cifra">
@@ -182,6 +188,38 @@ export default function CasoPage({ caso: c, lang }: { caso: CasoSpec; lang: Lang
               </ul>
             </section>
 
+            {x.programa && (
+              <section id="programa">
+                <p className="kicker">{t.programa}</p>
+                <h2 className="h2">{x.programa.titulo}</h2>
+                {x.programa.texto && <Rt className="lead" html={x.programa.texto} />}
+                <div className="prog-objetivos">
+                  <h3>{t.objetivos}</h3>
+                  <ul>{x.programa.objetivos.map((o) => <li key={o}>{o}</li>)}</ul>
+                </div>
+                <h3 className="prog-sub">{x.programa.ruta.titulo}</h3>
+                <ol className="caso-linea">
+                  {x.programa.ruta.items.map((r, i) => (
+                    <li key={r.titulo}>
+                      <span className="n" aria-hidden="true">{i + 1}</span>
+                      <h4>{r.titulo}{r.extension && <span className="extension">{r.extension}</span>}</h4>
+                      <Rt className="tx" html={r.texto} />
+                      {r.temas && <Burbujas items={r.temas} />}
+                    </li>
+                  ))}
+                </ol>
+                <h3 className="prog-sub">{t.diseno}</h3>
+                <ul className="prog-diseno">
+                  {x.programa.diseno.map((d) => (
+                    <li key={d.titulo}>
+                      <h4>{d.titulo}</h4>
+                      <Rt className="tx" html={d.texto} />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
             <section id="acciones">
               <p className="kicker">{c.rotulos?.acciones?.[lang] ?? t.acciones}</p>
               <h2 className="h2">{x.acciones.titulo}</h2>
@@ -214,26 +252,28 @@ export default function CasoPage({ caso: c, lang }: { caso: CasoSpec; lang: Lang
               </ul>
             </section>
 
-            <section id="medicion">
-              <p className="kicker">{t.resultados}</p>
-              <h2 className="h2">{x.resultados.titulo}</h2>
-              {x.medicion && <p className="caso-medicion"><b>{t.medicion}.</b> {x.medicion}</p>}
-              {x.informe && (
-                <figure className="caso-barras">
-                  <figcaption>{x.informe.titulo}</figcaption>
-                  <ul>
-                    {x.informe.filas.map((f) => (
-                      <li key={f.etiqueta} style={{ "--v": (f.valor / 100).toFixed(2) } as CSSProperties}>
-                        <span className="et">{f.etiqueta}</span>
-                        <b>{f.texto}</b>
-                        <span className="barra" aria-hidden="true"><i /></span>
-                      </li>
-                    ))}
-                  </ul>
-                  <Fuente lang={lang} fuente={x.informe.pie} />
-                </figure>
-              )}
-            </section>
+            {(!dePrograma || x.medicion) && (
+              <section id="medicion">
+                <p className="kicker">{t.resultados}</p>
+                <h2 className="h2">{x.resultados.titulo}</h2>
+                {x.medicion && <p className="caso-medicion"><b>{t.medicion}.</b> {x.medicion}</p>}
+                {x.informe && (
+                  <figure className="caso-barras">
+                    <figcaption>{x.informe.titulo}</figcaption>
+                    <ul>
+                      {x.informe.filas.map((f) => (
+                        <li key={f.etiqueta} style={{ "--v": (f.valor / 100).toFixed(2) } as CSSProperties}>
+                          <span className="et">{f.etiqueta}</span>
+                          <b>{f.texto}</b>
+                          <span className="barra" aria-hidden="true"><i /></span>
+                        </li>
+                      ))}
+                    </ul>
+                    <Fuente lang={lang} fuente={x.informe.pie} />
+                  </figure>
+                )}
+              </section>
+            )}
 
             {x.frase && (
               <figure className="caso-frase">

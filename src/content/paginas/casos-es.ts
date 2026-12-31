@@ -137,6 +137,74 @@ const TARJETAS: Record<string, Tarjeta[]> = {
           "desarrollo"
         ]
       }
+    },
+    {
+      "cliente": "Fundación Santa Fe de Bogotá",
+      "contexto": "Salud · 2021",
+      "texto": "Programa de 40 horas en 3 fases para formar consejeros en lactancia: clases virtuales, práctica en La Guajira, Cesar y Chocó, y seguimiento. 29 profesionales y 15 certificados.",
+      "href": "/es/case-studies/fundacion-santa-fe-lactancia-y-relactancia",
+      "enlace": "Ver el caso completo",
+      "filtro": {
+        "sector": "salud",
+        "audiencias": [
+          "profesionales-salud"
+        ],
+        "servicios": [
+          "educacion-medica",
+          "virtualizacion"
+        ]
+      }
+    },
+    {
+      "cliente": "Fundación Santa Fe de Bogotá",
+      "contexto": "Salud · 2021",
+      "texto": "Curso virtual de leucemia linfoblástica aguda para medicina, enfermería y química farmacéutica: 8 módulos con la misma ruta de estudio y 9 encuentros en vivo.",
+      "href": "/es/case-studies/fundacion-santa-fe-leucemia-linfoblastica",
+      "enlace": "Ver el caso completo",
+      "filtro": {
+        "sector": "salud",
+        "audiencias": [
+          "profesionales-salud"
+        ],
+        "servicios": [
+          "educacion-medica",
+          "virtualizacion"
+        ]
+      }
+    },
+    {
+      "cliente": "Fundación Santa Fe de Bogotá",
+      "contexto": "Salud · 2021",
+      "texto": "Programa virtual de 100 horas para crear centros de prevención de fracturas: 7 módulos, 45 videos de especialistas, casos clínicos y clase en vivo semanal.",
+      "href": "/es/case-studies/fundacion-santa-fe-prevencion-de-fracturas",
+      "enlace": "Ver el caso completo",
+      "filtro": {
+        "sector": "salud",
+        "audiencias": [
+          "profesionales-salud"
+        ],
+        "servicios": [
+          "educacion-medica",
+          "virtualizacion"
+        ]
+      }
+    },
+    {
+      "cliente": "Abbott",
+      "contexto": "Salud · 2020",
+      "texto": "Ruta de gestión, emprendimiento e innovación para médicos: 3 microprogramas, 9 módulos y clases en vivo de 7 a 9 de la noche. 150 médicos certificados.",
+      "href": "/es/case-studies/abbott-gestion-para-medicos",
+      "enlace": "Ver el caso completo",
+      "filtro": {
+        "sector": "salud",
+        "audiencias": [
+          "profesionales-salud"
+        ],
+        "servicios": [
+          "educacion-medica",
+          "virtualizacion"
+        ]
+      }
     }
   ],
   "cajas": [
@@ -244,6 +312,23 @@ const TARJETAS: Record<string, Tarjeta[]> = {
         "servicios": [
           "virtualizacion",
           "formacion-equipo"
+        ]
+      }
+    },
+    {
+      "cliente": "Universidad de los Andes",
+      "contexto": "Educación superior · 2021",
+      "texto": "Curso virtual para clasificar y tratar el riesgo cardiovascular: 8 módulos semanales, clase en vivo, foro, casos clínicos y exámenes de entrada y de salida.",
+      "href": "/es/case-studies/uniandes-riesgo-cardiovascular",
+      "enlace": "Ver el caso completo",
+      "filtro": {
+        "sector": "universidades",
+        "audiencias": [
+          "profesionales-salud"
+        ],
+        "servicios": [
+          "educacion-medica",
+          "virtualizacion"
         ]
       }
     }
@@ -412,7 +497,7 @@ const TARJETAS: Record<string, Tarjeta[]> = {
     {
       "cliente": "Agencia Atenea",
       "contexto": "Gobierno · 2023",
-      "texto": "1.600 minutos de video para 11 programas en tres semanas de producción, con operación del LMS, tableros y seguimiento de estudiantes por WhatsApp.",
+      "texto": "18 programas de tecnología, liderazgo y habilidades laborales. 1.600 minutos de video para 11 de ellos en tres semanas, con operación del LMS y seguimiento por WhatsApp.",
       "href": "/es/case-studies/agencia-atenea-todos-a-la-u",
       "enlace": "Ver el caso completo",
       "filtro": {
@@ -425,6 +510,41 @@ const TARJETAS: Record<string, Tarjeta[]> = {
           "virtualizacion",
           "lifelong-learning",
           "desarrollo"
+        ]
+      }
+    },
+    {
+      "cliente": "Alcaldía de Cali",
+      "contexto": "Gobierno · 2022",
+      "texto": "Programa de 120 horas en 5 módulos para directivos de la ciudad: liderazgo, integridad, plan de desarrollo, territorio e innovación. 106 funcionarios en la primera cohorte.",
+      "href": "/es/case-studies/alcaldia-de-cali-escuela-de-buen-gobierno",
+      "enlace": "Ver el caso completo",
+      "filtro": {
+        "sector": "gobierno",
+        "audiencias": [
+          "servidores-publicos",
+          "equipo"
+        ],
+        "servicios": [
+          "virtualizacion",
+          "contenido-interactivo"
+        ]
+      }
+    },
+    {
+      "cliente": "Juntos por la Transparencia",
+      "contexto": "Gobierno · 2022",
+      "texto": "Curso virtual de integridad y gestión pública para gobiernos municipales: 5 módulos, 14 sesiones y guías para pasar de un problema a un prototipo.",
+      "href": "/es/case-studies/juntos-por-la-transparencia-integridad-publica",
+      "enlace": "Ver el caso completo",
+      "filtro": {
+        "sector": "gobierno",
+        "audiencias": [
+          "servidores-publicos"
+        ],
+        "servicios": [
+          "virtualizacion",
+          "contenido-interactivo"
         ]
       }
     }
@@ -530,7 +650,7 @@ const FILTROS: OpcionesFiltro = {
     }
   ]
 };
-const CASOS_CON_PAGINA = 23;
+const CASOS_CON_PAGINA = 30;
 // </casos-generados>
 
 /** Primero los casos con página, del más reciente al más antiguo, y después los clientes que todavía no la tienen. */
@@ -586,7 +706,6 @@ export const pagina: Pagina = {
       kicker: "Salud",
       titulo: "En salud produjimos educación médica y cursos para farmacéuticas, clínicas y empresas del sector",
       items: grupo("salud", [
-        { cliente: "Abbott", contexto: "Salud · 2020", texto: "Programa con el que se certificaron 150 médicos." },
       ]),
     },
     {

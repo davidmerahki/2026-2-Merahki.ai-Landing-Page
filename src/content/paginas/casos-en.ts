@@ -136,6 +136,74 @@ const TARJETAS: Record<string, Tarjeta[]> = {
           "desarrollo"
         ]
       }
+    },
+    {
+      "cliente": "Fundación Santa Fe de Bogotá",
+      "contexto": "Health · 2021",
+      "texto": "A 40-hour program in 3 phases to train breastfeeding counselors: virtual classes, practice in La Guajira, Cesar and Chocó, and follow-up. 29 professionals and 15 certified.",
+      "href": "/case-studies/fundacion-santa-fe-lactancia-y-relactancia",
+      "enlace": "See the full case",
+      "filtro": {
+        "sector": "salud",
+        "audiencias": [
+          "profesionales-salud"
+        ],
+        "servicios": [
+          "educacion-medica",
+          "virtualizacion"
+        ]
+      }
+    },
+    {
+      "cliente": "Fundación Santa Fe de Bogotá",
+      "contexto": "Health · 2021",
+      "texto": "Virtual course on acute lymphoblastic leukemia for doctors, nurses and pharmacists: 8 modules with the same study path and 9 live sessions.",
+      "href": "/case-studies/fundacion-santa-fe-leucemia-linfoblastica",
+      "enlace": "See the full case",
+      "filtro": {
+        "sector": "salud",
+        "audiencias": [
+          "profesionales-salud"
+        ],
+        "servicios": [
+          "educacion-medica",
+          "virtualizacion"
+        ]
+      }
+    },
+    {
+      "cliente": "Fundación Santa Fe de Bogotá",
+      "contexto": "Health · 2021",
+      "texto": "A 100-hour virtual program to create fracture prevention centers: 7 modules, 45 videos by specialists, clinical cases and a weekly live class.",
+      "href": "/case-studies/fundacion-santa-fe-prevencion-de-fracturas",
+      "enlace": "See the full case",
+      "filtro": {
+        "sector": "salud",
+        "audiencias": [
+          "profesionales-salud"
+        ],
+        "servicios": [
+          "educacion-medica",
+          "virtualizacion"
+        ]
+      }
+    },
+    {
+      "cliente": "Abbott",
+      "contexto": "Health · 2020",
+      "texto": "A path in management, entrepreneurship and innovation for doctors: 3 micro-programs, 9 modules and live classes from 7 to 9 p.m. 150 doctors certified.",
+      "href": "/case-studies/abbott-gestion-para-medicos",
+      "enlace": "See the full case",
+      "filtro": {
+        "sector": "salud",
+        "audiencias": [
+          "profesionales-salud"
+        ],
+        "servicios": [
+          "educacion-medica",
+          "virtualizacion"
+        ]
+      }
     }
   ],
   "cajas": [
@@ -243,6 +311,23 @@ const TARJETAS: Record<string, Tarjeta[]> = {
         "servicios": [
           "virtualizacion",
           "formacion-equipo"
+        ]
+      }
+    },
+    {
+      "cliente": "Universidad de los Andes",
+      "contexto": "Higher education · 2021",
+      "texto": "Virtual course to classify and treat cardiovascular risk: 8 weekly modules, live class, forum, clinical cases, and entry and exit tests.",
+      "href": "/case-studies/uniandes-riesgo-cardiovascular",
+      "enlace": "See the full case",
+      "filtro": {
+        "sector": "universidades",
+        "audiencias": [
+          "profesionales-salud"
+        ],
+        "servicios": [
+          "educacion-medica",
+          "virtualizacion"
         ]
       }
     }
@@ -411,7 +496,7 @@ const TARJETAS: Record<string, Tarjeta[]> = {
     {
       "cliente": "Agencia Atenea",
       "contexto": "Government · 2023",
-      "texto": "1,600 minutes of video for 11 programs in three weeks of production, plus LMS operation, dashboards and student follow-up on WhatsApp.",
+      "texto": "18 programs in technology, leadership and work skills. 1,600 minutes of video for 11 of them in three weeks, plus LMS operation and student follow-up on WhatsApp.",
       "href": "/case-studies/agencia-atenea-todos-a-la-u",
       "enlace": "See the full case",
       "filtro": {
@@ -424,6 +509,41 @@ const TARJETAS: Record<string, Tarjeta[]> = {
           "virtualizacion",
           "lifelong-learning",
           "desarrollo"
+        ]
+      }
+    },
+    {
+      "cliente": "Alcaldía de Cali",
+      "contexto": "Government · 2022",
+      "texto": "A 120-hour program in 5 modules for city leaders: leadership, integrity, development planning, land use and innovation. 106 officials in the first cohort.",
+      "href": "/case-studies/alcaldia-de-cali-escuela-de-buen-gobierno",
+      "enlace": "See the full case",
+      "filtro": {
+        "sector": "gobierno",
+        "audiencias": [
+          "servidores-publicos",
+          "equipo"
+        ],
+        "servicios": [
+          "virtualizacion",
+          "contenido-interactivo"
+        ]
+      }
+    },
+    {
+      "cliente": "Juntos por la Transparencia",
+      "contexto": "Government · 2022",
+      "texto": "Virtual course on integrity and public management for municipal governments: 5 modules, 14 sessions and guides to go from a problem to a prototype.",
+      "href": "/case-studies/juntos-por-la-transparencia-integridad-publica",
+      "enlace": "See the full case",
+      "filtro": {
+        "sector": "gobierno",
+        "audiencias": [
+          "servidores-publicos"
+        ],
+        "servicios": [
+          "virtualizacion",
+          "contenido-interactivo"
         ]
       }
     }
@@ -529,7 +649,7 @@ const FILTROS: OpcionesFiltro = {
     }
   ]
 };
-const CASOS_CON_PAGINA = 23;
+const CASOS_CON_PAGINA = 30;
 // </casos-generados>
 
 /** Cases with a page first, newest to oldest, then the clients that do not have one yet. */
@@ -585,7 +705,6 @@ export const pagina: Pagina = {
       kicker: "Health",
       titulo: "In health we produced medical education and courses for pharmaceutical companies, clinics and health businesses",
       items: grupo("salud", [
-        { cliente: "Abbott", contexto: "Health · 2020", texto: "Program through which 150 physicians were certified." },
       ]),
     },
     {

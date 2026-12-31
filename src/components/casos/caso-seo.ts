@@ -47,7 +47,7 @@ export function casoJsonLd(c: CasoSpec, lang: Lang) {
         headline: x.titulo,
         description: x.seo.description,
         articleSection: SECTORES[c.grupo][lang],
-        about: { "@type": "Organization", name: c.cliente, ...(c.fuenteQuienEs ? { url: new URL(c.fuenteQuienEs).origin } : {}) },
+        about: { "@type": "Organization", name: c.cliente, ...(c.fuenteQuienEs && !c.sinSitioOficial ? { url: new URL(c.fuenteQuienEs).origin } : {}) },
         author: { "@id": `${BASE}/#organization` },
         publisher: { "@id": `${BASE}/#organization` },
         datePublished: c.publicado,
